@@ -1,0 +1,102 @@
+{
+  "source": "qwen-live",
+  "capturedAt": "2026-11-27T15:52:10.245Z",
+  "fictionalCase": "platform",
+  "userInputs": [
+    "绿皮车开走以后，手里还剩她塞进来的两只橘子。我把一只放回空椅子上。"
+  ],
+  "replies": [
+    {
+      "schemaVersion": "1.0",
+      "dialogue": "你把一只橘子放回空椅子上。",
+      "conversationState": "suggest",
+      "storySummary": "想留下她留下的那点温度。",
+      "observedEmotions": [
+        "安静",
+        "眷恋"
+      ],
+      "suggestedEmotionProfile": {
+        "source": "suggested",
+        "lead": "quiet",
+        "levels": [
+          0,
+          0,
+          3,
+          0,
+          7,
+          0
+        ]
+      },
+      "suggestionReason": "你想让那只没被拿走的橘子，记得她坐过的位置。",
+      "clarificationQuestion": null,
+      "readyForTuning": true,
+      "optionalChoices": []
+    }
+  ],
+  "finalDrink": {
+    "schemaVersion": "1.0",
+    "id": "quiet/zero-proof/final/0-0-3-0-7-0/jasmine-tea:90,peach-juice:42,apple-juice:18",
+    "baseRecipeId": "quiet",
+    "stage": "final",
+    "category": "zero-proof",
+    "name": "留一盏灯",
+    "storySummary": "这一杯想留下眷恋。",
+    "confirmedEmotion": {
+      "source": "confirmed",
+      "levels": [
+        0,
+        0,
+        3,
+        0,
+        7,
+        0
+      ],
+      "lead": "quiet"
+    },
+    "targetFlavor": {
+      "notes": [
+        "茉莉",
+        "白桃",
+        "回甘"
+      ],
+      "accent": "苹果汁",
+      "accentShare": 0.3
+    },
+    "ingredients": [
+      {
+        "ingredientId": "jasmine-tea",
+        "name": "冷茉莉茶",
+        "amount": 90,
+        "unit": "mL"
+      },
+      {
+        "ingredientId": "peach-juice",
+        "name": "白桃汁",
+        "amount": 42,
+        "unit": "mL"
+      },
+      {
+        "ingredientId": "apple-juice",
+        "name": "苹果汁",
+        "amount": 18,
+        "unit": "mL"
+      }
+    ],
+    "totalVolumeMl": 150,
+    "steps": [
+      "取一个约 300 mL 的玻璃杯，放入半杯冰块。",
+      "量取90 mL 冷茉莉茶、42 mL 白桃汁、18 mL 苹果汁，倒入杯中，用勺子搅匀。",
+      "用长勺沿杯壁轻搅 5 圈，尝一口，再按喜好补一点冷茶。"
+    ],
+    "alternatives": [
+      "白桃汁可换白葡萄汁。茶用常温水泡好再冷藏，入口更柔和。"
+    ],
+    "allergenNotes": [
+      "果汁、茶饮及预调汽水的成分因品牌而异，请按个人过敏史核对所用产品标签。"
+    ],
+    "validation": {
+      "status": "valid",
+      "issues": []
+    }
+  }
+}

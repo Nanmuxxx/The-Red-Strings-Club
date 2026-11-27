@@ -131,15 +131,19 @@ export function createConversation(
   function receive(value: BartenderReply) {
     reply = value
     state = value.conversationState
+    // Historical samples sometimes include a question in dialogue as well as
+    // in the dedicated field. Only ask while an answer can be entered.
+    const observation = value.dialogue.match(/[^。！？.!?]+[。！？.!?]*|[。！？.!?]+/gu)
+      ?.filter(sentence => !/[?？]/u.test(sentence)).join('').trim()
     if (state === 'clarify') {
       history.push({role: 'user', text: pendingText})
-      const answer = [value.dialogue, value.clarificationQuestion].filter(Boolean).join(' ')
+      const answer = [observation, value.clarificationQuestion].filter(Boolean).join(' ')
       history.push({role: 'isack', text: answer})
       pendingText = ''
       story.value = ''
       say(answer)
     } else {
-      say(value.dialogue)
+      say(state === 'suggest' ? observation || value.suggestionReason : value.dialogue)
     }
     repaint()
     byId('speech').focus({preventScroll: true})
@@ -205,7 +209,11 @@ export function createConversation(
         body: JSON.stringify(body), signal: controller.signal, credentials: 'omit',
         cache: 'no-store', redirect: 'error',
       })
-      if (!response.ok) throw new Error('provider')
+      if (!response.ok) {
+        // Consume the proxy's short, structured error body before releasing the request.
+        await response.json().catch(() => null)
+        throw new Error('provider')
+      }
       const validated = parseReply(await response.json())
       if (generation !== ticket) return
       controller.signal.throwIfAborted()

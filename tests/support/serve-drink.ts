@@ -4,7 +4,7 @@ import { validateDrinkSpec } from '../../app/src/engines/validation'
 import type { ArchiveEntry } from '../../app/src/domain/model'
 
 /** The same visible controls are used for fixture and live acceptance. */
-export async function serveAndCollect(page: Page, story: string) {
+export async function serveAndCollect(page: Page, story: string, exportPath?: string) {
   await expect(page.locator('#soft')).toHaveAttribute('aria-pressed', 'true')
   await page.locator('#toMix').click()
   for (const bottle of await page.locator('.bottleTouch').all()) await bottle.click()
@@ -30,5 +30,6 @@ export async function serveAndCollect(page: Page, story: string) {
   const file = await download
   const png = await readFile((await file.path())!)
   expect(png.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a')
+  if (exportPath) await file.saveAs(exportPath)
   return spec
 }

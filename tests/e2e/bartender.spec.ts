@@ -2,6 +2,8 @@ import { expect, test, type Page, type TestInfo } from '@playwright/test'
 import { mkdir } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import type { BartenderReply, BartenderRequest } from '../../app/src/services/ai/protocol'
+import ordinarySample from '../../docs/qa/isack/live/ordinary/sample.json' with { type: 'json' }
+import { parseReply } from '../../app/src/services/ai/protocol'
 import { serveAndCollect } from '../support/serve-drink'
 
 const story = '我把修好的收音机还给外婆。她没说话，把天线朝我这边挪了挪。'
@@ -13,7 +15,7 @@ const response: BartenderReply = {
   readyForTuning: true, optionalChoices: [],
 }
 const question: BartenderReply = {
-  ...response, dialogue: '你把那台机器修好了。', conversationState: 'clarify',
+  ...response, dialogue: '你把那台机器修好了。还有什么想留下？', conversationState: 'clarify',
   clarificationQuestion: '此刻想留住的是声音，还是她挪天线的动作？',
   readyForTuning: false, suggestedEmotionProfile: null, suggestionReason: '', optionalChoices: [],
 }
@@ -59,7 +61,7 @@ test('fixture · consent, two turns, accepting a chord, measured cup, private ar
   await expect(page.locator('#aiMode')).toHaveAttribute('data-mode', 'online')
   expect(sent.map(r => r.consent)).toEqual([true, true])
   expect(sent[1].turns.map(turn => turn.role)).toEqual(['user', 'isack', 'user'])
-  expect(sent[1].turns[1].text).toContain(question.clarificationQuestion!)
+  expect(sent[1].turns[1].text).toBe('你把那台机器修好了。 ' + question.clarificationQuestion!)
   expect(sent[1].turns[2].text).toBe(answer)
   await evidence(page, info, 'suggestion-fixture')
   await page.locator('#acceptSuggestion').click()
@@ -185,5 +187,15 @@ test('fixture · consent and long replies fit a shortened touch viewport, typewr
   await page.locator('#story').fill('今天没发生什么，我只想听听风。')
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   await page.locator('#manualTune').click()
+  await expect(page.locator('#tune')).toBeVisible()
+})
+
+test('recorded Qwen reply · suggestion shows a statement and offers the knobs', async ({ page }) => {
+  const captured = parseReply(ordinarySample.replies.at(-1))
+  await setup(page, async () => captured)
+  await page.locator('#consentSend').click()
+  await expect(page.locator('#suggestionPreview')).toBeVisible()
+  await expect(page.locator('#line')).toHaveText('You noticed the shadow move while you were still there.')
+  await page.locator('#acceptSuggestion').click()
   await expect(page.locator('#tune')).toBeVisible()
 })

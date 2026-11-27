@@ -1,0 +1,124 @@
+{
+  "source": "qwen-live",
+  "capturedAt": "2026-11-27T15:52:08.598Z",
+  "fictionalCase": "encore",
+  "userInputs": [
+    "闭幕的灯都关了，我还攥着号码布，有点高兴，也突然不知道往哪走。",
+    "想留下走下赛场、终于可以慢慢呼吸的那段路。"
+  ],
+  "replies": [
+    {
+      "schemaVersion": "1.0",
+      "dialogue": "你攥着号码布，灯关了还觉得高兴。想留下哪个瞬间？",
+      "conversationState": "clarify",
+      "storySummary": "闭幕时仍握着号码布，心有余温却不知去向。",
+      "observedEmotions": [
+        "有点高兴",
+        "有些茫然"
+      ],
+      "suggestedEmotionProfile": null,
+      "suggestionReason": "",
+      "clarificationQuestion": "想记住攥着号码布的那一下，还是灯灭后那一瞬的空荡？",
+      "readyForTuning": false,
+      "optionalChoices": []
+    },
+    {
+      "schemaVersion": "1.0",
+      "dialogue": "走下赛场，终于能慢慢呼吸。",
+      "conversationState": "suggest",
+      "storySummary": "想留下走下赛场后慢慢呼吸的那段路。",
+      "observedEmotions": [
+        "释然",
+        "轻松"
+      ],
+      "suggestedEmotionProfile": {
+        "source": "suggested",
+        "lead": "rain",
+        "levels": [
+          0,
+          8,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      "suggestionReason": "你想把卸下重担后那口长气留下来。",
+      "clarificationQuestion": null,
+      "readyForTuning": true,
+      "optionalChoices": []
+    }
+  ],
+  "finalDrink": {
+    "schemaVersion": "1.0",
+    "id": "rain/zero-proof/final/0-8-0-2-0-0/oolong-tea:45,pear-juice:60,soda:49,orange-juice:11",
+    "baseRecipeId": "rain",
+    "stage": "final",
+    "category": "zero-proof",
+    "name": "雨停在门口",
+    "storySummary": "这一杯想留下释然。",
+    "confirmedEmotion": {
+      "source": "confirmed",
+      "levels": [
+        0,
+        8,
+        0,
+        2,
+        0,
+        0
+      ],
+      "lead": "rain"
+    },
+    "targetFlavor": {
+      "notes": [
+        "乌龙",
+        "白梨",
+        "清甜"
+      ],
+      "accent": "橙汁",
+      "accentShare": 0.2
+    },
+    "ingredients": [
+      {
+        "ingredientId": "oolong-tea",
+        "name": "冷乌龙茶",
+        "amount": 45,
+        "unit": "mL"
+      },
+      {
+        "ingredientId": "pear-juice",
+        "name": "梨汁",
+        "amount": 60,
+        "unit": "mL"
+      },
+      {
+        "ingredientId": "soda",
+        "name": "苏打水",
+        "amount": 49,
+        "unit": "mL"
+      },
+      {
+        "ingredientId": "orange-juice",
+        "name": "橙汁",
+        "amount": 11,
+        "unit": "mL"
+      }
+    ],
+    "totalVolumeMl": 165,
+    "steps": [
+      "取一个约 300 mL 的玻璃杯，放入半杯冰块。",
+      "量取45 mL 冷乌龙茶、60 mL 梨汁、11 mL 橙汁，倒入杯中，用勺子搅匀。",
+      "沿杯壁慢慢倒入49 mL 苏打水。用勺子从杯底轻提一次，保留气泡。"
+    ],
+    "alternatives": [
+      "没有梨汁可以换苹果汁。想再清淡一点，多加 15 mL 苏打水。"
+    ],
+    "allergenNotes": [
+      "果汁、茶饮及预调汽水的成分因品牌而异，请按个人过敏史核对所用产品标签。"
+    ],
+    "validation": {
+      "status": "valid",
+      "issues": []
+    }
+  }
+}

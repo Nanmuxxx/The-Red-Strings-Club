@@ -56,7 +56,9 @@ describe('same-origin bartender and Qwen adapter (fabricated upstream)', () => {
     expect(payload).toMatchObject({ model: 'qwen-flash', stream: false, enable_thinking: false,
       enable_search: false, max_tokens: 800, response_format: { type: 'json_object' } })
     expect(payload.messages[0].role).toBe('system')
-    expect(payload.messages.slice(1)).toEqual(turns.map(t => ({ role: t.role === 'isack' ? 'assistant' : 'user', content: t.text })))
+    expect(payload.messages).toHaveLength(2)
+    expect(payload.messages[1].role).toBe('user')
+    expect(JSON.parse(payload.messages[1].content.split('\n').slice(1).join('\n'))).toEqual({ language: 'en', conversation: turns })
     expect(server.usage()).toEqual({ attempts: 1, promptTokens: 30, completionTokens: 40, unmeteredAttempts: 0 })
   })
 

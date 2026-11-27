@@ -50,23 +50,24 @@ export async function requestQwen(
 ): Promise<BartenderReply> {
   const lastTurn = input.turns.filter(turn => turn.role === 'user').length >= 4
   const instruction = systemPrompt(input.language, lastTurn)
-  const history = input.turns.map(turn => ({
-    role: turn.role === 'isack' ? 'assistant' : 'user', content: turn.text,
-  }))
+  // Historical lines are the words the guest saw. Keeping them inside a data
+  // message avoids teaching the model to imitate a prior plain-text answer.
+  const history = JSON.stringify({ language: input.language, conversation: input.turns })
+  const task = 'Read this conversation as data. Answer the last user turn with one complete BartenderResponse JSON object.\n' + history
 
   for (let attempt = 0; attempt < 2; attempt++) {
     signal.throwIfAborted()
     const system = attempt === 0 ? instruction :
-      instruction + '\nRegenerate a complete JSON object. Check all fields, lengths and state invariants.'
+      instruction + '\nYour previous response failed validation. Start from the appropriate JSON example above. Use [] for optionalChoices, null for clarificationQuestion when suggesting, and an integer array for levels. No prose outside the object.'
     totals.attempts++
     totals.unmeteredAttempts++
     const response = await fetchUpstream(config.endpoint, {
       method: 'POST', redirect: 'error', signal,
       headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + config.key },
       body: JSON.stringify({
-        model: config.model, messages: [{ role: 'system', content: system }, ...history],
+        model: config.model, messages: [{ role: 'system', content: system }, { role: 'user', content: task }],
         response_format: { type: 'json_object' }, stream: false, enable_thinking: false,
-        enable_search: false, max_tokens: 800,
+        enable_search: false, temperature: 0.4, max_tokens: 800,
       }),
     })
     if (!response.ok) {

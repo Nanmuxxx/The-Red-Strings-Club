@@ -1,0 +1,107 @@
+{
+  "source": "qwen-live",
+  "capturedAt": "2026-11-27T15:52:11.895Z",
+  "fictionalCase": "admission",
+  "userInputs": [
+    "我读完入学邮件，先在地图上放大了新校区旁边的旧书店。还没告诉室友。"
+  ],
+  "replies": [
+    {
+      "schemaVersion": "1.0",
+      "dialogue": "你放大了旧书店的位置。",
+      "conversationState": "suggest",
+      "storySummary": "想留下发现旧书店的那一刻。",
+      "observedEmotions": [
+        "期待"
+      ],
+      "suggestedEmotionProfile": {
+        "source": "suggested",
+        "lead": "fresh",
+        "levels": [
+          0,
+          0,
+          0,
+          2,
+          0,
+          8
+        ]
+      },
+      "suggestionReason": "你想把第一眼看到新街道的感觉留下。",
+      "clarificationQuestion": null,
+      "readyForTuning": true,
+      "optionalChoices": []
+    }
+  ],
+  "finalDrink": {
+    "schemaVersion": "1.0",
+    "id": "fresh/zero-proof/final/0-0-0-2-0-8/green-tea:45,lemon-juice:10,sparkling-tea:79,orange-juice:11",
+    "baseRecipeId": "fresh",
+    "stage": "final",
+    "category": "zero-proof",
+    "name": "沿河吹风",
+    "storySummary": "这一杯想留下好奇。",
+    "confirmedEmotion": {
+      "source": "confirmed",
+      "levels": [
+        0,
+        0,
+        0,
+        2,
+        0,
+        8
+      ],
+      "lead": "fresh"
+    },
+    "targetFlavor": {
+      "notes": [
+        "柠檬",
+        "青茶",
+        "清爽"
+      ],
+      "accent": "橙汁",
+      "accentShare": 0.2
+    },
+    "ingredients": [
+      {
+        "ingredientId": "green-tea",
+        "name": "冷绿茶",
+        "amount": 45,
+        "unit": "mL"
+      },
+      {
+        "ingredientId": "lemon-juice",
+        "name": "柠檬汁",
+        "amount": 10,
+        "unit": "mL"
+      },
+      {
+        "ingredientId": "sparkling-tea",
+        "name": "无糖气泡茶",
+        "amount": 79,
+        "unit": "mL"
+      },
+      {
+        "ingredientId": "orange-juice",
+        "name": "橙汁",
+        "amount": 11,
+        "unit": "mL"
+      }
+    ],
+    "totalVolumeMl": 145,
+    "steps": [
+      "取一个约 300 mL 的玻璃杯，放入半杯冰块。",
+      "量取45 mL 冷绿茶、10 mL 柠檬汁、11 mL 橙汁，倒入杯中，用勺子搅匀。",
+      "沿杯壁慢慢倒入79 mL 无糖气泡茶。用勺子从杯底轻提一次，保留气泡。"
+    ],
+    "alternatives": [
+      "没有气泡茶，可用 45 mL 苏打水加 45 mL 冷茶替代。"
+    ],
+    "allergenNotes": [
+      "果汁、茶饮及预调汽水的成分因品牌而异，请按个人过敏史核对所用产品标签。"
+    ],
+    "validation": {
+      "status": "valid",
+      "issues": []
+    }
+  }
+}
