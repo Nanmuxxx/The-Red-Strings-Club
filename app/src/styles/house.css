@@ -12,3 +12,4 @@
 .recipeSettings {flex-wrap:wrap}
 .recipeSettings .inventoryCheck {display:inline-flex;align-items:center;min-height:44px;gap:.4rem}
 @media (max-width:610px){.hud .act,.hud .sep{display:none}.hud .right{gap:.55rem}.recipeSettings .inventoryCheck{font-size:15px}}
+.receiptBasis > summary,.pngPrivacy > summary { box-sizing:border-box; min-height:44px; padding-block:10px; cursor:pointer }
