@@ -100,6 +100,7 @@ test('actual bottle substitution and early release reach the flavor meter, pract
   await page.locator('#bottleOptions summary').click()
   await page.getByRole('combobox', { name: '替换鲜橙汁' }).selectOption('apple')
   await expect(page.locator('.bottleTouch').first()).toHaveAccessibleName(/倒入苹果汁/)
+  await expect(page.locator('#mixReason')).toContainText('鲜橙汁换成苹果汁')
   const meter = page.locator('.meterRail').first()
   const empty = await meter.getAttribute('aria-label')
   await releaseAt(page, mobile, 3)

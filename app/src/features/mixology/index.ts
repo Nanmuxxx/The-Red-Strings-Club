@@ -180,7 +180,6 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     byId('adjustMix').hidden = byId('practice').hidden = byId('mixCheck').hidden = true
     if (plan.mode === 'advanced') {
       byId('mixSpeech').textContent = plan.candidate.recipe.name
-      byId('mixReason').textContent = plan.candidate.explanation[0] || chordInfo(entry)?.summary || ''
     } else {
       const drink = menu[entry.key]
       byId('mixSpeech').textContent = drink.name + '　/　' + drink.feeling
@@ -199,6 +198,14 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     swapFields.length = 0
     container.replaceChildren()
     if (plan.mode === 'advanced') {
+      const recommendation = plan.candidate
+      const changes = lines.flatMap((line, i) => {
+        const previous = recommendation.lines[i].ingredientId
+        return previous === line.ingredientId ? [] : [ingredientName(previous) + '换成' + ingredientName(line.ingredientId)]
+      })
+      byId('mixReason').textContent = changes.length
+        ? changes.join('、') + '。看看杯中青格，边倒边留意风味。'
+        : recommendation.explanation[0] || ''
       const notes = node('p', '只有还没倒入杯中的原料可以替换。')
       container.append(notes)
       for (const [index, line] of lines.entries()) {
