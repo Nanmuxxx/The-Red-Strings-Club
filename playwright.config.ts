@@ -1,5 +1,9 @@
 import { defineConfig } from '@playwright/test'
 
+const testPort = Number(process.env.RSC_TEST_PORT || 5194)
+if (!Number.isInteger(testPort) || testPort < 1024 || testPort > 65535) throw Error('Invalid test port')
+const baseURL = 'http://127.0.0.1:' + testPort
+
 const projects = ['baseline', 'foundation', 'bartender','advanced'].flatMap(version =>
   ['desktop', 'mobile'].map(device => ({
     name: version + '-' + device,
@@ -23,9 +27,9 @@ export default defineConfig({
   reporter: 'list',
   projects,
   webServer: {
-    command: 'npm run dev -- --port 5194 --strictPort',
-    url: 'http://127.0.0.1:5194',
+    command: 'npm run dev -- --port ' + testPort + ' --strictPort',
+    url: baseURL,
     reuseExistingServer: false,
   },
-  use: { baseURL: 'http://127.0.0.1:5194', reducedMotion: 'reduce', screenshot: 'only-on-failure', trace: 'retain-on-failure' },
+  use: { baseURL, reducedMotion: 'reduce', screenshot: 'only-on-failure', trace: 'retain-on-failure' },
 })
