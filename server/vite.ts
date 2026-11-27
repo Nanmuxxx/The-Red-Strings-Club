@@ -22,7 +22,7 @@ export function bartenderPlugin(env: Record<string, string | undefined>): Plugin
   const service = createBartender(env)
   const middleware: Connect.NextHandleFunction = async (req, res, next) => {
     const path = req.url?.split('?')[0]
-    if (path !== '/api/bartender' && path !== '/api/bartender/status') return next()
+    if (path !== '/api/bartender' && path !== '/api/bartender/status' && path !== '/api/bartender/narrative') return next()
     // This adapter is for a loopback development server. A Worker supplies its own public origin.
     if (!/^(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?$/i.test(req.headers.host ?? '')) {
       res.writeHead(403, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })

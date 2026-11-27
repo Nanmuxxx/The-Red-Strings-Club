@@ -17,7 +17,7 @@ const englishExamples = [
 ]
 
 export function createConversation(
-  startTuning: (story: string, start: StartingPoint, language: Language) => void,
+  startTuning: (story: string, start: StartingPoint, language: Language, summary:string) => void,
   forgetDrink: () => void,
 ) {
   const speech = createSpeech()
@@ -160,8 +160,9 @@ export function createConversation(
   function tune(start: StartingPoint) {
     if (state === 'safety' || detectRisk(story.value) || detectRisk(pendingText)) return
     const text = state === 'opening' ? story.value.trim() : original
+    const summary = consent && mode === 'online' && reply?.conversationState === 'suggest' ? reply.storySummary : ''
     reset(text)
-    startTuning(text, start, language)
+    startTuning(text, start, language, summary)
   }
   async function checkService() {
     if (!served) return false
@@ -303,6 +304,7 @@ export function createConversation(
   reset()
   return {
     reset,
+    get onlineAvailable() {return available},
     leave() {
       // Navigating away while a request is running revokes its authority over the scene.
       invalidate()
