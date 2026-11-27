@@ -1,0 +1,311 @@
+import { byId, node } from '../../app/dom'
+import { examples, voices } from '../../domain/catalog'
+import { ordering } from '../../domain/model'
+import { parseReply, safetyMessage, safetyReply, type BartenderReply, type BartenderRequest } from '../../services/ai/protocol'
+import { copy, stringName, type Language } from './copy'
+import { createSpeech } from './speech'
+
+type State = 'opening' | 'consent' | 'waiting' | 'clarify' | 'suggest' | 'failed' | 'safety'
+type Mode = 'local' | 'online' | 'fallback'
+export type Suggested = NonNullable<BartenderReply['suggestedEmotionProfile']>
+export type StartingPoint = 'local' | 'manual' | Suggested
+
+const englishExamples = [
+  'I walked out after the match. My hands were still shaking.',
+  'I said goodbye to a friend on the platform. The train left before I did.',
+  'An acceptance letter came after midnight. I read the first line three times.',
+]
+
+export function createConversation(
+  startTuning: (story: string, start: StartingPoint, language: Language) => void,
+  forgetDrink: () => void,
+) {
+  const speech = createSpeech()
+  const story = byId('story')
+  const exampleButtons = document.querySelectorAll<HTMLButtonElement>('[data-example]')
+  const served = location.protocol === 'https:' || location.protocol === 'http:'
+  let state: State = 'opening'
+  let mode: Mode = 'local'
+  let language: Language = 'zh'
+  let available = false
+  let consent = false
+  let original = ''
+  let pendingText = ''
+  let history: BartenderRequest['turns'] = []
+  let reply: BartenderReply | null = null
+  let active: AbortController | null = null
+  let generation = 0
+  let stopped = false
+  const words = () => copy[language]
+
+  function say(text: string) {
+    speech.say(text, words().reveal)
+  }
+  function repaint() {
+    const w = words()
+    const entry = state === 'opening' || state === 'clarify'
+    byId('talk').dataset.state = state
+    byId('talk').lang = language === 'zh' ? 'zh-CN' : 'en'
+    byId('aiMode').dataset.mode = mode
+    byId('aiMode').textContent = w.mode[mode] +
+      (state === 'opening' && mode === 'local' && available ? ' · ' + w.available : '')
+    byId('talkLanguage').textContent = language === 'zh' ? 'EN' : '中文'
+    byId('talkLanguage').setAttribute('aria-label', language === 'zh' ? 'Switch dialogue to English' : '切换对白到中文')
+    byId('talkLanguage').disabled = state === 'waiting'
+    byId('storyLabel').textContent = state === 'clarify' ? w.answer : w.story
+    story.placeholder = state === 'clarify' ? w.replyPlaceholder : w.placeholder
+    byId('toMood').textContent = state === 'clarify' ? w.respond : w.submit
+    byId('consentNote').textContent = w.disclosure
+    byId('consentSend').textContent = w.consent
+    byId('consentLocal').textContent = w.declineCloud
+    byId('previewTitle').textContent = w.preview
+    byId('manualTune').textContent = state === 'suggest' ? w.decline : w.manual
+    byId('acceptSuggestion').textContent = w.accept
+    byId('useLocal').textContent = w.useLocal
+    byId('clearTalk').textContent = w.clear
+    byId('cancelTalk').textContent = w.cancel
+    byId('retryTalk').textContent = w.retry
+    byId('write').hidden = !entry
+    byId('storyExamples').hidden = state !== 'opening'
+    byId('storyExamples').firstElementChild!.textContent = w.examplesLabel
+    exampleButtons.forEach((b, i) => { b.textContent = w.examples[i] })
+    byId('cloudConsent').hidden = state !== 'consent'
+    byId('cancelTalk').hidden = state !== 'waiting'
+    byId('retryTalk').hidden = byId('useLocal').hidden = state !== 'failed'
+    byId('acceptSuggestion').hidden = byId('suggestionPreview').hidden = state !== 'suggest'
+    byId('manualTune').hidden = state === 'safety'
+    byId('savedNav').disabled = state === 'safety'
+    byId('clearTalk').hidden = state === 'opening' && !story.value && !original
+    byId('count').textContent = story.value.length + ' / 180'
+
+    const choices = byId('talkChoices')
+    choices.replaceChildren()
+    choices.hidden = state !== 'clarify' || !reply?.optionalChoices.length
+    if (!choices.hidden && reply) {
+      for (const choice of reply.optionalChoices) {
+        const b = node('button', choice, 'word')
+        b.onclick = () => { story.value = choice; onInput(); story.focus() }
+        choices.append(b)
+      }
+    }
+    const preview = byId('previewStrings')
+    preview.replaceChildren()
+    byId('previewReason').textContent = ''
+    if (state === 'suggest' && reply?.suggestedEmotionProfile) {
+      const profile = reply.suggestedEmotionProfile
+      ordering.forEach((key, i) => {
+        const part = node('span', stringName(key, language), 'previewString')
+        part.style.setProperty('--string-color', voices[key].color)
+        part.append(node('b', String(profile.levels[i]) + '/10'))
+        preview.append(part)
+      })
+      byId('previewReason').textContent = reply.suggestionReason
+    }
+  }
+  function onInput() {
+    byId('count').textContent = story.value.length + ' / 180'
+    byId('storyError').textContent = ''
+    byId('clearTalk').hidden = state === 'opening' && !story.value && !original
+  }
+
+  // A new generation also invalidates async work in clients that ignore abort.
+  function invalidate() {
+    generation++
+    active?.abort()
+    active = null
+  }
+  function reset(text = '') {
+    invalidate()
+    state = 'opening'
+    mode = 'local'
+    consent = false
+    stopped = false
+    reply = null
+    history = []
+    original = pendingText = ''
+    story.value = text
+    byId('storyError').textContent = ''
+    say(words().hello)
+    repaint()
+  }
+  function receive(value: BartenderReply) {
+    reply = value
+    state = value.conversationState
+    if (state === 'clarify') {
+      history.push({role: 'user', text: pendingText})
+      const answer = [value.dialogue, value.clarificationQuestion].filter(Boolean).join(' ')
+      history.push({role: 'isack', text: answer})
+      pendingText = ''
+      story.value = ''
+      say(answer)
+    } else {
+      say(value.dialogue)
+    }
+    repaint()
+    byId('speech').focus({preventScroll: true})
+  }
+  function detectRisk(text: string) {
+    const safe = safetyReply(text, language)
+    if (!safe) return false
+    invalidate()
+    mode = 'local'
+    consent = false
+    receive(safe)
+    return true
+  }
+  function tune(start: StartingPoint) {
+    if (state === 'safety' || detectRisk(story.value) || detectRisk(pendingText)) return
+    const text = state === 'opening' ? story.value.trim() : original
+    reset(text)
+    startTuning(text, start, language)
+  }
+  async function checkService() {
+    if (!served) return false
+    const response = await fetch('/api/bartender/status', {
+      signal: AbortSignal.timeout(3500), cache: 'no-store', credentials: 'omit',
+    })
+    if (!response.ok) {
+      if (response.status === 404 || response.status === 405) return false
+      throw new Error('status')
+    }
+    if (!response.headers.get('Content-Type')?.includes('application/json')) return false
+    const status = await response.json()
+    return status?.available === true && status?.provider === 'qwen'
+  }
+  // No story or identifiers travel in this capability probe.
+  let probe = checkService().then(value => { available = value; repaint(); return value })
+    .catch(() => null)
+
+  function fail() {
+    state = 'failed'
+    mode = 'fallback'
+    say(words().failure)
+    repaint()
+    byId('retryTalk').focus({preventScroll:true})
+  }
+  async function send() {
+    if (state === 'waiting' || !consent || !pendingText) return
+    invalidate()
+    const ticket = generation
+    const controller = new AbortController()
+    active = controller
+    state = 'waiting'
+    stopped = false
+    say(words().waiting)
+    repaint()
+    byId('cancelTalk').focus({preventScroll:true})
+    const deadline = window.setTimeout(() => controller.abort(), 45000)
+    try {
+      const body: BartenderRequest = {
+        schemaVersion: '1.0', requestId: crypto.randomUUID(), consent: true, language,
+        turns: [...history, { role: 'user', text: pendingText }],
+      }
+      const response = await fetch('/api/bartender', {
+        method: 'POST', headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(body), signal: controller.signal, credentials: 'omit',
+        cache: 'no-store', redirect: 'error',
+      })
+      if (!response.ok) throw new Error('provider')
+      const validated = parseReply(await response.json())
+      if (generation !== ticket) return
+      controller.signal.throwIfAborted()
+      const source = response.headers.get('X-Bartender-Source')
+      if (source !== 'qwen' && !(source === 'local-safety' && validated.conversationState === 'safety')) throw new Error('source')
+      if (validated.conversationState === 'clarify' && body.turns.length >= 7) throw new Error('turn limit')
+      mode = source === 'qwen' ? 'online' : 'local'
+      receive(validated.conversationState === 'safety' ? safetyMessage(language) : validated)
+    } catch {
+      if (generation === ticket) fail()
+    } finally {
+      clearTimeout(deadline)
+      if (generation === ticket) active = null
+    }
+  }
+  async function begin() {
+    if (state !== 'opening' && state !== 'clarify') return
+    const input = story.value.trim()
+    if (!input) {
+      byId('storyError').textContent = words().inputError
+      story.focus()
+      return
+    }
+    if (detectRisk(input)) return
+    pendingText = input
+    if (state === 'clarify') { void send(); return }
+    original = input
+    const ticket = ++generation
+    const status = await probe
+    if (ticket !== generation || state !== 'opening' || story.value.trim() !== input) return
+    if (status === null) { fail(); return }
+    if (!status) { tune('local'); return }
+    state = 'consent'
+    say(words().consentLine)
+    repaint()
+    byId('consentSend').focus({preventScroll: true})
+  }
+  byId('consentSend').onclick = () => {
+    if (state !== 'consent') return
+    consent = true
+    void send()
+  }
+  byId('consentLocal').onclick = byId('useLocal').onclick = () => tune('local')
+  byId('cancelTalk').onclick = () => {
+    invalidate()
+    stopped = true
+    state = 'failed'
+    say(words().stopped)
+    repaint()
+    byId('retryTalk').focus({preventScroll: true})
+  }
+  byId('retryTalk').onclick = () => {
+    if (state !== 'failed') return
+    if (consent) { void send(); return }
+    const text = original
+    reset(text)
+    probe = checkService().then(value => { available = value; return value }).catch(() => null)
+    void begin()
+  }
+  byId('toMood').onclick = () => void begin()
+  byId('manualTune').onclick = () => tune('manual')
+  byId('acceptSuggestion').onclick = () => {
+    if (state === 'suggest' && reply?.suggestedEmotionProfile) tune(reply.suggestedEmotionProfile)
+  }
+  byId('clearTalk').onclick = () => {
+    reset()
+    forgetDrink()
+    story.focus({preventScroll:true})
+  }
+  story.oninput = onInput
+  byId('talkLanguage').onclick = () => {
+    language = language === 'zh' ? 'en' : 'zh'
+    repaint()
+    if (state === 'opening') say(words().hello)
+    else if (state === 'consent') say(words().consentLine)
+    else if (state === 'failed') say(stopped ? words().stopped : words().failure)
+    else if (state === 'safety') say(safetyMessage(language).dialogue)
+  }
+  for (const button of exampleButtons) {
+    button.onclick = () => {
+      const i = Number(button.dataset.example)
+      story.value = (language === 'zh' ? examples : englishExamples)[i]
+      onInput()
+      void begin()
+    }
+  }
+  reset()
+  return {
+    reset,
+    leave() {
+      // Navigating away while a request is running revokes its authority over the scene.
+      invalidate()
+      if (state === 'waiting') {
+        stopped = true
+        state = 'failed'
+        say(words().stopped)
+        repaint()
+      }
+      speech.finish()
+    },
+    enter: repaint,
+  }
+}

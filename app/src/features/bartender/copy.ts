@@ -1,0 +1,46 @@
+import { voices } from '../../domain/catalog'
+import type { EmotionString } from '../../domain/model'
+
+export type Language = 'zh' | 'en'
+const englishStrings: Record<EmotionString, string> = {
+  spark: 'Courage', rain: 'Relief', warm: 'Closeness',
+  bright: 'Joy', quiet: 'Attachment', fresh: 'Curiosity',
+}
+export function stringName(key: EmotionString, language: Language) {
+  return language === 'en' ? englishStrings[key] : voices[key].label
+}
+
+export const copy = {
+  zh: {
+    hello: '坐吧。今天，哪一刻还留在你心里？',
+    story: '今晚的故事', answer: '你的回答', placeholder: '写下今天的一段经历……',
+    replyPlaceholder: '你想给这一杯留住什么？', submit: '递给酒保　›', respond: '回答 Isack　›',
+    manual: '直接拨弦', decline: '我自己来拨', clear: '清除对话', retry: '重新连线',
+    useLocal: '采用本地起音', cancel: '取消等待', accept: '用这组弦开始　›',
+    mode: {local: '本地酒保', online: '在线 AI 酒保', fallback: '断线 · 本地接待'},
+    available: '可连线', waiting: 'Isack 把手里的杯子放回了吧台。',
+    consentLine: '要把这段话递到吧台另一头吗？',
+    disclosure: '同意后，本段故事和接下来的问答将经本机代理发送到阿里云千问，供 Isack 回应。对话留在本页，清除或重新开始后需要再次同意。',
+    consent: '同意发送', declineCloud: '留在本地', preview: '六弦试音 · Isack 的提议',
+    inputError: '写一句话，或直接拨弦。', failure: '连线断了。手边的琴还在，要从哪根弦开始？',
+    stopped: '把话先搁在这里。等你想说的时候，我还在。', reveal: '点击显示完整对白',
+    examples: ['比赛散场', '站台道别', '收到好消息'], examplesLabel: '或者从这里说起',
+    candidateTitle: '听听这六根弦。哪一根要再响一点？', manualTitle: '第一声，由你来拨。', localTitle: '如果这个瞬间有味道，你想留下什么？',
+  },
+  en: {
+    hello: 'Take a seat. What part of today followed you in?',
+    story: 'Tonight’s story', answer: 'Your answer', placeholder: 'Tell me about a moment from today…',
+    replyPlaceholder: 'What would you like to keep?', submit: 'Tell Isack　›', respond: 'Answer Isack　›',
+    manual: 'Tune by hand', decline: 'Choose my own strings', clear: 'Clear conversation', retry: 'Try again',
+    useLocal: 'Use local tuning', cancel: 'Stop waiting', accept: 'Try these strings　›',
+    mode: {local: 'Local rules', online: 'Online AI', fallback: 'Offline fallback'},
+    available: 'AI available', waiting: 'Isack sets the glass down on the counter.',
+    consentLine: 'Shall I pass your words to the other end of the bar?',
+    disclosure: 'With your permission, your story and the questions and answers in this conversation will go through the bar’s server to Alibaba Cloud Qwen. The bar keeps the conversation in this page. Clearing it or starting again resets permission.',
+    consent: 'Agree and send', declineCloud: 'Stay local', preview: 'Six strings · Isack’s suggestion',
+    inputError: 'Write a line, or tune by hand.', failure: 'The line went quiet. The strings are still here.',
+    stopped: 'We can leave it here for a while. Take your time.', reveal: 'Show the whole line',
+    examples: ['After the match', 'At the platform', 'An acceptance letter'], examplesLabel: 'Or start here',
+    candidateTitle: 'Try these six strings. Which one needs a little more room?', manualTitle: 'The first note is yours.', localTitle: 'Which part would you like this glass to hold?',
+  },
+} as const

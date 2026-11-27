@@ -11,6 +11,8 @@ import {
   type Entry,
 } from '../../engines'
 import { pluck } from '../audio'
+import { copy, stringName, type Language } from '../bartender/copy'
+import type { StartingPoint } from '../bartender/conversation'
 import { drawStrings } from './board'
 
 export interface Tuning {
@@ -25,6 +27,7 @@ export function createTuner(
 ) {
   let tuning: Tuning = { levels: [], selected: 'spark', tie: 'spark' }
   let story = ''
+  let language: Language = 'zh'
   let alcohol = false
   let ringing: { key: EmotionString; start: number } | null = null
   let frame = 0
@@ -59,12 +62,12 @@ export function createTuner(
     const level = tuning.levels[ordering.indexOf(selected)]
     byId('soft').setAttribute('aria-pressed', String(!alcohol))
     byId('hard').setAttribute('aria-pressed', String(alcohol))
-    byId('echoTune').textContent = '“' + story + '”'
-    byId('tuneSelected').textContent = voices[selected].label + '弦'
+    byId('echoTune').textContent = story ? '“' + story + '”' : ''
+    byId('tuneSelected').textContent = language === 'en' ? stringName(selected, language) : voices[selected].label + '弦'
     byId('tuneRange').value = String(level)
     byId('tuneRange').setAttribute(
       'aria-label',
-      voices[selected].label + '弦强度',
+      language === 'en' ? stringName(selected, language) + ' strength' : voices[selected].label + '弦强度',
     )
     byId('levelNumber').textContent = level + ' / 10'
     const lead = chord?.main === selected
@@ -87,11 +90,12 @@ export function createTuner(
     )
     Array.from(byId('stringKeys').children).forEach((button, i) => {
       const key = ordering[i]
+      button.firstElementChild!.textContent = stringName(key, language)
       const share = chord?.ranked.find((v) => v.key === key)?.percent ?? 0
       button.setAttribute('aria-pressed', String(key === selected))
       button.setAttribute(
         'aria-label',
-        voices[key].label + '，占比 ' + share + '%',
+        stringName(key, language) + ' ' + share + '%',
       )
       button.lastElementChild!.textContent = share + '%'
       button.classList.toggle('leading', key === chord?.main)
@@ -172,17 +176,28 @@ export function createTuner(
   })
 
   return {
-    open(text: string) {
-      if (story !== text || !tuning.levels.length) {
-        const suggestion = suggestLocal(text)
-        tuning = {
-          levels: [...suggestion.emotion.levels],
-          selected: suggestion.emotion.lead,
-          tie: suggestion.emotion.lead,
+    open(text: string, start: StartingPoint, locale: Language) {
+      language = locale
+      if (start !== 'local' || story !== text || !tuning.levels.length) {
+        const local = suggestLocal(text)
+        let profile = local.emotion
+        let title = locale === 'zh' ? local.line : copy.en.localTitle
+        if (start === 'manual') {
+          profile = {source: 'suggested', levels: ordering.map(() => 0), lead: ordering[0]}
+          title = copy[locale].manualTitle
+        } else if (start !== 'local') {
+          profile = start
+          title = copy[locale].candidateTitle
         }
-        byId('tuneTitle').textContent = suggestion.line
+        tuning = {levels: [...profile.levels], selected: profile.lead, tie: profile.lead}
+        byId('tuneTitle').textContent = title
         story = text
+        alcohol = false
       }
+      render()
+      byId('tuneTitle').focus({ preventScroll: true })
+    },
+    resume() {
       render()
       byId('tuneTitle').focus({ preventScroll: true })
     },

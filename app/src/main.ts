@@ -1,8 +1,9 @@
 import { brand } from './app/brand'
-import { byId, flash, reduced } from './app/dom'
+import { createConversation } from './features/bartender/conversation'
+import { byId, flash } from './app/dom'
 import { createScenes, type Scene } from './app/scenes'
 import { initArt } from './art'
-import { examples, type DrinkSpec } from './engines'
+import { type DrinkSpec } from './engines'
 import { foley, initAudio } from './features/audio'
 import { createTuner } from './features/emotion-strings'
 import { renderShelf } from './features/archive/shelf'
@@ -45,28 +46,13 @@ byId('ageConfirm').onclick = () => {
   proceed?.()
 }
 
-const greeting = '坐吧。今天，哪一刻还留在你心里？'
-let speechTimer = 0
 const scenes = createScenes((previous) => {
   if (previous === 'mix') bench.stop()
-  clearInterval(speechTimer)
+  if (previous === 'club') conversation.leave()
 })
 function showClub() {
   scenes.enter('club')
-  clearInterval(speechTimer)
-  const line = byId('line')
-  byId('speech').setAttribute('aria-label', greeting + '。点击立即显示全文')
-  let count = reduced() ? greeting.length : 1
-  line.textContent = greeting.slice(0, count)
-  if (count < greeting.length)
-    speechTimer = window.setInterval(() => {
-      line.textContent = greeting.slice(0, ++count)
-      if (count >= greeting.length) clearInterval(speechTimer)
-    }, 37)
-}
-byId('speech').onclick = () => {
-  clearInterval(speechTimer)
-  byId('line').textContent = greeting
+  conversation.enter()
 }
 
 function paintSave() {
@@ -99,36 +85,26 @@ const tuner = createTuner((entry) => {
   scenes.enter('mix')
   bench.open(entry)
 }, requestAdult)
-function startTuning() {
-  const text = byId('story').value.trim()
-  if (!text) {
-    byId('storyError').textContent = '写一句话，或选一个故事。'
-    byId('story').focus()
-    return
-  }
+function forgetDrink() {
+  current = lastCup = null
+  tuner.reset()
+  bench.reset()
+  byId('echoTune').textContent = ''
+  byId('receiptStory').textContent = ''
+}
+const conversation = createConversation((text, start, language) => {
   scenes.enter('tune')
-  tuner.open(text)
+  tuner.open(text, start, language)
+}, forgetDrink)
+function resumeTuning() {
+  scenes.enter('tune')
+  tuner.resume()
 }
-function countStory() {
-  byId('count').textContent = byId('story').value.length + ' / 180'
-  byId('storyError').textContent = ''
-}
-byId('story').oninput = countStory
-for (const button of document.querySelectorAll<HTMLButtonElement>(
-  '[data-example]',
-)) {
-  button.onclick = () => {
-    byId('story').value = examples[Number(button.dataset.example)]
-    countStory()
-    startTuning()
-  }
-}
-byId('toMood').onclick = startTuning
 byId('edit').onclick = () => {
   showClub()
   byId('story').focus()
 }
-byId('backChoice').onclick = startTuning
+byId('backChoice').onclick = resumeTuning
 byId('backMood').onclick = () => {
   if (current?.from === 'shelf') showShelf()
   else {
@@ -137,11 +113,8 @@ byId('backMood').onclick = () => {
   }
 }
 byId('again').onclick = () => {
-  byId('story').value = ''
-  current = lastCup = null
-  tuner.reset()
-  bench.reset()
-  countStory()
+  forgetDrink()
+  conversation.reset()
   showClub()
 }
 
@@ -182,7 +155,7 @@ byId('leaveShelf').onclick = () => {
   if (returnFromShelf === 'mix') {
     scenes.enter('mix')
     bench.resume()
-  } else if (returnFromShelf === 'tune') startTuning()
+  } else if (returnFromShelf === 'tune') resumeTuning()
   else if (returnFromShelf === 'result' && lastCup) showReceipt(lastCup)
   else showClub()
 }

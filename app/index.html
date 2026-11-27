@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-type="software">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,interactive-widget=resizes-content" />
     <meta name="site-kind" content="gaming" />
     <meta name="page-type" content="software" />
     <meta name="theme-color" content="#100D18" />
@@ -74,7 +74,13 @@
             </div>
           </div>
           <div class="dialogue" id="talk">
-            <div class="who">酒保 · Isack</div>
+            <div class="talkHead">
+              <div class="who">酒保 · Isack</div>
+              <div class="talkTools">
+                <span id="aiMode" role="status">本地酒保</span>
+                <button id="talkLanguage" aria-label="Switch dialogue to English">EN</button>
+              </div>
+            </div>
             <button
               class="speech"
               id="speech"
@@ -85,13 +91,13 @@
               ><span class="caret" aria-hidden="true"> ▾</span>
             </button>
             <div class="entry" id="write">
-              <label class="storyLabel" for="story">今晚的故事</label>
+              <label id="storyLabel" class="storyLabel" for="story">今晚的故事</label>
               <div class="inputrow">
                 <div class="field">
                   <textarea
                     rows="1"
                     id="story"
-                    maxlength="180"
+                    maxlength="180" autocomplete="off"
                     placeholder="写下今天的一段经历……"
                     aria-describedby="storyError"
                   ></textarea
@@ -99,13 +105,34 @@
                 </div>
                 <button id="toMood" class="solid">递给酒保　›</button>
               </div>
-              <div class="examples">
+              <div class="examples" id="storyExamples">
                 <span>或者从这里说起</span
                 ><button class="word" data-example="0">比赛散场</button
                 ><button class="word" data-example="1">站台道别</button
                 ><button class="word" data-example="2">收到好消息</button>
               </div>
-              <p id="storyError" class="error" role="status"></p>
+            </div>
+            <div id="talkChoices" class="examples" hidden></div>
+            <div id="cloudConsent" class="consentNote" hidden>
+              <p id="consentNote"></p>
+              <div class="actions">
+                <button id="consentSend" class="solid">同意发送</button>
+                <button id="consentLocal" class="ghost">留在本地</button>
+              </div>
+            </div>
+            <div id="suggestionPreview" class="stringPreview" hidden>
+              <p class="who" id="previewTitle"></p>
+              <div id="previewStrings"></div>
+              <p id="previewReason"></p>
+            </div>
+            <p id="storyError" class="error" role="status"></p>
+            <div class="talkActions">
+              <button id="acceptSuggestion" class="solid" hidden></button>
+              <button id="cancelTalk" class="ghost" hidden></button>
+              <button id="retryTalk" class="ghost" hidden></button>
+              <button id="useLocal" class="word" hidden></button>
+              <button id="manualTune" class="word">直接拨弦</button>
+              <button id="clearTalk" class="word" hidden>清除对话</button>
             </div>
           </div>
         </section>

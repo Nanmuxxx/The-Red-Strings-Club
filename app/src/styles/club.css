@@ -1341,3 +1341,55 @@ button::-moz-focus-inner {
   /* The opening line fills two rows when the typewriter finishes. */
   #speech { min-height: 2lh; }
 }
+
+/* Isack shares the existing dialogue frame with the player at every turn. */
+.talkHead, .talkTools, .talkActions, #previewStrings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.talkHead { justify-content: space-between; gap: 0 10px; }
+.talkTools { gap: 12px; color: var(--muted); font: 16px/1.25 var(--pixel); }
+#talkLanguage {
+  min-width: var(--target);
+  min-height: var(--target);
+  color: var(--soft);
+}
+#talk .speech, .consentNote p, #previewReason {
+  overflow-wrap: anywhere;
+  white-space: pre-line;
+}
+.talkActions { gap: 2px 18px; }
+.talkActions .word, #talkChoices button { min-height: var(--target); font-size: 16px; }
+#clearTalk { margin-inline-start: auto; }
+#talkChoices button { white-space: normal; overflow-wrap: anywhere; }
+#talk[data-state='waiting'] .caret { animation: listening 1.5s steps(2, end) infinite; }
+@keyframes listening { 50% { opacity: .35; } }
+.consentNote, .stringPreview {
+  border-inline-start: 2px solid var(--line);
+  padding-inline-start: 12px;
+  margin-block: 12px;
+  max-width: 70ch;
+  color: var(--text);
+  font: 17px/1.45 var(--pixel);
+}
+.consentNote .actions { margin-top: 8px; }
+#previewStrings {
+  gap: 4px 16px;
+  margin-block: 7px;
+}
+.previewString { border-bottom: 2px solid var(--string-color); padding-bottom: 1px; }
+.previewString b { margin-inline-start: 4px; font: 18px var(--number-face); }
+#previewReason { color: #cfb9c7; }
+#story { scroll-margin-block: 12px; }
+@media (max-width: 700px) {
+  .talkTools { gap: 4px; font-size: 15px; }
+  #talk .solid, #talk .ghost { white-space: normal; }
+  .talkActions { gap: 3px 14px; }
+  #clearTalk { margin-inline-start: 0; }
+  #previewStrings { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .previewString { width: fit-content; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #talk[data-state='waiting'] .caret { animation: none; }
+}
