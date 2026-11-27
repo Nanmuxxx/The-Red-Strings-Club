@@ -1,5 +1,6 @@
 import { expect, test, type Page, type TestInfo } from '@playwright/test'
-import { mkdir } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { mixedColor } from '../../app/src/art/glass'
 import { resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
@@ -15,7 +16,7 @@ async function enterTuner(page: Page) {
 async function capture(page: Page, info: TestInfo, scene: string) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   if (process.env.CAPTURE_EVIDENCE !== '1') return
-  const dir = resolve(process.env.EVIDENCE_DIR || 'docs/qa/emotional-mixology/ui')
+  const dir = resolve(process.env.EVIDENCE_DIR || 'docs/qa/mixology/ui')
   await mkdir(dir, { recursive: true })
   await page.evaluate(() => window.scrollTo(0, 0))
   await page.screenshot({ path: resolve(dir, info.project.name + '-' + scene + '.png'), fullPage: true })
@@ -147,7 +148,15 @@ test('an early release inside the recipe range is carried through to the actual 
   expect(actual).toBeLessThanOrEqual(90)
   await expect(page.locator('#take')).toBeEnabled()
   await expect(page.locator('.meterRail').first()).not.toHaveAttribute('aria-label', initialMeter!)
+  const benchRgb = await page.locator('#mixCanvas').evaluate((canvas: HTMLCanvasElement) => {
+    const rgba = canvas.getContext('2d')!.getImageData(canvas.width / 2, canvas.height - 23, 1, 1).data
+    return Array.from(rgba.slice(0, 3))
+  })
+  expect('rgb(' + benchRgb.join(',') + ')').toBe(mixedColor(['鲜橙汁', '无糖苏打水'], [actual, 105], ['orange', 'soda']))
   await page.locator('#take').click()
+  const receiptRgb = await page.locator('#largeGlass canvas').evaluate((canvas: HTMLCanvasElement) =>
+    Array.from(canvas.getContext('2d')!.getImageData(52, 70, 1, 1).data.slice(0, 3)))
+  expect(receiptRgb).toEqual(benchRgb)
   await page.locator('#save').click()
   const saved = await page.evaluate(() => {
     const key = Object.keys(localStorage).find(value => value.startsWith('red-strings-archive-v2:'))!
@@ -157,4 +166,27 @@ test('an early release inside the recipe range is carried through to the actual 
   expect(saved.recommendedRecipe[0].ml).toBe(75)
   expect(saved.ingredients[0].amount).toBe(actual)
   expect(saved.totalVolumeMl).toBe(actual + 105)
+  const download = page.waitForEvent('download')
+  await page.locator('#export').click()
+  const png = await readFile((await (await download).path())!)
+  const exportRgb = await page.evaluate(async encoded => {
+    const bytes = Uint8Array.from(atob(encoded), c => c.charCodeAt(0))
+    const image = await createImageBitmap(new Blob([bytes], { type: 'image/png' }))
+    const canvas = document.createElement('canvas')
+    canvas.width = image.width
+    canvas.height = image.height
+    const ink = canvas.getContext('2d')!
+    ink.drawImage(image, 0, 0)
+    image.close()
+    return Array.from(ink.getImageData(755, 155, 1, 1).data.slice(0, 3))
+  }, png.toString('base64'))
+  expect(exportRgb).toEqual(benchRgb)
+  if (process.env.CAPTURE_EVIDENCE === '1') {
+    const dir = resolve(process.env.EVIDENCE_DIR || 'docs/qa/mixology/ui')
+    await mkdir(dir, { recursive: true })
+    await writeFile(resolve(dir, info.project.name + '-glass.json'), JSON.stringify({
+      size: page.viewportSize(), recommended: saved.recommendedRecipe, actual: saved.ingredients,
+      finalVolumeMl: saved.totalVolumeMl, benchRgb, receiptRgb, exportRgb,
+    }, null, 2) + '\n')
+  }
 })
