@@ -1394,3 +1394,8 @@ button::-moz-focus-inner {
 @media (prefers-reduced-motion: reduce) {
   #talk[data-state='waiting'] .caret { animation: none; }
 }
+
+.stringKey span:lang(en) { min-width: 0; max-width: 100%; overflow-wrap: anywhere; hyphens: manual; line-height: 1.05; }
+@media (max-width: 420px) {
+  .stringKey span:lang(en) { font-size: 14px; min-height: 2.1em; align-content: end; }
+}

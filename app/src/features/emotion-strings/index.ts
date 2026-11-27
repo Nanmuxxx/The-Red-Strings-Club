@@ -90,7 +90,10 @@ export function createTuner(
     )
     Array.from(byId('stringKeys').children).forEach((button, i) => {
       const key = ordering[i]
-      button.firstElementChild!.textContent = stringName(key, language)
+      const name = stringName(key, language)
+      button.firstElementChild!.textContent = language === 'en'
+        ? name.replace('Closeness', 'Close\u00adness').replace('Attachment', 'Attach\u00adment').replace('Curiosity', 'Curi\u00adosity')
+        : name
       const share = chord?.ranked.find((v) => v.key === key)?.percent ?? 0
       button.setAttribute('aria-pressed', String(key === selected))
       button.setAttribute(
@@ -178,6 +181,7 @@ export function createTuner(
   return {
     open(text: string, start: StartingPoint, locale: Language) {
       language = locale
+      byId('stringKeys').lang = locale
       if (start !== 'local' || story !== text || !tuning.levels.length) {
         const local = suggestLocal(text)
         let profile = local.emotion
