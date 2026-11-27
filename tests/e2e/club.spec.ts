@@ -1,6 +1,7 @@
 import { test, expect, type Page, type TestInfo } from '@playwright/test'
 import { existsSync, mkdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
+import { createHash } from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 
 const story = '比赛散场后，我把掌声留在这杯里。'
@@ -12,12 +13,17 @@ function isFoundation(info: TestInfo) {
 function appURL(info: TestInfo) {
   const archived = 'competition/v0.1/index.html'
   const file = isFoundation(info) ? 'dist/index.html' : existsSync(archived) ? archived : 'index.html'
+  if (!isFoundation(info)) {
+    const hash = createHash('sha256').update(readFileSync(file)).digest('hex')
+    expect(hash).toBe('11d8f92f97497a572e5714b2220a547c201631f41b4b9aa0c5cbe773fe2b5d4a')
+  }
   return pathToFileURL(resolve(file)).href
 }
 
 async function snapshot(page: Page, info: TestInfo, scene: string) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
   if (process.env.CAPTURE_EVIDENCE !== '1') return
+  await expect(page.locator('#toast')).toBeHidden()
   const dir = resolve(process.env.EVIDENCE_DIR || 'docs/qa/screenshots')
   mkdirSync(dir, { recursive: true })
   await page.evaluate(() => window.scrollTo(0, 0))
@@ -215,4 +221,27 @@ test('all six leads yield distinct recipes and muted strings can recover', async
   await expect(page.locator('#drinkName')).toHaveText('沿河吹风')
   await page.locator('#again').click()
   await expect(page.locator('#story')).toHaveValue('')
+})
+
+test('scenes fit at narrow and intermediate widths with a full story', async ({ page }, info) => {
+  const mobile = info.project.name.endsWith('mobile')
+  const sizes = mobile ? [[320, 700], [390, 844]] : [[768, 1024], [820, 1180], [1024, 768]]
+  const text = '今天把比赛现场记在这里。'.repeat(20).slice(0, 180)
+  async function fits() {
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+  }
+  for (const [width, height] of sizes) {
+    await page.setViewportSize({ width, height })
+    await page.goto(appURL(info))
+    await fits()
+    await page.locator('#story').fill(text)
+    await page.locator('#toMood').click()
+    await expect(page.locator('#echoTune')).toContainText(text)
+    await fits()
+    await page.locator('#toMix').click()
+    await fits()
+    await page.locator('#standard').click()
+    await expect(page.locator('#result')).toBeVisible()
+    await fits()
+  }
 })
