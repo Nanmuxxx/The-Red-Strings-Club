@@ -11,5 +11,5 @@
     "skipLibCheck": true,
     "types": ["vite/client"]
   },
-  "include": ["app/src/**/*.ts", "app/src/**/*.d.ts"]
+  "include": ["app/src/**/*.ts", "server/**/*.ts", "tests/**/*.ts", "*.config.ts"]
 }

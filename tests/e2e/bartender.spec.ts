@@ -1,0 +1,189 @@
+import { expect, test, type Page, type TestInfo } from '@playwright/test'
+import { mkdir } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import type { BartenderReply, BartenderRequest } from '../../app/src/services/ai/protocol'
+import { serveAndCollect } from '../support/serve-drink'
+
+const story = '我把修好的收音机还给外婆。她没说话，把天线朝我这边挪了挪。'
+const response: BartenderReply = {
+  schemaVersion: '1.0', dialogue: '天线只挪了一点，你倒是一直记得。',
+  conversationState: 'suggest', storySummary: '外婆挪动天线的一刻。',
+  observedEmotions: ['亲近'], suggestedEmotionProfile: { source: 'suggested', lead: 'warm', levels: [0, 0, 8, 0, 2, 0] },
+  suggestionReason: '亲近占八格，留两格给你想记住的那一幕。', clarificationQuestion: null,
+  readyForTuning: true, optionalChoices: [],
+}
+const question: BartenderReply = {
+  ...response, dialogue: '你把那台机器修好了。', conversationState: 'clarify',
+  clarificationQuestion: '此刻想留住的是声音，还是她挪天线的动作？',
+  readyForTuning: false, suggestedEmotionProfile: null, suggestionReason: '', optionalChoices: [],
+}
+async function setup(page: Page, handle: (payload: BartenderRequest, n: number) => Promise<BartenderReply | null>) {
+  const sent: BartenderRequest[] = []
+  await page.route('**/api/bartender/status', route => route.fulfill({ json: { available: true, provider: 'qwen' } }))
+  await page.route('**/api/bartender', async route => {
+    const body = route.request().postDataJSON() as BartenderRequest
+    sent.push(body)
+    const reply = await handle(body, sent.length)
+    if (reply) await route.fulfill({ json: reply, headers: { 'X-Bartender-Source': 'qwen' } })
+    else await route.abort('failed')
+  })
+  await page.goto('/')
+  await page.locator('#story').fill(story)
+  await page.locator('#toMood').click()
+  await expect(page.locator('#consentSend')).toBeVisible()
+  expect(sent).toHaveLength(0)
+  return sent
+}
+async function evidence(page: Page, info: TestInfo, name: string) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+  if (process.env.CAPTURE_ISACK !== '1') return
+  const dir = resolve('docs/qa/isack')
+  await mkdir(dir, { recursive: true })
+  await page.evaluate(async () => { await document.fonts.ready; window.scrollTo(0, 0) })
+  await page.screenshot({ path: resolve(dir, info.project.name + '-' + name + '.png'), fullPage: true, animations: 'disabled',
+    style: 'footer::after { content: "验收截图 · 合成响应 / TEST FIXTURE"; display: block; font: 12px sans-serif; color: #e4d4bd; }',
+  })
+}
+
+test('fixture · consent, two turns, accepting a chord, measured cup, private archive and PNG', async ({ page }, info) => {
+  const sent = await setup(page, async (_, n) => n === 1 ? question : response)
+  await evidence(page, info, 'consent')
+  await page.locator('#consentSend').click()
+  await expect(page.locator('#talk')).toHaveAttribute('data-state', 'clarify')
+  await expect(page.locator('#line')).toContainText(question.clarificationQuestion!)
+  expect(sent[0].turns).toEqual([{ role: 'user', text: story }])
+  const answer = '她把天线挪过来的那个动作。'
+  await page.locator('#story').fill(answer)
+  await page.locator('#toMood').click()
+  await expect(page.locator('#suggestionPreview')).toBeVisible()
+  await expect(page.locator('#aiMode')).toHaveAttribute('data-mode', 'online')
+  expect(sent.map(r => r.consent)).toEqual([true, true])
+  expect(sent[1].turns.map(turn => turn.role)).toEqual(['user', 'isack', 'user'])
+  expect(sent[1].turns[1].text).toContain(question.clarificationQuestion!)
+  expect(sent[1].turns[2].text).toBe(answer)
+  await evidence(page, info, 'suggestion-fixture')
+  await page.locator('#acceptSuggestion').click()
+  await expect(page.locator('#tuneSummary')).toContainText('80%')
+  const spec = await serveAndCollect(page, story)
+  expect(spec.confirmedEmotion.levels).toEqual([0, 0, 8, 0, 2, 0])
+  expect(JSON.stringify(spec)).not.toContain(answer)
+})
+
+test('fixture · decline a cloud transfer and play locally', async ({ page }) => {
+  const sent = await setup(page, async () => response)
+  await page.locator('#consentLocal').click()
+  await expect(page.locator('#tune')).toBeVisible()
+  expect(sent).toEqual([])
+})
+
+test('fixture · separated text rendering, reject the suggestion and choose all six values manually', async ({ page }) => {
+  await setup(page, async () => ({ ...response, dialogue: '<b>那台收音机还响着。</b>' }))
+  await page.locator('#consentSend').click()
+  await expect(page.locator('#line')).toContainText('<b>')
+  await expect(page.locator('#line b')).toHaveCount(0)
+  await page.locator('#manualTune').click()
+  await expect(page.locator('#toMix')).toBeDisabled()
+  await page.locator('#stringKeys button').nth(5).click()
+  await page.locator('#stronger').click()
+  await expect(page.locator('#tuneRecipe')).toHaveText('沿河吹风')
+})
+
+test('fixture · network failure permits retry or manual tuning', async ({ page }, info) => {
+  const sent = await setup(page, async (_, n) => n === 1 ? null : response)
+  await page.locator('#consentSend').click()
+  await expect(page.locator('#aiMode')).toHaveAttribute('data-mode', 'fallback')
+  await expect(page.locator('#manualTune')).toBeVisible()
+  await evidence(page, info, 'fallback-fixture')
+  await page.locator('#retryTalk').click()
+  await expect(page.locator('#suggestionPreview')).toBeVisible()
+  expect(sent).toHaveLength(2)
+  expect(sent[1].turns).toEqual(sent[0].turns)
+})
+
+test('fixture · cancel before a late response and clear the current session', async ({ page }) => {
+  // Deliver the response even after cancellation to exercise the generation guard.
+  await page.addInitScript(() => {
+    const fetchNormally = window.fetch.bind(window)
+    window.fetch = async (input, init) => {
+      if (input === '/api/bartender') {
+        const received = await fetchNormally(input, { ...init, signal: undefined })
+        document.documentElement.dataset.lateReply = 'delivered'
+        return received
+      }
+      return fetchNormally(input, init)
+    }
+  })
+  let finish!: (value: BartenderReply) => void
+  const late = new Promise<BartenderReply>(resolve => { finish = resolve })
+  const sent = await setup(page, async () => late)
+  await page.locator('#consentSend').click()
+  await expect.poll(() => sent.length).toBe(1)
+  await page.locator('#cancelTalk').click()
+  await page.locator('#clearTalk').click()
+  finish(response)
+  await expect(page.locator('html')).toHaveAttribute('data-late-reply', 'delivered')
+  await expect(page.locator('#story')).toHaveValue('')
+  await expect(page.locator('#talk')).toHaveAttribute('data-state', 'opening')
+  await expect(page.locator('#suggestionPreview')).toBeHidden()
+  await page.locator('#manualTune').click()
+  await expect(page.locator('#tune')).toBeVisible()
+  await expect(page.locator('#toMix')).toBeDisabled()
+})
+
+test('fixture · immediate danger stays on a support response locally', async ({ page }) => {
+  const posts: string[] = []
+  await page.route('**/api/bartender/status', route => route.fulfill({ json: { available: true, provider: 'qwen' } }))
+  await page.route('**/api/bartender', route => { posts.push(route.request().url()); return route.abort() })
+  await page.goto('/')
+  await page.locator('#story').fill('我现在想自杀。')
+  await page.locator('#toMood').click()
+  await expect(page.locator('#talk')).toHaveAttribute('data-state', 'safety')
+  await expect(page.locator('#manualTune')).toBeHidden()
+  expect(posts).toEqual([])
+})
+
+test('fixture · switch to English between turns, keep the story and edit the candidate', async ({ page }) => {
+  const sent = await setup(page, async (_, n) => n === 1 ? question : {
+    ...response, dialogue: 'There’s still music in that small gesture.',
+    suggestionReason: 'You chose the moment she nudged the antenna toward you.',
+  })
+  await page.locator('#consentSend').click()
+  await expect(page.locator('#talk')).toHaveAttribute('data-state', 'clarify')
+  await page.locator('#talkLanguage').click()
+  await page.locator('#story').fill('I want to remember how close she felt.')
+  await page.locator('#toMood').click()
+  await expect(page.locator('#previewStrings')).toContainText('Closeness')
+  expect(sent[1].language).toBe('en')
+  expect(sent[1].turns[0].text).toBe(story)
+  await page.locator('#acceptSuggestion').click()
+  await page.locator('#stringKeys button').nth(5).click()
+  await page.locator('#tuneRange').press('End')
+  const final = await serveAndCollect(page, story)
+  expect(final.baseRecipeId).toBe('fresh')
+  expect(final.confirmedEmotion.levels).toEqual([0, 0, 8, 0, 2, 10])
+})
+
+test('fixture · malformed online output leaves a complete local route', async ({ page }) => {
+  await setup(page, async () => ({ ...response, readyForTuning: false }))
+  await page.locator('#consentSend').click()
+  await expect(page.locator('#aiMode')).toHaveAttribute('data-mode', 'fallback')
+  await page.locator('#useLocal').click()
+  await serveAndCollect(page, story)
+})
+
+test('fixture · consent and long replies fit a shortened touch viewport, typewriter can be finished', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 430 })
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  const long = '你说后来又回头看了一眼。'.repeat(24)
+  await setup(page, async () => ({ ...question, dialogue: long }))
+  await page.locator('#consentSend').click()
+  await expect(page.locator('#talk')).toHaveAttribute('data-state', 'clarify')
+  await page.locator('#speech').click()
+  await expect(page.locator('#line')).toContainText(long)
+  await page.locator('#story').focus()
+  await expect(page.locator('#story')).toBeFocused()
+  await page.locator('#story').fill('今天没发生什么，我只想听听风。')
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+  await page.locator('#manualTune').click()
+  await expect(page.locator('#tune')).toBeVisible()
+})

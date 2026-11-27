@@ -1,6 +1,6 @@
-# v0.2 架构
+# V0.3 架构
 
-Vite 以 app 为根。app/index.html 保留定稿 DOM 层叠顺序和许可正文。严格 TypeScript 管理交互边界，原生 Canvas 绘制像素。构建内联资源，dist/index.html 可直接从文件系统启动。保留 DOM 和 Canvas 减少字体重排与触点坐标变化。当前一个窗口、五个可见场景，本轮没有引入 React、Zustand、GSAP、服务端或 IndexedDB。
+Vite 以 app 为根。app/index.html 保留定稿 DOM 层叠顺序和许可正文。严格 TypeScript 管理交互边界，原生 Canvas 绘制像素。构建内联资源，dist/index.html 可直接从文件系统启动。保留 DOM 和 Canvas 减少字体重排与触点坐标变化。当前一个窗口、五个可见场景，服务端采用同源 Fetch API 处理函数，Vite 在本机提供开发和预览适配。
 
 | 目录 | 所有权与契约 |
 | --- | --- |
@@ -8,7 +8,8 @@ Vite 以 app 为根。app/index.html 保留定稿 DOM 层叠顺序和许可正�
 | features/audio、art、assets、styles | 长驻音轨、Web Audio 合成音效、位图与画布、设计 tokens。切幕仅隐藏场景，继续使用同一 audio 元素。 |
 | features/emotion-strings、mixology | 六弦草稿独立于初始建议；确认时创建推荐 DrinkSpec，取其原料与目标量创建 MixingSession。同一 session 的实量驱动液面、颜色、读数与出杯。 |
 | domain、engines | 中立协议、18 种初赛原料、6 个基方，以及无 DOM 依赖的映射、数量、步骤和版本校验。 |
-| services/ai | 同一套同步本地规则供调弦入口和异步 offlineProvider 适配器使用。Phase 2 可在会话编排层接入可取消的 AIProvider。当前入口不触网。 |
+| services/ai | 本地规则供调弦入口和 offlineProvider 使用；protocol.ts 在浏览器和服务端校验上传许可、轮次、候选弦值与响应状态。 |
+| features/bartender、server | 在吧台保存本桌短会话。服务端校验请求、调用 Qwen、校验回复。前端通过玩家接受按钮将候选交给 tuner，最后按现有流程确认并开始调酒。 |
 | features/recipe、archive、services/storage | 纸酒单与图片读取同一份最终快照。持久记录按独立收藏 ID 存储，能区分同种配方的不同夜晚。初赛酒单只读转换，用户明确删除时只删除选中项。 |
 
 ## 状态及中断
@@ -21,4 +22,4 @@ club 包含入店和对白，tune 包含调弦和实时预览，mix 包含建议
 
 ## 平台扩展
 
-Phase 2 在应用之外建立服务端代理并实现 AIProvider，在入口写明传输内容和失败后的本地模式。Phase 3 扩展原料、风味与替换协议；旧版快照仍按其版本读取。Phase 5 通过存储适配器扩展索引、同步、导出删除和离线安装。Workers/Hono、D1/R2、Capacitor 均为候选，未配置付费账户或部署。
+[模型代理](AI_PROVIDER.md) 负责上游请求、限流和计量。[对白协议](BARTENDER_RESPONSE.md) 与酒单持久协议各自版本化。Phase 3 扩展原料、风味与替换协议；旧版快照仍按其版本读取。Phase 5 通过存储适配器扩展索引、同步、导出删除和离线安装。Workers/Hono、D1/R2、Capacitor 均为候选，未配置付费账户或部署。

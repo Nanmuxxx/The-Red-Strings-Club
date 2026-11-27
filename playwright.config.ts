@@ -1,9 +1,10 @@
 import { defineConfig } from '@playwright/test'
 
-const projects = ['baseline', 'foundation'].flatMap(version =>
+const projects = ['baseline', 'foundation', 'bartender'].flatMap(version =>
   ['desktop', 'mobile'].map(device => ({
     name: version + '-' + device,
-    testIgnore: version === 'baseline' ? '**/archive.spec.ts' : undefined,
+    testMatch: version === 'bartender' ? '**/bartender.spec.ts'
+      : version === 'baseline' ? '**/club.spec.ts' : ['**/club.spec.ts', '**/archive.spec.ts'],
     use: {
       browserName: 'chromium' as const,
       viewport: device === 'mobile' ? { width: 390, height: 844 } : { width: 1440, height: 900 },
@@ -21,5 +22,10 @@ export default defineConfig({
   retries: 0,
   reporter: 'list',
   projects,
-  use: { reducedMotion: 'reduce', screenshot: 'only-on-failure', trace: 'retain-on-failure' },
+  webServer: {
+    command: 'npm run dev -- --port 5194 --strictPort',
+    url: 'http://127.0.0.1:5194',
+    reuseExistingServer: false,
+  },
+  use: { baseURL: 'http://127.0.0.1:5194', reducedMotion: 'reduce', screenshot: 'only-on-failure', trace: 'retain-on-failure' },
 })

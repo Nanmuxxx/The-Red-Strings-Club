@@ -4,6 +4,11 @@ import { resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import { pathToFileURL } from 'node:url'
 
+// Playwright installs this binding before the PNG export assertion.
+declare global {
+  interface Window { recordInk: (value: string) => Promise<void> }
+}
+
 const story = '比赛散场后，我把掌声留在这杯里。'
 
 function isFoundation(info: TestInfo) {
@@ -176,7 +181,7 @@ test('offline story, six strings, measured pour, receipt and archive', async ({ 
   await page.evaluate(() => {
     const native = CanvasRenderingContext2D.prototype.fillText
     CanvasRenderingContext2D.prototype.fillText = function(...args: Parameters<typeof native>) {
-      void (window as Window & { recordInk: (v: string) => Promise<void> }).recordInk(args[0])
+      void window.recordInk(args[0])
       native.apply(this, args)
     }
   })
