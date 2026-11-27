@@ -1,0 +1,50 @@
+{
+  "size": {
+    "width": 1440,
+    "height": 900
+  },
+  "recommended": [
+    {
+      "slotId": "orange",
+      "ingredientId": "orange",
+      "ml": 75
+    },
+    {
+      "slotId": "soda",
+      "ingredientId": "soda",
+      "ml": 105
+    }
+  ],
+  "actual": [
+    {
+      "slotId": "orange",
+      "ingredientId": "orange",
+      "name": "鲜橙汁",
+      "amount": 82,
+      "unit": "mL"
+    },
+    {
+      "slotId": "soda",
+      "ingredientId": "soda",
+      "name": "无糖苏打水",
+      "amount": 105,
+      "unit": "mL"
+    }
+  ],
+  "finalVolumeMl": 187,
+  "benchRgb": [
+    186,
+    172,
+    145
+  ],
+  "receiptRgb": [
+    186,
+    172,
+    145
+  ],
+  "exportRgb": [
+    186,
+    172,
+    145
+  ]
+}

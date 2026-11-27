@@ -1,0 +1,362 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "scene": "club",
+    "bodyWidth": 1440,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scene": "tune",
+    "bodyWidth": 1440,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scene": "pantry",
+    "bodyWidth": 1440,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ],
+    "dialog": {
+      "contained": true,
+      "actionsVisible": true,
+      "paneScroll": true
+    }
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scene": "mix",
+    "bodyWidth": 1440,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "scene": "result",
+    "bodyWidth": 1440,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "scene": "club",
+    "bodyWidth": 1024,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "scene": "tune",
+    "bodyWidth": 1024,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "scene": "pantry",
+    "bodyWidth": 1024,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ],
+    "dialog": {
+      "contained": true,
+      "actionsVisible": true,
+      "paneScroll": true
+    }
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "scene": "mix",
+    "bodyWidth": 1024,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "scene": "result",
+    "bodyWidth": 1024,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "scene": "club",
+    "bodyWidth": 820,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "scene": "tune",
+    "bodyWidth": 820,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "scene": "pantry",
+    "bodyWidth": 820,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ],
+    "dialog": {
+      "contained": true,
+      "actionsVisible": true,
+      "paneScroll": true
+    }
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "scene": "mix",
+    "bodyWidth": 820,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "scene": "result",
+    "bodyWidth": 820,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "scene": "club",
+    "bodyWidth": 768,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "scene": "tune",
+    "bodyWidth": 768,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "scene": "pantry",
+    "bodyWidth": 768,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ],
+    "dialog": {
+      "contained": true,
+      "actionsVisible": true,
+      "paneScroll": true
+    }
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "scene": "mix",
+    "bodyWidth": 768,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 768,
+    "height": 1024,
+    "scene": "result",
+    "bodyWidth": 768,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "club",
+    "bodyWidth": 390,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "tune",
+    "bodyWidth": 390,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "pantry",
+    "bodyWidth": 390,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ],
+    "dialog": {
+      "contained": true,
+      "actionsVisible": true,
+      "paneScroll": true
+    }
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "mix",
+    "bodyWidth": 390,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "scene": "result",
+    "bodyWidth": 390,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "scene": "club",
+    "bodyWidth": 320,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "scene": "tune",
+    "bodyWidth": 320,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "scene": "pantry",
+    "bodyWidth": 320,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ],
+    "dialog": {
+      "contained": true,
+      "actionsVisible": true,
+      "paneScroll": true
+    }
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "scene": "mix",
+    "bodyWidth": 320,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  },
+  {
+    "width": 320,
+    "height": 640,
+    "scene": "result",
+    "bodyWidth": 320,
+    "fonts": [
+      "Fusion",
+      "VT",
+      "Yellowtail"
+    ]
+  }
+]
