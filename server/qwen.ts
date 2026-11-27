@@ -58,7 +58,10 @@ export async function requestJson(
   totals: Usage,
   fetchUpstream: typeof fetch,
   maxTokens = 800,
+  reserve?: () => void,
 ): Promise<unknown> {
+  signal.throwIfAborted()
+  reserve?.()
   totals.attempts++
   totals.unmeteredAttempts++
   const response = await fetchUpstream(config.endpoint, {
@@ -80,13 +83,7 @@ export async function requestJson(
       max_tokens: maxTokens,
     }),
   }).catch(error => {
-    if (error instanceof ApiError) {
-      if (error.code === 'budget_unavailable') {
-        totals.attempts--
-        totals.unmeteredAttempts--
-      }
-      throw error
-    }
+    if (error instanceof ApiError) throw error
     throw new ApiError(502, 'network')
   })
   if (!response.ok) {
@@ -110,6 +107,7 @@ export async function requestQwen(
   signal: AbortSignal,
   totals: Usage,
   fetchUpstream: typeof fetch,
+  reserve?: () => void,
 ): Promise<BartenderReply> {
   const lastTurn = input.turns.filter((turn) => turn.role === 'user').length >= 4
   const instruction = systemPrompt(input.language, lastTurn)
@@ -128,7 +126,7 @@ export async function requestQwen(
         : instruction +
           '\nYour previous response failed validation. Start from the appropriate JSON example above. Use [] for optionalChoices, null for clarificationQuestion when suggesting, and an integer array for levels. No prose outside the object.'
     try {
-      const raw = await requestJson(config, system, task, signal, totals, fetchUpstream)
+      const raw = await requestJson(config, system, task, signal, totals, fetchUpstream, 800, reserve)
       let reply: BartenderReply
       try {
         reply = parseReply(raw)

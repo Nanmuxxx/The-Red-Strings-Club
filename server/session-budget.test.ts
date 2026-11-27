@@ -1,22 +1,45 @@
 import { expect, it, vi } from 'vitest'
+import { recipes } from '../app/src/domain/mixology/library'
+import { createBartender } from './bartender'
 import { sessionBudget } from './session-budget'
-import { requestJson } from './qwen'
 
-it('reserves synchronously for concurrent outbound attempts and keeps the charge after failure', async () => {
-  const upstream = vi.fn(async () => { throw new Error('unavailable') })
-  const budget = sessionBudget('2', upstream)
-  const args = [new Request('https://example.invalid')] as const
-  await Promise.allSettled([budget.fetch(...args), budget.fetch(...args), budget.fetch(...args)])
-  expect(upstream).toHaveBeenCalledTimes(2)
-  await expect(budget.fetch(...args)).rejects.toMatchObject({ code: 'budget_unavailable' })
+it('reserves exactly the configured number of attempts', () => {
+  const budget = sessionBudget('2')
+  budget.reserve()
+  expect(budget.available).toBe(true)
+  budget.reserve()
+  expect(budget.available).toBe(false)
+  expect(() => budget.reserve()).toThrow('budget_unavailable')
+  for (const limit of [undefined, '-1', '0', 'x', '0.5']) expect(sessionBudget(limit).available).toBe(false)
 })
 
-it('keeps the caller-facing budget status for both JSON provider routes', async () => {
-  const upstream = vi.fn()
-  const budget = sessionBudget(undefined, upstream)
-  expect(budget.enabled).toBe(false)
-  await expect(requestJson({ key: 'fixture', model: 'fixture', endpoint: 'https://example.invalid' }, '', '',
-    new AbortController().signal, { attempts: 0, promptTokens: 0, completionTokens: 0, unmeteredAttempts: 0 },
-    budget.fetch)).rejects.toMatchObject({ status: 429, code: 'budget_unavailable' })
-  expect(upstream).not.toHaveBeenCalled()
+it('blocks a repair and subsequent narrative before counting or sending them, and turns off the capability', async () => {
+  const upstream = vi.fn(async () => Response.json({
+    choices: [{ finish_reason: 'stop', message: { content: '{}' } }],
+    usage: { prompt_tokens: 10, completion_tokens: 1 },
+  }))
+  const server = createBartender({ DASHSCOPE_API_KEY: 'test-only' }, { budget: sessionBudget('1'), fetchUpstream: upstream })
+  const url = 'http://localhost/api/bartender'
+  const post = (path: string, body: unknown) => new Request(url + path, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
+  })
+  const status = async () => (await server.handle(new Request(url + '/status'))).json()
+  expect(await status()).toEqual({ available: true, provider: 'qwen' })
+  const reply = await server.handle(post('', {
+    schemaVersion: '1.0', language: 'en', consent: true, requestId: crypto.randomUUID(),
+    turns: [{ role: 'user', text: 'I heard a train leaving.' }],
+  }))
+  expect(reply.status).toBe(429)
+  expect(await reply.json()).toMatchObject({ error: { code: 'budget_unavailable' } })
+  expect(await status()).toEqual({ available: false, provider: null })
+  const recipe = recipes.find(r => r.id === 'orange-soda')!
+  const narrative = await server.handle(post('/narrative', {
+    consent: true, requestId: crypto.randomUUID(), recipe: recipe.id, summary: '',
+    levels: [10,0,0,0,0,0], lead: 'spark', adultConfirmed: false,
+    lines: recipe.slots.map(s => ({ slotId: s.ingredientId, ingredientId: s.ingredientId, ml: s.ml })),
+  }))
+  expect(narrative.status).toBe(429)
+  expect(await narrative.json()).toMatchObject({ error: { code: 'budget_unavailable' } })
+  expect(upstream).toHaveBeenCalledTimes(1)
+  expect(server.usage()).toEqual({ attempts: 1, unmeteredAttempts: 0, promptTokens: 10, completionTokens: 1 })
 })

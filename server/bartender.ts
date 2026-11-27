@@ -15,7 +15,7 @@ function json(data: unknown, status = 200, headers?: Record<string, string>): Re
 
 export function createBartender(
   env: Record<string, string | undefined>,
-  options: { fetchUpstream?: typeof fetch; timeoutMs?: number } = {},
+  options: { fetchUpstream?: typeof fetch; timeoutMs?: number; budget?: { readonly available: boolean; reserve(): void } } = {},
 ) {
   const config = configureQwen(env)
   const usage: Usage = { attempts: 0, promptTokens: 0, completionTokens: 0, unmeteredAttempts: 0 }
@@ -46,7 +46,8 @@ export function createBartender(
       if (request.headers.get('sec-fetch-site') === 'cross-site') throw new ApiError(403, 'origin_denied')
       if (url.pathname === '/api/bartender/status') {
         if (request.method !== 'GET') throw new ApiError(405, 'method')
-        return json({ available: !!config, provider: config ? 'qwen' : null })
+        const available = Boolean(config) && (options.budget?.available ?? true)
+        return json({ available, provider: available ? 'qwen' : null })
       }
       const naming = url.pathname === '/api/bartender/narrative'
       if (!naming && url.pathname !== '/api/bartender') throw new ApiError(404, 'not_found')
@@ -72,7 +73,7 @@ export function createBartender(
       if ('context' in input) {
         if (!config) throw new ApiError(503, 'unconfigured')
         if (safetyReply(input.summary,'zh')) throw new ApiError(422,'provider_filtered')
-        const raw = await requestJson(config,namingPrompt,JSON.stringify(input.context),signal,usage,options.fetchUpstream ?? fetch,320)
+        const raw = await requestJson(config,namingPrompt,JSON.stringify(input.context),signal,usage,options.fetchUpstream ?? fetch,320,options.budget?.reserve)
         signal.throwIfAborted()
         let prose
         try { prose = parseNarrative(raw) } catch { throw new ApiError(502,'invalid_output') }
@@ -85,7 +86,7 @@ export function createBartender(
         if (safety) return json(safety, 200, { 'X-Bartender-Source': 'local-safety' })
       }
       if (!config) throw new ApiError(503, 'unconfigured')
-      const reply = await requestQwen(config, input, signal, usage, options.fetchUpstream ?? fetch)
+      const reply = await requestQwen(config, input, signal, usage, options.fetchUpstream ?? fetch, options.budget?.reserve)
       signal.throwIfAborted()
       if (reply.conversationState === 'safety')
         return json(safetyMessage(input.language), 200, { 'X-Bartender-Source': 'local-safety' })

@@ -21,8 +21,7 @@ function inputStream(req: IncomingMessage) {
 
 export function bartenderPlugin(env: Record<string, string | undefined>, webPreview = false): Plugin {
   const budget = sessionBudget(env.BARTENDER_SESSION_ATTEMPTS)
-  const service = createBartender(webPreview && !budget.enabled ? {} : env,
-    webPreview ? { fetchUpstream: budget.fetch } : {})
+  const service = createBartender(env, webPreview ? { budget } : {})
   const middleware: Connect.NextHandleFunction = async (req, res, next) => {
     const path = req.url?.split('?')[0]
     if (path !== '/api/bartender' && path !== '/api/bartender/status' && path !== '/api/bartender/narrative') return next()
