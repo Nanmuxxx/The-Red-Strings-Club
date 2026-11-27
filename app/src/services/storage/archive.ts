@@ -1,4 +1,6 @@
-import { readDrinkSpec, type AnyDrinkSpec } from '../../domain/mixology/spec'
+import type { AnyDrinkSpec } from '../../domain/mixology/spec'
+import { blankAnnotation, record as object, savedDrink, toArchiveRow, validAnnotation, type Annotation, type SavedDrink } from './archive-format'
+export type { SavedDrink } from './archive-format'
 import {
   buildDrinkSpec,
   menu,
@@ -7,31 +9,13 @@ import {
 
 export const archiveKey = 'red-strings-archive-v2'
 const legacyKey = 'red-strings-recipes-v1'
-export interface SavedDrink {
-  id:string
-  createdAt:string
-  drink:AnyDrinkSpec
-  story?: string
-}
 // The original row is kept in memory to target an explicitly requested legacy deletion.
 export interface ShelfItem {
   record: SavedDrink
+  revision?: string
   legacyRow?: unknown
 }
 
-function object(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null
-}
-function savedDrink(value: unknown): value is SavedDrink {
-  return (
-    object(value) &&
-    typeof value.id === 'string' &&
-    typeof value.createdAt === 'string' &&
-    (value.story === undefined || typeof value.story === 'string') &&
-    readDrinkSpec(value.drink) &&
-    value.drink.stage === 'final'
-  )
-}
 function legacy(value: unknown, index: number): ShelfItem | null {
   if (
     !object(value) ||
@@ -91,12 +75,13 @@ export function createArchive(storage: () => Storage = () => localStorage) {
         const key = db.key(i)
         if (!key?.startsWith(archiveKey + ':')) continue
         try {
-          const row: unknown = JSON.parse(db.getItem(key) ?? 'null')
+          const revision = db.getItem(key) ?? 'null'
+          const row: unknown = JSON.parse(revision)
           if (!savedDrink(row) || key !== archiveKey + ':' + row.id) {
             incomplete = true
             continue
           }
-          if (!temporary.has(row.id)) items.push({ record: row })
+          if (!temporary.has(row.id)) items.push({ record: row, revision })
         } catch {
           incomplete = true
         }
@@ -117,43 +102,79 @@ export function createArchive(storage: () => Storage = () => localStorage) {
     return { items, incomplete }
   }
 
+  function writeLock<T>(operation: () => T): Promise<T> {
+    if (!globalThis.navigator?.locks) return Promise.reject(Error('此浏览器无法锁定本地收藏。请在支持 Web Locks 的本地浏览器打开。'))
+    return navigator.locks.request('red-strings-private-archive-write', operation)
+  }
+
   function save(id: string, drink: AnyDrinkSpec, story?: string) {
-    if (drink.stage !== 'final' || !readDrinkSpec(drink))
-      throw new Error('这张酒单无法保存')
-    const record: SavedDrink = {
-      id,
-      createdAt: new Date().toISOString(),
-      drink,
-      ...(story ? { story } : {}),
-    }
+    const row = toArchiveRow({ id, createdAt: new Date().toISOString(), drink, story }, true)
+    if (!savedDrink(row)) throw Error('这张酒单无法保存。')
     try {
-      storage().setItem(archiveKey + ':' + id, JSON.stringify(record))
+      // UI-issued UUIDs have one writer. Commit before the click returns so an
+      // immediate navigation cannot cancel a pending lock request.
+      const db = storage()
+      const key = archiveKey + ':' + id
+      if (db.getItem(key) !== null) throw Error('收藏编号已存在。')
+      db.setItem(key, JSON.stringify(row))
       temporary.delete(id)
       return true
-    } catch {
-      temporary.set(id, record)
+    } catch (err) {
+      if (err instanceof Error && err.message === '收藏编号已存在。') throw err
+      temporary.set(id, row)
       return false
     }
   }
 
-  async function remove(item: ShelfItem) {
-    if (item.legacyRow === undefined) {
-      if (!temporary.has(item.record.id))
-        storage().removeItem(archiveKey + ':' + item.record.id)
-      temporary.delete(item.record.id)
-      return
-    }
-    function removeLegacy() {
-      const prior = rows(legacyKey)
-      const target = JSON.stringify(item.legacyRow)
-      const i = prior.findIndex((row) => JSON.stringify(row) === target)
-      if (i < 0) return
-      prior.splice(i, 1)
-      storage().setItem(legacyKey, JSON.stringify(prior))
-    }
-    if (typeof navigator !== 'undefined' && navigator.locks)
-      await navigator.locks.request(legacyKey, removeLegacy)
-    else removeLegacy()
+  async function edit(item: ShelfItem, update: Partial<Annotation>, keepStory = true) {
+    if (item.legacyRow !== undefined) throw Error('原始调弦记录只供查阅。')
+    const annotation = { ...(item.record.annotation ?? blankAnnotation()), ...update }
+    if (!validAnnotation(annotation)) throw Error('题记限 300 字，标签最多 12 个，每个限 40 字。')
+    const row = { ...toArchiveRow(item.record, keepStory), annotation }
+    if (temporary.get(row.id) === item.record) { temporary.set(row.id, row); return }
+    await writeLock(() => {
+      const db = storage(), key = archiveKey + ':' + row.id
+      if (db.getItem(key) !== item.revision) throw Error('酒单已在其他标签页更改，请重新打开。')
+      db.setItem(key, JSON.stringify(row))
+    })
   }
-  return { list, save, remove }
+
+  async function remove(item: ShelfItem) {
+    if (temporary.get(item.record.id) === item.record) { temporary.delete(item.record.id); return }
+    await writeLock(() => {
+      const db = storage()
+      if (item.legacyRow !== undefined) {
+        const prior = rows(legacyKey)
+        const i = prior.findIndex(row => JSON.stringify(row) === JSON.stringify(item.legacyRow))
+        if (i < 0) throw Error('原记录已变更，请刷新。')
+        prior.splice(i, 1)
+        db.setItem(legacyKey, JSON.stringify(prior))
+      } else {
+        const key = archiveKey + ':' + item.record.id
+        if (db.getItem(key) !== item.revision) throw Error('酒单已在其他标签页更改，请重新确认。')
+        db.removeItem(key)
+      }
+    })
+  }
+
+  async function importRows(incoming: SavedDrink[], includeStory: boolean) {
+    if (!incoming.every(savedDrink)) throw Error('备份中的酒单无法验证。')
+    return writeLock(() => {
+      const db = storage(), added: string[] = []
+      try {
+        for (const row of incoming) {
+          const key = archiveKey + ':' + row.id
+          if (db.getItem(key) !== null || temporary.has(row.id)) continue
+          db.setItem(key, JSON.stringify(toArchiveRow(row, includeStory)))
+          added.push(key)
+        }
+      } catch (err) {
+        for (const key of added) db.removeItem(key)
+        throw err
+      }
+      return added.length
+    })
+  }
+  return { list, save, remove, edit, importRows }
 }
+export type ArchiveRepository = ReturnType<typeof createArchive>

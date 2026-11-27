@@ -7,7 +7,7 @@ import type { AnyDrinkSpec } from './domain/mixology/spec'
 import { createNaming } from './features/recipe/naming'
 import { foley, initAudio } from './features/audio'
 import { createTuner } from './features/emotion-strings'
-import { renderShelf } from './features/archive/shelf'
+import { createShelf } from './features/archive/shelf'
 import { createBench } from './features/mixology'
 import { exportReceipt } from './features/recipe/export'
 import { renderReceipt, type Receipt } from './features/recipe/receipt'
@@ -139,6 +139,7 @@ function openSaved(item: ShelfItem) {
   if (entry.drink.category === 'cocktail') requestAdult(open)
   else open()
 }
+const shelf = createShelf(archive, openSaved, requestAdult)
 function showShelf() {
   if (
     scenes.active !== 'shelf' &&
@@ -153,10 +154,7 @@ function showShelf() {
     shelf: '回到吧台',
   }[returnFromShelf]
   scenes.enter('shelf')
-  renderShelf(archive.list(), openSaved, async (item) => {
-    await archive.remove(item)
-    showShelf()
-  })
+  shelf.render()
   byId('shelfTitle').focus({ preventScroll: true })
 }
 byId('savedNav').onclick = showShelf
