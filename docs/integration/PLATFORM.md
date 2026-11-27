@@ -21,7 +21,7 @@ Web 预览从仓库根的服务端环境读取原有 Qwen 变量及 `BARTENDER_S
 
 ## 引入的二进制 SHA-256
 
-- `1341f3111af7d0a918ab770229a7f95e90fed4d5b53145215c3314713cce415e`　`app/src/assets/web-fonts/Club-Interface.woff2`
+- `a6d7b250ff3edbd4eb8cf609ab40832098a9e96c718c6efbd79e7bb2e127f58e`　`app/src/assets/web-fonts/Club-Interface.woff2`
 - `bc22fcc99c7cd83fd66abe420dfc985cc916e0b386d04782a7edc1da7110e2fa`　`app/src/assets/web-fonts/Club-Lettering.woff2`
 - `0ed2d66771e3aa16c62aff65afb8712503bfbb8aaa64869b918743b408b389a4`　`app/src/assets/web-fonts/Club-Numbers.woff2`
 - `e8ae586cd5f37da33cae9a277776912055d54e20bcd0ed00ed7fcc08ff51bf37`　`platform/icons/glass-192.png`

@@ -1,5 +1,5 @@
 import { initHouse } from './app/house'
-import { profileKey } from './features/private-pantry/profile'
+import { historicalConflict, profileKey } from './features/private-pantry/profile'
 import { brand } from './app/brand'
 import { createConversation } from './features/bartender/conversation'
 import { byId, flash } from './app/dom'
@@ -55,6 +55,7 @@ const scenes = createScenes((previous) => {
   if (previous === 'club') conversation.leave()
 })
 function showClub() {
+  if (scenes.active !== 'club') foley('door')
   scenes.enter('club')
   conversation.enter()
 }
@@ -81,6 +82,7 @@ function showReceipt(receipt: Receipt) {
   imageStory.disabled = !receipt.story
   scenes.enter('result')
   byId('keepStory').checked = false
+  foley('paper')
   renderReceipt(receipt)
   naming.open(receipt, authorizedSummary, conversation.onlineAvailable)
   paintSave()
@@ -150,7 +152,7 @@ function openSaved(item: ShelfItem) {
   if (entry.drink.category === 'cocktail') requestAdult(open)
   else open()
 }
-const shelf = createShelf(archive, openSaved, requestAdult)
+const shelf = createShelf(archive, openSaved, requestAdult, historicalConflict)
 function showShelf() {
   if (
     scenes.active !== 'shelf' &&
