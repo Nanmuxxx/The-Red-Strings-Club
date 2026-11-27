@@ -75,6 +75,10 @@ function paintSave() {
 }
 function showReceipt(receipt: Receipt) {
   current = receipt
+  const imageStory = document.querySelector<HTMLInputElement>('#pngStory')!
+  const imageNote = document.querySelector<HTMLInputElement>('#pngNote')!
+  imageStory.checked = imageNote.checked = false
+  imageStory.disabled = !receipt.story
   scenes.enter('result')
   byId('keepStory').checked = false
   renderReceipt(receipt)
@@ -166,7 +170,8 @@ function showShelf() {
 }
 byId('savedNav').onclick = showShelf
 byId('leaveShelf').onclick = () => {
-  if (returnFromShelf === 'mix') {
+  if (returnFromShelf === 'mix' && !tuner.isPlanCurrent()) resumeTuning()
+  else if (returnFromShelf === 'mix') {
     scenes.enter('mix')
     bench.resume()
   } else if (returnFromShelf === 'tune') resumeTuning()
@@ -205,7 +210,10 @@ byId('save').onclick = () => {
   }
 }
 byId('export').onclick = () => {
-  if (current) exportReceipt(current)
+  if (current) exportReceipt(current, {
+    includeStory: document.querySelector<HTMLInputElement>('#pngStory')!.checked,
+    includeNote: document.querySelector<HTMLInputElement>('#pngNote')!.checked,
+  })
 }
 window.addEventListener('storage', (e) => {
   if (

@@ -3,10 +3,10 @@ import { flash, node } from '../../app/dom'
 import { artGlass } from '../../art'
 import { receiptDetails, type Receipt } from './receipt'
 
-export function exportReceipt(current: Receipt) {
+export function exportReceipt(current: Receipt, options = { includeStory: false, includeNote: false }) {
   const spec = current.drink
   const { entry, category, flavor, chord, storyLine, reason, equipment, subtitle } =
-    receiptDetails(current)
+    receiptDetails({ ...current, story: options.includeStory ? current.story : '' })
   const canvas = document.createElement('canvas')
   canvas.width = 900
   canvas.height = 4096
@@ -53,7 +53,7 @@ export function exportReceipt(current: Receipt) {
   paragraph(category + '　/　' + flavor, 'bold 26px ' + sans, '#784238')
   if (chord) paragraph(chord, '24px ' + sans, '#844051')
   paragraph(storyLine, '26px ' + serif, '#4c3b32')
-  if (subtitle) paragraph(subtitle, '24px ' + serif, '#784238')
+  if (options.includeNote && subtitle) paragraph(subtitle, '24px ' + serif, '#784238')
   paragraph(reason, '23px ' + sans, '#66544b')
   y += 4
   rule()
