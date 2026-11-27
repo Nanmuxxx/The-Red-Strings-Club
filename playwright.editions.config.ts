@@ -1,7 +1,9 @@
 import { defineConfig, devices } from '@playwright/test'
 const baseURL = 'http://127.0.0.1:5287'
 export default defineConfig({
-  testDir: './tests/editions', testMatch: '*.spec.ts', workers: 2, timeout: 35000, retries: 0,
+  // Installing and launching the PWA changes the frontmost native window.
+  // Keep timed pour gestures on the foreground browser throughout this matrix.
+  testDir: './tests/editions', testMatch: '*.spec.ts', workers: 1, timeout: 35000, retries: 0,
   outputDir: './test-results/editions/playwright',
   reporter: [['list'], ['json', { outputFile: './test-results/editions/matrix.json' }]],
   webServer: {command:'npm run preview:web -- --port 5287 --strictPort', url:baseURL+'/api/bartender/status', reuseExistingServer: false,

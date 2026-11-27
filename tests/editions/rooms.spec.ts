@@ -13,6 +13,7 @@ test('carries a measured local cup through both archive views, back to its recei
   const suggested = await page.locator('#tuneRecipe').innerText()
   await page.locator('#toMix').click()
   for (const bottle of await page.locator('.bottleTouch').all()) await bottle.click()
+  await expect(page.locator('#take')).toBeEnabled()
   const measured = (await page.locator('#amounts em').allTextContents()).map(value => parseInt(value, 10))
   await page.locator('#take').click()
   await expect(page.locator('#keepStory')).not.toBeChecked()
