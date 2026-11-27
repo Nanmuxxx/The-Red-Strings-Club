@@ -5,11 +5,15 @@ import {
   menu,
   recipeData,
   type Entry,
-  type DrinkSpec,
   type MixingSession,
 } from '../../engines'
 import { foley } from '../audio'
 import { drawBench, mixLayout } from './bench'
+import { assess, availableSubstitutes } from '../../engines/advanced'
+import { buildAdvancedSpec, type AnyDrinkSpec } from '../../domain/mixology/spec'
+import type { Assessment, MixLine } from '../../domain/mixology/types'
+import { ingredientName, type BenchPlan } from './plan'
+import { createFlavorMeter } from './meter'
 
 interface Pour {
   index: number
@@ -18,7 +22,7 @@ interface Pour {
   held: boolean
 }
 
-export function createBench(finish: (spec: DrinkSpec, story: string) => void) {
+export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void) {
   let session: MixingSession = {
     entry: { story: '', key: 'spark', alcohol: false },
     items: [],
@@ -28,6 +32,35 @@ export function createBench(finish: (spec: DrinkSpec, story: string) => void) {
   let tap: { index: number; target: number } | null = null
   let frame = 0
   let signature = ''
+  let plan: BenchPlan = { mode: 'legacy' }
+  let lines: MixLine[] = []
+  let assessment: Assessment | null = null
+  const drawMeter = createFlavorMeter()
+  const swapFields: HTMLSelectElement[] = []
+
+  function updateAssessment() {
+    if (plan.mode !== 'advanced') return
+    for (const [index, line] of lines.entries()) line.ml = session.amounts[index]
+    assessment = assess(plan.candidate, lines, plan.constraints)
+    drawMeter(plan.candidate.target, assessment.estimated, assessment.totalMl)
+    const partial = lines.some(line => !line.ml)
+    const active = !!tap || !!gesture
+    let help = ''
+    if (assessment.totalMl && !active) {
+      if (!assessment.valid && !partial) help = assessment.issues.join(' ')
+      else if (assessment.valid) help = '配比已通过校验，可以写酒方了。'
+    }
+    byId('mixCheck').hidden = !help
+    if (byId('mixCheck').textContent !== help) byId('mixCheck').textContent = help
+    byId('practice').hidden = assessment.valid || active || assessment.totalMl === 0
+    byId('adjustMix').hidden = assessment.valid || active || partial
+    byId('take').disabled = active || !assessment.valid
+    for (const field of swapFields) {
+      const index = Number(field.dataset.index)
+      field.disabled = active || session.amounts[index] > 0
+      field.title = field.disabled ? '这瓶已经倒入，换杯新冰后可以换瓶。' : ''
+    }
+  }
 
   function render(time = 0) {
     const { items, amounts } = session
@@ -46,6 +79,7 @@ export function createBench(finish: (spec: DrinkSpec, story: string) => void) {
     )
     byId('take').disabled =
       !amounts.length || amounts.some((v) => v < 1) || !!tap || !!gesture
+    updateAssessment()
   }
 
   function stop(completeTap = false) {
@@ -58,7 +92,9 @@ export function createBench(finish: (spec: DrinkSpec, story: string) => void) {
   }
 
   function limit(index: number) {
-    return Math.min(200, Math.round(session.items[index][1] * 1.5))
+    const ml = session.items[index][1]
+    if (plan.mode === 'advanced') return Math.round(ml * 1.5)
+    return Math.min(200, Math.round(ml * 1.5))
   }
 
   function measure(index: number) {
@@ -120,32 +156,85 @@ export function createBench(finish: (spec: DrinkSpec, story: string) => void) {
     render()
   }
 
-  function open(entry: Entry) {
+  function open(entry: Entry, nextPlan: BenchPlan) {
     stop(true)
     const next = JSON.stringify([
-      entry.story,
-      entry.key,
-      entry.alcohol,
-      entry.chord,
+      entry.story, entry.key, entry.alcohol, entry.chord, nextPlan,
     ])
+    plan = nextPlan
     if (next !== signature) {
       signature = next
-      const items: MixingSession['items'] = buildDrinkSpec(
-        entry,
-        'recommended',
-      ).ingredients.map((p) => [p.name, p.amount])
+      lines = plan.mode === 'advanced'
+        ? plan.candidate.lines.map(line => ({ ...line, ml: 0 })) : []
+      const items: MixingSession['items'] = plan.mode === 'advanced'
+        ? plan.candidate.lines.map(line => [ingredientName(line.ingredientId), line.ml])
+        : buildDrinkSpec(entry, 'recommended').ingredients.map(p => [p.name, p.amount])
       session = { entry, items, amounts: items.map(() => 0) }
+      byId('bottleOptions').open = false
     }
-    const drink = menu[entry.key]
     byId('mixTitle').textContent =
       'Isack 的酒方 · ' + (entry.alcohol ? '鸡尾酒' : '无酒精')
-    byId('mixSpeech').textContent = drink.name + '　/　' + drink.feeling
-    byId('mixReason').textContent = [
-      chordInfo(entry)?.summary,
-      recipeData(entry).how || drink.reason,
-    ]
-      .filter(Boolean)
-      .join('　')
+    const advanced = plan.mode === 'advanced'
+    byId('flavorMeter').hidden = !advanced
+    byId('standard').textContent = advanced ? '取推荐酒方' : '取标准酒方'
+    byId('adjustMix').hidden = byId('practice').hidden = byId('mixCheck').hidden = true
+    if (plan.mode === 'advanced') {
+      byId('mixSpeech').textContent = plan.candidate.recipe.name
+      byId('mixReason').textContent = plan.candidate.explanation[0] || chordInfo(entry)?.summary || ''
+    } else {
+      const drink = menu[entry.key]
+      byId('mixSpeech').textContent = drink.name + '　/　' + drink.feeling
+      byId('mixReason').textContent = [
+        chordInfo(entry)?.summary, recipeData(entry).how || drink.reason,
+      ].filter(Boolean).join('　')
+    }
+    renderSwaps()
+    renderBottles()
+    render()
+    byId('mixSpeech').focus({ preventScroll: true })
+  }
+
+  function renderSwaps() {
+    const container = byId('bottleSwaps')
+    swapFields.length = 0
+    container.replaceChildren()
+    if (plan.mode === 'advanced') {
+      const notes = node('p', '只有还没倒入杯中的原料可以替换。')
+      container.append(notes)
+      for (const [index, line] of lines.entries()) {
+        const options = availableSubstitutes(plan.candidate, lines, line.slotId, plan.constraints)
+          .filter(item => item.id !== line.ingredientId)
+        if (!options.length) continue
+        const label = node('label', ingredientName(line.ingredientId))
+        const select = node('select', '')
+        select.dataset.index = String(index)
+        select.setAttribute('aria-label', '替换' + ingredientName(line.ingredientId))
+        const current = node('option', '保留这瓶')
+        current.value = line.ingredientId
+        select.append(current)
+        for (const item of options) {
+          const option = node('option', item.nameZh)
+          option.value = item.id
+          select.append(option)
+        }
+        select.onchange = () => {
+          if (session.amounts[index] || gesture || tap) return
+          line.ingredientId = select.value
+          session.items[index][0] = ingredientName(select.value)
+          renderBottles()
+          renderSwaps()
+          render()
+          byId('bottleSwaps').querySelector<HTMLSelectElement>('select[data-index="' + index + '"]')?.focus()
+        }
+        swapFields.push(select)
+        label.append(select)
+        container.append(label)
+      }
+    }
+    byId('bottleOptions').hidden = swapFields.length === 0
+  }
+
+  function renderBottles() {
     const { items } = session
     const layout = mixLayout(items.length)
     byId('bottleArea').replaceChildren(
@@ -174,8 +263,6 @@ export function createBench(finish: (spec: DrinkSpec, story: string) => void) {
         return button
       }),
     )
-    render()
-    byId('mixSpeech').focus({ preventScroll: true })
   }
 
   byId('resetMix').onclick = () => {
@@ -185,6 +272,12 @@ export function createBench(finish: (spec: DrinkSpec, story: string) => void) {
     flash('换了一杯新冰。')
   }
   function serve() {
+    if (plan.mode === 'advanced') {
+      const result = assess(plan.candidate, lines, plan.constraints)
+      if (!result.valid) { render(); return }
+      finish(buildAdvancedSpec(session.entry, plan.preferences, plan.constraints, plan.candidate, lines, result), session.entry.story)
+      return
+    }
     const finalDrink = buildDrinkSpec(
       { ...session.entry, amounts: session.amounts },
       'final',
@@ -194,10 +287,28 @@ export function createBench(finish: (spec: DrinkSpec, story: string) => void) {
   byId('take').onclick = () => {
     if (!byId('take').disabled) serve()
   }
-  byId('standard').onclick = () => {
+  byId('practice').onclick = () => {
+    if (!assessment || assessment.valid || plan.mode !== 'advanced') return
+    byId('practiceResult').textContent = lines.filter(line => line.ml).map(line =>
+      ingredientName(line.ingredientId) + ' ' + line.ml + ' mL').join('、')
+    byId('practiceReason').textContent = '练习已完成。本杯配比未通过校验。' + assessment.issues.join(' ')
+    byId('practiceSlip').showModal()
+  }
+  byId('closePractice').onclick = () => byId('practiceSlip').close()
+  function measureRecommendation() {
     stop()
-    session.amounts = session.items.map((item) => item[1])
+    if (plan.mode === 'advanced') {
+      lines = plan.candidate.lines.map(line => ({ ...line }))
+      session.items = lines.map(line => [ingredientName(line.ingredientId), line.ml])
+      renderBottles()
+      renderSwaps()
+    }
+    session.amounts = session.items.map(item => item[1])
     render()
+  }
+  byId('adjustMix').onclick = measureRecommendation
+  byId('standard').onclick = () => {
+    measureRecommendation()
     serve()
   }
   window.addEventListener('resize', () => {
@@ -209,10 +320,13 @@ export function createBench(finish: (spec: DrinkSpec, story: string) => void) {
   return {
     open,
     stop,
-    resume: () => open(session.entry),
+    resume: () => open(session.entry, plan),
     reset: () => {
       stop()
       signature = ''
+      plan = { mode: 'legacy' }
+      lines = []
+      assessment = null
       session = {
         entry: { story: '', key: 'spark', alcohol: false },
         items: [],

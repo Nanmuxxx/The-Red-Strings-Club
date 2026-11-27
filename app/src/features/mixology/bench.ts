@@ -111,11 +111,11 @@ export function drawBench(
     const str = names[i]
     c.font = '12px Fusion'
     c.textAlign = 'center'
-    const width = Math.max(50, Math.ceil(c.measureText(str).width) + 12)
+    const width = Math.min(w / items.length - 4, Math.max(50, Math.ceil(c.measureText(str).width) + 12))
     r(x - width / 2, base + 10, width, 18, '#29202c')
     r(x - width / 2, base + 10, width, 1, '#986071')
     c.fillStyle = '#e4d1d2'
-    c.fillText(str, x, base + 23)
+    c.fillText(str, x, base + 23, width - 6)
   })
   const vol = qty.reduce((a, b) => a + b, 0)
   const mixColor = mixedColor(names, qty),

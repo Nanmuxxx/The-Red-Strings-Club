@@ -1,0 +1,234 @@
+.recipeSettings {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin-top: 14px;
+  border-block: 1px solid #503646;
+  padding: 4px 0;
+}
+.engineSwitch {
+  display: flex;
+  gap: 4px;
+}
+.engineSwitch button {
+  min-height: 44px;
+  padding: 4px 12px;
+  font-size: 17px;
+  color: #baa8b2;
+  box-shadow: inset 0 -2px transparent;
+}
+.engineSwitch button[aria-pressed='true'] {
+  color: #ffd5cb;
+  box-shadow: inset 0 -2px #d57f87;
+}
+.engineSwitch button:disabled {
+  color: #9e8995;
+}
+.slipNotes {
+  border-top: 1px dashed #97727a;
+  margin-top: 12px;
+  font-size: 16px;
+}
+.slipNotes summary,
+.bottleOptions summary {
+  cursor: pointer;
+  padding: 9px 0;
+  min-height: 44px;
+}
+.slipNotes summary:focus-visible,
+.bottleOptions summary:focus-visible,
+.pantryBook :focus-visible,
+.slipNotes select:focus-visible,
+.bottleOptions select:focus-visible {
+  outline: 2px solid #e19aa5;
+  outline-offset: 2px;
+}
+.slipNotes summary:focus-visible,
+.slipNotes select:focus-visible {
+  outline-color: #883d55;
+}
+.slipNotes ul {
+  margin: 0 0 8px;
+  padding-left: 20px;
+}
+.slipNotes select,
+.bottleOptions select,
+.pantryBook select {
+  max-width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  border-radius: 0;
+  font: inherit;
+  padding: 2px 6px;
+}
+.slipNotes select {
+  display: block;
+  width: 100%;
+  margin-top: 4px;
+  color-scheme: light;
+  color: #513542;
+  border: 1px solid #a17e80;
+  background: #e9dcc7;
+}
+.pantryBook {
+  width: min(570px, calc(100vw - 18px));
+  max-height: min(88dvh, 800px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px clamp(12px, 3vw, 24px);
+  border: 3px double #936475;
+  background: #251b28;
+  box-shadow: 5px 5px #100b11;
+  font-size: 17px;
+}
+.pantryBook header, .pantryBook footer, .pantryChecks, .ingredientChips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+.pantryBook header {
+  justify-content: space-between;
+}
+.pantryBook h2 {
+  color: #f2c7c5;
+  font: 24px/1.5 var(--pixel);
+}
+.pantryBook p, .bottleOptions p {
+  font-size: 15px;
+  color: #c9b2bd;
+}
+.pantryBook fieldset {
+  margin: 10px 0 0;
+  padding: 6px 0;
+  border-top: 1px dashed #795465;
+}
+.pantryBook legend {
+  padding-right: 10px;
+  color: #edd1ae;
+}
+.pantryChecks label, .pantryToggle, .ingredientChips button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+}
+.pantryBook input {
+  width: 17px;
+  height: 17px;
+  accent-color: #bc7186;
+}
+.preferenceFields {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px 12px;
+}
+.preferenceFields label {
+  display: grid;
+  gap: 2px;
+}
+.pantryBook select, .bottleOptions select {
+  color: #eddae1;
+  border: 1px solid #79576c;
+  background: #2f2330;
+}
+.pickerLine {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr);
+  gap: 8px;
+  align-items: center;
+  margin: 5px 0;
+}
+.ingredientChips button {
+  color: #f2c4cb;
+  padding: 2px 8px;
+  border: 1px dashed #896472;
+}
+.pantryBook footer {
+  margin-top: 8px;
+  padding-top: 9px;
+  border-top: 1px solid #684452;
+}
+.flavorMeter {
+  position: relative;
+  margin: 10px 0 0;
+  padding: 9px 16px 12px;
+  color: #e7d8c1;
+  background: #242027;
+  border: 3px double #8b7466;
+  box-shadow: inset 0 0 0 2px #32282d, 2px 2px #110c16;
+}
+.meterHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 14px;
+  margin-bottom: 5px;
+  color: #e2c4a0;
+  font-size: 17px;
+}
+.meterLegend {
+  color: #c5ada8;
+  font-size: 14px;
+}
+#mixVolume {
+  margin-left: auto;
+  color: #dcdfca;
+  font: 20px var(--number-face);
+}
+.flavorTracks {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px 15px;
+}
+.flavorChannel {
+  display: grid;
+  grid-template-columns: auto minmax(16px, 1fr);
+  gap: 6px;
+  align-items: center;
+  font-size: 15px;
+}
+.meterRail {
+  display: block;
+  position: relative;
+  height: 8px;
+  background: #4c4144;
+  border-bottom: 1px solid #201a23;
+}
+.meterFill {
+  display: block;
+  height: 100%;
+  background: #88b9ad;
+}
+.meterRail::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, transparent 0 calc(10% - 1px), #2f242b calc(10% - 1px) 10%);
+}
+.meterMark {
+  z-index: 1;
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  background: #efba7c;
+  transform: translateX(-1px);
+}
+.bottleOptions { margin-top: 4px; font-size: 16px; }
+.bottleOptions summary { color: #d6b6c1; }
+#bottleSwaps { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 20px; }
+#bottleSwaps p { width: 100%; }
+#bottleSwaps label { display: inline-flex; gap: 7px; align-items: center; }
+.mixCheck { margin-top: 5px; font-size: 16px; color: #e0bc99; }
+#practiceSlip p { margin: 10px 0; }
+@media (max-width: 700px) {
+  .flavorMeter { padding: 7px 9px 10px; }
+  .flavorTracks { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px 12px; }
+  .meterHead { gap: 2px 7px; }
+  .recipeSettings { gap: 4px 10px; }
+  .engineSwitch button { padding: 4px 7px; }
+  .preferenceFields { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ingredientChips { gap: 6px; }
+}

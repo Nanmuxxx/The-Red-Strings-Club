@@ -179,12 +179,25 @@
               </div>
             </div>
             <aside class="tuneSlip">
-              <div class="who">Isack 的推荐酒方 · 本地规则</div>
+              <div class="who" id="recipeModeLabel">Isack 的手写酒方</div>
               <h3 id="tuneRecipe"></h3>
               <p id="tuneSummary"></p>
               <div id="tuneParts"></div>
               <p id="tuneReason"></p>
+              <details id="formulaNotes" class="slipNotes" hidden>
+                <summary>翻看配方依据</summary>
+                <ul id="formulaReasons"></ul>
+                <label for="candidateChoice">选择酒方</label>
+                <select id="candidateChoice"></select>
+              </details>
             </aside>
+          </div>
+          <div class="recipeSettings">
+            <div class="engineSwitch" role="group" aria-label="酒方模式">
+              <button id="advancedMode" aria-pressed="true">风味调配</button>
+              <button id="legacyMode" aria-pressed="false">初赛原方</button>
+            </div>
+            <button id="openPantry" class="word" aria-haspopup="dialog">口味与手边原料</button>
           </div>
           <div class="tuneBottom">
             <div class="bases">
@@ -211,10 +224,24 @@
             <div class="who" id="mixTitle"></div>
             <h2 class="speech" tabindex="-1" id="mixSpeech"></h2>
             <p class="fine" id="mixReason"></p>
-            <p class="fine">点酒瓶倒入建议量，长按慢倒，松手停下。</p>
-            <div class="amounts" id="amounts"></div>
+            <p class="fine">点酒瓶取建议量，长按慢倒，松手停下。</p>
+            <div id="flavorMeter" class="flavorMeter" hidden>
+              <div class="meterHead">
+                <span>六味刻度</span><span class="meterLegend">金线 目标 · 青格 杯中估计</span>
+                <output id="mixVolume">0 mL</output>
+              </div>
+              <div id="flavorTracks" class="flavorTracks"></div>
+            </div>
+            <div class="amounts" id="amounts" aria-label="实际用量与建议用量"></div>
+            <details id="bottleOptions" class="bottleOptions" hidden>
+              <summary>换一瓶原料</summary>
+              <div id="bottleSwaps"></div>
+            </details>
+            <p id="mixCheck" class="mixCheck" role="status" hidden></p>
             <div class="actions">
               <button class="solid" id="take">写下这杯的酒方　›</button
+              ><button class="word" id="practice" hidden>收下调酒练习</button
+              ><button class="word" id="adjustMix" hidden>按建议重新量取</button
               ><button class="word" id="standard">取标准酒方</button
               ><button class="word" id="resetMix">重新倒酒</button
               ><button class="word" id="backChoice">返回调弦</button>
@@ -279,6 +306,30 @@
         <button id="ageCancel" class="solid" autofocus>继续无酒精</button
         ><button id="ageConfirm" class="ghost">我已达到饮酒年龄</button>
       </div>
+    </dialog>
+    <dialog class="license pantryBook" id="quickPantry" aria-labelledby="pantryTitle">
+      <header><h2 id="pantryTitle">口味与手边原料</h2><button class="word" id="closePantry">取消</button></header>
+      <p>留下今晚想用的条件，Isack 会重新挑酒方。</p>
+      <fieldset><legend>这一杯的口味</legend><div id="preferenceFields" class="preferenceFields"></div></fieldset>
+      <fieldset><legend>原料</legend>
+        <label class="pantryToggle"><input type="checkbox" id="limitPantry" />只用我手边的原料</label>
+        <div id="availablePicker" hidden></div>
+        <div id="excludedPicker"></div>
+      </fieldset>
+      <fieldset><legend>过敏原</legend>
+        <div id="allergenFields" class="pantryChecks"></div>
+        <p>涉及过敏请核对包装成分和交叉接触提示。</p>
+      </fieldset>
+      <fieldset><legend>制作工具</legend>
+        <label class="pantryToggle"><input type="checkbox" id="limitTools" />只用选中的工具</label>
+        <div id="toolFields" class="pantryChecks" hidden></div>
+      </fieldset>
+      <footer><button id="applyPantry" class="solid">按这些条件找酒方</button><button id="clearPantry" class="word">清空条件</button></footer>
+    </dialog>
+    <dialog class="license pantryBook" id="practiceSlip" aria-labelledby="practiceTitle">
+      <header><h2 id="practiceTitle">这一杯的调酒练习</h2></header>
+      <p id="practiceResult"></p><p id="practiceReason"></p>
+      <button class="ghost" id="closePractice">回到调酒台</button>
     </dialog>
     <dialog class="license" id="license">
       <h2>制作与字库</h2>

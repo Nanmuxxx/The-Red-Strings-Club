@@ -14,6 +14,10 @@ import { pluck } from '../audio'
 import { copy, stringName, type Language } from '../bartender/copy'
 import type { StartingPoint } from '../bartender/conversation'
 import { drawStrings } from './board'
+import { recommend, recommendBase } from '../../engines/advanced'
+import type { SearchResult } from '../../domain/mixology/types'
+import { createPantry } from '../mixology/pantry'
+import { freshPantry, ingredientName, hasSettings, type BenchPlan } from '../mixology/plan'
 
 export interface Tuning {
   levels: number[]
@@ -22,7 +26,7 @@ export interface Tuning {
 }
 
 export function createTuner(
-  enterMix: (entry: Entry) => void,
+  enterMix: (entry: Entry, plan: BenchPlan) => void,
   requestAdult: (proceed: () => void) => void,
 ) {
   let tuning: Tuning = { levels: [], selected: 'spark', tie: 'spark' }
@@ -31,6 +35,26 @@ export function createTuner(
   let alcohol = false
   let ringing: { key: EmotionString; start: number } | null = null
   let frame = 0
+  let mode: BenchPlan['mode'] = 'advanced'
+  let pantry = freshPantry()
+  let searchKey = ''
+  let results: SearchResult = { candidates: [], issues: [] }
+  let selectedRecipe = 0
+  let originalIndex = -1
+  let plan: BenchPlan | null = null
+  const showPantry = createPantry(value => {
+    pantry = value
+    mode = 'advanced'
+    render()
+  })
+
+  byId('openPantry').onclick = () => showPantry(pantry, alcohol)
+  byId('legacyMode').onclick = () => { mode = 'legacy'; render() }
+  byId('advancedMode').onclick = () => { mode = 'advanced'; render() }
+  byId('candidateChoice').onchange = () => {
+    selectedRecipe = byId('candidateChoice').selectedIndex
+    render()
+  }
 
   function entry(): Entry {
     const draft = { story, alcohol, chord: [...tuning.levels], key: tuning.tie }
@@ -73,21 +97,73 @@ export function createTuner(
     const lead = chord?.main === selected
     byId('makeLead').textContent = lead ? '当前主弦' : '定为主弦'
     byId('makeLead').disabled = lead
-    byId('toMix').disabled = !chord
-    const preview = chord ? recipeData(draft) : null
-    byId('tuneRecipe').textContent = preview?.drink.name ?? '等待第一根弦'
+    const advanced = mode === 'advanced'
+    const restricted = hasSettings(pantry)
+    const legacyButton = byId('legacyMode')
+    legacyButton.disabled = restricted
+    legacyButton.title = restricted ? '如要使用初赛原方，先清空口味与原料条件。' : '初赛版的六张酒方'
+    byId('openPantry').textContent = restricted ? '修改口味与原料 · 已设条件' : '口味与手边原料'
+    byId('advancedMode').setAttribute('aria-pressed', String(advanced))
+    legacyButton.setAttribute('aria-pressed', String(!advanced))
+    byId('recipeModeLabel').textContent = advanced ? 'Isack 的手写酒方 · 风味调配' : 'Isack 的手写酒方 · 初赛原方'
     byId('tuneSummary').textContent =
       chord?.summary ?? '所有弦都已静音。拨响任意一根，就能开出酒方。'
-    byId('tuneReason').textContent = chord
-      ? tunedExtras(draft, menu[draft.key]).how || menu[draft.key].reason
-      : ''
-    byId('tuneParts').replaceChildren(
-      ...(preview?.ingredients ?? []).map(([name, amount]) => {
-        const line = node('div', '', 'tunePart')
-        line.append(node('span', name), node('b', amount + ' mL'))
-        return line
-      }),
-    )
+    byId('formulaNotes').hidden = true
+    plan = null
+    let name = '等待第一根弦'
+    let reason = ''
+    let parts: [string, number][] = []
+    if (chord && advanced) {
+      const constraints = { ...pantry.constraints, adultConfirmed: alcohol }
+      const key = JSON.stringify([draft.chord, draft.key, alcohol, pantry])
+      if (key !== searchKey) {
+        results = recommend(draft, pantry.preferences, constraints)
+        const original = recommendBase(draft, pantry.preferences, constraints).candidates[0]
+        originalIndex = -1
+        if (original) {
+          originalIndex = results.candidates.findIndex(item => item.recipe.id === original.recipe.id &&
+            JSON.stringify(item.lines) === JSON.stringify(original.lines))
+          if (originalIndex < 0) originalIndex = results.candidates.push(original) - 1
+        }
+        searchKey = key
+        selectedRecipe = 0
+        byId('formulaNotes').open = false
+      }
+      const candidate = results.candidates[selectedRecipe]
+      if (candidate) {
+        plan = { mode, preferences: pantry.preferences, constraints, candidate }
+        name = candidate.recipe.name
+        parts = candidate.lines.map(line => [ingredientName(line.ingredientId), line.ml])
+        reason = candidate.explanation[0] ?? ''
+        byId('formulaNotes').hidden = false
+        byId('formulaReasons').replaceChildren(...candidate.explanation.slice(1).map(text => node('li', text)))
+        byId('candidateChoice').replaceChildren(...results.candidates.map((item, index) => {
+          const label = index === originalIndex ? '原始基础比例 · ' + item.recipe.name : item.recipe.name
+          const choice = node('option', label + ' · ' +
+            item.lines.map(line => line.ml).join('/') + ' mL')
+          choice.value = String(index)
+          return choice
+        }))
+        byId('candidateChoice').selectedIndex = selectedRecipe
+      } else {
+        name = '这杯暂时调不成'
+        reason = results.issues.join(' ') || '请调整手边原料或制作工具。'
+      }
+    } else if (chord) {
+      const legacy = recipeData(draft)
+      plan = { mode: 'legacy' }
+      name = legacy.drink.name
+      parts = legacy.ingredients
+      reason = tunedExtras(draft, menu[draft.key]).how || menu[draft.key].reason
+    }
+    byId('toMix').disabled = !plan
+    byId('tuneRecipe').textContent = name
+    byId('tuneReason').textContent = reason
+    byId('tuneParts').replaceChildren(...parts.map(([label, amount]) => {
+      const line = node('div', '', 'tunePart')
+      line.append(node('span', label), node('b', amount + ' mL'))
+      return line
+    }))
     Array.from(byId('stringKeys').children).forEach((button, i) => {
       const key = ordering[i]
       const name = stringName(key, language)
@@ -172,7 +248,7 @@ export function createTuner(
       render()
     })
   byId('toMix').onclick = () => {
-    if (chordInfo(entry())) enterMix(entry())
+    if (chordInfo(entry()) && plan) enterMix(entry(), plan)
   }
   window.addEventListener('resize', () => {
     if (!byId('tune').hidden) draw()
