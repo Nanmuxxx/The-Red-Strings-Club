@@ -1,0 +1,178 @@
+{
+  "input": {
+    "entry": {
+      "key": "rain",
+      "story": "散场后我留下来，陪朋友把礼堂最后一排椅子叠好。",
+      "alcohol": false,
+      "chord": [
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "preferences": {},
+    "constraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false,
+      "available": [
+        "orange",
+        "soda"
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "recipe": "orange-soda",
+      "score": 0.08340938490125079,
+      "lines": [
+        {
+          "slotId": "orange",
+          "ingredientId": "orange",
+          "ml": 75
+        },
+        {
+          "slotId": "soda",
+          "ingredientId": "soda",
+          "ml": 105
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "warnings": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "totalMl": 180,
+    "estimated": {
+      "acidity": 0.28942,
+      "sweetness": 0.25,
+      "bitterness": 0.04968,
+      "spice": 0,
+      "freshness": 0.875,
+      "body": 0.16667
+    },
+    "steps": [
+      "鲜橙汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+      "无糖苏打水：只用明确标为无酒精的冰镇汽水，开瓶后缓缓倒入。",
+      "量取75 mL 鲜橙汁，倒入杯中，轻转杯身混匀。",
+      "最后沿杯壁缓缓倒入105 mL 无糖苏打水，保留气泡。"
+    ]
+  },
+  "finalDrink": {
+    "schemaVersion": "2.0",
+    "matrixVersion": "house-strings/1.0",
+    "engineVersion": "2.0.0",
+    "ingredientDatabaseVersion": "2026.11.1",
+    "recipeLibraryVersion": "2026.11.1",
+    "stage": "final",
+    "id": "[2,\"orange-soda\",\"1\",\"zero-proof\",\"rain\",[0,10,0,0,0,0],[0,0,0,0,0,0],[\"orange\",\"soda\"],[],[],null,false,[[\"orange\",\"orange\",75],[\"soda\",\"soda\",105]],[[\"orange\",\"orange\",75],[\"soda\",\"soda\",105]]]",
+    "baseRecipeId": "orange-soda",
+    "recipeVersion": "1",
+    "category": "zero-proof",
+    "name": "橘色潮汐",
+    "storySummary": "这一杯想留下释然。",
+    "confirmedEmotion": {
+      "source": "confirmed",
+      "levels": [
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lead": "rain"
+    },
+    "targetFlavor": {
+      "acidity": 0.18,
+      "sweetness": 0.27,
+      "bitterness": 0.19,
+      "spice": 0.04,
+      "freshness": 0.81,
+      "body": 0.21
+    },
+    "estimatedFlavor": {
+      "acidity": 0.28942,
+      "sweetness": 0.25,
+      "bitterness": 0.04968,
+      "spice": 0,
+      "freshness": 0.875,
+      "body": 0.16667
+    },
+    "recommendedRecipe": [
+      {
+        "slotId": "orange",
+        "ingredientId": "orange",
+        "ml": 75
+      },
+      {
+        "slotId": "soda",
+        "ingredientId": "soda",
+        "ml": 105
+      }
+    ],
+    "ingredients": [
+      {
+        "slotId": "orange",
+        "ingredientId": "orange",
+        "name": "鲜橙汁",
+        "amount": 75,
+        "unit": "mL"
+      },
+      {
+        "slotId": "soda",
+        "ingredientId": "soda",
+        "name": "无糖苏打水",
+        "amount": 105,
+        "unit": "mL"
+      }
+    ],
+    "totalVolumeMl": 180,
+    "steps": [
+      "鲜橙汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+      "无糖苏打水：只用明确标为无酒精的冰镇汽水，开瓶后缓缓倒入。",
+      "量取75 mL 鲜橙汁，倒入杯中，轻转杯身混匀。",
+      "最后沿杯壁缓缓倒入105 mL 无糖苏打水，保留气泡。"
+    ],
+    "tastePreferences": {},
+    "ingredientConstraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false,
+      "available": [
+        "orange",
+        "soda"
+      ]
+    },
+    "equipment": [
+      "杯子",
+      "量杯"
+    ],
+    "validation": {
+      "status": "valid",
+      "issues": []
+    },
+    "explanation": [
+      "清爽度主要来自无糖苏打水，甜度主要来自鲜橙汁。",
+      "按你的六弦与口味，这杯的六维风味距离为 0.081（越小越接近）。",
+      "排序得分 0.083，含替换 0 处、相对原方改动 0 mL 及 2 件工具的折算；分数越低越靠前。",
+      "这杯沿用六弦原来的目标风味。",
+      "整杯 180 mL，沿用基础配方的量。各项用量与占比均在本方范围内。"
+    ],
+    "alternatives": [],
+    "allergenNotes": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "provenance": [
+      "spritz",
+      "sunrise",
+      "mixers"
+    ]
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "input": {
+    "entry": {
+      "key": "spark",
+      "story": "散场后我留下来，陪朋友把礼堂最后一排椅子叠好。",
+      "alcohol": false,
+      "chord": [
+        10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "preferences": {},
+    "constraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false
+    }
+  },
+  "candidates": [
+    {
+      "recipe": "pineapple-mule",
+      "score": 0.17355487705399827,
+      "lines": [
+        {
+          "slotId": "pineapple",
+          "ingredientId": "pineapple",
+          "ml": 65
+        },
+        {
+          "slotId": "lime",
+          "ingredientId": "lime",
+          "ml": 10
+        },
+        {
+          "slotId": "ginger-beer",
+          "ingredientId": "ginger-beer",
+          "ml": 105
+        }
+      ]
+    },
+    {
+      "recipe": "cranberry-ginger",
+      "score": 0.18186279687986165,
+      "lines": [
+        {
+          "slotId": "cranberry",
+          "ingredientId": "cranberry",
+          "ml": 60
+        },
+        {
+          "slotId": "lime",
+          "ingredientId": "lime",
+          "ml": 10
+        },
+        {
+          "slotId": "ginger-ale",
+          "ingredientId": "ginger-ale",
+          "ml": 110
+        }
+      ]
+    },
+    {
+      "recipe": "spiced-rooibos",
+      "score": 0.3246190167050483,
+      "lines": [
+        {
+          "slotId": "rooibos",
+          "ingredientId": "rooibos",
+          "ml": 115
+        },
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "ml": 55
+        },
+        {
+          "slotId": "cinnamon-syrup",
+          "ingredientId": "cinnamon-syrup",
+          "ml": 10
+        }
+      ]
+    },
+    {
+      "recipe": "orchard-ginger",
+      "score": 0.3286142978083399,
+      "lines": [
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "ml": 75
+        },
+        {
+          "slotId": "ginger-syrup",
+          "ingredientId": "ginger-syrup",
+          "ml": 10
+        },
+        {
+          "slotId": "soda",
+          "ingredientId": "soda",
+          "ml": 95
+        }
+      ]
+    },
+    {
+      "recipe": "guava-cooler",
+      "score": 0.3383345608741614,
+      "lines": [
+        {
+          "slotId": "pineapple",
+          "ingredientId": "pineapple",
+          "ml": 80
+        },
+        {
+          "slotId": "water",
+          "ingredientId": "water",
+          "ml": 55
+        },
+        {
+          "slotId": "guava",
+          "ingredientId": "guava",
+          "ml": 35
+        },
+        {
+          "slotId": "lime",
+          "ingredientId": "lime",
+          "ml": 10
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "warnings": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "totalMl": 180,
+    "estimated": {
+      "acidity": 0.42309,
+      "sweetness": 0.60833,
+      "bitterness": 0.02372,
+      "spice": 0.58184,
+      "freshness": 0.675,
+      "body": 0.46111
+    },
+    "steps": [
+      "菠萝汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+      "青柠汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+      "无酒精浓姜汽水：只用明确标为无酒精的冰镇汽水，开瓶后缓缓倒入。",
+      "量取65 mL 菠萝汁、10 mL 青柠汁，倒入杯中，轻转杯身混匀。",
+      "最后沿杯壁缓缓倒入105 mL 无酒精浓姜汽水，保留气泡。"
+    ]
+  },
+  "finalDrink": {
+    "schemaVersion": "2.0",
+    "matrixVersion": "house-strings/1.0",
+    "engineVersion": "2.0.0",
+    "ingredientDatabaseVersion": "2026.11.1",
+    "recipeLibraryVersion": "2026.11.1",
+    "stage": "final",
+    "id": "[2,\"pineapple-mule\",\"1\",\"zero-proof\",\"spark\",[10,0,0,0,0,0],[0,0,0,0,0,0],null,[],[],null,false,[[\"pineapple\",\"pineapple\",65],[\"lime\",\"lime\",10],[\"ginger-beer\",\"ginger-beer\",105]],[[\"pineapple\",\"pineapple\",65],[\"lime\",\"lime\",10],[\"ginger-beer\",\"ginger-beer\",105]]]",
+    "baseRecipeId": "pineapple-mule",
+    "recipeVersion": "1",
+    "category": "zero-proof",
+    "name": "金姜火花",
+    "storySummary": "这一杯想留下勇气。",
+    "confirmedEmotion": {
+      "source": "confirmed",
+      "levels": [
+        10,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "lead": "spark"
+    },
+    "targetFlavor": {
+      "acidity": 0.62,
+      "sweetness": 0.39,
+      "bitterness": 0.17,
+      "spice": 0.76,
+      "freshness": 0.66,
+      "body": 0.28
+    },
+    "estimatedFlavor": {
+      "acidity": 0.42309,
+      "sweetness": 0.60833,
+      "bitterness": 0.02372,
+      "spice": 0.58184,
+      "freshness": 0.675,
+      "body": 0.46111
+    },
+    "recommendedRecipe": [
+      {
+        "slotId": "pineapple",
+        "ingredientId": "pineapple",
+        "ml": 65
+      },
+      {
+        "slotId": "lime",
+        "ingredientId": "lime",
+        "ml": 10
+      },
+      {
+        "slotId": "ginger-beer",
+        "ingredientId": "ginger-beer",
+        "ml": 105
+      }
+    ],
+    "ingredients": [
+      {
+        "slotId": "pineapple",
+        "ingredientId": "pineapple",
+        "name": "菠萝汁",
+        "amount": 65,
+        "unit": "mL"
+      },
+      {
+        "slotId": "lime",
+        "ingredientId": "lime",
+        "name": "青柠汁",
+        "amount": 10,
+        "unit": "mL"
+      },
+      {
+        "slotId": "ginger-beer",
+        "ingredientId": "ginger-beer",
+        "name": "无酒精浓姜汽水",
+        "amount": 105,
+        "unit": "mL"
+      }
+    ],
+    "totalVolumeMl": 180,
+    "steps": [
+      "菠萝汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+      "青柠汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+      "无酒精浓姜汽水：只用明确标为无酒精的冰镇汽水，开瓶后缓缓倒入。",
+      "量取65 mL 菠萝汁、10 mL 青柠汁，倒入杯中，轻转杯身混匀。",
+      "最后沿杯壁缓缓倒入105 mL 无酒精浓姜汽水，保留气泡。"
+    ],
+    "tastePreferences": {},
+    "ingredientConstraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false
+    },
+    "equipment": [
+      "杯子",
+      "量杯"
+    ],
+    "validation": {
+      "status": "valid",
+      "issues": []
+    },
+    "explanation": [
+      "辛香主要来自无酒精浓姜汽水，清爽度主要来自无酒精浓姜汽水。",
+      "按你的六弦与口味，这杯的六维风味距离为 0.170（越小越接近）。",
+      "排序得分 0.174，含替换 0 处、相对原方改动 10 mL 及 2 件工具的折算；分数越低越靠前。",
+      "这杯沿用六弦原来的目标风味。",
+      "整杯 180 mL，从一种原料移出 5 mL，补给另一种。各项用量与占比均在本方范围内。"
+    ],
+    "alternatives": [],
+    "allergenNotes": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "provenance": [
+      "tiki",
+      "mixers",
+      "cuba-libre"
+    ]
+  }
+}

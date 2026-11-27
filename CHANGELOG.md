@@ -1,5 +1,11 @@
 # 更新记录
 
+## 0.4.0 · Emotional Mixology Engine
+
+- 新增六维连续风味、52 种原料、33 张配方及确定性候选搜索。保留 LEGACY MODE、初赛六方与旧收藏。
+- 调酒台提供可选的临时原料柜、硬约束、合法换料和随实量变化的刻度。DrinkSpec 2.0 记录推荐与实倒，出杯后可授权线上题名。
+- 美术、私人酒柜与收藏馆的只读适配协议、构建注意事项和建议合并顺序见[接入契约](docs/architecture/PHASE3_INTEGRATION.md)。[V0.4 验收](docs/qa/EMOTIONAL_MIXOLOGY.md)
+
 ## 0.3.0 · Intelligent Bartender
 
 - 增加双语 Isack 人格、有限轮次的故事对白、逐字播放和可拒绝的六弦建议。保留四幕游戏和手动入口。

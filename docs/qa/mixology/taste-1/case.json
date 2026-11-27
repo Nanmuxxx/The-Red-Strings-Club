@@ -1,0 +1,276 @@
+{
+  "input": {
+    "entry": {
+      "key": "warm",
+      "story": "散场后我留下来，陪朋友把礼堂最后一排椅子叠好。",
+      "alcohol": false,
+      "chord": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0
+      ]
+    },
+    "preferences": {
+      "sweetness": -1
+    },
+    "constraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false
+    }
+  },
+  "candidates": [
+    {
+      "recipe": "lavender-milk-tea",
+      "score": 0.12902029550606992,
+      "lines": [
+        {
+          "slotId": "earl-grey",
+          "ingredientId": "earl-grey",
+          "ml": 90
+        },
+        {
+          "slotId": "milk",
+          "ingredientId": "milk",
+          "ml": 80
+        },
+        {
+          "slotId": "lavender-syrup",
+          "ingredientId": "lavender-syrup",
+          "ml": 10
+        }
+      ]
+    },
+    {
+      "recipe": "banana-oat",
+      "score": 0.13388762139076918,
+      "lines": [
+        {
+          "slotId": "oat",
+          "ingredientId": "oat",
+          "ml": 135
+        },
+        {
+          "slotId": "banana",
+          "ingredientId": "banana",
+          "ml": 40
+        },
+        {
+          "slotId": "cinnamon-syrup",
+          "ingredientId": "cinnamon-syrup",
+          "ml": 5
+        }
+      ]
+    },
+    {
+      "recipe": "spiced-rooibos",
+      "score": 0.14072406489063555,
+      "lines": [
+        {
+          "slotId": "rooibos",
+          "ingredientId": "rooibos",
+          "ml": 120
+        },
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "ml": 50
+        },
+        {
+          "slotId": "cinnamon-syrup",
+          "ingredientId": "cinnamon-syrup",
+          "ml": 10
+        }
+      ]
+    },
+    {
+      "recipe": "ginger-soy",
+      "score": 0.14384163292090954,
+      "lines": [
+        {
+          "slotId": "soy",
+          "ingredientId": "soy",
+          "ml": 135
+        },
+        {
+          "slotId": "espresso",
+          "ingredientId": "espresso",
+          "ml": 35
+        },
+        {
+          "slotId": "ginger-syrup",
+          "ingredientId": "ginger-syrup",
+          "ml": 10
+        }
+      ]
+    },
+    {
+      "recipe": "almond-vanilla",
+      "score": 0.14691637253822876,
+      "lines": [
+        {
+          "slotId": "almond",
+          "ingredientId": "almond",
+          "ml": 140
+        },
+        {
+          "slotId": "espresso",
+          "ingredientId": "espresso",
+          "ml": 30
+        },
+        {
+          "slotId": "vanilla-syrup",
+          "ingredientId": "vanilla-syrup",
+          "ml": 10
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "warnings": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "totalMl": 180,
+    "estimated": {
+      "acidity": 0.1145,
+      "sweetness": 0.23333,
+      "bitterness": 0.29013,
+      "spice": 0.06947,
+      "freshness": 0.41111,
+      "body": 0.58889
+    },
+    "steps": [
+      "伯爵茶汤：用饮用水按包装冲泡指定的无糖原料，滤去茶叶或花草，冷却后取茶汤。",
+      "冷牛奶：使用可直接饮用的冷藏原味饮品，并核对实物配料及过敏原标签。",
+      "薰衣草糖浆：使用可食用、无酒精的饮品糖浆，核对瓶身标签后量取。",
+      "量取90 mL 伯爵茶汤、80 mL 冷牛奶、10 mL 薰衣草糖浆，倒入杯中，用吧勺拌匀。"
+    ]
+  },
+  "finalDrink": {
+    "schemaVersion": "2.0",
+    "matrixVersion": "house-strings/1.0",
+    "engineVersion": "2.0.0",
+    "ingredientDatabaseVersion": "2026.11.1",
+    "recipeLibraryVersion": "2026.11.1",
+    "stage": "final",
+    "id": "[2,\"lavender-milk-tea\",\"1\",\"zero-proof\",\"warm\",[0,0,10,0,0,0],[0,-1,0,0,0,0],null,[],[],null,false,[[\"earl-grey\",\"earl-grey\",90],[\"milk\",\"milk\",80],[\"lavender-syrup\",\"lavender-syrup\",10]],[[\"earl-grey\",\"earl-grey\",90],[\"milk\",\"milk\",80],[\"lavender-syrup\",\"lavender-syrup\",10]]]",
+    "baseRecipeId": "lavender-milk-tea",
+    "recipeVersion": "1",
+    "category": "zero-proof",
+    "name": "薰衣草帘幕",
+    "storySummary": "这一杯想留下亲近。",
+    "confirmedEmotion": {
+      "source": "confirmed",
+      "levels": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      "lead": "warm"
+    },
+    "targetFlavor": {
+      "acidity": 0.27,
+      "sweetness": 0.37,
+      "bitterness": 0.15,
+      "spice": 0.2,
+      "freshness": 0.36,
+      "body": 0.69
+    },
+    "estimatedFlavor": {
+      "acidity": 0.1145,
+      "sweetness": 0.23333,
+      "bitterness": 0.29013,
+      "spice": 0.06947,
+      "freshness": 0.41111,
+      "body": 0.58889
+    },
+    "recommendedRecipe": [
+      {
+        "slotId": "earl-grey",
+        "ingredientId": "earl-grey",
+        "ml": 90
+      },
+      {
+        "slotId": "milk",
+        "ingredientId": "milk",
+        "ml": 80
+      },
+      {
+        "slotId": "lavender-syrup",
+        "ingredientId": "lavender-syrup",
+        "ml": 10
+      }
+    ],
+    "ingredients": [
+      {
+        "slotId": "earl-grey",
+        "ingredientId": "earl-grey",
+        "name": "伯爵茶汤",
+        "amount": 90,
+        "unit": "mL"
+      },
+      {
+        "slotId": "milk",
+        "ingredientId": "milk",
+        "name": "冷牛奶",
+        "amount": 80,
+        "unit": "mL"
+      },
+      {
+        "slotId": "lavender-syrup",
+        "ingredientId": "lavender-syrup",
+        "name": "薰衣草糖浆",
+        "amount": 10,
+        "unit": "mL"
+      }
+    ],
+    "totalVolumeMl": 180,
+    "steps": [
+      "伯爵茶汤：用饮用水按包装冲泡指定的无糖原料，滤去茶叶或花草，冷却后取茶汤。",
+      "冷牛奶：使用可直接饮用的冷藏原味饮品，并核对实物配料及过敏原标签。",
+      "薰衣草糖浆：使用可食用、无酒精的饮品糖浆，核对瓶身标签后量取。",
+      "量取90 mL 伯爵茶汤、80 mL 冷牛奶、10 mL 薰衣草糖浆，倒入杯中，用吧勺拌匀。"
+    ],
+    "tastePreferences": {
+      "sweetness": -1
+    },
+    "ingredientConstraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false
+    },
+    "equipment": [
+      "杯子",
+      "量杯",
+      "长勺"
+    ],
+    "validation": {
+      "status": "valid",
+      "issues": []
+    },
+    "explanation": [
+      "醇厚度主要来自冷牛奶，甜度主要来自冷牛奶。",
+      "按你的六弦与口味，这杯的六维风味距离为 0.124（越小越接近）。",
+      "排序得分 0.129，含替换 0 处、相对原方改动 10 mL 及 3 件工具的折算；分数越低越靠前。",
+      "口味修正（内部刻度）：甜度 63→37。",
+      "整杯 180 mL，从一种原料移出 5 mL，补给另一种。各项用量与占比均在本方范围内。"
+    ],
+    "alternatives": [],
+    "allergenNotes": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "provenance": [
+      "florals",
+      "tea-classics",
+      "latte"
+    ]
+  }
+}

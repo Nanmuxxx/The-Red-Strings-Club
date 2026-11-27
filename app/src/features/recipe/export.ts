@@ -22,7 +22,7 @@ export function exportReceipt(current: Receipt) {
   c.fillText(brand.englishName.toUpperCase() + '   /   RECIPE SLIP   /   ' + brand.bartender, 52, 59)
   c.font = 'bold 64px ' + serif
   c.fillStyle = '#e9cbd0'
-  c.fillText(spec.name, 50, 154)
+  c.fillText(spec.name, 50, 154, 603)
   const temp = node('div', '')
   artGlass(temp, entry, spec.ingredients)
   c.imageSmoothingEnabled = false
@@ -57,7 +57,7 @@ export function exportReceipt(current: Receipt) {
   paragraph(reason, '23px ' + sans, '#66544b')
   y += 4
   rule()
-  paragraph('一人份　·　' + equipment, 'bold 26px ' + sans, '#42332c')
+  paragraph(spec.schemaVersion==='1.0' ? '一人份　·　玻璃杯、量匙、长勺' : '一人份　·　' + equipment, 'bold 26px ' + sans, '#42332c')
   for (const { name: n, amount: v } of spec.ingredients) {
     c.font = '25px ' + sans
     c.fillStyle = '#3f332e'

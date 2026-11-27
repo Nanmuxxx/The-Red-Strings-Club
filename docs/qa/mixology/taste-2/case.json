@@ -1,0 +1,281 @@
+{
+  "input": {
+    "entry": {
+      "key": "warm",
+      "story": "散场后我留下来，陪朋友把礼堂最后一排椅子叠好。",
+      "alcohol": false,
+      "chord": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0
+      ]
+    },
+    "preferences": {
+      "sweetness": 1
+    },
+    "constraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false
+    }
+  },
+  "candidates": [
+    {
+      "recipe": "banana-oat",
+      "score": 0.2293168109842362,
+      "lines": [
+        {
+          "slotId": "oat",
+          "ingredientId": "oat",
+          "ml": 130
+        },
+        {
+          "slotId": "banana",
+          "ingredientId": "banana",
+          "ml": 45
+        },
+        {
+          "slotId": "cinnamon-syrup",
+          "ingredientId": "cinnamon-syrup",
+          "ml": 5
+        }
+      ]
+    },
+    {
+      "recipe": "spiced-rooibos",
+      "score": 0.250771006916173,
+      "lines": [
+        {
+          "slotId": "rooibos",
+          "ingredientId": "rooibos",
+          "ml": 115
+        },
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "ml": 55
+        },
+        {
+          "slotId": "cinnamon-syrup",
+          "ingredientId": "cinnamon-syrup",
+          "ml": 10
+        }
+      ]
+    },
+    {
+      "recipe": "mango-coconut",
+      "score": 0.25216406485647136,
+      "lines": [
+        {
+          "slotId": "coconut-water",
+          "ingredientId": "coconut-water",
+          "ml": 115
+        },
+        {
+          "slotId": "mango",
+          "ingredientId": "mango",
+          "ml": 50
+        },
+        {
+          "slotId": "lime",
+          "ingredientId": "lime",
+          "ml": 15
+        }
+      ]
+    },
+    {
+      "recipe": "pineapple-mule",
+      "score": 0.25432822769860547,
+      "lines": [
+        {
+          "slotId": "pineapple",
+          "ingredientId": "pineapple",
+          "ml": 75
+        },
+        {
+          "slotId": "lime",
+          "ingredientId": "lime",
+          "ml": 10
+        },
+        {
+          "slotId": "ginger-beer",
+          "ingredientId": "ginger-beer",
+          "ml": 95
+        }
+      ]
+    },
+    {
+      "recipe": "guava-cooler",
+      "score": 0.2579775367795512,
+      "lines": [
+        {
+          "slotId": "pineapple",
+          "ingredientId": "pineapple",
+          "ml": 80
+        },
+        {
+          "slotId": "water",
+          "ingredientId": "water",
+          "ml": 50
+        },
+        {
+          "slotId": "guava",
+          "ingredientId": "guava",
+          "ml": 40
+        },
+        {
+          "slotId": "lime",
+          "ingredientId": "lime",
+          "ml": 10
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "warnings": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "totalMl": 180,
+    "estimated": {
+      "acidity": 0.03375,
+      "sweetness": 0.44167,
+      "bitterness": 0.07669,
+      "spice": 0.06111,
+      "freshness": 0.24444,
+      "body": 0.775
+    },
+    "steps": [
+      "无糖燕麦饮：使用可直接饮用的冷藏原味饮品，并核对实物配料及过敏原标签。",
+      "香蕉泥：选新鲜成熟的单一水果，去除不可食的皮、籽和核，压细过筛；量取可流动果泥。",
+      "肉桂糖浆：使用可食用、无酒精的饮品糖浆，核对瓶身标签后量取。",
+      "量取130 mL 无糖燕麦饮、45 mL 香蕉泥、5 mL 肉桂糖浆，倒入摇壶，扣紧后轻摇混合，倒入杯中。"
+    ]
+  },
+  "finalDrink": {
+    "schemaVersion": "2.0",
+    "matrixVersion": "house-strings/1.0",
+    "engineVersion": "2.0.0",
+    "ingredientDatabaseVersion": "2026.11.1",
+    "recipeLibraryVersion": "2026.11.1",
+    "stage": "final",
+    "id": "[2,\"banana-oat\",\"1\",\"zero-proof\",\"warm\",[0,0,10,0,0,0],[0,1,0,0,0,0],null,[],[],null,false,[[\"oat\",\"oat\",130],[\"banana\",\"banana\",45],[\"cinnamon-syrup\",\"cinnamon-syrup\",5]],[[\"oat\",\"oat\",130],[\"banana\",\"banana\",45],[\"cinnamon-syrup\",\"cinnamon-syrup\",5]]]",
+    "baseRecipeId": "banana-oat",
+    "recipeVersion": "1",
+    "category": "zero-proof",
+    "name": "香蕉月牙",
+    "storySummary": "这一杯想留下亲近。",
+    "confirmedEmotion": {
+      "source": "confirmed",
+      "levels": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0
+      ],
+      "lead": "warm"
+    },
+    "targetFlavor": {
+      "acidity": 0.27,
+      "sweetness": 0.89,
+      "bitterness": 0.15,
+      "spice": 0.2,
+      "freshness": 0.36,
+      "body": 0.69
+    },
+    "estimatedFlavor": {
+      "acidity": 0.03375,
+      "sweetness": 0.44167,
+      "bitterness": 0.07669,
+      "spice": 0.06111,
+      "freshness": 0.24444,
+      "body": 0.775
+    },
+    "recommendedRecipe": [
+      {
+        "slotId": "oat",
+        "ingredientId": "oat",
+        "ml": 130
+      },
+      {
+        "slotId": "banana",
+        "ingredientId": "banana",
+        "ml": 45
+      },
+      {
+        "slotId": "cinnamon-syrup",
+        "ingredientId": "cinnamon-syrup",
+        "ml": 5
+      }
+    ],
+    "ingredients": [
+      {
+        "slotId": "oat",
+        "ingredientId": "oat",
+        "name": "无糖燕麦饮",
+        "amount": 130,
+        "unit": "mL"
+      },
+      {
+        "slotId": "banana",
+        "ingredientId": "banana",
+        "name": "香蕉泥",
+        "amount": 45,
+        "unit": "mL"
+      },
+      {
+        "slotId": "cinnamon-syrup",
+        "ingredientId": "cinnamon-syrup",
+        "name": "肉桂糖浆",
+        "amount": 5,
+        "unit": "mL"
+      }
+    ],
+    "totalVolumeMl": 180,
+    "steps": [
+      "无糖燕麦饮：使用可直接饮用的冷藏原味饮品，并核对实物配料及过敏原标签。",
+      "香蕉泥：选新鲜成熟的单一水果，去除不可食的皮、籽和核，压细过筛；量取可流动果泥。",
+      "肉桂糖浆：使用可食用、无酒精的饮品糖浆，核对瓶身标签后量取。",
+      "量取130 mL 无糖燕麦饮、45 mL 香蕉泥、5 mL 肉桂糖浆，倒入摇壶，扣紧后轻摇混合，倒入杯中。"
+    ],
+    "tastePreferences": {
+      "sweetness": 1
+    },
+    "ingredientConstraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false
+    },
+    "equipment": [
+      "杯子",
+      "量杯",
+      "带盖摇杯"
+    ],
+    "validation": {
+      "status": "valid",
+      "issues": []
+    },
+    "explanation": [
+      "甜度主要来自无糖燕麦饮，醇厚度主要来自无糖燕麦饮。",
+      "按你的六弦与口味，这杯的六维风味距离为 0.224（越小越接近）。",
+      "排序得分 0.229，含替换 0 处、相对原方改动 10 mL 及 3 件工具的折算；分数越低越靠前。",
+      "口味修正（内部刻度）：甜度 63→89。",
+      "整杯 180 mL，从一种原料移出 5 mL，补给另一种。各项用量与占比均在本方范围内。"
+    ],
+    "alternatives": [],
+    "allergenNotes": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "provenance": [
+      "purees",
+      "oat",
+      "spice-latte"
+    ]
+  }
+}

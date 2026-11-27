@@ -62,6 +62,7 @@ test('storage rejection leaves a readable receipt available in this session', as
   })
   await page.goto(file)
   await page.locator('[data-example="0"]').click()
+  await page.locator('#legacyMode').click()
   await page.locator('#toMix').click()
   await page.locator('#standard').click()
   await page.locator('#save').click()
@@ -79,6 +80,7 @@ test('two tabs saving different drinks preserve both entries', async ({ page, co
   await Promise.all([page, other].map(async (tab, i) => {
     await tab.goto(file)
     await tab.locator('[data-example="' + i + '"]').click()
+    await tab.locator('#legacyMode').click()
     await tab.locator('#toMix').click()
     await tab.locator('#standard').click()
   }))

@@ -1,7 +1,7 @@
 import { expect, type Page } from '@playwright/test'
 import { readFile } from 'node:fs/promises'
-import { validateDrinkSpec } from '../../app/src/engines/validation'
-import type { ArchiveEntry } from '../../app/src/domain/model'
+import { readDrinkSpec } from '../../app/src/domain/mixology/spec'
+import type { SavedDrink } from '../../app/src/services/storage/archive'
 
 /** The same visible controls are used for fixture and live acceptance. */
 export async function serveAndCollect(page: Page, story: string, exportPath?: string) {
@@ -16,12 +16,12 @@ export async function serveAndCollect(page: Page, story: string, exportPath?: st
   await page.locator('#save').click()
   const record = await page.evaluate(() => {
     const key = Object.keys(localStorage).find(k => k.startsWith('red-strings-archive-v2:'))
-    return key ? JSON.parse(localStorage.getItem(key)!) as ArchiveEntry : null
+    return key ? JSON.parse(localStorage.getItem(key)!) as SavedDrink : null
   })
   expect(JSON.stringify(record)).not.toContain(story)
   expect(record).toBeTruthy()
   const spec = record!.drink
-  expect(validateDrinkSpec(spec)).toBe(true)
+  expect(readDrinkSpec(spec)).toBe(true)
   expect(spec.stage).toBe('final')
   expect(spec.confirmedEmotion.source).toBe('confirmed')
   expect(spec.ingredients.map(i => i.amount)).toEqual(amounts)

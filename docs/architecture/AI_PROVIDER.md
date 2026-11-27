@@ -39,3 +39,7 @@ V0.3 在线模式使用千问，北京地域，默认模型 `qwen-flash`。该�
 ## 验证边界
 
 `server/bartender.test.ts` 使用合成模型响应验证请求、修复、计量、限额、取消和错误契约。运行 `npm test` 即可重现，无需凭据。本轮另用项目授权的北京 Key 完成四组真实 Qwen 验收，见[实测样本、出杯与截图](../qa/INTELLIGENT_BARTENDER.md)。
+
+## V0.4 出杯题签
+
+同源 `POST /api/bartender/narrative` 使用既有北京配置、并发/限流与去重账本。一次题名最多一次上游请求、320 个输出 token。服务端按原料库与模板重新核验传入实量并计算风味；只把必要字段与单独授权的摘要交给模型。客户端只接收 `name / flavor / inscription / dialogue` 四项短文本，配方与制作步骤由本地引擎持有。失败保留本地题名，用户可以直接保存。真实响应和两次同源请求的记录见[本轮实测](../qa/mixology/live/README.md)。

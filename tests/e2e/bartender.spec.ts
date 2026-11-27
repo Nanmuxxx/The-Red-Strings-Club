@@ -87,6 +87,7 @@ test('fixture · separated text rendering, reject the suggestion and choose all 
   await expect(page.locator('#toMix')).toBeDisabled()
   await page.locator('#stringKeys button').nth(5).click()
   await page.locator('#stronger').click()
+  await page.locator('#legacyMode').click()
   await expect(page.locator('#tuneRecipe')).toHaveText('沿河吹风')
 })
 
@@ -161,7 +162,7 @@ test('fixture · switch to English between turns, keep the story and edit the ca
   await page.locator('#stringKeys button').nth(5).click()
   await page.locator('#tuneRange').press('End')
   const final = await serveAndCollect(page, story)
-  expect(final.baseRecipeId).toBe('fresh')
+  expect(final.confirmedEmotion.lead).toBe('fresh')
   expect(final.confirmedEmotion.levels).toEqual([0, 0, 8, 0, 2, 10])
 })
 

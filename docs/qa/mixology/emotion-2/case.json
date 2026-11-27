@@ -1,0 +1,267 @@
+{
+  "input": {
+    "entry": {
+      "key": "quiet",
+      "story": "散场后我留下来，陪朋友把礼堂最后一排椅子叠好。",
+      "alcohol": false,
+      "chord": [
+        0,
+        0,
+        0,
+        0,
+        10,
+        0
+      ]
+    },
+    "preferences": {},
+    "constraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false
+    }
+  },
+  "candidates": [
+    {
+      "recipe": "coldbrew-oat",
+      "score": 0.07863956856919091,
+      "lines": [
+        {
+          "slotId": "cold-brew",
+          "ingredientId": "cold-brew",
+          "ml": 85
+        },
+        {
+          "slotId": "oat",
+          "ingredientId": "oat",
+          "ml": 85
+        },
+        {
+          "slotId": "honey-syrup",
+          "ingredientId": "honey-syrup",
+          "ml": 10
+        }
+      ]
+    },
+    {
+      "recipe": "ginger-soy",
+      "score": 0.09253671227290824,
+      "lines": [
+        {
+          "slotId": "soy",
+          "ingredientId": "soy",
+          "ml": 125
+        },
+        {
+          "slotId": "espresso",
+          "ingredientId": "espresso",
+          "ml": 45
+        },
+        {
+          "slotId": "ginger-syrup",
+          "ingredientId": "ginger-syrup",
+          "ml": 10
+        }
+      ]
+    },
+    {
+      "recipe": "almond-vanilla",
+      "score": 0.10748507118981465,
+      "lines": [
+        {
+          "slotId": "almond",
+          "ingredientId": "almond",
+          "ml": 130
+        },
+        {
+          "slotId": "espresso",
+          "ingredientId": "espresso",
+          "ml": 40
+        },
+        {
+          "slotId": "vanilla-syrup",
+          "ingredientId": "vanilla-syrup",
+          "ml": 10
+        }
+      ]
+    },
+    {
+      "recipe": "classic-latte",
+      "score": 0.12649101617725803,
+      "lines": [
+        {
+          "slotId": "milk",
+          "ingredientId": "milk",
+          "ml": 140
+        },
+        {
+          "slotId": "espresso",
+          "ingredientId": "espresso",
+          "ml": 40
+        }
+      ]
+    },
+    {
+      "recipe": "lavender-milk-tea",
+      "score": 0.12930869196799827,
+      "lines": [
+        {
+          "slotId": "earl-grey",
+          "ingredientId": "earl-grey",
+          "ml": 95
+        },
+        {
+          "slotId": "milk",
+          "ingredientId": "milk",
+          "ml": 75
+        },
+        {
+          "slotId": "lavender-syrup",
+          "ingredientId": "lavender-syrup",
+          "ml": 10
+        }
+      ]
+    }
+  ],
+  "validation": {
+    "valid": true,
+    "issues": [],
+    "warnings": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "totalMl": 180,
+    "estimated": {
+      "acidity": 0.11381,
+      "sweetness": 0.23889,
+      "bitterness": 0.41562,
+      "spice": 0.05973,
+      "freshness": 0.33611,
+      "body": 0.65278
+    },
+    "steps": [
+      "即饮冷萃黑咖啡：取无糖、即饮浓度的冷萃黑咖啡；使用浓缩液时先按产品要求兑好。",
+      "无糖燕麦饮：使用可直接饮用的冷藏原味饮品，并核对实物配料及过敏原标签。",
+      "蜂蜜糖浆：使用可食用、无酒精的饮品糖浆，核对瓶身标签后量取。",
+      "量取85 mL 即饮冷萃黑咖啡、85 mL 无糖燕麦饮、10 mL 蜂蜜糖浆，倒入杯中，用吧勺拌匀。"
+    ]
+  },
+  "finalDrink": {
+    "schemaVersion": "2.0",
+    "matrixVersion": "house-strings/1.0",
+    "engineVersion": "2.0.0",
+    "ingredientDatabaseVersion": "2026.11.1",
+    "recipeLibraryVersion": "2026.11.1",
+    "stage": "final",
+    "id": "[2,\"coldbrew-oat\",\"1\",\"zero-proof\",\"quiet\",[0,0,0,0,10,0],[0,0,0,0,0,0],null,[],[],null,false,[[\"cold-brew\",\"cold-brew\",85],[\"oat\",\"oat\",85],[\"honey-syrup\",\"honey-syrup\",10]],[[\"cold-brew\",\"cold-brew\",85],[\"oat\",\"oat\",85],[\"honey-syrup\",\"honey-syrup\",10]]]",
+    "baseRecipeId": "coldbrew-oat",
+    "recipeVersion": "1",
+    "category": "zero-proof",
+    "name": "燕麦夜班",
+    "storySummary": "这一杯想留下眷恋。",
+    "confirmedEmotion": {
+      "source": "confirmed",
+      "levels": [
+        0,
+        0,
+        0,
+        0,
+        10,
+        0
+      ],
+      "lead": "quiet"
+    },
+    "targetFlavor": {
+      "acidity": 0.16,
+      "sweetness": 0.38,
+      "bitterness": 0.49,
+      "spice": 0.07,
+      "freshness": 0.31,
+      "body": 0.73
+    },
+    "estimatedFlavor": {
+      "acidity": 0.11381,
+      "sweetness": 0.23889,
+      "bitterness": 0.41562,
+      "spice": 0.05973,
+      "freshness": 0.33611,
+      "body": 0.65278
+    },
+    "recommendedRecipe": [
+      {
+        "slotId": "cold-brew",
+        "ingredientId": "cold-brew",
+        "ml": 85
+      },
+      {
+        "slotId": "oat",
+        "ingredientId": "oat",
+        "ml": 85
+      },
+      {
+        "slotId": "honey-syrup",
+        "ingredientId": "honey-syrup",
+        "ml": 10
+      }
+    ],
+    "ingredients": [
+      {
+        "slotId": "cold-brew",
+        "ingredientId": "cold-brew",
+        "name": "即饮冷萃黑咖啡",
+        "amount": 85,
+        "unit": "mL"
+      },
+      {
+        "slotId": "oat",
+        "ingredientId": "oat",
+        "name": "无糖燕麦饮",
+        "amount": 85,
+        "unit": "mL"
+      },
+      {
+        "slotId": "honey-syrup",
+        "ingredientId": "honey-syrup",
+        "name": "蜂蜜糖浆",
+        "amount": 10,
+        "unit": "mL"
+      }
+    ],
+    "totalVolumeMl": 180,
+    "steps": [
+      "即饮冷萃黑咖啡：取无糖、即饮浓度的冷萃黑咖啡；使用浓缩液时先按产品要求兑好。",
+      "无糖燕麦饮：使用可直接饮用的冷藏原味饮品，并核对实物配料及过敏原标签。",
+      "蜂蜜糖浆：使用可食用、无酒精的饮品糖浆，核对瓶身标签后量取。",
+      "量取85 mL 即饮冷萃黑咖啡、85 mL 无糖燕麦饮、10 mL 蜂蜜糖浆，倒入杯中，用吧勺拌匀。"
+    ],
+    "tastePreferences": {},
+    "ingredientConstraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false
+    },
+    "equipment": [
+      "杯子",
+      "量杯",
+      "长勺"
+    ],
+    "validation": {
+      "status": "valid",
+      "issues": []
+    },
+    "explanation": [
+      "醇厚度主要来自无糖燕麦饮，苦度主要来自即饮冷萃黑咖啡。",
+      "按你的六弦与口味，这杯的六维风味距离为 0.076（越小越接近）。",
+      "排序得分 0.079，含替换 0 处、相对原方改动 0 mL 及 3 件工具的折算；分数越低越靠前。",
+      "这杯沿用六弦原来的目标风味。",
+      "整杯 180 mL，沿用基础配方的量。各项用量与占比均在本方范围内。"
+    ],
+    "alternatives": [],
+    "allergenNotes": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "provenance": [
+      "oat",
+      "cold-brew",
+      "florals"
+    ]
+  }
+}

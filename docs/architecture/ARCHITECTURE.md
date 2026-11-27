@@ -1,4 +1,4 @@
-# V0.3 架构
+# V0.4 架构
 
 Vite 以 app 为根。app/index.html 保留定稿 DOM 层叠顺序和许可正文。严格 TypeScript 管理交互边界，原生 Canvas 绘制像素。构建内联资源，dist/index.html 可直接从文件系统启动。保留 DOM 和 Canvas 减少字体重排与触点坐标变化。当前一个窗口、五个可见场景，服务端采用同源 Fetch API 处理函数，Vite 在本机提供开发和预览适配。
 
@@ -6,8 +6,9 @@ Vite 以 app 为根。app/index.html 保留定稿 DOM 层叠顺序和许可正�
 | --- | --- |
 | app/src/app、main.ts | 类型化 DOM、品牌显示名、场景切换及模块装配。页面标题和 PNG 品牌字符串由 brand.ts 维护，招牌的美术排字、固定模板和附带声明列入未来品牌审查。存储键独立于显示名。 |
 | features/audio、art、assets、styles | 长驻音轨、Web Audio 合成音效、位图与画布、设计 tokens。切幕仅隐藏场景，继续使用同一 audio 元素。 |
-| features/emotion-strings、mixology | 六弦草稿独立于初始建议；确认时创建推荐 DrinkSpec，取其原料与目标量创建 MixingSession。同一 session 的实量驱动液面、颜色、读数与出杯。 |
-| domain、engines | 中立协议、18 种初赛原料、6 个基方，以及无 DOM 依赖的映射、数量、步骤和版本校验。 |
+| features/emotion-strings、mixology | 六弦草稿独立于初始建议；确认时将候选或初赛酒方传给调酒台，由推荐行创建 MixingSession。同一 session 的实量驱动液面、颜色、读数与出杯。 |
+| domain/mixology、engines/advanced、integration | 三层风味与配方模型、双协议快照及外部实验室投影。业务状态、约束和实际毫升由 Phase 3 维护。见[引擎](RECIPE_ENGINE.md)与[适配接口](PHASE3_INTEGRATION.md)。 |
+| domain、engines（Legacy） | 中立协议、18 种初赛原料、6 个基方，以及无 DOM 依赖的映射、数量、步骤和版本校验。 |
 | services/ai | 本地规则供调弦入口和 offlineProvider 使用；protocol.ts 在浏览器和服务端校验上传许可、轮次、候选弦值与响应状态。 |
 | features/bartender、server | 在吧台保存本桌短会话。服务端校验请求、调用 Qwen、校验回复。前端通过玩家接受按钮将候选交给 tuner，最后按现有流程确认并开始调酒。 |
 | features/recipe、archive、services/storage | 纸酒单与图片读取同一份最终快照。持久记录按独立收藏 ID 存储，能区分同种配方的不同夜晚。初赛酒单只读转换，用户明确删除时只删除选中项。 |

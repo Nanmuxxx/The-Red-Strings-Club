@@ -106,6 +106,7 @@ test('offline story, six strings, measured pour, receipt and archive', async ({ 
   await expect(page.locator('#echoTune')).toContainText(story)
   await expect(page.locator('#stringKeys button')).toHaveCount(6)
   await expect(page.locator('#soft')).toHaveAttribute('aria-pressed', 'true')
+  if (foundation) await page.locator('#legacyMode').click()
   await expect(page.locator('#tuneRecipe')).toHaveText('掌声还没散')
   await expect(page.locator('#tuneSummary')).toContainText('70%')
   await snapshot(page, info, 'tune')
@@ -212,6 +213,7 @@ test('offline story, six strings, measured pour, receipt and archive', async ({ 
 test('all six leads yield distinct recipes and muted strings can recover', async ({ page }, info) => {
   await page.goto(appURL(info))
   await page.locator('[data-example="0"]').click()
+  if (isFoundation(info)) await page.locator('#legacyMode').click()
   const names: string[] = []
   const expected = ['掌声还没散', '雨停在门口', '下一班月台', '凌晨来信', '留一盏灯', '沿河吹风']
   for (let i = 0; i < expected.length; i++) {

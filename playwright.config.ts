@@ -1,9 +1,9 @@
 import { defineConfig } from '@playwright/test'
 
-const projects = ['baseline', 'foundation', 'bartender'].flatMap(version =>
+const projects = ['baseline', 'foundation', 'bartender','advanced'].flatMap(version =>
   ['desktop', 'mobile'].map(device => ({
     name: version + '-' + device,
-    testMatch: version === 'bartender' ? '**/bartender.spec.ts'
+    testMatch: version === 'advanced' ? '**/advanced*.spec.ts' : version === 'bartender' ? '**/bartender.spec.ts'
       : version === 'baseline' ? '**/club.spec.ts' : ['**/club.spec.ts', '**/archive.spec.ts'],
     use: {
       browserName: 'chromium' as const,

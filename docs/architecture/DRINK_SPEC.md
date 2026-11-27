@@ -1,4 +1,26 @@
-# DrinkSpec 1.0 · 工程版酒方协议
+# DrinkSpec 2.0 与 1.0
+
+## V0.4 正式接口
+
+`AnyDrinkSpec` 是按 `schemaVersion` 区分的联合类型。`readDrinkSpec(unknown)` 是收藏边界的类型守卫；通过校验后直接显示原记录。正式实现见 [spec.ts](../../app/src/domain/mixology/spec.ts)，供外部实验室取用的只读投影见[接入契约](PHASE3_INTEGRATION.md)。
+
+| 2.0 快照字段 | 约定 |
+| --- | --- |
+| `engineVersion / matrixVersion / ingredientDatabaseVersion / recipeLibraryVersion / recipeVersion` | 分别标记算法、情绪矩阵、原料库、模板库以及选中的基础配方版本。首发分别为 2.0.0、house-strings/1.0、2026.11.1、2026.11.1、1。 |
+| `baseRecipeId / category / confirmedEmotion` | Advanced 稳定配方 ID 独立于六弦 ID。已确认的六档与主弦写入 `confirmedEmotion`。成年的会话记录只描述当次决定。 |
+| `targetFlavor / estimatedFlavor / tastePreferences / ingredientConstraints` | 目标与实倒各有六维 [0,1] 向量。偏好范围 [−1,1]。未指定原料或工具集合表示开放，空数组明确表示没有。 |
+| `recommendedRecipe / ingredients / totalVolumeMl` | 前者记录推荐槽位、具体原料 ID 与 mL。后者是实际结果，另含槽位 ID、显示名、amount 与 mL 单位。总量只对实倒求和。 |
+| `steps / equipment / validation / allergenNotes / provenance` | 最终步骤对应实倒原料，单独记录工具、校验结论、实际品牌标签提示和可查的来源 ID。未通过校验的练习杯仅在本次游戏中显示。 |
+| `explanation / alternatives / name / narrative` | explanation 解释推荐杯为何入选。alternatives 记录实倒相对推荐的原料或用量变化。题名服务只可产生名字、风味描述、题记及出杯对白，仍使用原来的实倒和步骤。 |
+| `id / stage / storySummary` | final 表示已确认。id 由类别、配方身份、弦值、偏好、条件、两份量表等产生，供一致性判断。原始故事仅在另外许可时写入存档外层。相同酒方可有不同的收藏 UUID。 |
+
+`recommend` 和 `assess` 产生会话内候选及实倒状态。用户出杯时 `buildAdvancedSpec` 对照本次预览，重验两份量表，再生成完整 2.0。收藏、酒单和 PNG 读取同一快照。保存时核对目录版本、实倒步骤、实倒估计与来源类别，出现不能读取的版本时保全原行，向用户提示。未来若变更制作文本、向量模型或原料定义，需要增加对应版本的只读解析器并保留本版实现。
+
+## 兼容读法
+
+原初赛裸行调用历史算法作内存适配，优先采用当时保存的实际毫升。完整 1.0 快照沿用原有校验器并直接回放，包括历史标签和步骤，打开时不会写回。2.0 在同一按 UUID 分键的收藏空间中按版本分派。未知版本和损坏行保留原始字节。浏览器回归同时检查旧名字、实量、步骤、导出画布文字及未知行在查看后的原始值。
+
+## DrinkSpec 1.0 · 工程版历史协议
 
 状态 **VERIFIED**。接口在 `app/src/domain/model.ts`，计算、读取校验与测试在 `app/src/engines/`。引擎不读取 DOM、时钟、网络或浏览器存储。
 
@@ -38,4 +60,4 @@
 
 初赛旧条目无六弦时，可按原主弦单弦重建；无实际毫升的条目由迁移方显式取当时的建议量。`1.0` 的原料顺序与六弦算法属于持久化协议，改动时须递增版本并保留旧版读法。写入时验证每瓶的 150% 建议量上限。读回历史快照时按 1.0 的固定单位、稳定原料 ID、单项 200 mL 与总量 300 mL 上限验证，保留当时保存的标签和做法，避免新版菜单改变已收藏酒方。该 ID 用于一致性校验，不提供防篡改签名。未知版本、越界用量和无效数组由调用方隔离，避免把损坏数据静默转成新的推荐配方。
 
-Phase 2 的模型服务只返回叙事和候选情绪。Phase 3 再增加可追溯原料成分、风味强度、结构化替换和现实配方复核，并迁移旧酒单。
+Phase 2 对白协议继续供两种引擎共同使用。
