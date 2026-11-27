@@ -1,3 +1,5 @@
+import { initHouse } from './app/house'
+import { profileKey } from './features/private-pantry/profile'
 import { brand } from './app/brand'
 import { createConversation } from './features/bartender/conversation'
 import { byId, flash } from './app/dom'
@@ -80,6 +82,11 @@ function showReceipt(receipt: Receipt) {
   paintSave()
 }
 function finish(drink: AnyDrinkSpec, story: string) {
+  if (!tuner.isPlanCurrent()) {
+    resumeTuning()
+    flash('酒柜条件已更新，请确认这张新酒方。')
+    return
+  }
   if (!lastCup || lastCup.drink.id !== drink.id || lastCup.story !== story) {
     lastCup = { drink, story, from: 'mix', id: crypto.randomUUID() }
   }
@@ -209,6 +216,23 @@ window.addEventListener('storage', (e) => {
     return
   if (scenes.active === 'shelf') showShelf()
   if (scenes.active === 'result') paintSave()
+})
+
+function checkPantry() {
+  if (scenes.active === 'mix' && !tuner.isPlanCurrent()) {
+    resumeTuning()
+    flash('酒柜已更新，请重新确认酒方。')
+  }
+}
+window.addEventListener('pantry-updated', checkPantry)
+window.addEventListener('storage', e => { if (!e.key || e.key === profileKey) checkPantry() })
+initHouse({
+  club:showClub,
+  strings:() => { if (tuner.ready) resumeTuning(); else byId('manualTune').click() },
+  mix:() => { if (tuner.ready) { resumeTuning(); byId('toMix').click() } },
+  canMix:() => tuner.ready && !byId('toMix').disabled,
+  archive:showShelf,
+  pantry:tuner.openPrivateRoom,
 })
 
 byId('credits').onclick = () => {

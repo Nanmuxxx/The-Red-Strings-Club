@@ -1,0 +1,14 @@
+.houseBook {width:min(32rem,calc(100% - 1.5rem));max-height:88dvh;overflow:auto;background:var(--night);color:var(--text);border:1px solid var(--wood)}
+.houseBook header {display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--wood);margin-bottom:1rem}
+.houseBook header h2 {margin:0;color:var(--paper)}
+.houseBook button {min-height:44px}
+.houseBook p {line-height:1.65}
+.houseRoutes {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.houseRoutes button {display:grid;gap:.35rem;align-content:center;text-align:left;padding:.8rem;background:#2d1d2a;border-left:2px solid var(--wood);color:var(--text)}
+.houseRoutes button span {font:1.35rem VT,monospace;color:var(--soft);letter-spacing:.04em}
+.houseRoutes button:disabled {opacity:.55}
+.houseRoutes button:hover:enabled,.houseRoutes button:focus-visible {background:#442536;border-color:var(--soft)}
+#houseSettings .ghost {margin:.3rem}
+.recipeSettings {flex-wrap:wrap}
+.recipeSettings .inventoryCheck {display:inline-flex;align-items:center;min-height:44px;gap:.4rem}
+@media (max-width:610px){.hud .act,.hud .sep{display:none}.hud .right{gap:.55rem}.recipeSettings .inventoryCheck{font-size:15px}}

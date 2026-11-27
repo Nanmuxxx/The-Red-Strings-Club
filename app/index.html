@@ -23,6 +23,7 @@
         ><span class="sep">/</span
         ><span class="act" id="act">I · The Club</span>
         <div class="right">
+          <button id="houseNav" aria-haspopup="dialog">房间</button>
           <button id="savedNav">我的酒单</button
           ><button
             class="speaker"
@@ -299,6 +300,27 @@
         ><button id="credits">制作与字库</button>
       </footer>
     </div>
+    <dialog class="license houseBook" id="houseMap" aria-labelledby="houseTitle">
+      <header><h2 id="houseTitle">酒馆平面图</h2><button class="word" id="closeMap">合上</button></header>
+      <nav class="houseRoutes" aria-label="酒馆房间">
+        <button data-room="club"><span>THE CLUB</span>主酒馆</button>
+        <button data-room="strings"><span>THE STRINGS</span>六弦情绪空间</button>
+        <button data-room="mix"><span>MIXOLOGY</span>调酒台</button>
+        <button data-room="archive"><span>THE ARCHIVE</span>记忆收藏馆</button>
+        <button data-room="pantry"><span>THE PANTRY</span>私人酒柜</button>
+        <button data-room="settings"><span>SETTINGS</span>设置</button>
+      </nav>
+      <p id="roomHint" class="fine"></p>
+    </dialog>
+    <dialog class="license houseBook" id="houseSettings" aria-labelledby="settingsTitle">
+      <header><h2 id="settingsTitle">酒馆设置</h2><button class="word" id="closeSettings">合上</button></header>
+      <div id="settingsArt"></div>
+      <button class="ghost" id="settingsMusic">播放《吧台余灯》</button>
+      <button class="ghost" id="settingsPantry">调整酒柜与口味</button>
+      <h3>故事与题记</h3>
+      <p>故事留在本次会话。每次把故事交给在线酒保前会征求同意。收藏可另选附入原文，在线题名会单独询问是否使用故事摘要。</p>
+      <p>酒柜、过敏限制与口味保存在本机。风味酒单会记下这杯实际采用的推荐条件。清空本次故事可在主酒馆操作。</p>
+    </dialog>
     <dialog class="license" id="ageGate" aria-labelledby="ageTitle">
       <h2 id="ageTitle">含酒精酒方</h2>
       <p>查看鸡尾酒配方，须年满 18 周岁且达到所在地法定饮酒年龄。</p>
