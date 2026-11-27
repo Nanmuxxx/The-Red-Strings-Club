@@ -1,3 +1,5 @@
+import { bottle } from '../../art/bottle'
+import type { ArtFrame } from '../../integration/art-frame'
 import { byId, reduced } from '../../app/dom'
 import { painter, tintFor, drawBottle, mixedColor, tumbler } from '../../art'
 export function mixLayout(count: number) {
@@ -19,12 +21,14 @@ export function mixLayout(count: number) {
 }
 export function drawBench(
   items: [string, number][],
-  qty: number[],
+  amounts: number[],
   active: number,
   time = 0,
-  ingredientIds?: readonly string[],
+  frame?: ArtFrame,
 ) {
   if (byId('mix').hidden) return
+  const qty = frame?.pours.map(p => p.actualMl) ?? amounts
+  const ingredientIds = frame?.pours.map(p => p.actualIngredientId)
   const cv = byId('mixCanvas'),
     { w, h, centers, base, glassX, glassBase } = mixLayout(items.length)
   if (cv.width !== w || cv.height !== h) {
@@ -103,11 +107,15 @@ export function drawBench(
   ln(spoonX, h - 24, spoonX + 31, h - 38, '#8c7884', 2)
   r(spoonX + 30, h - 41, 8, 5, '#b09ba2')
   const names = items.map((r) => r[0])
+  const classic = !frame || document.documentElement.dataset.environment === 'classic'
+  const sprites = classic ? [] : names.map((name, i) => bottle(tintFor(name, ingredientIds?.[i]), i))
   centers.forEach((pos, i) => {
     const x = Math.round(pos)
     c.save()
     if (active === i) c.globalAlpha = 0.4
-    drawBottle(c, x, base - 3, i, tintFor(names[i], ingredientIds?.[i]))
+    const sprite = sprites[i]
+    if (sprite) c.drawImage(sprite, x - 22, base - sprite.height)
+    else drawBottle(c, x, base - 3, i, tintFor(names[i], ingredientIds?.[i]))
     c.restore()
     const str = names[i]
     c.font = '12px Fusion'
@@ -118,9 +126,13 @@ export function drawBench(
     c.fillStyle = '#e4d1d2'
     c.fillText(str, x, base + 23, width - 6)
   })
-  const vol = qty.reduce((a, b) => a + b, 0)
+  const still = reduced() || document.documentElement.classList.contains('stillArt')
+  const vol = frame?.totalMl ?? qty.reduce((a, b) => a + b, 0)
   const mixColor = mixedColor(names, qty, ingredientIds),
     ratio = vol / 255
+  cv.dataset.totalMl = String(vol)
+  cv.dataset.liquid = mixColor
+  cv.dataset.pouring = String(active >= 0)
   tumbler(
     c,
     glassX,
@@ -129,7 +141,7 @@ export function drawBench(
     mixColor,
     48,
     62,
-    active >= 0 && !reduced() ? Math.round(Math.sin(time / 75) * 2) : 0,
+    active >= 0 && !still ? Math.round(Math.sin(time / 75) * 2) : 0,
   )
   if (active >= 0) {
     const tipX = Math.round(glassX - 10),
@@ -139,7 +151,9 @@ export function drawBench(
     c.translate(tipX, tipY)
     c.rotate(2.15)
     const HH = [74, 67, 84][active % 3]
-    drawBottle(c, 0, HH, active, tintFor(names[active], ingredientIds?.[active]))
+    const sprite = sprites[active]
+    if (sprite) c.drawImage(sprite, 0, 6, 44, sprite.height - 6, -22, 0, 44, sprite.height - 6)
+    else drawBottle(c, 0, HH, active, tintFor(names[active], ingredientIds?.[active]))
     c.restore()
     ln(
       tipX - 1,
@@ -149,7 +163,7 @@ export function drawBench(
       tintFor(names[active], ingredientIds?.[active]),
       2,
     )
-    if (!reduced())
+    if (!still)
       r(tipX + 3, tipY + 8 + (Math.floor(time / 65) % 13), 1, 3, '#e8d3c8')
   }
 }

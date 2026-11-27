@@ -1,3 +1,5 @@
+import { projectArtFrame } from '../../integration/art-frame'
+import { setArtPose } from '../../art/stage-runtime'
 import { byId, flash, node, reduced } from '../../app/dom'
 import {
   buildDrinkSpec,
@@ -7,7 +9,7 @@ import {
   type Entry,
   type MixingSession,
 } from '../../engines'
-import { foley } from '../audio'
+import { endPourSound, foley } from '../audio'
 import { drawBench, mixLayout } from './bench'
 import { assess, availableSubstitutes } from '../../engines/advanced'
 import { buildAdvancedSpec, type AnyDrinkSpec } from '../../domain/mixology/spec'
@@ -54,7 +56,6 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     if (byId('mixCheck').textContent !== help) byId('mixCheck').textContent = help
     byId('practice').hidden = assessment.valid || active || assessment.totalMl === 0
     byId('adjustMix').hidden = assessment.valid || active || partial
-    byId('take').disabled = active || !assessment.valid
     for (const field of swapFields) {
       const index = Number(field.dataset.index)
       field.disabled = active || session.amounts[index] > 0
@@ -64,12 +65,14 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
 
   function render(time = 0) {
     const { items, amounts } = session
+    updateAssessment()
+    const view = plan.mode === 'advanced' && assessment ? projectArtFrame(plan.candidate, assessment, lines) : undefined
     drawBench(
       items,
       amounts,
       tap?.index ?? (gesture?.held ? gesture.index : -1),
       time,
-      plan.mode === 'advanced' ? lines.map(line => line.ingredientId) : undefined,
+      view,
     )
     byId('amounts').replaceChildren(
       ...items.map(([name, ml], i) => {
@@ -78,15 +81,19 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
         return line
       }),
     )
-    byId('take').disabled =
-      !amounts.length || amounts.some((v) => v < 1) || !!tap || !!gesture
-    updateAssessment()
+    const ready = view ? view.withinRecipeLimits : amounts.length > 0 && amounts.every(ml => ml >= 1)
+    byId('take').disabled = !!tap || !!gesture || !ready
   }
 
   function stop(completeTap = false) {
     cancelAnimationFrame(frame)
     if (gesture) clearTimeout(gesture.timer)
     if (tap && completeTap) session.amounts[tap.index] = tap.target
+    if (tap || gesture?.held) {
+      endPourSound()
+      foley('bottle')
+      setArtPose('polishing')
+    }
     tap = null
     gesture = null
     if (session.items.length) render()
@@ -109,6 +116,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
       return
     }
     tap = { index, target }
+    setArtPose('listening')
     foley('pour')
     const start = performance.now()
     function tick(now: number) {
@@ -134,12 +142,15 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
       pointerId: e.pointerId,
       held: false,
       timer: window.setTimeout(() => {
-        if (!gesture) return
+        if (!gesture || amounts[index] >= limit(index)) return
         gesture.held = true
+        setArtPose('listening')
         foley('pour')
         const start = performance.now(),
           original = amounts[index]
+        let lastPour = start
         function stream(now: number) {
+          if (now - lastPour >= 300) { foley('pour'); lastPour = now }
           amounts[index] = Math.min(
             limit(index),
             Math.max(
@@ -148,8 +159,8 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
             ),
           )
           render(now)
-          if (amounts[index] < limit(index))
-            frame = requestAnimationFrame(stream)
+          if (amounts[index] < limit(index)) frame = requestAnimationFrame(stream)
+          else stop()
         }
         frame = requestAnimationFrame(stream)
       }, 255),
@@ -162,6 +173,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     const next = JSON.stringify([
       entry.story, entry.key, entry.alcohol, entry.chord, nextPlan,
     ])
+    setArtPose('polishing')
     plan = nextPlan
     if (next !== signature) {
       signature = next
@@ -275,6 +287,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
 
   byId('resetMix').onclick = () => {
     stop()
+    foley('ice')
     session.amounts.fill(0)
     render()
     flash('换了一杯新冰。')
@@ -283,6 +296,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     if (plan.mode === 'advanced') {
       const result = assess(plan.candidate, lines, plan.constraints)
       if (!result.valid) { render(); return }
+      setArtPose('serving')
       finish(buildAdvancedSpec(session.entry, plan.preferences, plan.constraints, plan.candidate, lines, result), session.entry.story)
       return
     }
@@ -290,6 +304,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
       { ...session.entry, amounts: session.amounts },
       'final',
     )
+    setArtPose('serving')
     finish(finalDrink, session.entry.story)
   }
   byId('take').onclick = () => {

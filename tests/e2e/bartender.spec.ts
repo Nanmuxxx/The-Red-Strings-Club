@@ -71,6 +71,21 @@ test('fixture · consent, two turns, accepting a chord, measured cup, private ar
   expect(JSON.stringify(spec)).not.toContain(answer)
 })
 
+test('fixture · covered request and accepted reply drive different Isack poses', async ({page}) => {
+  let deliver!: (value: BartenderReply) => void
+  const waiting = new Promise<BartenderReply>(resolve => { deliver = resolve })
+  const posted = await setup(page, async () => waiting)
+  await page.locator('#consentSend').click()
+  await expect.poll(() => posted.length).toBe(1)
+  await expect(page.locator('html')).toHaveAttribute('data-isack-pose','thinking')
+  deliver(response)
+  await expect(page.locator('#suggestionPreview')).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('data-isack-pose','speaking')
+  await page.locator('#acceptSuggestion').click()
+  await expect(page.locator('#tune')).toBeVisible()
+  await expect(page.locator('html')).toHaveAttribute('data-isack-pose','listening')
+})
+
 test('fixture · decline a cloud transfer and play locally', async ({ page }) => {
   const sent = await setup(page, async () => response)
   await page.locator('#consentLocal').click()

@@ -264,8 +264,16 @@ test('ambient character motion and keyboard pours work at normal motion speed', 
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto(appURL(info))
   await waitForArt(page)
-  const initial = await page.locator('#actor').getAttribute('src')
-  await expect.poll(() => page.locator('#actor').getAttribute('src')).not.toBe(initial)
+  if (isFoundation(info)) {
+    const canvas = page.locator('#clubStage')
+    await expect(canvas).toBeVisible()
+    const pixels = () => canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL())
+    const initial = await pixels()
+    await expect.poll(pixels).not.toBe(initial)
+  } else {
+    const initial = await page.locator('#actor').getAttribute('src')
+    await expect.poll(() => page.locator('#actor').getAttribute('src')).not.toBe(initial)
+  }
   await expect(page.locator('#line')).toContainText('还留在你心里')
   await page.locator('[data-example="0"]').click()
   await page.locator('#toMix').click()

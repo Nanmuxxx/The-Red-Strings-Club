@@ -1,4 +1,5 @@
 import { actorFrames, artSettings } from '../assets/registry'
+import { initStage } from './stage-runtime'
 import { painter } from './painter'
 
 function getContext(id: string) {
@@ -148,25 +149,33 @@ export async function initArt(): Promise<void> {
   const club = document.querySelector<HTMLElement>('#club')
   if (!actor || !sign || !club) return
   const motion = matchMedia('(prefers-reduced-motion: reduce)')
+  await initStage()
   let tick = 0
-  const timer = window.setInterval(() => {
-    if (document.hidden || club.hidden) return
+  let timer: number | undefined
+  function paintClassic() {
     tick = (tick + 1) % 32
-    const pose = motion.matches
-      ? 0
-      : tick === 13
-        ? 2
-        : tick >= 23 && tick <= 25
-          ? 3
-          : tick % 8 >= 4
-            ? 1
-            : 0
-    if (actor.dataset.pose !== String(pose)) {
-      actor.src = actorFrames[pose]
-      actor.dataset.pose = String(pose)
+    const pose = tick === 13 ? 2 : tick >= 23 && tick <= 25 ? 3 : tick % 8 >= 4 ? 1 : 0
+    if (actor!.dataset.pose !== String(pose)) {
+      actor!.src = actorFrames[pose]
+      actor!.dataset.pose = String(pose)
     }
-    sign.classList.toggle('flick', !motion.matches && tick === 22)
-  }, artSettings.poseDurationMs)
-  if (import.meta.hot)
-    import.meta.hot.dispose(() => window.clearInterval(timer))
+    sign!.classList.toggle('flick', tick === 22)
+  }
+  function schedule() {
+    clearInterval(timer)
+    if (document.hidden || club!.hidden || motion.matches || document.documentElement.dataset.environment !== 'classic' || document.documentElement.classList.contains('stillArt')) return
+    timer = window.setInterval(paintClassic, artSettings.poseDurationMs)
+  }
+  const changes = new MutationObserver(schedule)
+  changes.observe(club, {attributes: true, attributeFilter: ['hidden']})
+  changes.observe(document.documentElement, {attributes: true, attributeFilter: ['data-environment','class']})
+  document.addEventListener('visibilitychange', schedule)
+  motion.addEventListener('change', schedule)
+  schedule()
+  if (import.meta.hot) import.meta.hot.dispose(() => {
+    clearInterval(timer)
+    changes.disconnect()
+    document.removeEventListener('visibilitychange', schedule)
+    motion.removeEventListener('change', schedule)
+  })
 }

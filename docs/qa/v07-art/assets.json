@@ -1,0 +1,54 @@
+{
+  "sourceCommit": "dea1dcc7647a860739ede35f12ff04021c987eee",
+  "sourceDirectory": "prototypes/art-lab",
+  "origin": "项目原创程序像素美术。原始绘制程序及素材血缘见该提交的 stage/ASSETS.md。",
+  "rights": "项目内集成由 Owner 授权。公共发行的基础素材权属和正式许可仍待 Owner 复核。",
+  "assets": [
+    {
+      "path": "app/src/assets/scene/heritage.png",
+      "labPath": "stage/heritage.png",
+      "sha256": "1c0d1bc446308a46678598ab8523346825b945ed15a49334a31bd994d6b89874",
+      "bytes": 9119,
+      "pixels": [
+        640,
+        230
+      ]
+    },
+    {
+      "path": "app/src/assets/scene/isack-shift.png",
+      "labPath": "stage/isack-shift.png",
+      "sha256": "52373def4db7f3663df89dab21061476fdd53f9935746bd8891041e15542902a",
+      "bytes": 9447,
+      "pixels": [
+        224,
+        364
+      ]
+    },
+    {
+      "path": "app/src/assets/scene/midnight.png",
+      "labPath": "stage/midnight.png",
+      "sha256": "b586435a9d311a76ce11016a3974900a9a8c7332bfa47ca2f0d133ae684f8001",
+      "bytes": 9040,
+      "pixels": [
+        640,
+        230
+      ]
+    },
+    {
+      "path": "app/src/assets/scene/rainy.png",
+      "labPath": "stage/rainy.png",
+      "sha256": "5d7dc8e8c1d4b62aabb45cb1de3bf04b8876c5ea00db16c7fa5be4315476815e",
+      "bytes": 13924,
+      "pixels": [
+        640,
+        230
+      ]
+    }
+  ],
+  "score": {
+    "path": "app/src/assets/audio/bar-afterglow.m4a",
+    "sha256": "40bd80f543d6a6e29cb0e35e14c2ef6e172811c3adf6d7d1142c877d67cd1307",
+    "source": "沿用初赛原创配乐，所有权文件同项目登记。"
+  },
+  "foley": "原创合成，来自同一提交 sound/{foley,textures,index}.js。无外部录音。"
+}

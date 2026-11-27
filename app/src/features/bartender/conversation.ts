@@ -1,3 +1,4 @@
+import { setArtPose } from '../../art/stage-runtime'
 import { byId, node } from '../../app/dom'
 import { examples, voices } from '../../domain/catalog'
 import { ordering } from '../../domain/model'
@@ -39,6 +40,7 @@ export function createConversation(
   const words = () => copy[language]
 
   function say(text: string) {
+    setArtPose(state === 'waiting' ? 'thinking' : 'speaking')
     speech.say(text, words().reveal)
   }
   function repaint() {
@@ -103,6 +105,8 @@ export function createConversation(
     }
   }
   function onInput() {
+    speech.finish()
+    setArtPose(story.value ? 'listening' : 'idle')
     byId('count').textContent = story.value.length + ' / 180'
     byId('storyError').textContent = ''
     byId('clearTalk').hidden = state === 'opening' && !story.value && !original
@@ -163,6 +167,7 @@ export function createConversation(
     const summary = consent && mode === 'online' && reply?.conversationState === 'suggest' ? reply.storySummary : ''
     reset(text)
     startTuning(text, start, language, summary)
+    setArtPose('listening')
   }
   async function checkService() {
     if (!served) return false
@@ -316,6 +321,10 @@ export function createConversation(
       }
       speech.finish()
     },
-    enter: repaint,
+    enter() {
+      if (state === 'opening') setArtPose(story.value ? 'listening' : 'idle')
+      else setArtPose(state === 'waiting' ? 'thinking' : 'speaking')
+      repaint()
+    },
   }
 }
