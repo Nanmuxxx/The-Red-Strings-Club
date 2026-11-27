@@ -165,3 +165,48 @@ test('archived alcohol is behind the session age confirmation after reopening', 
   await page.locator('#ageConfirm').click()
   await expect(page.locator('.archive-parts')).toBeVisible()
 })
+
+test('migration requires confirmation and stale annotation cannot overwrite a second tab', async ({ page, context }) => {
+  await page.goto(file)
+  await page.locator('[data-example="0"]').click()
+  await page.locator('#legacyMode').click()
+  await page.locator('#toMix').click()
+  await page.locator('#standard').click()
+  await page.locator('#save').click()
+  const raw = await page.evaluate(prefix => {
+    const key = Object.keys(localStorage).find(k => k.startsWith(prefix))!
+    const row = JSON.parse(localStorage.getItem(key)!)
+    delete row.archiveVersion
+    delete row.annotation
+    row.createdAt = '2025-03-15'
+    localStorage.setItem(key, JSON.stringify(row))
+    return {key, text:JSON.stringify(row)}
+  },v2)
+  await page.locator('#savedNav').click()
+  await page.getByRole('button',{name:'备份与导入'}).click()
+  await page.getByText('旧收藏升级与恢复',{exact:true}).click()
+  const dialog = page.getByRole('dialog')
+  await expect(dialog).toContainText('可升级旧收藏 1 张')
+  const run = dialog.getByRole('button',{name:'备份并升级本机收藏'})
+  page.once('dialog',d => d.dismiss())
+  await run.click()
+  expect(await page.evaluate(k => localStorage.getItem(k),raw.key)).toBe(raw.text)
+  page.once('dialog',d => d.accept())
+  await run.click()
+  await expect(dialog).toContainText('本次升级 1 张')
+  await dialog.getByRole('button',{name:'关闭'}).click()
+  const other = await context.newPage()
+  await other.goto(file)
+  await other.locator('#savedNav').click()
+  await page.getByRole('button',{name:'整理手记'}).click()
+  await page.getByLabel('私人题记',{exact:true}).fill('尚未提交的草稿')
+  await other.getByRole('button',{name:'整理手记'}).click()
+  await other.getByLabel('私人题记',{exact:true}).fill('另一页已经保存')
+  await other.getByRole('button',{name:'保存手记'}).click()
+  await expect(other.locator('.archive-note')).toHaveText('另一页已经保存')
+  await page.getByRole('button',{name:'保存手记'}).click()
+  await expect(dialog.getByRole('status')).toContainText('其他标签页更改')
+  await expect(page.getByLabel('私人题记',{exact:true})).toHaveValue('尚未提交的草稿')
+  await dialog.getByRole('button',{name:'关闭'}).click()
+  await expect(page.locator('.archive-note')).toHaveText('另一页已经保存')
+})

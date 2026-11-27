@@ -5,6 +5,7 @@ import { ordering } from '../../domain/model'
 import { flavorNotes, type AnyDrinkSpec } from '../../domain/mixology/spec'
 import type { ArchiveRepository, ShelfItem } from '../../services/storage/archive'
 import { backupArchive, blankAnnotation, maxArchiveBytes, parseBackup, shareDrink, type SavedDrink } from '../../services/storage/archive-format'
+import { migrationPanel } from './upgrade'
 import './shelf.css'
 
 function action(label: string, run: () => void, cls = 'archive-button') {
@@ -165,7 +166,7 @@ export function createShelf(repository: ArchiveRepository, openSaved: (item: She
     }
     dialog.append(node('p','完整备份含实倒配方、当次计算使用的口味和约束、题记与标签。请自行保管。'),
       include.label, action('下载收藏备份', () => download('红弦私人收藏.json', backupArchive(source, include.control.checked))),
-      field('选择收藏备份文件', file), preview)
+      field('选择收藏备份文件', file), preview, migrationPanel(repository.migration, render))
     dialog.showModal()
   }
 

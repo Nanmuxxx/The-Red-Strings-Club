@@ -50,3 +50,6 @@
   .archive-searchbar > * { flex-basis:100%; }
   .archive-filterbox summary { margin-top:0; }
 }
+.archive-upgrade { border-top:1px dashed #795c6d; padding-top:8px; }
+.archive-upgrade summary { min-height:44px; padding:10px 0; cursor:pointer; }
+.archive-upgrade button { margin:4px; }

@@ -4,11 +4,12 @@ export type { SavedDrink } from './archive-format'
 import {
   buildDrinkSpec,
   menu,
+  validLevels,
   type Entry,
 } from '../../engines'
 
-export const archiveKey = 'red-strings-archive-v2'
-const legacyKey = 'red-strings-recipes-v1'
+import { archiveMigration, archiveKey, forgetMigrationCopy, legacyKey } from './archive-migration'
+export { archiveKey } from './archive-migration'
 // The original row is kept in memory to target an explicitly requested legacy deletion.
 export interface ShelfItem {
   record: SavedDrink
@@ -22,7 +23,9 @@ function legacy(value: unknown, index: number): ShelfItem | null {
     typeof value.key !== 'string' ||
     !Object.hasOwn(menu, value.key) ||
     typeof value.story !== 'string' ||
-    typeof value.alcohol !== 'boolean'
+    typeof value.alcohol !== 'boolean' ||
+    (value.chord !== undefined && (!validLevels(value.chord) || !value.chord.some(level => level > 0))) ||
+    (value.amounts !== undefined && !Array.isArray(value.amounts))
   )
     return null
   try {
@@ -128,6 +131,7 @@ export function createArchive(storage: () => Storage = () => localStorage) {
 
   async function edit(item: ShelfItem, update: Partial<Annotation>, keepStory = true) {
     if (item.legacyRow !== undefined) throw Error('原始调弦记录只供查阅。')
+    if (!item.record.archiveVersion) throw Error('请先在「备份与导入」中备份并升级旧收藏，再整理手记。')
     const annotation = { ...(item.record.annotation ?? blankAnnotation()), ...update }
     if (!validAnnotation(annotation)) throw Error('题记限 300 字，标签最多 12 个，每个限 40 字。')
     const row = { ...toArchiveRow(item.record, keepStory), annotation }
@@ -135,6 +139,7 @@ export function createArchive(storage: () => Storage = () => localStorage) {
     await writeLock(() => {
       const db = storage(), key = archiveKey + ':' + row.id
       if (db.getItem(key) !== item.revision) throw Error('酒单已在其他标签页更改，请重新打开。')
+      if (!keepStory && item.record.story) forgetMigrationCopy(db, key)
       db.setItem(key, JSON.stringify(row))
     })
   }
@@ -152,6 +157,7 @@ export function createArchive(storage: () => Storage = () => localStorage) {
       } else {
         const key = archiveKey + ':' + item.record.id
         if (db.getItem(key) !== item.revision) throw Error('酒单已在其他标签页更改，请重新确认。')
+        forgetMigrationCopy(db, key)
         db.removeItem(key)
       }
     })
@@ -175,6 +181,6 @@ export function createArchive(storage: () => Storage = () => localStorage) {
       return added.length
     })
   }
-  return { list, save, remove, edit, importRows }
+  return { list, save, remove, edit, importRows, migration: archiveMigration(storage, writeLock, value => legacy(value, 0) !== null) }
 }
 export type ArchiveRepository = ReturnType<typeof createArchive>
