@@ -69,6 +69,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
       amounts,
       tap?.index ?? (gesture?.held ? gesture.index : -1),
       time,
+      plan.mode === 'advanced' ? lines.map(line => line.ingredientId) : undefined,
     )
     byId('amounts').replaceChildren(
       ...items.map(([name, ml], i) => {

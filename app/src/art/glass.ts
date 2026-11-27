@@ -1,7 +1,25 @@
 import { painter } from './painter'
 import { menu, recipeData, type Entry } from '../engines'
-export const tintFor = (name: string) =>
-  /青柠|绿茶|梨汁/.test(name)
+// House display colors under the bar light. They are independent of sensory estimates.
+const liquidTints: Record<string, string> = {
+  'green-tea': '#a5a475', 'black-tea': '#9c6344', oolong: '#b28a54', jasmine: '#b7b283',
+  'earl-grey': '#996c57', peppermint: '#9caa79', chamomile: '#c5ad70', rooibos: '#aa644b',
+  lemon: '#d6c782', lime: '#b6bc79', orange: '#da9a53', grapefruit: '#d89583',
+  pineapple: '#d4b06a', cranberry: '#af536e', apple: '#c8a370', grape: '#855575',
+  peach: '#d6a28a', pear: '#c1bb8d', mango: '#d7a259', banana: '#d7c192',
+  guava: '#ce8c82', lychee: '#d5c4b8', strawberry: '#c16573', raspberry: '#b45f78', blackberry: '#805575',
+  'simple-syrup': '#c8bab0', 'ginger-syrup': '#c29e64', 'cinnamon-syrup': '#ad7c58',
+  'honey-syrup': '#c89158', 'rose-syrup': '#c68e9c', 'elderflower-syrup': '#ceba8e',
+  'lavender-syrup': '#b3a1b3', 'vanilla-syrup': '#c7a977', grenadine: '#ae5468',
+  soda: '#a1bac2', tonic: '#abc1be', 'ginger-ale': '#c8a779', 'ginger-beer': '#c49f70',
+  cola: '#855f55', 'flower-tonic': '#b2beaa', water: '#a6bac4', 'coconut-water': '#c1c2ae',
+  milk: '#ddd3bd', oat: '#cbb697', soy: '#d5c6aa', almond: '#d0bca1',
+  espresso: '#745247', 'cold-brew': '#886252', gin: '#b9c2bd', rum: '#c3c0af',
+  vodka: '#b4bec4', tequila: '#beb89e',
+}
+export const tintFor = (name: string, ingredientId?: string) => {
+  if (ingredientId && Object.hasOwn(liquidTints, ingredientId)) return liquidTints[ingredientId]
+  return /青柠|绿茶|梨汁/.test(name)
     ? '#9fa774'
     : /桃|苹果|威士忌/.test(name)
       ? '#bc8283'
@@ -10,6 +28,7 @@ export const tintFor = (name: string) =>
         : /茶/.test(name)
           ? '#ad8764'
           : '#8eb6bf'
+}
 function labelMotif(
   ctx: CanvasRenderingContext2D,
   index: number,
@@ -138,11 +157,11 @@ export function drawBottle(
   ln(x - hw + 3, base - 39, x - 5, base - 49, '#a39491')
   r(x + hw - 3, base - 33, 1, 26, '#6c5662')
 }
-export function mixedColor(names: readonly string[], vol: readonly number[]) {
+export function mixedColor(names: readonly string[], vol: readonly number[], ingredientIds?: readonly string[]) {
   let sum = 0,
     acc = [0, 0, 0]
   vol.forEach((v, i) => {
-    const hex = tintFor(names[i])
+    const hex = tintFor(names[i], ingredientIds?.[i])
     sum += v
     ;[0, 1, 2].forEach(
       (j) => (acc[j] += v * parseInt(hex.slice(1 + j * 2, 3 + j * 2), 16)),
@@ -222,7 +241,7 @@ export function tumbler(
 export function artGlass(
   target: HTMLElement,
   entry: Entry,
-  actualIngredients?: readonly { name: string; amount: number }[],
+  actualIngredients?: readonly { name: string; amount: number; ingredientId?: string; slotId?: string }[],
 ) {
   const canvas = document.createElement('canvas')
   canvas.width = 106
@@ -246,6 +265,8 @@ export function artGlass(
     mixedColor(
       ingredients.map((v) => v[0]),
       ingredients.map((v) => v[1]),
+      actualIngredients?.every(line => line.slotId && line.ingredientId)
+        ? actualIngredients.map(line => line.ingredientId!) : undefined,
     ),
     45,
     59,

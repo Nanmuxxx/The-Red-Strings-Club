@@ -22,6 +22,7 @@ export function drawBench(
   qty: number[],
   active: number,
   time = 0,
+  ingredientIds?: readonly string[],
 ) {
   if (byId('mix').hidden) return
   const cv = byId('mixCanvas'),
@@ -106,7 +107,7 @@ export function drawBench(
     const x = Math.round(pos)
     c.save()
     if (active === i) c.globalAlpha = 0.4
-    drawBottle(c, x, base - 3, i, tintFor(names[i]))
+    drawBottle(c, x, base - 3, i, tintFor(names[i], ingredientIds?.[i]))
     c.restore()
     const str = names[i]
     c.font = '12px Fusion'
@@ -118,7 +119,7 @@ export function drawBench(
     c.fillText(str, x, base + 23, width - 6)
   })
   const vol = qty.reduce((a, b) => a + b, 0)
-  const mixColor = mixedColor(names, qty),
+  const mixColor = mixedColor(names, qty, ingredientIds),
     ratio = vol / 255
   tumbler(
     c,
@@ -138,14 +139,14 @@ export function drawBench(
     c.translate(tipX, tipY)
     c.rotate(2.15)
     const HH = [74, 67, 84][active % 3]
-    drawBottle(c, 0, HH, active, tintFor(names[active]))
+    drawBottle(c, 0, HH, active, tintFor(names[active], ingredientIds?.[active]))
     c.restore()
     ln(
       tipX - 1,
       tipY + 2,
       glassX - 7,
       Math.max(glassBase - 56, glassBase - 7 - ratio * 54),
-      tintFor(names[active]),
+      tintFor(names[active], ingredientIds?.[active]),
       2,
     )
     if (!reduced())
