@@ -1,5 +1,5 @@
-import { ingredientFor } from '../domain/catalog'
-import { recipeData } from './recipe'
+import { formulaId } from '../domain/formula-id'
+import { ingredientCatalog } from '../domain/catalog'
 import { ordering, type DrinkSpec } from '../domain/model'
 import { chordInfo, validLevels } from './emotion'
 
@@ -28,21 +28,28 @@ export function validateDrinkSpec(value: unknown): value is DrinkSpec {
     || typeof flavor.accentShare !== 'number' || !Number.isFinite(flavor.accentShare)
     || flavor.accentShare < 0 || flavor.accentShare > 1) return false
   if (!Array.isArray(value.ingredients) || !value.ingredients.length) return false
-  const formula = recipeData({
-    key: value.baseRecipeId, chord: emotion.levels, story: '', alcohol: value.category === 'cocktail',
-  }).ingredients
-  if (formula.length !== value.ingredients.length) return false
+  const ingredients: DrinkSpec['ingredients'] = []
+  const ids = new Set<string>()
   let sum = 0
   let missing = false
-  for (const [index, part] of value.ingredients.entries()) {
-    const [name, suggested] = formula[index]
-    if (!record(part) || part.ingredientId !== ingredientFor(name).id || part.name !== name
+  // A saved snapshot must read back independently of the current recommendation and labels.
+  for (const part of value.ingredients) {
+    if (!record(part) || typeof part.ingredientId !== 'string' || ids.has(part.ingredientId)
+      || !ingredientCatalog.some(item => item.id === part.ingredientId)
+      || typeof part.name !== 'string' || !part.name
       || part.unit !== 'mL' || typeof part.amount !== 'number' || !Number.isInteger(part.amount)
-      || part.amount < 0 || part.amount > Math.min(200, Math.round(suggested * 1.5))
-      || (value.stage === 'recommended' && part.amount !== suggested)) return false
+      || part.amount < 0 || part.amount > 200) return false
+    ingredients.push({ ingredientId: part.ingredientId, name: part.name, amount: part.amount, unit: 'mL' })
+    ids.add(part.ingredientId)
     sum += part.amount
     missing ||= part.amount === 0
   }
+  const spirit = ['white-rum', 'gin', 'whisky', 'vodka'].some(id => ids.has(id))
+  if (spirit !== (value.category === 'cocktail')) return false
+  const confirmedEmotion = { source: 'confirmed' as const, levels: emotion.levels, lead: value.baseRecipeId }
+  if (value.id !== formulaId({
+    baseRecipeId: value.baseRecipeId, category: value.category, stage: value.stage, confirmedEmotion, ingredients,
+  })) return false
   if (missing && value.stage !== 'actual') return false
   const validation = value.validation
   return sum === value.totalVolumeMl && sum <= 300

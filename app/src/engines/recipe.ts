@@ -1,6 +1,7 @@
 import { ingredientFor, menu, voices } from '../domain/catalog'
 import { ordering, type BaseRecipe, type DrinkSpec, type Entry, type Portion, type RecipeStage } from '../domain/model'
 import { chordInfo } from './emotion'
+import { formulaId } from '../domain/formula-id'
 
 export function tunedExtras(entry: Entry, drink: BaseRecipe) {
   const parts: Portion[] = drink.extras.map(([name, ml]) => [name, ml])
@@ -73,21 +74,23 @@ export function buildDrinkSpec(entry: Entry, stage: RecipeStage): DrinkSpec {
   const amounts = ingredients.map(([, ml]) => ml)
   const incomplete = amounts.some(ml => ml === 0)
   const category = entry.alcohol ? 'cocktail' : 'zero-proof'
+  const measured = ingredients.map(([name, amount]) => ({
+    ingredientId: ingredientFor(name).id, name, amount, unit: 'mL' as const,
+  }))
+  const confirmedEmotion = { source: 'confirmed' as const, levels, lead: key }
   return {
     schemaVersion: '1.0',
-    id: [key, category, stage, levels.join('-'), amounts.join('-')].join('/'),
+    id: formulaId({ baseRecipeId: key, category, stage, confirmedEmotion, ingredients: measured }),
     baseRecipeId: key, stage, category, name: drink.name,
     // A coarse mood description keeps the raw autobiographical text out of the protocol.
     storySummary: '这一杯想留下' + voices[key].label + '。',
-    confirmedEmotion: { source: 'confirmed', levels, lead: key },
+    confirmedEmotion,
     targetFlavor: {
       notes: drink.flavor.split(' · '),
       accent: companion ? voices[companion.key].note : null,
       accentShare: companion?.fraction ?? 0,
     },
-    ingredients: ingredients.map(([name, amount]) => ({
-      ingredientId: ingredientFor(name).id, name, amount, unit: 'mL',
-    })),
+    ingredients: measured,
     totalVolumeMl: amounts.reduce((sum, ml) => sum + ml, 0),
     steps, alternatives: [drink.swap],
     allergenNotes: ['果汁、茶饮及预调汽水的成分因品牌而异，请按个人过敏史核对所用产品标签。'],
