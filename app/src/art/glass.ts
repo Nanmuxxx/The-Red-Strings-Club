@@ -242,7 +242,7 @@ export function artGlass(
     ctx,
     52,
     82,
-    0.7,
+    ingredients.reduce((total, [, amount]) => total + amount, 0) / 255,
     mixedColor(
       ingredients.map((v) => v[0]),
       ingredients.map((v) => v[1]),
