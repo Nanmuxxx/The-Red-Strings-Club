@@ -1,6 +1,8 @@
+import { parseNamingInput, namingPrompt } from './narrative'
+import { parseNarrative } from '../app/src/services/ai/narrative'
 import { parseRequest, safetyMessage, safetyReply } from '../app/src/services/ai/protocol'
 import { ApiError, readBounded } from './http'
-import { configureQwen, requestQwen, type Usage } from './qwen'
+import { configureQwen, requestJson, requestQwen, type Usage } from './qwen'
 
 const minute = 60_000
 type Window = { until: number; count: number }
@@ -46,17 +48,18 @@ export function createBartender(
         if (request.method !== 'GET') throw new ApiError(405, 'method')
         return json({ available: !!config, provider: config ? 'qwen' : null })
       }
-      if (url.pathname !== '/api/bartender') throw new ApiError(404, 'not_found')
+      const naming = url.pathname === '/api/bartender/narrative'
+      if (!naming && url.pathname !== '/api/bartender') throw new ApiError(404, 'not_found')
       if (request.method !== 'POST') throw new ApiError(405, 'method')
       if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase() !== 'application/json')
         throw new ApiError(415, 'content_type')
       admit(client, Date.now())
       active++
       admitted = true
-      let input: ReturnType<typeof parseRequest>
+      let input: ReturnType<typeof parseRequest> | ReturnType<typeof parseNamingInput>
       try {
         const body = await readBounded(request, 16_384, new ApiError(413, 'body_too_large'), signal)
-        input = parseRequest(JSON.parse(body))
+        input = naming ? parseNamingInput(JSON.parse(body)) : parseRequest(JSON.parse(body))
       } catch (error) {
         if (error instanceof ApiError) throw error
         throw new ApiError(400, 'invalid_request')
@@ -66,6 +69,15 @@ export function createBartender(
       const id = client + '/' + input.requestId
       if (seen.has(id)) throw new ApiError(409, 'duplicate')
       seen.set(id, now + minute)
+      if ('context' in input) {
+        if (!config) throw new ApiError(503, 'unconfigured')
+        if (safetyReply(input.summary,'zh')) throw new ApiError(422,'provider_filtered')
+        const raw = await requestJson(config,namingPrompt,JSON.stringify(input.context),signal,usage,options.fetchUpstream ?? fetch,320)
+        signal.throwIfAborted()
+        let prose
+        try { prose = parseNarrative(raw) } catch { throw new ApiError(502,'invalid_output') }
+        return json(prose,200,{'X-Bartender-Source':'qwen'})
+      }
       // No story persistence. A known acute-risk turn stays protected throughout its conversation.
       for (const turn of input.turns) {
         if (turn.role !== 'user') continue

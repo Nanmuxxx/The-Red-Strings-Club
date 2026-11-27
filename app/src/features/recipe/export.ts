@@ -5,16 +5,16 @@ import { receiptDetails, type Receipt } from './receipt'
 
 export function exportReceipt(current: Receipt) {
   const spec = current.drink
-  const { entry, category, flavor, chord, storyLine, reason } =
+  const { entry, category, flavor, chord, storyLine, reason, equipment, subtitle } =
     receiptDetails(current)
   const canvas = document.createElement('canvas')
   canvas.width = 900
-  canvas.height = 2400
+  canvas.height = 4096
   const c = canvas.getContext('2d')!,
     serif = 'Fusion',
     sans = 'Fusion'
   c.fillStyle = '#f0e4d1'
-  c.fillRect(0, 0, 900, 2400)
+  c.fillRect(0, 0, 900, canvas.height)
   c.fillStyle = '#321522'
   c.fillRect(0, 0, 900, 206)
   c.fillStyle = '#ef98ab'
@@ -53,10 +53,11 @@ export function exportReceipt(current: Receipt) {
   paragraph(category + '　/　' + flavor, 'bold 26px ' + sans, '#784238')
   if (chord) paragraph(chord, '24px ' + sans, '#844051')
   paragraph(storyLine, '26px ' + serif, '#4c3b32')
+  if (subtitle) paragraph(subtitle, '24px ' + serif, '#784238')
   paragraph(reason, '23px ' + sans, '#66544b')
   y += 4
   rule()
-  paragraph('一人份　·　玻璃杯、量匙、长勺', 'bold 26px ' + sans, '#42332c')
+  paragraph('一人份　·　' + equipment, 'bold 26px ' + sans, '#42332c')
   for (const { name: n, amount: v } of spec.ingredients) {
     c.font = '25px ' + sans
     c.fillStyle = '#3f332e'
@@ -66,14 +67,14 @@ export function exportReceipt(current: Receipt) {
     c.textAlign = 'left'
     y += 40
   }
-  paragraph('冰块　半杯', '23px ' + sans, '#66544b')
+  if (spec.schemaVersion === '1.0') paragraph('冰块　半杯', '23px ' + sans, '#66544b')
   rule()
   spec.steps.forEach((step, i) =>
     paragraph(i + 1 + '　' + step, '25px ' + sans, '#3f332e', 40),
   )
   y += 8
-  paragraph(
-    '手边替换　' + spec.alternatives.join(' '),
+  if (spec.alternatives.length) paragraph(
+    (spec.schemaVersion === '2.0' ? '实倒记录　' : '手边替换　') + spec.alternatives.join(' '),
     '23px ' + sans,
     '#66544b',
   )

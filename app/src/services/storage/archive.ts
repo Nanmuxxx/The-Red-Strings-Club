@@ -1,15 +1,16 @@
+import { readDrinkSpec, type AnyDrinkSpec } from '../../domain/mixology/spec'
 import {
   buildDrinkSpec,
   menu,
-  validateDrinkSpec,
-  type ArchiveEntry,
-  type DrinkSpec,
   type Entry,
 } from '../../engines'
 
 export const archiveKey = 'red-strings-archive-v2'
 const legacyKey = 'red-strings-recipes-v1'
-export interface SavedDrink extends ArchiveEntry {
+export interface SavedDrink {
+  id:string
+  createdAt:string
+  drink:AnyDrinkSpec
   story?: string
 }
 // The original row is kept in memory to target an explicitly requested legacy deletion.
@@ -27,7 +28,7 @@ function savedDrink(value: unknown): value is SavedDrink {
     typeof value.id === 'string' &&
     typeof value.createdAt === 'string' &&
     (value.story === undefined || typeof value.story === 'string') &&
-    validateDrinkSpec(value.drink) &&
+    readDrinkSpec(value.drink) &&
     value.drink.stage === 'final'
   )
 }
@@ -116,8 +117,8 @@ export function createArchive(storage: () => Storage = () => localStorage) {
     return { items, incomplete }
   }
 
-  function save(id: string, drink: DrinkSpec, story?: string) {
-    if (drink.stage !== 'final' || !validateDrinkSpec(drink))
+  function save(id: string, drink: AnyDrinkSpec, story?: string) {
+    if (drink.stage !== 'final' || !readDrinkSpec(drink))
       throw new Error('这张酒单无法保存')
     const record: SavedDrink = {
       id,

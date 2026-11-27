@@ -3,7 +3,8 @@ import { createConversation } from './features/bartender/conversation'
 import { byId, flash } from './app/dom'
 import { createScenes, type Scene } from './app/scenes'
 import { initArt } from './art'
-import { type DrinkSpec } from './engines'
+import type { AnyDrinkSpec } from './domain/mixology/spec'
+import { createNaming } from './features/recipe/naming'
 import { foley, initAudio } from './features/audio'
 import { createTuner } from './features/emotion-strings'
 import { renderShelf } from './features/archive/shelf'
@@ -47,6 +48,7 @@ byId('ageConfirm').onclick = () => {
 }
 
 const scenes = createScenes((previous) => {
+  if (previous === 'result') naming.close()
   if (previous === 'mix') bench.stop()
   if (previous === 'club') conversation.leave()
 })
@@ -55,12 +57,16 @@ function showClub() {
   conversation.enter()
 }
 
+let authorizedSummary = ''
+const naming = createNaming(() => { if (current) renderReceipt(current) })
+
 function paintSave() {
   if (!current) return
   const saved =
     current.from === 'shelf' ||
     archive.list().items.some((item) => item.record.id === current?.id)
   byId('save').textContent = saved ? '已收藏 · 打开酒单夹' : '收藏酒单'
+  if (saved) naming.close()
   const checkbox = byId('keepStory')
   checkbox.disabled = saved
   if (checkbox.parentElement) checkbox.parentElement.hidden = saved
@@ -70,9 +76,10 @@ function showReceipt(receipt: Receipt) {
   scenes.enter('result')
   byId('keepStory').checked = false
   renderReceipt(receipt)
+  naming.open(receipt, authorizedSummary, conversation.onlineAvailable)
   paintSave()
 }
-function finish(drink: DrinkSpec, story: string) {
+function finish(drink: AnyDrinkSpec, story: string) {
   if (!lastCup || lastCup.drink.id !== drink.id || lastCup.story !== story) {
     lastCup = { drink, story, from: 'mix', id: crypto.randomUUID() }
   }
@@ -81,18 +88,20 @@ function finish(drink: DrinkSpec, story: string) {
 }
 
 const bench = createBench(finish)
-const tuner = createTuner((entry) => {
+const tuner = createTuner((entry, plan) => {
   scenes.enter('mix')
-  bench.open(entry)
+  bench.open(entry, plan)
 }, requestAdult)
 function forgetDrink() {
   current = lastCup = null
+  authorizedSummary = ''
   tuner.reset()
   bench.reset()
   byId('echoTune').textContent = ''
   byId('receiptStory').textContent = ''
 }
-const conversation = createConversation((text, start, language) => {
+const conversation = createConversation((text, start, language, summary) => {
+  authorizedSummary = summary
   scenes.enter('tune')
   tuner.open(text, start, language)
 }, forgetDrink)

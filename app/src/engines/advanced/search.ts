@@ -75,18 +75,23 @@ function bestForRecipe(recipe: RecipeTemplate, target: Target, options: MixLine[
       const deviation = lines.reduce((sum, line, i) => sum + Math.abs(line.ml - recipe.slots[i].ml), 0)
       const score = distance + swaps.length * 0.023 + deviation / nominal * 0.035 + recipe.tools.length * 0.001
       if (best && best.score <= score) continue
-      const directions = [...axes].sort((a, b) => target.target[b] - target.target[a]).slice(0, 2)
+      const directions = axes.filter(axis => result.estimated[axis] > 0).sort((a, b) => target.target[b] - target.target[a]).slice(0, 2)
       const notes = directions.map(axis => {
         const dominant = lines.reduce((a, b) =>
           a.ml * ingredientById.get(a.ingredientId)!.flavorProfile[axis] >= b.ml * ingredientById.get(b.ingredientId)!.flavorProfile[axis] ? a : b)
         return `${axisNames[axis]}主要来自${ingredientById.get(dominant.ingredientId)!.nameZh}`
       })
+      const replacements = swaps.map(line => {
+        const original = ingredientById.get(line.slotId)!
+        const reason = ingredientIssue(original, limits) ?? '原方原料在本组无法搭配。'
+        return `${reason}这处将${original.nameZh}替为${ingredientById.get(line.ingredientId)!.nameZh}。`
+      })
       const explanation = [
+        notes.join('，') + '。',
         `按你的六弦与口味，这杯的六维风味距离为 ${distance.toFixed(3)}（越小越接近）。`,
         `排序得分 ${score.toFixed(3)}，含替换 ${swaps.length} 处、相对原方改动 ${deviation} mL 及 ${recipe.tools.length} 件工具的折算；分数越低越靠前。`,
-        notes.join('，') + '。',
         target.changes.length ? '口味修正（内部刻度）：' + target.changes.join('、') + '。' : '这杯沿用六弦原来的目标风味。',
-        ...swaps.map(line => `依原料限制，将${ingredientById.get(line.slotId)!.nameZh}替为${ingredientById.get(line.ingredientId)!.nameZh}。`),
+        ...replacements,
         `整杯 ${nominal} mL，${deviation ? '从一种原料移出 5 mL，补给另一种。' : '沿用基础配方的量。'}各项用量与占比均在本方范围内。`,
       ]
       best = { recipe, lines, target: target.target, score, explanation }
