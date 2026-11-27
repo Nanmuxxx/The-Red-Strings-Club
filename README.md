@@ -8,6 +8,30 @@
 
 ![游戏实机画面：暗酒红色的墙纸上亮着红色招牌，Isack 站在木吧台后等你开口。](docs/images/club.png)
 
+## V0.2 Engineering Foundation · 本地工程版
+
+Node.js 22.12 或更高版本。工程入口为 `app/index.html`，开发服务默认只监听本机。上方在线试玩指向初赛公开作品。
+
+```sh
+npm ci
+npm run dev -- --port 5173
+```
+
+打开 [本机酒馆](http://127.0.0.1:5173/)。运行 `npm run build` 后，双击 `dist/index.html` 可离线制作、收藏和导出。浏览器本地收藏按站点或文件路径隔离。再次打开相同地址和相同的浏览器配置即可查看。
+
+```sh
+npm run typecheck
+npm test
+node scripts/verify-engine-parity.mjs
+npx playwright install chromium
+npm run build
+npm run test:e2e
+```
+
+Isack 使用本地规则给出问题和六弦初值，默认使用无酒精配方。调酒途中可返回修改。原始经历只在当前页保留，收藏时可主动勾选附上故事。纸酒单和下载图片均取自出杯时确认的实际用量。“我的酒单”支持打开和删除。打开同一来源下的初赛收藏时，仍能查看原酒单中的故事。
+
+[初赛封存](competition/v0.1/README.md) · [架构与数据流](docs/architecture/ARCHITECTURE.md) · [DrinkSpec](docs/architecture/DRINK_SPEC.md) · [隐私](docs/architecture/SECURITY_AND_PRIVACY.md) · [阶段验收](docs/qa/CHECKPOINT.md) · [后续路线](docs/roadmap/ROADMAP.md)
+
 ## 第一杯，试试「比赛散场」
 
 1. **讲一件事。** 在吧台选「比赛散场」，或写下自己的经历。想听店里的原创配乐《吧台余灯》，可以打开放在右上角的留声机。
