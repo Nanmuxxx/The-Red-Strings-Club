@@ -1294,6 +1294,7 @@ button::-moz-focus-inner {
     min-width: var(--target);
   }
   .legal button {
+    flex: 0 0 auto;
     white-space: nowrap;
   }
   .legal span {
