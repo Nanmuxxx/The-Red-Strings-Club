@@ -1,0 +1,176 @@
+gate: rounds used up; 16 FAIL open (page unchanged since the last run)
+  FAIL hero-screen      section#club "红弦俱乐部 The Red Strings Club 酒保 · Isack 坐吧"  [1440]
+       the hero ends at 795px on a 900px screen, 105px above the fold: it ends at the fold, 1px either way (SR-1)
+       fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  FAIL hero-screen      div.world > footer.legal "受同名游戏《The Red Strings Club》启发的非官方独立创意作品。"  [1440]
+       91px of the next section shows on the first screen (from 809px on a 900px screen): nothing below the hero shows at load (SR-1)
+       fix: end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)
+  FAIL section-height   div.world > footer.legal "受同名游戏《The Red Strings Club》启发的非官方独立创意作品。"  [1440]
+       the section is 57px tall (0.1 screens), 843px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height   section#club "红弦俱乐部 The Red Strings Club 酒保 · Isack 坐吧"  [1440]
+       the section starts at 68px, 68px below the screen grid (0 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL one-section      div.world > footer.legal "受同名游戏《The Red Strings Club》启发的非官方独立创意作品。"  [1440]
+       the screen at scroll 0px (stride 0) shows 57px of section 2 and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      div#talk "酒保 · Isack 坐吧。今天，哪一刻还留在你心里？ ▾ 今晚的故事 0 / "  [1440]
+       a band: a box 90% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)
+       fix: put every block of <main> in a <section>, and give a band its own section instead of a ground inside one
+  FAIL container-edges  div.world > footer.legal "受同名游戏《The Red Strings Club》启发的非官方独立创意作品。"  [1440]
+       the content of section 2 runs 98px from the left and 98px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px (one container, equal margins, 2px either way) (SR-6)
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  div.world > header.hud "红弦俱乐部/I · The Club 我的酒单 留声机▷"  [1440]
+       the nav's content runs 83px from the left and 83px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px (one container, equal margins, 2px either way) (SR-6)
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  a.skip "进入游戏"  [1440]
+       a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  div.world "红弦俱乐部/I · The Club 我的酒单 留声机▷ 红弦俱乐部 The R"  [1440]
+       a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  section#club "红弦俱乐部 The Red Strings Club 酒保 · Isack 坐吧"  [1440]
+       the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 0 .wrap) (and 1 more like it: "受同名游戏《The Red Strings Cl") (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  span#count "0 / 180"  [1440]
+       1 text block starts on a left line at x 1075, 995px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  div#write > label.storyLabel "今晚的故事"  [1440]
+       2 text blocks start on a left line at x 167, 87px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "或者从这里说起") (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  div#talk "酒保 · Isack 坐吧。今天，哪一刻还留在你心里？ ▾ 今晚的故事 0 / "  [1440]
+       a box over half the container wide runs 141-1299px, not on the container's lines at 80-1360px (SR-6)
+       fix: run the picture or box from the container's left line to its right line, or put it in a row or a split
+  FAIL off-grid         div#write > div.examples > button.word:nth-of-type(1) "比赛散场"  [390]
+       left edge at 34px, 11px off a common edge of its section at 23px (6 elements, like span)
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL container        page  [1440, 390]
+       no .wrap
+       fix: put the content in one .wrap
+  WAIVED copy-headline (the page): The wall sign visibly spells the game title on a pixel canvas, paired with the existing screen-reader h1. A second marketing title would repeat the inherited brand.
+  WAIVED photo-upscale section#club > div.stage.room > div.roomInner > img.roomBg "img: 暗酒红花纹墙纸、木吧台与角落卡: Product owner requires the exact 640 × 230 competition pixel painting, with nearest-neighbour scaling on desktop. The compared backdrop pixels are identical at 1440 and 390.
+  WAIVED moment-none (the page): The product brief preserves the four playable scenes and existing bartender poses, string plucks and pouring. A scroll-driven marketing interlude would interrupt that interaction.
+  3 WARN (not blocking), first: heading-scale (the page); skip-link a.skip "进入游戏"; share-meta head
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 16 (rounds used up)
+
+
+perf .checks/index.html @ 1440px
+  PASS  host CPU load (before/after)               30/17 %        
+  FAIL  total transfer                             3366.9 KiB     html 1683.5K  other 1683.5K
+  PASS  requests                                   2              6 by load
+  PASS  images bytes                               0 KiB          0 files
+  PASS  JS parsed                                  0 KiB          0 files, 0K gz
+  PASS  CSS                                        0 KiB          0 files
+  WARN  font families                              3              Fusion, VT, Yellowtail
+  PASS  font files                                 0              0K
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              
+  PASS  oversized images (natural > 2.2x shown)    0              
+  WARN  upscaled images (natural < 0.75x shown)    1              9pKaq06au1QAAAABJRU5ErkJggg== 640px for 1278
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..0, max 0ms
+  PASS  blocking time                              0 ms           runs 3, 0..0 ms; at load 0ms
+  PASS  FCP (CPU, relative)                        68 ms          runs 3, 68..108
+  PASS  LCP (CPU, relative)                        68 ms          runs 3, 68..108, img.roomBg
+  PASS  layout shift                               0.001          runs 3, 0.001..0.001; at load 0.001
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                1 screens      DOM 177 nodes
+
+perf .checks/index.html @ 390px
+  PASS  host CPU load (before/after)               30/17 %        
+  FAIL  total transfer                             3366.9 KiB     html 1683.5K  other 1683.5K
+  PASS  requests                                   2              6 by load
+  PASS  images bytes                               0 KiB          0 files
+  PASS  JS parsed                                  0 KiB          0 files, 0K gz
+  PASS  CSS                                        0 KiB          0 files
+  WARN  font families                              3              Fusion, VT, Yellowtail
+  PASS  font files                                 0              0K
+  PASS  images without width+height                0              
+  PASS  below-fold images not lazy                 0              
+  PASS  oversized images (natural > 2.2x shown)    0              
+  PASS  WebGL live at load                         0              
+  PASS  WebGL live at bottom                       0              
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..0, max 0ms
+  PASS  blocking time                              0 ms           runs 3, 0..0 ms; at load 0ms
+  PASS  FCP (CPU, relative)                        48 ms          runs 3, 48..52
+  PASS  LCP (CPU, relative)                        48 ms          runs 3, 48..52, img.roomBg
+  PASS  layout shift                               0.012          runs 3, 0.012..0.012; at load 0.012
+  PASS  modules loaded, never mounted              0              
+  PASS  broken requests                            0              
+  PASS  page height                                1 screens      DOM 177 nodes
+
+SUMMARY .checks/index.html: 2 FAIL, 3 WARN  -> FAIL
+
+Layout check (JSON)
+[
+  {
+    "vw": 1440,
+    "vh": 900,
+    "findings": [
+      {
+        "rule": "container",
+        "where": "page",
+        "detail": "no .wrap"
+      }
+    ],
+    "size": "1440x900",
+    "overflowX": false
+  },
+  {
+    "vw": 1024,
+    "vh": 768,
+    "findings": [
+      {
+        "rule": "container",
+        "where": "page",
+        "detail": "no .wrap"
+      }
+    ],
+    "size": "1024x768",
+    "overflowX": false
+  },
+  {
+    "vw": 820,
+    "vh": 1180,
+    "findings": [
+      {
+        "rule": "container",
+        "where": "page",
+        "detail": "no .wrap"
+      }
+    ],
+    "size": "820x1180",
+    "overflowX": false
+  },
+  {
+    "vw": 768,
+    "vh": 1024,
+    "findings": [
+      {
+        "rule": "container",
+        "where": "page",
+        "detail": "no .wrap"
+      }
+    ],
+    "size": "768x1024",
+    "overflowX": false
+  },
+  {
+    "vw": 390,
+    "vh": 844,
+    "findings": [
+      {
+        "rule": "container",
+        "where": "page",
+        "detail": "no .wrap"
+      }
+    ],
+    "size": "390x844",
+    "overflowX": false
+  }
+]
