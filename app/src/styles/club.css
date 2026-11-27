@@ -1355,7 +1355,7 @@ button::-moz-focus-inner {
   min-height: var(--target);
   color: var(--soft);
 }
-#talk .speech, .consentNote p, #previewReason {
+#line, .consentNote p, #previewReason {
   overflow-wrap: anywhere;
   white-space: pre-line;
 }
@@ -1374,6 +1374,7 @@ button::-moz-focus-inner {
   font: 17px/1.45 var(--pixel);
 }
 .consentNote .actions { margin-top: 8px; }
+.stringPreview { max-width: none; }
 #previewStrings {
   gap: 4px 16px;
   margin-block: 7px;
