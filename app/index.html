@@ -309,6 +309,7 @@
     </dialog>
     <dialog class="license pantryBook" id="quickPantry" aria-labelledby="pantryTitle">
       <header><h2 id="pantryTitle">口味与手边原料</h2><button class="word" id="closePantry">取消</button></header>
+      <div class="pantryPages">
       <p>留下今晚想用的条件，Isack 会重新挑酒方。</p>
       <fieldset><legend>这一杯的口味</legend><div id="preferenceFields" class="preferenceFields"></div></fieldset>
       <fieldset><legend>原料</legend>
@@ -324,6 +325,7 @@
         <label class="pantryToggle"><input type="checkbox" id="limitTools" />只用选中的工具</label>
         <div id="toolFields" class="pantryChecks" hidden></div>
       </fieldset>
+      </div>
       <footer><button id="applyPantry" class="solid">按这些条件找酒方</button><button id="clearPantry" class="word">清空条件</button></footer>
     </dialog>
     <dialog class="license pantryBook" id="practiceSlip" aria-labelledby="practiceTitle">
