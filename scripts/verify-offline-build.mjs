@@ -1,8 +1,8 @@
 import assert from 'node:assert/strict'
-import { readdirSync, readFileSync } from 'node:fs'
+import { copyFileSync, readdirSync, readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 
-const dist = new URL('../dist/', import.meta.url)
+const dist = new URL('../dist/portable/', import.meta.url)
 assert.deepEqual(readdirSync(dist), ['index.html'], 'The offline build must contain exactly one file')
 const html = readFileSync(new URL('index.html', dist), 'utf8')
 const embedded = new Set(
@@ -17,3 +17,6 @@ for (const folder of ['audio', 'fonts', 'scene']) {
   }
 }
 console.log('Verified single-file HTML with all source audio, fonts and pixel assets.')
+
+// Preserve the Phase 3 offline entry used by existing callers.
+copyFileSync(new URL('index.html', dist), new URL('../index.html', dist))

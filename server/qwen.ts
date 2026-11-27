@@ -79,7 +79,14 @@ export async function requestJson(
       temperature: 0.4,
       max_tokens: maxTokens,
     }),
-  }).catch(() => {
+  }).catch(error => {
+    if (error instanceof ApiError) {
+      if (error.code === 'budget_unavailable') {
+        totals.attempts--
+        totals.unmeteredAttempts--
+      }
+      throw error
+    }
     throw new ApiError(502, 'network')
   })
   if (!response.ok) {

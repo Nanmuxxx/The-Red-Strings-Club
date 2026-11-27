@@ -1,27 +1,14 @@
 @import './tokens.css';
 @import './mixology.css';
 
-@font-face {
-  font-family: Fusion;
-  src: url('../assets/fonts/fusion-zh-hans.woff2') format('woff2');
-  font-display: block;
-}
-@font-face {
-  font-family: VT;
-  src: url('../assets/fonts/vt323.ttf') format('truetype');
-  font-display: block;
-}
-@font-face {
-  font-family: Yellowtail;
-  src: url('../assets/fonts/yellowtail.ttf') format('truetype');
-  font-display: block;
-}
+@import '@edition-fonts';
 
 * {
   box-sizing: border-box;
 }
 body {
   margin: 0;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   color: var(--text);
   background: var(--night);
   font: 18px/1.55 var(--pixel);

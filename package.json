@@ -1,6 +1,6 @@
 {
   "name": "red-strings-club",
-  "version": "0.4.0",
+  "version": "0.7.0-alpha",
   "private": true,
   "type": "module",
   "engines": {
@@ -9,13 +9,19 @@
   "scripts": {
     "dev": "vite --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
-    "build": "npm run typecheck && vite build && node scripts/verify-offline-build.mjs",
+    "build": "npm run typecheck && npm run build:portable && npm run build:web",
     "preview": "vite preview --host 127.0.0.1",
     "test": "vitest run --config vitest.config.ts",
     "test:e2e": "playwright test",
     "test:baseline": "playwright test --project=baseline-desktop --project=baseline-mobile",
     "test:foundation": "playwright test --project=foundation-desktop --project=foundation-mobile",
-    "test:ai:live": "playwright test --config playwright.live.config.ts"
+    "test:ai:live": "playwright test --config playwright.live.config.ts",
+    "build:portable": "vite build --mode portable && node scripts/verify-offline-build.mjs",
+    "build:web": "vite build --mode web && node scripts/package-web.mjs",
+    "preview:web": "vite preview --mode web --host 127.0.0.1",
+    "test:editions": "playwright test --config playwright.editions.config.ts",
+    "measure:editions": "node scripts/measure-editions.mjs",
+    "verify:editions": "node scripts/verify-editions.mjs"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",

@@ -1,5 +1,6 @@
 import type { IncomingMessage } from 'node:http'
 import type { Connect, Plugin } from 'vite'
+import { sessionBudget } from './session-budget'
 import { createBartender } from './bartender'
 
 // A cancelled read drains the Node request so a structured 413 can still reach the client.
@@ -18,13 +19,20 @@ function inputStream(req: IncomingMessage) {
   })
 }
 
-export function bartenderPlugin(env: Record<string, string | undefined>): Plugin {
-  const service = createBartender(env)
+export function bartenderPlugin(env: Record<string, string | undefined>, webPreview = false): Plugin {
+  const budget = sessionBudget(env.BARTENDER_SESSION_ATTEMPTS)
+  const service = createBartender(webPreview && !budget.enabled ? {} : env,
+    webPreview ? { fetchUpstream: budget.fetch } : {})
   const middleware: Connect.NextHandleFunction = async (req, res, next) => {
     const path = req.url?.split('?')[0]
     if (path !== '/api/bartender' && path !== '/api/bartender/status' && path !== '/api/bartender/narrative') return next()
     // This adapter is for a loopback development server. A Worker supplies its own public origin.
     if (!/^(?:localhost|127\.0\.0\.1|\[::1\])(?::[0-9]{1,5})?$/i.test(req.headers.host ?? '')) {
+      res.writeHead(403, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
+      res.end(JSON.stringify({ error: { code: 'origin_denied' } }))
+      return
+    }
+    if (webPreview && req.method === 'POST' && req.headers.origin !== 'http://' + req.headers.host) {
       res.writeHead(403, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
       res.end(JSON.stringify({ error: { code: 'origin_denied' } }))
       return

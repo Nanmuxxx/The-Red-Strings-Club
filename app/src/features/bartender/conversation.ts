@@ -24,7 +24,7 @@ export function createConversation(
   const speech = createSpeech()
   const story = byId('story')
   const exampleButtons = document.querySelectorAll<HTMLButtonElement>('[data-example]')
-  const served = location.protocol === 'https:' || location.protocol === 'http:'
+  const served = import.meta.env.MODE !== 'portable' && (location.protocol === 'https:' || location.protocol === 'http:')
   let state: State = 'opening'
   let mode: Mode = 'local'
   let language: Language = 'zh'

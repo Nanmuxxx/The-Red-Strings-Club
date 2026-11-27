@@ -1,0 +1,15 @@
+@font-face {
+  font-family: Fusion;
+  src: url('../assets/fonts/fusion-zh-hans.woff2') format('woff2');
+  font-display: block;
+}
+@font-face {
+  font-family: VT;
+  src: url('../assets/fonts/vt323.ttf') format('truetype');
+  font-display: block;
+}
+@font-face {
+  font-family: Yellowtail;
+  src: url('../assets/fonts/yellowtail.ttf') format('truetype');
+  font-display: block;
+}
