@@ -25,3 +25,19 @@ Isack 每 210ms 采样一帧，32 拍安排呼吸、眨眼和转头。离开酒�
 ## 基线与范围
 
 初赛视觉检查的旧报告记录了 21 项通用网站门禁发现，归档保留原文。此次落实独立可视故事标签、导航斜线对比度、窄屏触摸目标和授权控件。通用门禁中的整屏宣传页、照片放大和页脚构图规则与本作的低分辨率游戏场景分别审查。实体机软键盘与不同屏幕的色彩还原需要后续真机验收。
+
+## 2026-11-27 视觉回归
+
+**VERIFIED**　最终独立 HTML 的 SHA-256 为 `50c5d532c805cb2d10e5dae4c887bdbf75fc57fbb638a950ff62870e7066c726`。桌面和模拟手机均从实际 Playwright 流程截取四幕。对照图左栏为初赛、右栏为工程版，完整 PNG 在 [验收截图库](../qa/screenshots/)。
+
+- [桌面四幕对照](comparison-desktop.jpg) · 1440 × 900。酒馆内部画面从 (81,68) 起取 1278 × 458，工程版与定稿的 RGB 像素完全相同。输入标签令对白区略高。琴面与建议纸条仍并排展示，酒瓶在吧台的相对位置保持一致。
+- [手机四幕对照](comparison-mobile.jpg) · 390 × 844。酒馆内部画面从 (0,51) 起取 390 × 222，RGB 像素完全相同。开启减少动态，首句完整显示；常规逐字显示时现在预留两行。纸上新增过敏原说明和保存故事选项，整张可滚动阅读。
+- 独立 Chromium 复核 320px 宽入口曾有 2px 横向溢出，定位到字体致谢按钮收缩。修改后入口、调弦、调酒与酒单均为 320px。此项已纳入浏览器套件的布局视口断言。
+
+**通用视觉门禁**　`GATE: OPEN 16 (rounds used up)`。保留了 16 个整屏营销页模版规则发现；逐项位置和文本见[原始门禁、性能与布局报告](browser-checks.txt)。其中 2 个 hero-screen、2 个 section-height、2 个 one-section、8 个 container-edges、1 个 off-grid 和 1 个 container。另有 heading-scale、skip-link、share-meta 三个提示。独立 copy-lint 为 0 FAIL / 0 WARN。
+
+门禁明确登记了三项豁免：手写可见招牌和同名读屏标题承担标题职责；640 × 230 底图以最近邻放大正是像素美术要求；四幕移动和倒酒反馈承担交互叙事，无额外营销滚屏段。其余门禁发现仍为开放状态。布局检查器在缺少 `.wrap` 时仅返回 container 发现，带截图开关的版本因此无法读取 sections。改用其 JSON 模式，1440、1024、820、768、390px 均完成检查，横向溢出均为 false。四幕实际截图采用上面的 Playwright 证据。
+
+**性能**　相同构建在本地 Chromium 的 1440/390px 各运行三次，中位布局偏移为 0.001 / 0.012，长任务均为 0。通用 perf 输出为 2 FAIL、3 WARN：两个视口都触发总传输预算，字体数量在两个视口触发 WARN，桌面像素画放大触发 WARN。该工具在禁用缓存后自行再次 fetch 当前 HTML 读取源码，统计中为 HTML 1683.5 KiB 加另一份 1683.5 KiB。用独立本地 HTTP 服务复核至网络空闲，只收到一次对根页面的 GET。单文件磁盘体积为 2,540,272 字节，在线下载大小仍是后续性能工作的基线。
+
+**技能执行记录**　design-taste-frontend 与 frontend-art-direction 的工作流均已 READ、INVOKED、APPLIED，前者执行 gate、copy-lint、perf 和 layout/check，后者用于基线定向、四幕比较与修正。Playwright 用于四幕实测和窄屏定位。GSAP 和 ImageGen 已 DISCOVERED，本轮保留既有 Canvas 画法、原有动效和原画；这两项未调用。iOS 与 Android 实体触感、软键盘、无障碍读屏和不同显示器的色彩还原均为 NOT VERIFIED。
