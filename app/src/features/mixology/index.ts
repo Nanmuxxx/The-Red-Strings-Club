@@ -47,7 +47,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     const active = !!tap || !!gesture
     let help = ''
     if (assessment.totalMl && !active) {
-      if (!assessment.valid && !partial) help = assessment.issues.join(' ')
+      if (!assessment.valid && !partial) help = assessment.issues[0] ?? ''
       else if (assessment.valid) help = '配比已通过校验，可以写酒方了。'
     }
     byId('mixCheck').hidden = !help
@@ -306,7 +306,11 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     session.amounts = session.items.map(item => item[1])
     render()
   }
-  byId('adjustMix').onclick = measureRecommendation
+  byId('adjustMix').onclick = () => {
+    stop()
+    session.amounts = session.items.map(item => item[1])
+    render()
+  }
   byId('standard').onclick = () => {
     measureRecommendation()
     serve()

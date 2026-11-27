@@ -71,7 +71,7 @@
   border: 1px solid #a17e80;
   background: #e9dcc7;
 }
-.pantryBook {
+.license.pantryBook {
   width: min(570px, calc(100vw - 18px));
   max-height: min(88dvh, 800px);
   overflow-y: auto;
@@ -81,6 +81,16 @@
   background: #251b28;
   box-shadow: 5px 5px #100b11;
   font-size: 17px;
+}
+#quickPantry[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+}
+.pantryPages {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 4px;
 }
 .pantryBook header, .pantryBook footer, .pantryChecks, .ingredientChips {
   display: flex;
