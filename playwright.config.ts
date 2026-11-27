@@ -3,6 +3,7 @@ import { defineConfig } from '@playwright/test'
 const projects = ['baseline', 'foundation'].flatMap(version =>
   ['desktop', 'mobile'].map(device => ({
     name: version + '-' + device,
+    testIgnore: version === 'baseline' ? '**/archive.spec.ts' : undefined,
     use: {
       browserName: 'chromium' as const,
       viewport: device === 'mobile' ? { width: 390, height: 844 } : { width: 1440, height: 900 },
