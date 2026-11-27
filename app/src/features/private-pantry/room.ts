@@ -36,6 +36,7 @@ export function createPrivateRoom(requestAdult: (then: () => void) => void) {
   const title = node('h2','私人酒柜')
   title.id = 'inventoryHeading'
   const close = node('button','合上','word')
+  close.setAttribute('aria-label', '合上')
   close.onclick = () => room.close()
   header.append(title, close)
   const body = node('div','','inventoryPages')
