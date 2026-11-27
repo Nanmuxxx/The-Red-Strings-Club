@@ -1,0 +1,654 @@
+{
+  "origin": "http://127.0.0.1:8797",
+  "started": "2026-11-27T20:52:38.293Z",
+  "profiles": [
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "checks": [
+        "three distinct scenes, Classic fallback and reduced-motion image stability",
+        "real score playback advances after a gesture, then pauses",
+        "CDP touchCancel stops both stream and volume",
+        "lostpointercapture on the active bottle stops both stream and volume",
+        "offline rules, settings return, strings, real pour, receipt, archive, cabinet, remake"
+      ],
+      "screens": {
+        "heritage": {
+          "viewport": [
+            390,
+            844
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 844,
+          "small": [],
+          "over": []
+        },
+        "settings": {
+          "viewport": [
+            390,
+            844
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 844,
+          "small": [],
+          "over": []
+        },
+        "rainy": {
+          "viewport": [
+            390,
+            844
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 844,
+          "small": [],
+          "over": []
+        },
+        "midnight": {
+          "viewport": [
+            390,
+            844
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 844,
+          "small": [],
+          "over": []
+        },
+        "inventory": {
+          "viewport": [
+            390,
+            844
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 844,
+          "small": [],
+          "over": []
+        },
+        "short-input": {
+          "viewport": [
+            390,
+            430
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 778,
+          "small": [],
+          "over": []
+        },
+        "strings": {
+          "viewport": [
+            390,
+            844
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 1225,
+          "small": [],
+          "over": []
+        },
+        "mixology": {
+          "viewport": [
+            390,
+            844
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 916,
+          "small": [],
+          "over": []
+        },
+        "receipt": {
+          "viewport": [
+            390,
+            844
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 1492,
+          "small": [],
+          "over": []
+        },
+        "archive": {
+          "viewport": [
+            390,
+            844
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 1185,
+          "small": [],
+          "over": []
+        },
+        "cabinet": {
+          "viewport": [
+            390,
+            844
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 1282,
+          "small": [],
+          "over": []
+        },
+        "remake": {
+          "viewport": [
+            390,
+            844
+          ],
+          "doc": [
+            390,
+            390
+          ],
+          "scrollHeight": 1282,
+          "small": [],
+          "over": []
+        }
+      },
+      "unexpectedWrites": [],
+      "errors": []
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "checks": [
+        "three distinct scenes, Classic fallback and reduced-motion image stability",
+        "normal animation and explicit static mode are distinct",
+        "real score playback advances after a gesture, then pauses",
+        "offline rules, settings return, strings, real pour, receipt, archive, cabinet, remake"
+      ],
+      "screens": {
+        "heritage": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "doc": [
+            1440,
+            1440
+          ],
+          "scrollHeight": 942,
+          "small": [],
+          "over": []
+        },
+        "settings": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "doc": [
+            1440,
+            1440
+          ],
+          "scrollHeight": 942,
+          "small": [],
+          "over": []
+        },
+        "rainy": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "doc": [
+            1440,
+            1440
+          ],
+          "scrollHeight": 942,
+          "small": [],
+          "over": []
+        },
+        "midnight": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "doc": [
+            1440,
+            1440
+          ],
+          "scrollHeight": 942,
+          "small": [],
+          "over": []
+        },
+        "inventory": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "doc": [
+            1440,
+            1440
+          ],
+          "scrollHeight": 942,
+          "small": [],
+          "over": []
+        },
+        "strings": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "doc": [
+            1440,
+            1440
+          ],
+          "scrollHeight": 900,
+          "small": [],
+          "over": []
+        },
+        "mixology": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "doc": [
+            1440,
+            1440
+          ],
+          "scrollHeight": 1079,
+          "small": [],
+          "over": []
+        },
+        "receipt": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "doc": [
+            1440,
+            1440
+          ],
+          "scrollHeight": 1124,
+          "small": [],
+          "over": []
+        },
+        "archive": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "doc": [
+            1440,
+            1440
+          ],
+          "scrollHeight": 980,
+          "small": [],
+          "over": []
+        },
+        "cabinet": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "doc": [
+            1440,
+            1440
+          ],
+          "scrollHeight": 1206,
+          "small": [],
+          "over": []
+        },
+        "remake": {
+          "viewport": [
+            1440,
+            900
+          ],
+          "doc": [
+            1440,
+            1440
+          ],
+          "scrollHeight": 1206,
+          "small": [],
+          "over": []
+        }
+      },
+      "unexpectedWrites": [],
+      "errors": []
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "touch": true,
+      "checks": [
+        "three distinct scenes, Classic fallback and reduced-motion image stability",
+        "real score playback advances after a gesture, then pauses",
+        "CDP touchCancel stops both stream and volume",
+        "lostpointercapture on the active bottle stops both stream and volume",
+        "offline rules, settings return, strings, real pour, receipt, archive, cabinet, remake"
+      ],
+      "screens": {
+        "heritage": {
+          "viewport": [
+            320,
+            568
+          ],
+          "doc": [
+            320,
+            320
+          ],
+          "scrollHeight": 738,
+          "small": [],
+          "over": []
+        },
+        "settings": {
+          "viewport": [
+            320,
+            568
+          ],
+          "doc": [
+            320,
+            320
+          ],
+          "scrollHeight": 738,
+          "small": [],
+          "over": []
+        },
+        "rainy": {
+          "viewport": [
+            320,
+            568
+          ],
+          "doc": [
+            320,
+            320
+          ],
+          "scrollHeight": 738,
+          "small": [],
+          "over": []
+        },
+        "midnight": {
+          "viewport": [
+            320,
+            568
+          ],
+          "doc": [
+            320,
+            320
+          ],
+          "scrollHeight": 738,
+          "small": [],
+          "over": []
+        },
+        "inventory": {
+          "viewport": [
+            320,
+            568
+          ],
+          "doc": [
+            320,
+            320
+          ],
+          "scrollHeight": 738,
+          "small": [],
+          "over": []
+        },
+        "strings": {
+          "viewport": [
+            320,
+            568
+          ],
+          "doc": [
+            320,
+            320
+          ],
+          "scrollHeight": 1388,
+          "small": [],
+          "over": []
+        },
+        "mixology": {
+          "viewport": [
+            320,
+            568
+          ],
+          "doc": [
+            320,
+            320
+          ],
+          "scrollHeight": 970,
+          "small": [],
+          "over": []
+        },
+        "receipt": {
+          "viewport": [
+            320,
+            568
+          ],
+          "doc": [
+            320,
+            320
+          ],
+          "scrollHeight": 1683,
+          "small": [],
+          "over": []
+        },
+        "archive": {
+          "viewport": [
+            320,
+            568
+          ],
+          "doc": [
+            320,
+            320
+          ],
+          "scrollHeight": 1262,
+          "small": [],
+          "over": []
+        },
+        "cabinet": {
+          "viewport": [
+            320,
+            568
+          ],
+          "doc": [
+            320,
+            320
+          ],
+          "scrollHeight": 1359,
+          "small": [],
+          "over": []
+        },
+        "remake": {
+          "viewport": [
+            320,
+            568
+          ],
+          "doc": [
+            320,
+            320
+          ],
+          "scrollHeight": 1359,
+          "small": [],
+          "over": []
+        }
+      },
+      "unexpectedWrites": [],
+      "errors": []
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "touch": true,
+      "checks": [
+        "three distinct scenes, Classic fallback and reduced-motion image stability",
+        "real score playback advances after a gesture, then pauses",
+        "CDP touchCancel stops both stream and volume",
+        "lostpointercapture on the active bottle stops both stream and volume",
+        "offline rules, settings return, strings, real pour, receipt, archive, cabinet, remake"
+      ],
+      "screens": {
+        "heritage": {
+          "viewport": [
+            768,
+            1024
+          ],
+          "doc": [
+            768,
+            768
+          ],
+          "scrollHeight": 1024,
+          "small": [],
+          "over": []
+        },
+        "settings": {
+          "viewport": [
+            768,
+            1024
+          ],
+          "doc": [
+            768,
+            768
+          ],
+          "scrollHeight": 1024,
+          "small": [],
+          "over": []
+        },
+        "rainy": {
+          "viewport": [
+            768,
+            1024
+          ],
+          "doc": [
+            768,
+            768
+          ],
+          "scrollHeight": 1024,
+          "small": [],
+          "over": []
+        },
+        "midnight": {
+          "viewport": [
+            768,
+            1024
+          ],
+          "doc": [
+            768,
+            768
+          ],
+          "scrollHeight": 1024,
+          "small": [],
+          "over": []
+        },
+        "inventory": {
+          "viewport": [
+            768,
+            1024
+          ],
+          "doc": [
+            768,
+            768
+          ],
+          "scrollHeight": 1024,
+          "small": [],
+          "over": []
+        },
+        "strings": {
+          "viewport": [
+            768,
+            1024
+          ],
+          "doc": [
+            768,
+            768
+          ],
+          "scrollHeight": 1024,
+          "small": [],
+          "over": []
+        },
+        "mixology": {
+          "viewport": [
+            768,
+            1024
+          ],
+          "doc": [
+            768,
+            768
+          ],
+          "scrollHeight": 1024,
+          "small": [],
+          "over": []
+        },
+        "receipt": {
+          "viewport": [
+            768,
+            1024
+          ],
+          "doc": [
+            768,
+            768
+          ],
+          "scrollHeight": 1103,
+          "small": [],
+          "over": []
+        },
+        "archive": {
+          "viewport": [
+            768,
+            1024
+          ],
+          "doc": [
+            768,
+            768
+          ],
+          "scrollHeight": 1024,
+          "small": [],
+          "over": []
+        },
+        "cabinet": {
+          "viewport": [
+            768,
+            1024
+          ],
+          "doc": [
+            768,
+            768
+          ],
+          "scrollHeight": 1168,
+          "small": [],
+          "over": []
+        },
+        "remake": {
+          "viewport": [
+            768,
+            1024
+          ],
+          "doc": [
+            768,
+            768
+          ],
+          "scrollHeight": 1168,
+          "small": [],
+          "over": []
+        }
+      },
+      "unexpectedWrites": [],
+      "errors": []
+    }
+  ]
+}

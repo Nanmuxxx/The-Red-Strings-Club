@@ -1,0 +1,54 @@
+[
+ {
+  "vw": 1440,
+  "vh": 900,
+  "findings": [
+   {
+    "rule": "container",
+    "where": "page",
+    "detail": "no .wrap"
+   }
+  ],
+  "size": "1440x900",
+  "overflowX": false
+ },
+ {
+  "vw": 768,
+  "vh": 1024,
+  "findings": [
+   {
+    "rule": "container",
+    "where": "page",
+    "detail": "no .wrap"
+   }
+  ],
+  "size": "768x1024",
+  "overflowX": false
+ },
+ {
+  "vw": 390,
+  "vh": 844,
+  "findings": [
+   {
+    "rule": "container",
+    "where": "page",
+    "detail": "no .wrap"
+   }
+  ],
+  "size": "390x844",
+  "overflowX": false
+ },
+ {
+  "vw": 320,
+  "vh": 568,
+  "findings": [
+   {
+    "rule": "container",
+    "where": "page",
+    "detail": "no .wrap"
+   }
+  ],
+  "size": "320x568",
+  "overflowX": false
+ }
+]
