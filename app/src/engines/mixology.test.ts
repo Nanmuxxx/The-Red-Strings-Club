@@ -95,6 +95,18 @@ describe('DrinkSpec 快照边界', () => {
   it('accepts the rounded half-mL bound on release', () => {
     expect(buildDrinkSpec({ ...competition, amounts: [68, 15, 105, 30] }, 'final').totalVolumeMl).toBe(218)
   })
+  it('binds identity to quantities and stage, while retaining historical labels and instructions', () => {
+    const final = buildDrinkSpec({ ...competition, amounts: [30, 5, 65, 15] }, 'final')
+    expect(validateDrinkSpec({ ...final, id: 'copied-id' })).toBe(false)
+    expect(validateDrinkSpec({ ...final, stage: 'actual' })).toBe(false)
+    const snapshot = {
+      ...final,
+      name: '旧菜单上的名字',
+      steps: ['保留当时确认的做法。'],
+      ingredients: final.ingredients.map(part => ({ ...part, name: '旧菜单 · ' + part.name })),
+    }
+    expect(validateDrinkSpec(snapshot)).toBe(true)
+  })
   it('rejects damaged snapshots or category, ingredient and total mismatches', () => {
     const spec = buildDrinkSpec(competition, 'recommended')
     expect(validateDrinkSpec(null)).toBe(false)
