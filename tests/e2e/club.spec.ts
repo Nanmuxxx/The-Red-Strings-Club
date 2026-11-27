@@ -21,7 +21,7 @@ function appURL(info: TestInfo) {
 }
 
 async function snapshot(page: Page, info: TestInfo, scene: string) {
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   if (process.env.CAPTURE_EVIDENCE !== '1') return
   await expect(page.locator('#toast')).toBeHidden()
   const dir = resolve(process.env.EVIDENCE_DIR || 'docs/qa/screenshots')
@@ -135,6 +135,13 @@ test('offline story, six strings, measured pour, receipt and archive', async ({ 
   const first = (await amounts(page))[0]
   expect(first.actual).toBeGreaterThan(0)
   expect(first.actual).toBeLessThan(first.standard)
+  if (foundation) {
+    await page.locator('#savedNav').click()
+    await expect(page.locator('#shelf')).toBeVisible()
+    await page.locator('#leaveShelf').click()
+    await expect(page.locator('#mix')).toBeVisible()
+    expect((await amounts(page))[0].actual).toBe(first.actual)
+  }
   const count = await page.locator('.bottleTouch').count()
   for (let i = 1; i < count; i++) {
     await tap(page, '.bottleTouch:nth-child(' + (i + 1) + ')', mobile)
@@ -186,7 +193,7 @@ test('offline story, six strings, measured pour, receipt and archive', async ({ 
   await expect(page.locator('#story')).toHaveValue('')
   await expect(page.locator('#audio')).toHaveJSProperty('paused', true)
   if (foundation) {
-    const stored = await page.evaluate(() => localStorage.getItem('red-strings-archive-v2'))
+    const stored = await page.evaluate(() => Object.keys(localStorage).filter(key => key.startsWith('red-strings-archive-v2:')).map(key => localStorage.getItem(key)).join(''))
     expect(stored).toBeTruthy()
     expect(stored).not.toContain(story)
   }
@@ -228,7 +235,7 @@ test('scenes fit at narrow and intermediate widths with a full story', async ({ 
   const sizes = mobile ? [[320, 700], [390, 844]] : [[768, 1024], [820, 1180], [1024, 768]]
   const text = '今天把比赛现场记在这里。'.repeat(20).slice(0, 180)
   async function fits() {
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   }
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height })
@@ -244,4 +251,24 @@ test('scenes fit at narrow and intermediate widths with a full story', async ({ 
     await expect(page.locator('#result')).toBeVisible()
     await fits()
   }
+})
+
+test('ambient character motion and keyboard pours work at normal motion speed', async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: 'no-preference' })
+  await page.goto(appURL(info))
+  await waitForArt(page)
+  const initial = await page.locator('#actor').getAttribute('src')
+  await expect.poll(() => page.locator('#actor').getAttribute('src')).not.toBe(initial)
+  await expect(page.locator('#line')).toContainText('还留在你心里')
+  await page.locator('[data-example="0"]').click()
+  await page.locator('#toMix').click()
+  const button = page.locator('.bottleTouch').first()
+  await button.focus()
+  await button.press('Enter')
+  await expect.poll(async () => {
+    const row = (await amounts(page))[0]
+    return row.actual === row.standard && row.actual > 0
+  }).toBe(true)
+  await page.locator('#resetMix').click()
+  expect((await amounts(page)).every(part => part.actual === 0)).toBe(true)
 })
