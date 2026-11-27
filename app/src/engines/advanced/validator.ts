@@ -18,7 +18,7 @@ function preparationSteps(recipe: RecipeTemplate, measured: { item: IngredientDa
   if (recipe.method === 'shake') {
     steps.push(`量取${list(still)}，倒入摇壶，扣紧后轻摇混合，倒入杯中。`)
   } else {
-    if (still.length) steps.push(`量取${list(still)}，倒入杯中${recipe.method === 'stir' ? '，用吧勺拌匀' : ''}。`)
+    if (still.length) steps.push(`量取${list(still)}，倒入杯中${recipe.method === 'stir' ? '，用吧勺拌匀' : '，轻转杯身混匀'}。`)
     if (fizz.length) steps.push(`最后沿杯壁缓缓倒入${list(fizz)}，保留气泡。`)
   }
   return steps
