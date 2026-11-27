@@ -1,0 +1,19 @@
+.DS_Store
+node_modules/
+dist/
+coverage/
+test-results/
+playwright-report/
+output/playwright/
+.taste-skill/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.tsbuildinfo
+# Original delivery copies are retained at the workspace root and archived below competition/.
+/千问发布材料.txt
+/红弦俱乐部-一页作品介绍.pdf
+/红弦俱乐部-源文件.zip
+/验收截图/
