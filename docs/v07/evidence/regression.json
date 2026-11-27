@@ -1,0 +1,401 @@
+{
+  "unitTests": 152,
+  "e2ePasses": 78,
+  "includingSealedBaseline": 8,
+  "legacyDifferential": 16384,
+  "sealedFingerprints": 14,
+  "editionsPasses": 13,
+  "livePasses": 1,
+  "e2e": [
+    {
+      "project": "baseline-desktop",
+      "test": "tests/e2e/club.spec.ts:82:1 › offline story, six strings, measured pour, receipt and archive",
+      "duration": "2.3s"
+    },
+    {
+      "project": "baseline-mobile",
+      "test": "tests/e2e/club.spec.ts:82:1 › offline story, six strings, measured pour, receipt and archive",
+      "duration": "2.5s"
+    },
+    {
+      "project": "baseline-desktop",
+      "test": "tests/e2e/club.spec.ts:213:1 › all six leads yield distinct recipes and muted strings can recover",
+      "duration": "1.0s"
+    },
+    {
+      "project": "baseline-mobile",
+      "test": "tests/e2e/club.spec.ts:213:1 › all six leads yield distinct recipes and muted strings can recover",
+      "duration": "964ms"
+    },
+    {
+      "project": "baseline-mobile",
+      "test": "tests/e2e/club.spec.ts:240:1 › scenes fit at narrow and intermediate widths with a full story",
+      "duration": "664ms"
+    },
+    {
+      "project": "baseline-desktop",
+      "test": "tests/e2e/club.spec.ts:240:1 › scenes fit at narrow and intermediate widths with a full story",
+      "duration": "944ms"
+    },
+    {
+      "project": "baseline-mobile",
+      "test": "tests/e2e/club.spec.ts:263:1 › ambient character motion and keyboard pours work at normal motion speed",
+      "duration": "2.1s"
+    },
+    {
+      "project": "baseline-desktop",
+      "test": "tests/e2e/club.spec.ts:263:1 › ambient character motion and keyboard pours work at normal motion speed",
+      "duration": "2.1s"
+    },
+    {
+      "project": "foundation-desktop",
+      "test": "tests/e2e/archive.spec.ts:13:1 › read an original collection alongside damaged v2 data without overwriting it",
+      "duration": "513ms"
+    },
+    {
+      "project": "foundation-desktop",
+      "test": "tests/e2e/archive.spec.ts:31:1 › explicit opt-in keeps the story with its drink",
+      "duration": "1.0s"
+    },
+    {
+      "project": "foundation-desktop",
+      "test": "tests/e2e/archive.spec.ts:59:1 › storage rejection leaves a readable receipt available in this session",
+      "duration": "680ms"
+    },
+    {
+      "project": "foundation-desktop",
+      "test": "tests/e2e/club.spec.ts:82:1 › offline story, six strings, measured pour, receipt and archive",
+      "duration": "2.6s"
+    },
+    {
+      "project": "foundation-desktop",
+      "test": "tests/e2e/archive.spec.ts:78:1 › two tabs saving different drinks preserve both entries",
+      "duration": "907ms"
+    },
+    {
+      "project": "foundation-desktop",
+      "test": "tests/e2e/club.spec.ts:213:1 › all six leads yield distinct recipes and muted strings can recover",
+      "duration": "1.2s"
+    },
+    {
+      "project": "foundation-desktop",
+      "test": "tests/e2e/club.spec.ts:240:1 › scenes fit at narrow and intermediate widths with a full story",
+      "duration": "1.0s"
+    },
+    {
+      "project": "foundation-desktop",
+      "test": "tests/e2e/club.spec.ts:263:1 › ambient character motion and keyboard pours work at normal motion speed",
+      "duration": "1.6s"
+    },
+    {
+      "project": "foundation-desktop",
+      "test": "tests/e2e/archive.spec.ts:95:1 › both archive rooms share a real poured recipe, tags, favorites, private exports and a frozen remake",
+      "duration": "3.8s"
+    },
+    {
+      "project": "foundation-mobile",
+      "test": "tests/e2e/archive.spec.ts:13:1 › read an original collection alongside damaged v2 data without overwriting it",
+      "duration": "631ms"
+    },
+    {
+      "project": "foundation-desktop",
+      "test": "tests/e2e/archive.spec.ts:149:1 › archived alcohol is behind the session age confirmation after reopening",
+      "duration": "874ms"
+    },
+    {
+      "project": "foundation-mobile",
+      "test": "tests/e2e/archive.spec.ts:31:1 › explicit opt-in keeps the story with its drink",
+      "duration": "997ms"
+    },
+    {
+      "project": "foundation-desktop",
+      "test": "tests/e2e/archive.spec.ts:169:1 › migration requires confirmation and stale annotation cannot overwrite a second tab",
+      "duration": "1.2s"
+    },
+    {
+      "project": "foundation-mobile",
+      "test": "tests/e2e/archive.spec.ts:59:1 › storage rejection leaves a readable receipt available in this session",
+      "duration": "804ms"
+    },
+    {
+      "project": "foundation-mobile",
+      "test": "tests/e2e/archive.spec.ts:78:1 › two tabs saving different drinks preserve both entries",
+      "duration": "767ms"
+    },
+    {
+      "project": "foundation-mobile",
+      "test": "tests/e2e/club.spec.ts:82:1 › offline story, six strings, measured pour, receipt and archive",
+      "duration": "2.7s"
+    },
+    {
+      "project": "foundation-mobile",
+      "test": "tests/e2e/club.spec.ts:213:1 › all six leads yield distinct recipes and muted strings can recover",
+      "duration": "1.1s"
+    },
+    {
+      "project": "foundation-mobile",
+      "test": "tests/e2e/club.spec.ts:240:1 › scenes fit at narrow and intermediate widths with a full story",
+      "duration": "740ms"
+    },
+    {
+      "project": "foundation-mobile",
+      "test": "tests/e2e/archive.spec.ts:95:1 › both archive rooms share a real poured recipe, tags, favorites, private exports and a frozen remake",
+      "duration": "3.8s"
+    },
+    {
+      "project": "foundation-mobile",
+      "test": "tests/e2e/archive.spec.ts:149:1 › archived alcohol is behind the session age confirmation after reopening",
+      "duration": "808ms"
+    },
+    {
+      "project": "foundation-mobile",
+      "test": "tests/e2e/club.spec.ts:263:1 › ambient character motion and keyboard pours work at normal motion speed",
+      "duration": "1.7s"
+    },
+    {
+      "project": "foundation-mobile",
+      "test": "tests/e2e/archive.spec.ts:169:1 › migration requires confirmation and stale annotation cannot overwrite a second tab",
+      "duration": "1.3s"
+    },
+    {
+      "project": "bartender-desktop",
+      "test": "tests/e2e/bartender.spec.ts:50:1 › fixture · consent, two turns, accepting a chord, measured cup, private archive and PNG",
+      "duration": "845ms"
+    },
+    {
+      "project": "bartender-desktop",
+      "test": "tests/e2e/bartender.spec.ts:74:1 › fixture · covered request and accepted reply drive different Isack poses",
+      "duration": "344ms"
+    },
+    {
+      "project": "bartender-mobile",
+      "test": "tests/e2e/bartender.spec.ts:50:1 › fixture · consent, two turns, accepting a chord, measured cup, private archive and PNG",
+      "duration": "826ms"
+    },
+    {
+      "project": "bartender-desktop",
+      "test": "tests/e2e/bartender.spec.ts:89:1 › fixture · decline a cloud transfer and play locally",
+      "duration": "309ms"
+    },
+    {
+      "project": "bartender-mobile",
+      "test": "tests/e2e/bartender.spec.ts:74:1 › fixture · covered request and accepted reply drive different Isack poses",
+      "duration": "397ms"
+    },
+    {
+      "project": "bartender-desktop",
+      "test": "tests/e2e/bartender.spec.ts:96:1 › fixture · separated text rendering, reject the suggestion and choose all six values manually",
+      "duration": "455ms"
+    },
+    {
+      "project": "bartender-mobile",
+      "test": "tests/e2e/bartender.spec.ts:89:1 › fixture · decline a cloud transfer and play locally",
+      "duration": "258ms"
+    },
+    {
+      "project": "bartender-desktop",
+      "test": "tests/e2e/bartender.spec.ts:109:1 › fixture · network failure permits retry or manual tuning",
+      "duration": "422ms"
+    },
+    {
+      "project": "bartender-mobile",
+      "test": "tests/e2e/bartender.spec.ts:96:1 › fixture · separated text rendering, reject the suggestion and choose all six values manually",
+      "duration": "520ms"
+    },
+    {
+      "project": "bartender-desktop",
+      "test": "tests/e2e/bartender.spec.ts:121:1 › fixture · cancel before a late response and clear the current session",
+      "duration": "391ms"
+    },
+    {
+      "project": "bartender-mobile",
+      "test": "tests/e2e/bartender.spec.ts:109:1 › fixture · network failure permits retry or manual tuning",
+      "duration": "364ms"
+    },
+    {
+      "project": "bartender-desktop",
+      "test": "tests/e2e/bartender.spec.ts:151:1 › fixture · immediate danger stays on a support response locally",
+      "duration": "243ms"
+    },
+    {
+      "project": "bartender-mobile",
+      "test": "tests/e2e/bartender.spec.ts:121:1 › fixture · cancel before a late response and clear the current session",
+      "duration": "406ms"
+    },
+    {
+      "project": "bartender-mobile",
+      "test": "tests/e2e/bartender.spec.ts:151:1 › fixture · immediate danger stays on a support response locally",
+      "duration": "256ms"
+    },
+    {
+      "project": "bartender-desktop",
+      "test": "tests/e2e/bartender.spec.ts:163:1 › fixture · switch to English between turns, keep the story and edit the candidate",
+      "duration": "785ms"
+    },
+    {
+      "project": "bartender-mobile",
+      "test": "tests/e2e/bartender.spec.ts:163:1 › fixture · switch to English between turns, keep the story and edit the candidate",
+      "duration": "802ms"
+    },
+    {
+      "project": "bartender-desktop",
+      "test": "tests/e2e/bartender.spec.ts:184:1 › fixture · malformed online output leaves a complete local route",
+      "duration": "603ms"
+    },
+    {
+      "project": "bartender-desktop",
+      "test": "tests/e2e/bartender.spec.ts:192:1 › fixture · consent and long replies fit a shortened touch viewport, typewriter can be finished",
+      "duration": "381ms"
+    },
+    {
+      "project": "bartender-mobile",
+      "test": "tests/e2e/bartender.spec.ts:184:1 › fixture · malformed online output leaves a complete local route",
+      "duration": "652ms"
+    },
+    {
+      "project": "bartender-desktop",
+      "test": "tests/e2e/bartender.spec.ts:209:1 › recorded Qwen reply · suggestion shows a statement and offers the knobs",
+      "duration": "342ms"
+    },
+    {
+      "project": "bartender-mobile",
+      "test": "tests/e2e/bartender.spec.ts:192:1 › fixture · consent and long replies fit a shortened touch viewport, typewriter can be finished",
+      "duration": "417ms"
+    },
+    {
+      "project": "bartender-mobile",
+      "test": "tests/e2e/bartender.spec.ts:209:1 › recorded Qwen reply · suggestion shows a statement and offers the knobs",
+      "duration": "397ms"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:35:3 › paired offline cups · emotion",
+      "duration": "1.1s"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-art.spec.ts:5:1 › environment selection, reduced motion and the actual advanced pour drive the scene",
+      "duration": "2.1s"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:35:3 › paired offline cups · taste",
+      "duration": "1.3s"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-ui.spec.ts:49:1 › empty pantry, ingredient exclusion, tools and unresolved allergens stay hard constraints",
+      "duration": "1.1s"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:35:3 › paired offline cups · pantry",
+      "duration": "1.2s"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-ui.spec.ts:90:1 › actual bottle substitution and early release reach the flavor meter, practice and corrected receipt offline",
+      "duration": "1.2s"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:120:1 › archived DrinkSpec 1.0 keeps original wording, quantities and PNG ink alongside unknown versions",
+      "duration": "436ms"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:162:1 › failed on-demand naming keeps the same validated local drink",
+      "duration": "523ms"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-ui.spec.ts:132:1 › an early release inside the recipe range is carried through to the actual saved drink",
+      "duration": "1.1s"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:199:1 › a nonstandard valid pour keeps its exact millilitres in paper, saved record and downloaded PNG",
+      "duration": "826ms"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-v07.spec.ts:12:1 › saved inventory drives the next cup, deletion removes it and hard limits survive opt-out",
+      "duration": "1.5s"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-v07.spec.ts:73:1 › the same stocked bottles and chord produce different recipes after editing two saved taste axes",
+      "duration": "1.0s"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-art.spec.ts:5:1 › environment selection, reduced motion and the actual advanced pour drive the scene",
+      "duration": "1.9s"
+    },
+    {
+      "project": "advanced-desktop",
+      "test": "tests/e2e/advanced-v07.spec.ts:107:1 › PNG export honors its own story consent and a new hard exclusion blocks historical remake",
+      "duration": "834ms"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:35:3 › paired offline cups · emotion",
+      "duration": "1.1s"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-ui.spec.ts:49:1 › empty pantry, ingredient exclusion, tools and unresolved allergens stay hard constraints",
+      "duration": "1.1s"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:35:3 › paired offline cups · taste",
+      "duration": "1.2s"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-ui.spec.ts:90:1 › actual bottle substitution and early release reach the flavor meter, practice and corrected receipt offline",
+      "duration": "1.3s"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:35:3 › paired offline cups · pantry",
+      "duration": "1.1s"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:120:1 › archived DrinkSpec 1.0 keeps original wording, quantities and PNG ink alongside unknown versions",
+      "duration": "447ms"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-ui.spec.ts:132:1 › an early release inside the recipe range is carried through to the actual saved drink",
+      "duration": "1.1s"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:162:1 › failed on-demand naming keeps the same validated local drink",
+      "duration": "644ms"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-comparisons.spec.ts:199:1 › a nonstandard valid pour keeps its exact millilitres in paper, saved record and downloaded PNG",
+      "duration": "894ms"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-v07.spec.ts:12:1 › saved inventory drives the next cup, deletion removes it and hard limits survive opt-out",
+      "duration": "1.5s"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-v07.spec.ts:73:1 › the same stocked bottles and chord produce different recipes after editing two saved taste axes",
+      "duration": "982ms"
+    },
+    {
+      "project": "advanced-mobile",
+      "test": "tests/e2e/advanced-v07.spec.ts:107:1 › PNG export honors its own story consent and a new hard exclusion blocks historical remake",
+      "duration": "790ms"
+    }
+  ]
+}

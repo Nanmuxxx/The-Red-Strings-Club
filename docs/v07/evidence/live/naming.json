@@ -1,0 +1,39 @@
+{
+  "capturedAt": "2026-11-27T20:51:31.049Z",
+  "source": "qwen",
+  "http": 200,
+  "input": {
+    "requestId": "b6a36b9e-9de1-4f23-84f4-dbe7b5e2966d",
+    "consent": true,
+    "summary": "意外收到礼物的喜悦与对未知的期待。",
+    "recipe": "orange-soda",
+    "levels": [
+      0,
+      0,
+      2,
+      8,
+      0,
+      6
+    ],
+    "lead": "bright",
+    "lines": [
+      {
+        "slotId": "orange",
+        "ingredientId": "orange",
+        "ml": 80
+      },
+      {
+        "slotId": "soda",
+        "ingredientId": "soda",
+        "ml": 100
+      }
+    ],
+    "adultConfirmed": false
+  },
+  "output": {
+    "name": "星露微光",
+    "flavor": "清甜如晨露，微光在舌尖轻颤",
+    "inscription": "未拆的礼物，藏着整片星空的回响",
+    "dialogue": "给你的，是明天还没说出口的惊喜"
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "fictional": true,
+  "story": "傍晚替邻居修好一把会漏雨的黄伞，他在伞柄上系了纸折的小鲸鱼。我想把意外收到礼物的喜悦留作主弦，再留一点好奇。",
+  "source": "qwen",
+  "replies": [
+    {
+      "schemaVersion": "1.0",
+      "dialogue": "伞柄上的小鲸鱼，是游进你口袋的吗？",
+      "conversationState": "suggest",
+      "storySummary": "意外收到礼物的喜悦与对未知的期待。",
+      "observedEmotions": [
+        "喜悦",
+        "好奇"
+      ],
+      "suggestedEmotionProfile": {
+        "source": "suggested",
+        "lead": "bright",
+        "levels": [
+          0,
+          0,
+          2,
+          8,
+          0,
+          6
+        ]
+      },
+      "suggestionReason": "你想把收到礼物那一刻的惊喜和对下一次相遇的好奇留作主弦。",
+      "clarificationQuestion": null,
+      "readyForTuning": true,
+      "optionalChoices": []
+    }
+  ]
+}

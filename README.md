@@ -4,9 +4,23 @@
 
 一间为调酒新手开门的像素酒馆。把今晚的经历讲给 Isack，再亲手决定想把哪种感受留在杯里。离开时，你可以带走一张在家也能照着做的酒单。
 
-**[推门进店 · 在线试玩](https://p8hx0gx8m7tl.agentqw.com/)**
+**[初赛版 · 在线试玩](https://p8hx0gx8m7tl.agentqw.com/)**
 
 ![游戏实机画面：暗酒红色的墙纸上亮着红色招牌，Isack 站在木吧台后等你开口。](docs/images/club.png)
+
+## V0.7 Integrated Alpha · 本地验收入口
+
+在集成工作树运行下列命令，然后打开 [本机 Web Edition](http://127.0.0.1:8797/)。无服务端配置时可以完成本地酒保、调酒与收藏的全流程。Portable Edition 双击打开 [单文件](dist/portable/index.html)。
+
+```sh
+npm ci
+npm run build
+npm run preview:web -- --port 8797 --strictPort
+```
+
+「房间」通往六弦、调酒台、收藏馆、私人酒柜与设置。在设置切换三套酒馆布景或初版机位。在调弦页勾选「这杯用我的酒柜与口味」后，酒方按已登记原料、工具和口味筛选。明确排除和过敏限制一直生效。收藏馆可切换纸本档案与记忆陈列柜，按保存时的实量逐项复做。
+
+[集成验收与实机画面](docs/v07/ACCEPTANCE.md) · [三次额度内的真实千问演示](docs/v07/evidence/live/walkthrough.webm) · [私人存储与恢复](docs/architecture/ARCHIVE_V07.md) · [双构建运维](docs/integration/PLATFORM.md) · [首批无酒精实饮计划](docs/v07/SENSORY.md)
 
 ## V0.4 Emotional Mixology Engine · 本地验收版
 

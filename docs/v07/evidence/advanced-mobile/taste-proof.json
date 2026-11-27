@@ -1,0 +1,13 @@
+{
+  "chord": "释然 70% · 勇气 30%",
+  "first": "薄荷浸液\n155 mL\n柠檬汁\n15 mL\n原味糖浆\n10 mL",
+  "second": "蔓越莓果汁饮\n70 mL\n青柠汁\n10 mL\n无酒精姜汁汽水\n100 mL",
+  "firstTaste": {
+    "sweetness": -1,
+    "freshness": 1
+  },
+  "secondTaste": {
+    "sweetness": 1,
+    "freshness": -1
+  }
+}

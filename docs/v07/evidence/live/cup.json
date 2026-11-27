@@ -1,0 +1,130 @@
+{
+  "originalName": "橘色潮汐",
+  "actualMl": [
+    80,
+    100
+  ],
+  "formulaAfterNaming": {
+    "schemaVersion": "2.0",
+    "matrixVersion": "house-strings/1.0",
+    "engineVersion": "2.0.0",
+    "ingredientDatabaseVersion": "2026.11.1",
+    "recipeLibraryVersion": "2026.11.1",
+    "stage": "final",
+    "id": "[2,\"orange-soda\",\"1\",\"zero-proof\",\"bright\",[0,0,2,8,0,6],[0,0,0,0,1,0],[\"orange\",\"soda\"],[],[],[\"glass\",\"measure\"],false,[[\"orange\",\"orange\",80],[\"soda\",\"soda\",100]],[[\"orange\",\"orange\",80],[\"soda\",\"soda\",100]]]",
+    "baseRecipeId": "orange-soda",
+    "recipeVersion": "1",
+    "category": "zero-proof",
+    "name": "星露微光",
+    "storySummary": "这一杯想留下喜悦。",
+    "confirmedEmotion": {
+      "source": "confirmed",
+      "levels": [
+        0,
+        0,
+        2,
+        8,
+        0,
+        6
+      ],
+      "lead": "bright"
+    },
+    "targetFlavor": {
+      "acidity": 0.56375,
+      "sweetness": 0.48375,
+      "bitterness": 0.2125,
+      "spice": 0.085,
+      "freshness": 1,
+      "body": 0.3675
+    },
+    "estimatedFlavor": {
+      "acidity": 0.3001,
+      "sweetness": 0.26667,
+      "bitterness": 0.05222,
+      "spice": 0,
+      "freshness": 0.86667,
+      "body": 0.17778
+    },
+    "recommendedRecipe": [
+      {
+        "slotId": "orange",
+        "ingredientId": "orange",
+        "ml": 80
+      },
+      {
+        "slotId": "soda",
+        "ingredientId": "soda",
+        "ml": 100
+      }
+    ],
+    "ingredients": [
+      {
+        "slotId": "orange",
+        "ingredientId": "orange",
+        "name": "鲜橙汁",
+        "amount": 80,
+        "unit": "mL"
+      },
+      {
+        "slotId": "soda",
+        "ingredientId": "soda",
+        "name": "无糖苏打水",
+        "amount": 100,
+        "unit": "mL"
+      }
+    ],
+    "totalVolumeMl": 180,
+    "steps": [
+      "鲜橙汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+      "无糖苏打水：只用明确标为无酒精的冰镇汽水，开瓶后缓缓倒入。",
+      "量取80 mL 鲜橙汁，倒入杯中，轻转杯身混匀。",
+      "最后沿杯壁缓缓倒入100 mL 无糖苏打水，保留气泡。"
+    ],
+    "tastePreferences": {
+      "freshness": 1
+    },
+    "ingredientConstraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false,
+      "available": [
+        "orange",
+        "soda"
+      ],
+      "tools": [
+        "glass",
+        "measure"
+      ]
+    },
+    "equipment": [
+      "杯子",
+      "量杯"
+    ],
+    "validation": {
+      "status": "valid",
+      "issues": []
+    },
+    "explanation": [
+      "清爽度主要来自无糖苏打水，酸度主要来自鲜橙汁。",
+      "按你的六弦与口味，这杯的六维风味距离为 0.184（越小越接近）。",
+      "排序得分 0.188，含替换 0 处、相对原方改动 10 mL 及 2 件工具的折算；分数越低越靠前。",
+      "口味修正（内部刻度）：清爽度 75→100。",
+      "整杯 180 mL，从一种原料移出 5 mL，补给另一种。各项用量与占比均在本方范围内。"
+    ],
+    "alternatives": [],
+    "allergenNotes": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "provenance": [
+      "spritz",
+      "sunrise",
+      "mixers"
+    ],
+    "narrative": {
+      "name": "星露微光",
+      "flavor": "清甜如晨露，微光在舌尖轻颤",
+      "inscription": "未拆的礼物，藏着整片星空的回响",
+      "dialogue": "给你的，是明天还没说出口的惊喜"
+    }
+  }
+}

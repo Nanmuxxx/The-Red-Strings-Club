@@ -1,0 +1,920 @@
+{
+  "config": {
+    "argv": [
+      "/usr/local/bin/node",
+      "/private/tmp/rsc-v07-edition-qa/node_modules/.bin/playwright",
+      "test",
+      "--config",
+      "playwright.editions.config.ts"
+    ],
+    "configFile": "/private/tmp/rsc-v07-edition-qa/playwright.editions.config.ts",
+    "rootDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Chromium desktop",
+        "name": "Chromium desktop",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/rooms.spec.ts"
+        ],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 35000
+      },
+      {
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Firefox desktop",
+        "name": "Firefox desktop",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts"
+        ],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 35000
+      },
+      {
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "WebKit desktop",
+        "name": "WebKit desktop",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts"
+        ],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 35000
+      },
+      {
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "iPhone emulation",
+        "name": "iPhone emulation",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts",
+          "**/rooms.spec.ts"
+        ],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 35000
+      },
+      {
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "Android emulation",
+        "name": "Android emulation",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts",
+          "**/rooms.spec.ts"
+        ],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 35000
+      },
+      {
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "320px reduced",
+        "name": "320px reduced",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts",
+          "**/rooms.spec.ts"
+        ],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 35000
+      },
+      {
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "landscape touch",
+        "name": "landscape touch",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts",
+          "**/rooms.spec.ts"
+        ],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 35000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Chromium desktop",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "snapshotDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/rooms.spec.ts"
+        ],
+        "testMatch": "*.spec.ts",
+        "timeout": 35000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5287",
+          "screenshot": "only-on-failure",
+          "browserName": "chromium",
+          "viewport": {
+            "width": 1440,
+            "height": 900
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "Chromium desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Firefox desktop",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "snapshotDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts"
+        ],
+        "testMatch": "*.spec.ts",
+        "timeout": 35000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5287",
+          "screenshot": "only-on-failure",
+          "browserName": "firefox",
+          "viewport": {
+            "width": 1024,
+            "height": 768
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "Firefox desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "WebKit desktop",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "snapshotDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts"
+        ],
+        "testMatch": "*.spec.ts",
+        "timeout": 35000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5287",
+          "screenshot": "only-on-failure",
+          "browserName": "webkit",
+          "viewport": {
+            "width": 1280,
+            "height": 800
+          }
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "WebKit desktop"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "iPhone emulation",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "snapshotDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts",
+          "**/rooms.spec.ts"
+        ],
+        "testMatch": "*.spec.ts",
+        "timeout": 35000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5287",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 390,
+            "height": 664
+          },
+          "screen": {
+            "width": 390,
+            "height": 844
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "iPhone emulation"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "Android emulation",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "snapshotDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts",
+          "**/rooms.spec.ts"
+        ],
+        "testMatch": "*.spec.ts",
+        "timeout": 35000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5287",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 412,
+            "height": 839
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "Android emulation"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "320px reduced",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "snapshotDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts",
+          "**/rooms.spec.ts"
+        ],
+        "testMatch": "*.spec.ts",
+        "timeout": 35000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5287",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (Linux; Android 14; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.8078.4 Mobile Safari/537.36",
+          "viewport": {
+            "width": 320,
+            "height": 568
+          },
+          "screen": {
+            "width": 412,
+            "height": 915
+          },
+          "deviceScaleFactor": 2.625,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "chromium",
+          "browserName": "chromium",
+          "reducedMotion": "reduce"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "320px reduced"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/private/tmp/rsc-v07-edition-qa/test-results/editions/playwright",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "landscape touch",
+        "testDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "snapshotDir": "/private/tmp/rsc-v07-edition-qa/tests/editions",
+        "testIgnore": [
+          "**/pwa.spec.ts",
+          "**/rooms.spec.ts"
+        ],
+        "testMatch": "*.spec.ts",
+        "timeout": 35000,
+        "use": {
+          "baseURL": "http://127.0.0.1:5287",
+          "screenshot": "only-on-failure",
+          "userAgent": "Mozilla/5.0 (iPhone; CPU iPhone OS 15_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Mobile/15E148 Safari/604.1",
+          "viewport": {
+            "width": 844,
+            "height": 390
+          },
+          "screen": {
+            "width": 390,
+            "height": 844
+          },
+          "deviceScaleFactor": 3,
+          "isMobile": true,
+          "hasTouch": true,
+          "defaultBrowserType": "webkit",
+          "browserName": "webkit"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "landscape touch"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "./test-results/editions/matrix.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.64.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run preview:web -- --port 5287 --strictPort",
+      "url": "http://127.0.0.1:5287/api/bartender/status",
+      "reuseExistingServer": false,
+      "env": {
+        "DASHSCOPE_API_KEY": "",
+        "BARTENDER_SESSION_ATTEMPTS": "0"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "compat.spec.ts",
+      "file": "compat.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "opening, input, tuning, measured serving, private collection and PNG",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chromium desktop",
+              "projectName": "Chromium desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1426,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:01.064Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d8778aa2e7a24d8a2df-16af962f7cfc2950bb4b",
+          "file": "compat.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "opening, input, tuning, measured serving, private collection and PNG",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Firefox desktop",
+              "projectName": "Firefox desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2277,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:07.113Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d8778aa2e7a24d8a2df-7dc871d75abd01e82780",
+          "file": "compat.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "opening, input, tuning, measured serving, private collection and PNG",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "WebKit desktop",
+              "projectName": "WebKit desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2354,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:12.118Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d8778aa2e7a24d8a2df-0cb288852666a4bd23b2",
+          "file": "compat.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "opening, input, tuning, measured serving, private collection and PNG",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "iPhone emulation",
+              "projectName": "iPhone emulation",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2016,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:16.719Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d8778aa2e7a24d8a2df-7c510b19f05c436a6853",
+          "file": "compat.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "opening, input, tuning, measured serving, private collection and PNG",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Android emulation",
+              "projectName": "Android emulation",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2298,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:19.179Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d8778aa2e7a24d8a2df-6b6071fd842e00dda73c",
+          "file": "compat.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "opening, input, tuning, measured serving, private collection and PNG",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "320px reduced",
+              "projectName": "320px reduced",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1366,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:21.894Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d8778aa2e7a24d8a2df-65396fa45e04e42c6bde",
+          "file": "compat.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "opening, input, tuning, measured serving, private collection and PNG",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "landscape touch",
+              "projectName": "landscape touch",
+              "results": [
+                {
+                  "workerIndex": 6,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2005,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:23.666Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "6d8778aa2e7a24d8a2df-89f11757f5c14d99fe62",
+          "file": "compat.spec.ts",
+          "line": 4,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "pwa.spec.ts",
+      "file": "pwa.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "installed public shell, network-only API, offline four acts and export",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chromium desktop",
+              "projectName": "Chromium desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1428,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:02.574Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "30bf0965a0eb07fc9173-51463c2a9843d46a2891",
+          "file": "pwa.spec.ts",
+          "line": 4,
+          "column": 1
+        },
+        {
+          "title": "waits for every active tab, upgrades and only removes its own old shell",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chromium desktop",
+              "projectName": "Chromium desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1528,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:04.015Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "30bf0965a0eb07fc9173-e772f0b8ea3433d64925",
+          "file": "pwa.spec.ts",
+          "line": 43,
+          "column": 1
+        },
+        {
+          "title": "loads the full CJK font only for extended text and requests the score on playback",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chromium desktop",
+              "projectName": "Chromium desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 269,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:05.554Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "30bf0965a0eb07fc9173-5973cf196ae9c330375f",
+          "file": "pwa.spec.ts",
+          "line": 88,
+          "column": 1
+        },
+        {
+          "title": "installs, launches standalone, reloads offline and removes the app from an isolated Chromium profile",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Chromium desktop",
+              "projectName": "Chromium desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1067,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:05.834Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "30bf0965a0eb07fc9173-da4041a5cd57c64556c8",
+          "file": "pwa.spec.ts",
+          "line": 103,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "rooms.spec.ts",
+      "file": "rooms.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "carries a measured local cup through both archive views, back to its receipt and into the pantry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "Firefox desktop",
+              "projectName": "Firefox desktop",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1756,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:09.892Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c60be36dadaf24e75fb7-98fa58fab330404bb303",
+          "file": "rooms.spec.ts",
+          "line": 3,
+          "column": 1
+        },
+        {
+          "title": "carries a measured local cup through both archive views, back to its receipt and into the pantry",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 35000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "WebKit desktop",
+              "projectName": "WebKit desktop",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1627,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-11-27T20:53:14.773Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "c60be36dadaf24e75fb7-b73c6d0372a5f4034de5",
+          "file": "rooms.spec.ts",
+          "line": 3,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-11-27T20:53:00.497Z",
+    "duration": 25362.193,
+    "expected": 13,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

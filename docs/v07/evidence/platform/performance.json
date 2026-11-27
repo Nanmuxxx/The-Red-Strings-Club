@@ -1,0 +1,963 @@
+{
+  "browser": "156.0.8078.4",
+  "summary": [
+    {
+      "edition": "portable",
+      "width": 1440,
+      "mode": "cold",
+      "encodedBodyBytes": 1836325,
+      "firstActionMs": 140
+    },
+    {
+      "edition": "portable",
+      "width": 1440,
+      "mode": "warm",
+      "encodedBodyBytes": 0,
+      "firstActionMs": 85
+    },
+    {
+      "edition": "portable",
+      "width": 390,
+      "mode": "cold",
+      "encodedBodyBytes": 1836325,
+      "firstActionMs": 122
+    },
+    {
+      "edition": "portable",
+      "width": 390,
+      "mode": "warm",
+      "encodedBodyBytes": 0,
+      "firstActionMs": 84
+    },
+    {
+      "edition": "web",
+      "width": 1440,
+      "mode": "cold",
+      "encodedBodyBytes": 221568,
+      "firstActionMs": 42
+    },
+    {
+      "edition": "web",
+      "width": 1440,
+      "mode": "warm",
+      "encodedBodyBytes": 55,
+      "firstActionMs": 26
+    },
+    {
+      "edition": "web",
+      "width": 390,
+      "mode": "cold",
+      "encodedBodyBytes": 221568,
+      "firstActionMs": 44
+    },
+    {
+      "edition": "web",
+      "width": 390,
+      "mode": "warm",
+      "encodedBodyBytes": 55,
+      "firstActionMs": 38
+    }
+  ],
+  "samples": [
+    {
+      "edition": "portable",
+      "width": 1440,
+      "run": 1,
+      "mode": "cold",
+      "firstActionMs": 142.60000002384186,
+      "encodedBodyBytes": 1836325,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 1836325
+        }
+      ]
+    },
+    {
+      "edition": "portable",
+      "width": 1440,
+      "run": 1,
+      "mode": "warm",
+      "firstActionMs": 84.90000003576279,
+      "encodedBodyBytes": 0,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "edition": "portable",
+      "width": 1440,
+      "run": 2,
+      "mode": "cold",
+      "firstActionMs": 139.69999998807907,
+      "encodedBodyBytes": 1836325,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 1836325
+        }
+      ]
+    },
+    {
+      "edition": "portable",
+      "width": 1440,
+      "run": 2,
+      "mode": "warm",
+      "firstActionMs": 85.19999998807907,
+      "encodedBodyBytes": 0,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "edition": "portable",
+      "width": 1440,
+      "run": 3,
+      "mode": "cold",
+      "firstActionMs": 138.5,
+      "encodedBodyBytes": 1836325,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 1836325
+        }
+      ]
+    },
+    {
+      "edition": "portable",
+      "width": 1440,
+      "run": 3,
+      "mode": "warm",
+      "firstActionMs": 44.60000002384186,
+      "encodedBodyBytes": 0,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 1440,
+      "run": 1,
+      "mode": "cold",
+      "firstActionMs": 46,
+      "encodedBodyBytes": 221568,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 12605
+        },
+        {
+          "path": "/assets/index-DoPxGJHO.js",
+          "status": 200,
+          "bytes": 55826
+        },
+        {
+          "path": "/assets/index-GJDpI-Qu.css",
+          "status": 200,
+          "bytes": 16011
+        },
+        {
+          "path": "/assets/club-CplPi1OI.png",
+          "status": 200,
+          "bytes": 16960
+        },
+        {
+          "path": "/assets/isack-0-YwDem_Re.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/Club-Numbers-D058khA8.woff2",
+          "status": 200,
+          "bytes": 32044
+        },
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        },
+        {
+          "path": "/assets/Club-Interface-BlJsBqcd.woff2",
+          "status": 200,
+          "bytes": 35548
+        },
+        {
+          "path": "/assets/Club-Lettering-ARoNY4bD.woff2",
+          "status": 200,
+          "bytes": 23736
+        },
+        {
+          "path": "/sw.js",
+          "status": 200,
+          "bytes": 1968
+        },
+        {
+          "path": "/assets/isack-shift-hlp--OwT.png",
+          "status": 200,
+          "bytes": 9447
+        },
+        {
+          "path": "/assets/heritage-B31ZZrDQ.png",
+          "status": 200,
+          "bytes": 9119
+        },
+        {
+          "path": "/assets/isack-1-DUIfwKNs.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/isack-2-FjCl7z6r.png",
+          "status": 200,
+          "bytes": 1251
+        },
+        {
+          "path": "/assets/isack-3-DWp6TnDt.png",
+          "status": 200,
+          "bytes": 1395
+        },
+        {
+          "path": "/glass-192.png",
+          "status": 200,
+          "bytes": 598
+        },
+        {
+          "path": "/glass-512.png",
+          "status": 200,
+          "bytes": 2207
+        },
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        },
+        {
+          "path": "/manifest.webmanifest",
+          "status": 200,
+          "bytes": 258
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 1440,
+      "run": 1,
+      "mode": "warm",
+      "firstActionMs": 29.30000001192093,
+      "encodedBodyBytes": 55,
+      "requests": [
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 1440,
+      "run": 2,
+      "mode": "cold",
+      "firstActionMs": 40.19999998807907,
+      "encodedBodyBytes": 221568,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 12605
+        },
+        {
+          "path": "/assets/index-DoPxGJHO.js",
+          "status": 200,
+          "bytes": 55826
+        },
+        {
+          "path": "/assets/index-GJDpI-Qu.css",
+          "status": 200,
+          "bytes": 16011
+        },
+        {
+          "path": "/assets/club-CplPi1OI.png",
+          "status": 200,
+          "bytes": 16960
+        },
+        {
+          "path": "/assets/isack-0-YwDem_Re.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/Club-Numbers-D058khA8.woff2",
+          "status": 200,
+          "bytes": 32044
+        },
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        },
+        {
+          "path": "/assets/Club-Interface-BlJsBqcd.woff2",
+          "status": 200,
+          "bytes": 35548
+        },
+        {
+          "path": "/assets/Club-Lettering-ARoNY4bD.woff2",
+          "status": 200,
+          "bytes": 23736
+        },
+        {
+          "path": "/sw.js",
+          "status": 200,
+          "bytes": 1968
+        },
+        {
+          "path": "/assets/isack-shift-hlp--OwT.png",
+          "status": 200,
+          "bytes": 9447
+        },
+        {
+          "path": "/assets/heritage-B31ZZrDQ.png",
+          "status": 200,
+          "bytes": 9119
+        },
+        {
+          "path": "/assets/isack-1-DUIfwKNs.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/isack-2-FjCl7z6r.png",
+          "status": 200,
+          "bytes": 1251
+        },
+        {
+          "path": "/assets/isack-3-DWp6TnDt.png",
+          "status": 200,
+          "bytes": 1395
+        },
+        {
+          "path": "/glass-192.png",
+          "status": 200,
+          "bytes": 598
+        },
+        {
+          "path": "/glass-512.png",
+          "status": 200,
+          "bytes": 2207
+        },
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        },
+        {
+          "path": "/manifest.webmanifest",
+          "status": 200,
+          "bytes": 258
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 1440,
+      "run": 2,
+      "mode": "warm",
+      "firstActionMs": 23.80000001192093,
+      "encodedBodyBytes": 55,
+      "requests": [
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 1440,
+      "run": 3,
+      "mode": "cold",
+      "firstActionMs": 41.700000047683716,
+      "encodedBodyBytes": 221568,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 12605
+        },
+        {
+          "path": "/assets/index-DoPxGJHO.js",
+          "status": 200,
+          "bytes": 55826
+        },
+        {
+          "path": "/assets/index-GJDpI-Qu.css",
+          "status": 200,
+          "bytes": 16011
+        },
+        {
+          "path": "/assets/club-CplPi1OI.png",
+          "status": 200,
+          "bytes": 16960
+        },
+        {
+          "path": "/assets/isack-0-YwDem_Re.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/Club-Numbers-D058khA8.woff2",
+          "status": 200,
+          "bytes": 32044
+        },
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        },
+        {
+          "path": "/assets/Club-Interface-BlJsBqcd.woff2",
+          "status": 200,
+          "bytes": 35548
+        },
+        {
+          "path": "/assets/Club-Lettering-ARoNY4bD.woff2",
+          "status": 200,
+          "bytes": 23736
+        },
+        {
+          "path": "/sw.js",
+          "status": 200,
+          "bytes": 1968
+        },
+        {
+          "path": "/assets/isack-shift-hlp--OwT.png",
+          "status": 200,
+          "bytes": 9447
+        },
+        {
+          "path": "/assets/heritage-B31ZZrDQ.png",
+          "status": 200,
+          "bytes": 9119
+        },
+        {
+          "path": "/assets/isack-1-DUIfwKNs.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/isack-2-FjCl7z6r.png",
+          "status": 200,
+          "bytes": 1251
+        },
+        {
+          "path": "/assets/isack-3-DWp6TnDt.png",
+          "status": 200,
+          "bytes": 1395
+        },
+        {
+          "path": "/glass-192.png",
+          "status": 200,
+          "bytes": 598
+        },
+        {
+          "path": "/glass-512.png",
+          "status": 200,
+          "bytes": 2207
+        },
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        },
+        {
+          "path": "/manifest.webmanifest",
+          "status": 200,
+          "bytes": 258
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 1440,
+      "run": 3,
+      "mode": "warm",
+      "firstActionMs": 25.5,
+      "encodedBodyBytes": 55,
+      "requests": [
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        }
+      ]
+    },
+    {
+      "edition": "portable",
+      "width": 390,
+      "run": 1,
+      "mode": "cold",
+      "firstActionMs": 117.80000001192093,
+      "encodedBodyBytes": 1836325,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 1836325
+        }
+      ]
+    },
+    {
+      "edition": "portable",
+      "width": 390,
+      "run": 1,
+      "mode": "warm",
+      "firstActionMs": 83.79999995231628,
+      "encodedBodyBytes": 0,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "edition": "portable",
+      "width": 390,
+      "run": 2,
+      "mode": "cold",
+      "firstActionMs": 121.5,
+      "encodedBodyBytes": 1836325,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 1836325
+        }
+      ]
+    },
+    {
+      "edition": "portable",
+      "width": 390,
+      "run": 2,
+      "mode": "warm",
+      "firstActionMs": 80.60000002384186,
+      "encodedBodyBytes": 0,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "edition": "portable",
+      "width": 390,
+      "run": 3,
+      "mode": "cold",
+      "firstActionMs": 122.10000002384186,
+      "encodedBodyBytes": 1836325,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 1836325
+        }
+      ]
+    },
+    {
+      "edition": "portable",
+      "width": 390,
+      "run": 3,
+      "mode": "warm",
+      "firstActionMs": 85.30000001192093,
+      "encodedBodyBytes": 0,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 390,
+      "run": 1,
+      "mode": "cold",
+      "firstActionMs": 46.30000001192093,
+      "encodedBodyBytes": 221568,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 12605
+        },
+        {
+          "path": "/assets/index-DoPxGJHO.js",
+          "status": 200,
+          "bytes": 55826
+        },
+        {
+          "path": "/assets/index-GJDpI-Qu.css",
+          "status": 200,
+          "bytes": 16011
+        },
+        {
+          "path": "/assets/club-CplPi1OI.png",
+          "status": 200,
+          "bytes": 16960
+        },
+        {
+          "path": "/assets/isack-0-YwDem_Re.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/Club-Numbers-D058khA8.woff2",
+          "status": 200,
+          "bytes": 32044
+        },
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        },
+        {
+          "path": "/assets/Club-Interface-BlJsBqcd.woff2",
+          "status": 200,
+          "bytes": 35548
+        },
+        {
+          "path": "/assets/Club-Lettering-ARoNY4bD.woff2",
+          "status": 200,
+          "bytes": 23736
+        },
+        {
+          "path": "/sw.js",
+          "status": 200,
+          "bytes": 1968
+        },
+        {
+          "path": "/assets/isack-shift-hlp--OwT.png",
+          "status": 200,
+          "bytes": 9447
+        },
+        {
+          "path": "/assets/heritage-B31ZZrDQ.png",
+          "status": 200,
+          "bytes": 9119
+        },
+        {
+          "path": "/assets/isack-1-DUIfwKNs.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/isack-2-FjCl7z6r.png",
+          "status": 200,
+          "bytes": 1251
+        },
+        {
+          "path": "/assets/isack-3-DWp6TnDt.png",
+          "status": 200,
+          "bytes": 1395
+        },
+        {
+          "path": "/glass-192.png",
+          "status": 200,
+          "bytes": 598
+        },
+        {
+          "path": "/glass-512.png",
+          "status": 200,
+          "bytes": 2207
+        },
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        },
+        {
+          "path": "/manifest.webmanifest",
+          "status": 200,
+          "bytes": 258
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 390,
+      "run": 1,
+      "mode": "warm",
+      "firstActionMs": 38.39999997615814,
+      "encodedBodyBytes": 55,
+      "requests": [
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 390,
+      "run": 2,
+      "mode": "cold",
+      "firstActionMs": 43.80000001192093,
+      "encodedBodyBytes": 221568,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 12605
+        },
+        {
+          "path": "/assets/index-DoPxGJHO.js",
+          "status": 200,
+          "bytes": 55826
+        },
+        {
+          "path": "/assets/index-GJDpI-Qu.css",
+          "status": 200,
+          "bytes": 16011
+        },
+        {
+          "path": "/assets/club-CplPi1OI.png",
+          "status": 200,
+          "bytes": 16960
+        },
+        {
+          "path": "/assets/isack-0-YwDem_Re.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/Club-Numbers-D058khA8.woff2",
+          "status": 200,
+          "bytes": 32044
+        },
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        },
+        {
+          "path": "/assets/Club-Interface-BlJsBqcd.woff2",
+          "status": 200,
+          "bytes": 35548
+        },
+        {
+          "path": "/assets/Club-Lettering-ARoNY4bD.woff2",
+          "status": 200,
+          "bytes": 23736
+        },
+        {
+          "path": "/sw.js",
+          "status": 200,
+          "bytes": 1968
+        },
+        {
+          "path": "/assets/isack-shift-hlp--OwT.png",
+          "status": 200,
+          "bytes": 9447
+        },
+        {
+          "path": "/assets/heritage-B31ZZrDQ.png",
+          "status": 200,
+          "bytes": 9119
+        },
+        {
+          "path": "/assets/isack-1-DUIfwKNs.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/isack-2-FjCl7z6r.png",
+          "status": 200,
+          "bytes": 1251
+        },
+        {
+          "path": "/assets/isack-3-DWp6TnDt.png",
+          "status": 200,
+          "bytes": 1395
+        },
+        {
+          "path": "/glass-192.png",
+          "status": 200,
+          "bytes": 598
+        },
+        {
+          "path": "/glass-512.png",
+          "status": 200,
+          "bytes": 2207
+        },
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        },
+        {
+          "path": "/manifest.webmanifest",
+          "status": 200,
+          "bytes": 258
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 390,
+      "run": 2,
+      "mode": "warm",
+      "firstActionMs": 40.19999998807907,
+      "encodedBodyBytes": 55,
+      "requests": [
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 390,
+      "run": 3,
+      "mode": "cold",
+      "firstActionMs": 41.30000001192093,
+      "encodedBodyBytes": 221568,
+      "requests": [
+        {
+          "path": "/index.html",
+          "status": 200,
+          "bytes": 12605
+        },
+        {
+          "path": "/assets/index-DoPxGJHO.js",
+          "status": 200,
+          "bytes": 55826
+        },
+        {
+          "path": "/assets/index-GJDpI-Qu.css",
+          "status": 200,
+          "bytes": 16011
+        },
+        {
+          "path": "/assets/club-CplPi1OI.png",
+          "status": 200,
+          "bytes": 16960
+        },
+        {
+          "path": "/assets/isack-0-YwDem_Re.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/Club-Numbers-D058khA8.woff2",
+          "status": 200,
+          "bytes": 32044
+        },
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        },
+        {
+          "path": "/assets/Club-Interface-BlJsBqcd.woff2",
+          "status": 200,
+          "bytes": 35548
+        },
+        {
+          "path": "/assets/Club-Lettering-ARoNY4bD.woff2",
+          "status": 200,
+          "bytes": 23736
+        },
+        {
+          "path": "/sw.js",
+          "status": 200,
+          "bytes": 1968
+        },
+        {
+          "path": "/assets/heritage-B31ZZrDQ.png",
+          "status": 200,
+          "bytes": 9119
+        },
+        {
+          "path": "/assets/isack-shift-hlp--OwT.png",
+          "status": 200,
+          "bytes": 9447
+        },
+        {
+          "path": "/assets/isack-1-DUIfwKNs.png",
+          "status": 200,
+          "bytes": 1270
+        },
+        {
+          "path": "/assets/isack-2-FjCl7z6r.png",
+          "status": 200,
+          "bytes": 1251
+        },
+        {
+          "path": "/assets/isack-3-DWp6TnDt.png",
+          "status": 200,
+          "bytes": 1395
+        },
+        {
+          "path": "/glass-192.png",
+          "status": 200,
+          "bytes": 598
+        },
+        {
+          "path": "/glass-512.png",
+          "status": 200,
+          "bytes": 2207
+        },
+        {
+          "path": "/index.html",
+          "status": 304,
+          "bytes": 0
+        },
+        {
+          "path": "/manifest.webmanifest",
+          "status": 200,
+          "bytes": 258
+        }
+      ]
+    },
+    {
+      "edition": "web",
+      "width": 390,
+      "run": 3,
+      "mode": "warm",
+      "firstActionMs": 36.80000001192093,
+      "encodedBodyBytes": 55,
+      "requests": [
+        {
+          "path": "/api/bartender/status",
+          "status": 200,
+          "bytes": 55
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "provider": "qwen-flash",
+  "authorizedUpstreamAttempts": 3,
+  "observed": {
+    "attempts": 2,
+    "promptTokens": 1494,
+    "completionTokens": 193,
+    "unmeteredAttempts": 0
+  },
+  "productionSource": "457a44e",
+  "input": "仅本轮原创虚构故事",
+  "billing": "供应商账单未核对"
+}

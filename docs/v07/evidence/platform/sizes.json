@@ -1,0 +1,137 @@
+{
+  "portable": {
+    "bytes": 2747657,
+    "sha256": "51b09871a6dc69c58f834384689c9c457117d9998c6591a996d1a3d7d011b5a2"
+  },
+  "webBytes": 1986527,
+  "version": "2c14c4e672dd1bf9760e9dca",
+  "entries": [
+    {
+      "path": "assets/Club-Interface-BlJsBqcd.woff2",
+      "bytes": 35548,
+      "sha256": "a6d7b250ff3edbd4eb8cf609ab40832098a9e96c718c6efbd79e7bb2e127f58e"
+    },
+    {
+      "path": "assets/Club-Lettering-ARoNY4bD.woff2",
+      "bytes": 23736,
+      "sha256": "bc22fcc99c7cd83fd66abe420dfc985cc916e0b386d04782a7edc1da7110e2fa"
+    },
+    {
+      "path": "assets/Club-Numbers-D058khA8.woff2",
+      "bytes": 32044,
+      "sha256": "0ed2d66771e3aa16c62aff65afb8712503bfbb8aaa64869b918743b408b389a4"
+    },
+    {
+      "path": "assets/bar-afterglow-Bn5bZAPc.m4a",
+      "bytes": 627795,
+      "sha256": "40bd80f543d6a6e29cb0e35e14c2ef6e172811c3adf6d7d1142c877d67cd1307"
+    },
+    {
+      "path": "assets/club-CplPi1OI.png",
+      "bytes": 16960,
+      "sha256": "4bc117fa818bd8d7b8b20fbbc6e9932299b2182ab5442ec324f32f48f5a6e143"
+    },
+    {
+      "path": "assets/fusion-zh-hans-BAW5lmX9.woff2",
+      "bytes": 958664,
+      "sha256": "36af87a9bfee40173d7eff551558f02258a98304b1ec74dab4773e9931682fc7"
+    },
+    {
+      "path": "assets/heritage-B31ZZrDQ.png",
+      "bytes": 9119,
+      "sha256": "1c0d1bc446308a46678598ab8523346825b945ed15a49334a31bd994d6b89874"
+    },
+    {
+      "path": "assets/index-DoPxGJHO.js",
+      "bytes": 137781,
+      "sha256": "cc906245b435f0993b36796616b31d1cd882c2ab9183841165941f0779a23927"
+    },
+    {
+      "path": "assets/index-GJDpI-Qu.css",
+      "bytes": 47186,
+      "sha256": "fd4def7782d2abe69ae64d34a98993cdebe11d0b49512b1e582cf0ba416d1ee1"
+    },
+    {
+      "path": "assets/isack-0-YwDem_Re.png",
+      "bytes": 1270,
+      "sha256": "3fddf7ee04df61f5de2f426c02be1163285b761ec1f4cee71d949deb5fed03cb"
+    },
+    {
+      "path": "assets/isack-1-DUIfwKNs.png",
+      "bytes": 1270,
+      "sha256": "4bb7de1ddd460cbeeb94f7aa0e837b8899ab47f792ebf6476b9958cab867fea0"
+    },
+    {
+      "path": "assets/isack-2-FjCl7z6r.png",
+      "bytes": 1251,
+      "sha256": "a1d9b15f864774a76e35970076f133df0d387ba1ea2aedbbcb0c7a0b3287100d"
+    },
+    {
+      "path": "assets/isack-3-DWp6TnDt.png",
+      "bytes": 1395,
+      "sha256": "baff54a9f063d3a8f8e0d17b71b2780d24a2578e99176b86cb6274c3cc784856"
+    },
+    {
+      "path": "assets/isack-shift-hlp--OwT.png",
+      "bytes": 9447,
+      "sha256": "52373def4db7f3663df89dab21061476fdd53f9935746bd8891041e15542902a"
+    },
+    {
+      "path": "assets/midnight-DZzmGz1C.png",
+      "bytes": 9040,
+      "sha256": "b586435a9d311a76ce11016a3974900a9a8c7332bfa47ca2f0d133ae684f8001"
+    },
+    {
+      "path": "assets/rainy-18kreEn3.png",
+      "bytes": 13924,
+      "sha256": "5d7dc8e8c1d4b62aabb45cb1de3bf04b8876c5ea00db16c7fa5be4315476815e"
+    },
+    {
+      "path": "glass-192.png",
+      "bytes": 598,
+      "sha256": "e8ae586cd5f37da33cae9a277776912055d54e20bcd0ed00ed7fcc08ff51bf37"
+    },
+    {
+      "path": "glass-512.png",
+      "bytes": 2207,
+      "sha256": "46f7ee34ae95132e56a8c417d0930c367cd2c966ee011c0cdf0f9f8bfd5c59ab"
+    },
+    {
+      "path": "index.html",
+      "bytes": 53085,
+      "sha256": "ef7123a917c445708fa484a43175483e2f086f838001bc51ff90ad5d921b142a"
+    },
+    {
+      "path": "manifest.webmanifest",
+      "bytes": 390,
+      "sha256": "b59382575c814c9b8595d9042295625da5460507d9fb7c9083db52a9b595bfd5"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 3817,
+      "sha256": "8cdcada2b613dd90e0395a9ae192460c88479ddbaa35160040a127128cf9fa0f"
+    }
+  ],
+  "shell": [
+    "/assets/Club-Interface-BlJsBqcd.woff2",
+    "/assets/Club-Lettering-ARoNY4bD.woff2",
+    "/assets/Club-Numbers-D058khA8.woff2",
+    "/assets/club-CplPi1OI.png",
+    "/assets/heritage-B31ZZrDQ.png",
+    "/assets/index-DoPxGJHO.js",
+    "/assets/index-GJDpI-Qu.css",
+    "/assets/isack-0-YwDem_Re.png",
+    "/assets/isack-1-DUIfwKNs.png",
+    "/assets/isack-2-FjCl7z6r.png",
+    "/assets/isack-3-DWp6TnDt.png",
+    "/assets/isack-shift-hlp--OwT.png",
+    "/glass-192.png",
+    "/glass-512.png",
+    "/",
+    "/manifest.webmanifest"
+  ],
+  "optional": [
+    "/assets/midnight-DZzmGz1C.png",
+    "/assets/rainy-18kreEn3.png"
+  ]
+}

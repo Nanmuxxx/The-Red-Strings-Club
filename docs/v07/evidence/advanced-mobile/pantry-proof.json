@@ -1,0 +1,36 @@
+{
+  "initial": "鲜橙汁\n75 mL\n无糖苏打水\n105 mL",
+  "depleted": "在当前原料与工具条件下，未找到通过校验的配方。 手边的工具不足以完成这张配方。 手边缺少鲜橙汁。 手边缺少葡萄柚汁。",
+  "constraints": {
+    "excluded": [
+      "orange"
+    ],
+    "allergens": [
+      "milk"
+    ],
+    "adultConfirmed": false
+  },
+  "actual": [
+    {
+      "slotId": "green-tea",
+      "ingredientId": "green-tea",
+      "name": "绿茶汤",
+      "amount": 100,
+      "unit": "mL"
+    },
+    {
+      "slotId": "apple",
+      "ingredientId": "apple",
+      "name": "苹果汁",
+      "amount": 70,
+      "unit": "mL"
+    },
+    {
+      "slotId": "lemon",
+      "ingredientId": "lemon",
+      "name": "柠檬汁",
+      "amount": 10,
+      "unit": "mL"
+    }
+  ]
+}
