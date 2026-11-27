@@ -43,3 +43,11 @@ V0.4 是配方、原料、风味和实际倒入量的权威实现。本页的三
 三个协议 ID 是 DTO 版本标识。后续实验需要在浏览器临时缓存原型时，应选择各自的独立键前缀，例如 `rsc.lab.art.` 与 `rsc.lab.private.`。正式收藏键 `red-strings-archive-v2:` 以及旧键 `red-strings-recipes-v1` 由既有存储模块单独管理。引入跨域同步、服务工作线程、账号、遥测、外部上传或公开发布均属于各自后续阶段。
 
 本契约的自动化覆盖见 `app/src/integration/adapters.test.ts`。原型分支与本契约之间的实际接入、真机适配和端到端验收为 NOT STARTED。
+
+## 构建与发布接入细节
+
+- Vite 的客户端根为 `app/`，产物为 `dist/index.html`。仓库根目录 `index.html` 和 `competition/v0.1/` 是参赛件。平台打包应显式引用 dist，以 `scripts/verify-offline-build.mjs` 核对唯一 HTML 和内嵌位图、字体、音频。
+- 采用 Node 22.12+ 和已锁定的 devDependencies。运行 `npm ci` 后依次构建和执行浏览器测试，文件模式测试读取刚生成的 dist；服务模式测试使用独立回环端口 5194。此次交付的联网本地服务使用 5184。
+- 服务端提供 `/api/bartender/status`、`/api/bartender` 和 `/api/bartender/narrative`。保持同源、受限的请求体、去重、错误格式和来源响应头。服务端密钥只载入既有北京项目配置。静态 file 入口有完整的本地生成与命名路径。迁移 Vite 加载器前应复验扩展名与构建配置提示。
+- Phase 6A 若引入产物缓存或新的站点地址，需验证旧收藏按原 origin / 文件路径隔离、旧版本与未来版本的读写策略。复测旧文件离线、双协议酒单、PNG 实量、无重复付费请求、HTML 体积及 SHA。
+- 若 Owner 采用独立品牌提案，先完成字体、原画、音乐与名称的发行确权，再在单独集成提交中应用。品牌文字和视觉资源不得引发 DrinkSpec ID、原料 ID 或收藏键改名。最终由 Owner 决定是否将候选分支送入正式发布流程。

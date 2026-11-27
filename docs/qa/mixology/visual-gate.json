@@ -1,0 +1,153 @@
+{
+  "status": "open",
+  "rounds": 3,
+  "open": [
+    {
+      "check": "hero-screen",
+      "target": "section#club \"红弦俱乐部 The Red Strings Club 酒保 · Isack 本地\"",
+      "widths": [
+        1440
+      ],
+      "finding": "the hero ends at 859px on a 900px screen, 41px above the fold: it ends at the fold, 1px either way (SR-1)"
+    },
+    {
+      "check": "hero-screen",
+      "target": "div.world > footer.legal \"受同名游戏《The Red Strings Club》启发的非官方独立创意作品。\"",
+      "widths": [
+        1440
+      ],
+      "finding": "27px of the next section shows on the first screen (from 873px on a 900px screen): nothing below the hero shows at load (SR-1)"
+    },
+    {
+      "check": "section-height",
+      "target": "div.world > footer.legal \"受同名游戏《The Red Strings Club》启发的非官方独立创意作品。\"",
+      "widths": [
+        1440
+      ],
+      "finding": "the section is 57px tall (0.1 screens), 843px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)"
+    },
+    {
+      "check": "section-height",
+      "target": "section#club \"红弦俱乐部 The Red Strings Club 酒保 · Isack 本地\"",
+      "widths": [
+        1440
+      ],
+      "finding": "the section starts at 68px, 68px below the screen grid (0 x 900px): sections start on whole screens (SR-2)"
+    },
+    {
+      "check": "one-section",
+      "target": "div.world > footer.legal \"受同名游戏《The Red Strings Club》启发的非官方独立创意作品。\"",
+      "widths": [
+        1440
+      ],
+      "finding": "the screen at scroll 42px (the top of section 1) shows 57px of section 2 and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)"
+    },
+    {
+      "check": "one-section",
+      "target": "div#talk \"酒保 · Isack 本地酒保 EN 坐吧。今天，哪一刻还留在你心里？ ▾ 今晚\"",
+      "widths": [
+        1440
+      ],
+      "finding": "a band: a box 90% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)"
+    },
+    {
+      "check": "container-edges",
+      "target": "div.world > footer.legal \"受同名游戏《The Red Strings Club》启发的非官方独立创意作品。\"",
+      "widths": [
+        1440
+      ],
+      "finding": "the content of section 2 runs 98px from the left and 98px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px (one container, equal margins, 2px either way) (SR-6)"
+    },
+    {
+      "check": "container-edges",
+      "target": "div.world > header.hud \"红弦俱乐部/I · The Club 我的酒单 留声机▷\"",
+      "widths": [
+        1440
+      ],
+      "finding": "the nav's content runs 83px from the left and 83px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px (one container, equal margins, 2px either way) (SR-6)"
+    },
+    {
+      "check": "container-edges",
+      "target": "a.skip \"进入游戏\"",
+      "widths": [
+        1440
+      ],
+      "finding": "a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)"
+    },
+    {
+      "check": "container-edges",
+      "target": "div.world \"红弦俱乐部/I · The Club 我的酒单 留声机▷ 红弦俱乐部 The R\"",
+      "widths": [
+        1440
+      ],
+      "finding": "a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)"
+    },
+    {
+      "check": "container-edges",
+      "target": "section#club \"红弦俱乐部 The Red Strings Club 酒保 · Isack 本地\"",
+      "widths": [
+        1440
+      ],
+      "finding": "the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 0 .wrap) (and 1 more like it: \"受同名游戏《The Red Strings Cl\") (SR-6)"
+    },
+    {
+      "check": "container-edges",
+      "target": "span#count \"0 / 180\"",
+      "widths": [
+        1440
+      ],
+      "finding": "1 text block starts on a left line at x 1075, 995px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)"
+    },
+    {
+      "check": "container-edges",
+      "target": "label#storyLabel \"今晚的故事\"",
+      "widths": [
+        1440
+      ],
+      "finding": "2 text blocks start on a left line at x 167, 87px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"或者从这里说起\") (SR-6)"
+    },
+    {
+      "check": "container-edges",
+      "target": "div#talk \"酒保 · Isack 本地酒保 EN 坐吧。今天，哪一刻还留在你心里？ ▾ 今晚\"",
+      "widths": [
+        1440
+      ],
+      "finding": "a box over half the container wide runs 141-1299px, not on the container's lines at 80-1360px (SR-6)"
+    },
+    {
+      "check": "off-grid",
+      "target": "div#storyExamples > button.word:nth-of-type(1) \"比赛散场\"",
+      "widths": [
+        390
+      ],
+      "finding": "left edge at 34px, 11px off a common edge of its section at 23px (6 elements, like span); 1 more in this section off the grid too (button#manualTune at 36px)"
+    },
+    {
+      "check": "container",
+      "target": "page",
+      "widths": [
+        1440,
+        390
+      ],
+      "finding": "no .wrap"
+    }
+  ],
+  "waived": [
+    {
+      "check": "copy-headline",
+      "target": "(the page)",
+      "reason": "The pixel wall sign carries the original game title, with the screen-reader heading in the same scene."
+    },
+    {
+      "check": "photo-upscale",
+      "target": "section#club > div.stage.room > div.roomInner > img.roomBg \"img: 暗酒红花纹墙纸、木吧台与角落卡座组成的低分辨率酒馆\"",
+      "reason": "The original 640 by 230 competition painting is deliberately scaled with nearest-neighbour interpolation, preserving the pixel art."
+    },
+    {
+      "check": "moment-none",
+      "target": "(the page)",
+      "reason": "The four interactive acts, existing bartender poses, string vibration and pouring provide the authored game motion."
+    }
+  ],
+  "warnings": 4
+}
