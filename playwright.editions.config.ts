@@ -15,5 +15,8 @@ export default defineConfig({
     {name:'Android emulation', use:{...devices['Pixel 7'],browserName:'chromium'}},
     {name:'320px reduced', use:{...devices['Pixel 7'],browserName:'chromium',viewport:{width:320,height:568},reducedMotion:'reduce'}},
     {name:'landscape touch', use:{...devices['iPhone 13 landscape'],browserName:'webkit', viewport:{width:844,height:390}}},
-  ].map(project => ({ ...project, testIgnore: project.name === 'Chromium desktop' ? [] : ['**/pwa.spec.ts'] })) as import('@playwright/test').PlaywrightTestConfig['projects'],
+  ].map(project => ({ ...project, testIgnore: [
+    ...(project.name === 'Chromium desktop' ? [] : ['**/pwa.spec.ts']),
+    ...(['Firefox desktop', 'WebKit desktop'].includes(project.name) ? [] : ['**/rooms.spec.ts']),
+  ] })) as import('@playwright/test').PlaywrightTestConfig['projects'],
 })
