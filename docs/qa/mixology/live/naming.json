@@ -1,0 +1,49 @@
+{
+  "capturedAt": "2026-11-27T16:25:23.044Z",
+  "source": "qwen",
+  "http": 200,
+  "input": {
+    "requestId": "a6e6b0dd-e279-4509-b9c7-2c6319501f32",
+    "consent": true,
+    "summary": "想留下与朋友共听谢幕曲时的亲近和喜悦。",
+    "recipe": "guava-cooler",
+    "levels": [
+      0,
+      0,
+      8,
+      6,
+      0,
+      0
+    ],
+    "lead": "warm",
+    "lines": [
+      {
+        "slotId": "pineapple",
+        "ingredientId": "pineapple",
+        "ml": 80
+      },
+      {
+        "slotId": "water",
+        "ingredientId": "water",
+        "ml": 50
+      },
+      {
+        "slotId": "guava",
+        "ingredientId": "guava",
+        "ml": 40
+      },
+      {
+        "slotId": "lime",
+        "ingredientId": "lime",
+        "ml": 10
+      }
+    ],
+    "adultConfirmed": false
+  },
+  "output": {
+    "name": "余音未散",
+    "flavor": "热带果香裹着清泉回甘",
+    "inscription": "谢幕时分，心仍共振",
+    "dialogue": "这杯留着，等曲终人不散"
+  }
+}

@@ -1,0 +1,149 @@
+{
+  "originalName": "番石榴晚风",
+  "actualMl": [
+    80,
+    50,
+    40,
+    10
+  ],
+  "formulaAfterNaming": {
+    "schemaVersion": "2.0",
+    "matrixVersion": "house-strings/1.0",
+    "engineVersion": "2.0.0",
+    "ingredientDatabaseVersion": "2026.11.1",
+    "recipeLibraryVersion": "2026.11.1",
+    "stage": "final",
+    "id": "[2,\"guava-cooler\",\"1\",\"zero-proof\",\"warm\",[0,0,8,6,0,0],[0,0,0,0,0,0],null,[],[],null,false,[[\"pineapple\",\"pineapple\",80],[\"water\",\"water\",50],[\"guava\",\"guava\",40],[\"lime\",\"lime\",10]],[[\"pineapple\",\"pineapple\",80],[\"water\",\"water\",50],[\"guava\",\"guava\",40],[\"lime\",\"lime\",10]]]",
+    "baseRecipeId": "guava-cooler",
+    "recipeVersion": "1",
+    "category": "zero-proof",
+    "name": "余音未散",
+    "storySummary": "这一杯想留下亲近。",
+    "confirmedEmotion": {
+      "source": "confirmed",
+      "levels": [
+        0,
+        0,
+        8,
+        6,
+        0,
+        0
+      ],
+      "lead": "warm"
+    },
+    "targetFlavor": {
+      "acidity": 0.42857,
+      "sweetness": 0.63,
+      "bitterness": 0.12,
+      "spice": 0.12714,
+      "freshness": 0.52714,
+      "body": 0.54857
+    },
+    "estimatedFlavor": {
+      "acidity": 0.39573,
+      "sweetness": 0.45,
+      "bitterness": 0.045,
+      "spice": 0,
+      "freshness": 0.62222,
+      "body": 0.45556
+    },
+    "recommendedRecipe": [
+      {
+        "slotId": "pineapple",
+        "ingredientId": "pineapple",
+        "ml": 80
+      },
+      {
+        "slotId": "water",
+        "ingredientId": "water",
+        "ml": 50
+      },
+      {
+        "slotId": "guava",
+        "ingredientId": "guava",
+        "ml": 40
+      },
+      {
+        "slotId": "lime",
+        "ingredientId": "lime",
+        "ml": 10
+      }
+    ],
+    "ingredients": [
+      {
+        "slotId": "pineapple",
+        "ingredientId": "pineapple",
+        "name": "菠萝汁",
+        "amount": 80,
+        "unit": "mL"
+      },
+      {
+        "slotId": "water",
+        "ingredientId": "water",
+        "name": "凉饮用水",
+        "amount": 50,
+        "unit": "mL"
+      },
+      {
+        "slotId": "guava",
+        "ingredientId": "guava",
+        "name": "番石榴泥",
+        "amount": 40,
+        "unit": "mL"
+      },
+      {
+        "slotId": "lime",
+        "ingredientId": "lime",
+        "name": "青柠汁",
+        "amount": 10,
+        "unit": "mL"
+      }
+    ],
+    "totalVolumeMl": 180,
+    "steps": [
+      "菠萝汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+      "凉饮用水：量取可直接饮用的凉水。",
+      "番石榴泥：选新鲜成熟的单一水果，去除不可食的皮、籽和核，压细过筛；量取可流动果泥。",
+      "青柠汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+      "量取80 mL 菠萝汁、50 mL 凉饮用水、40 mL 番石榴泥、10 mL 青柠汁，倒入摇壶，扣紧后轻摇混合，倒入杯中。"
+    ],
+    "tastePreferences": {},
+    "ingredientConstraints": {
+      "excluded": [],
+      "allergens": [],
+      "adultConfirmed": false
+    },
+    "equipment": [
+      "杯子",
+      "量杯",
+      "带盖摇杯"
+    ],
+    "validation": {
+      "status": "valid",
+      "issues": []
+    },
+    "explanation": [
+      "甜度主要来自菠萝汁，醇厚度主要来自菠萝汁。",
+      "按你的六弦与口味，这杯的六维风味距离为 0.110（越小越接近）。",
+      "排序得分 0.115，含替换 0 处、相对原方改动 10 mL 及 3 件工具的折算；分数越低越靠前。",
+      "这杯沿用六弦原来的目标风味。",
+      "整杯 180 mL，从一种原料移出 5 mL，补给另一种。各项用量与占比均在本方范围内。"
+    ],
+    "alternatives": [],
+    "allergenNotes": [
+      "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+    ],
+    "provenance": [
+      "purees",
+      "tiki",
+      "cold-brew",
+      "cuba-libre"
+    ],
+    "narrative": {
+      "name": "余音未散",
+      "flavor": "热带果香裹着清泉回甘",
+      "inscription": "谢幕时分，心仍共振",
+      "dialogue": "这杯留着，等曲终人不散"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "fictional": true,
+  "story": "今晚剧场散场，我把写着座号的旧票根夹回书中。想留下和朋友并肩听谢幕曲时的亲近，以及那一点喜悦。",
+  "source": "qwen",
+  "replies": [
+    {
+      "schemaVersion": "1.0",
+      "dialogue": "你把票根夹回书里，像收起一段并肩的余音。",
+      "conversationState": "suggest",
+      "storySummary": "想留下与朋友共听谢幕曲时的亲近和喜悦。",
+      "observedEmotions": [
+        "亲近",
+        "喜悦"
+      ],
+      "suggestedEmotionProfile": {
+        "source": "suggested",
+        "lead": "warm",
+        "levels": [
+          0,
+          0,
+          8,
+          6,
+          0,
+          0
+        ]
+      },
+      "suggestionReason": "你想把并肩而坐的温度和谢幕时心头一亮的感觉留住。",
+      "clarificationQuestion": null,
+      "readyForTuning": true,
+      "optionalChoices": []
+    }
+  ]
+}
