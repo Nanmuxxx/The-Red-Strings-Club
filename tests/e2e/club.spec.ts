@@ -21,7 +21,7 @@ function appURL(info: TestInfo) {
 }
 
 async function snapshot(page: Page, info: TestInfo, scene: string) {
-  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   if (process.env.CAPTURE_EVIDENCE !== '1') return
   await expect(page.locator('#toast')).toBeHidden()
   const dir = resolve(process.env.EVIDENCE_DIR || 'docs/qa/screenshots')
@@ -235,7 +235,7 @@ test('scenes fit at narrow and intermediate widths with a full story', async ({ 
   const sizes = mobile ? [[320, 700], [390, 844]] : [[768, 1024], [820, 1180], [1024, 768]]
   const text = '今天把比赛现场记在这里。'.repeat(20).slice(0, 180)
   async function fits() {
-    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   }
   for (const [width, height] of sizes) {
     await page.setViewportSize({ width, height })
