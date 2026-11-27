@@ -40,4 +40,4 @@ Isack 每 210ms 采样一帧，32 拍安排呼吸、眨眼和转头。离开酒�
 
 **性能**　相同构建在本地 Chromium 的 1440/390px 各运行三次，中位布局偏移为 0.001 / 0.012，长任务均为 0。通用 perf 输出为 2 FAIL、3 WARN：两个视口都触发总传输预算，字体数量在两个视口触发 WARN，桌面像素画放大触发 WARN。该工具在禁用缓存后自行再次 fetch 当前 HTML 读取源码，统计中为 HTML 1683.5 KiB 加另一份 1683.5 KiB。用独立本地 HTTP 服务复核至网络空闲，只收到一次对根页面的 GET。单文件磁盘体积为 2,540,272 字节，在线下载大小仍是后续性能工作的基线。
 
-**技能执行记录**　design-taste-frontend 与 frontend-art-direction 的工作流均已 READ、INVOKED、APPLIED，前者执行 gate、copy-lint、perf 和 layout/check，后者用于基线定向、四幕比较与修正。Playwright 用于四幕实测和窄屏定位。GSAP 和 ImageGen 已 DISCOVERED，本轮保留既有 Canvas 画法、原有动效和原画；这两项未调用。iOS 与 Android 实体触感、软键盘、无障碍读屏和不同显示器的色彩还原均为 NOT VERIFIED。
+**技能执行记录**　design-taste-frontend 已 READ、INVOKED、APPLIED，执行了 gate、copy-lint、perf 和 layout/check。frontend-art-direction 已 READ、APPLIED，用于基线定向、四幕比较与修正。Playwright 用于四幕实测和窄屏定位。GSAP 和 ImageGen 已 DISCOVERED，本轮保留既有 Canvas 画法、原有动效和原画；这两项未调用。iOS 与 Android 实体触感、软键盘、无障碍读屏和不同显示器的色彩还原均为 NOT VERIFIED。
