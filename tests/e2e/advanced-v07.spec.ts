@@ -103,3 +103,45 @@ test('the same stocked bottles and chord produce different recipes after editing
       firstTaste:{sweetness:-1,freshness:1},secondTaste:{sweetness:1,freshness:-1}},null,2)+'\n')
   }
 })
+
+test('PNG export honors its own story consent and a new hard exclusion blocks historical remake',async({page})=>{
+  const story = '清晨我在桥上捡到一枚蓝色纽扣。'
+  await page.addInitScript(()=>{
+    const original = CanvasRenderingContext2D.prototype.fillText
+    CanvasRenderingContext2D.prototype.fillText = function(...args) {
+      if (this.canvas.width === 900) document.dispatchEvent(new CustomEvent('receipt-ink',{detail:args[0]}))
+      return original.apply(this,args)
+    }
+    document.addEventListener('receipt-ink',event=>{
+      document.documentElement.dataset.pngText = (document.documentElement.dataset.pngText ?? '') + (event as CustomEvent<string>).detail
+    })
+  })
+  await page.goto(url)
+  await page.locator('#story').fill(story)
+  await page.locator('#toMood').click()
+  await page.locator('#toMix').click()
+  await page.locator('#standard').click()
+  const firstName = await page.locator('#ingredients .ingredient span').first().innerText()
+  for (const include of [false,true]) {
+    if (include) {
+      await page.locator('.pngPrivacy summary').click()
+      await page.locator('#pngStory').check()
+    }
+    const download = page.waitForEvent('download')
+    await page.locator('#export').click()
+    await download
+    expect((await page.locator('html').getAttribute('data-png-text'))?.includes(story)).toBe(include)
+  }
+  await page.locator('#save').click()
+  await page.locator('#savedNav').click()
+  const pantry = await cabinet(page)
+  await pantry.getByRole('combobox',{name:'登记项目'}).selectOption('excluded')
+  await pantry.getByRole('checkbox',{name:firstName,exact:true}).check()
+  await page.locator('#storePrivatePantry').click()
+  await expect(pantry).toBeHidden()
+  await page.getByRole('button',{name:'照原方复做'}).click()
+  await expect(page.locator('#toast')).toContainText('已排除')
+  await expect(page.getByRole('dialog',{name:'照原方复做'})).toHaveCount(0)
+  const stored = await page.evaluate(()=>Object.values(localStorage).join(''))
+  expect(stored).not.toContain(story)
+})
