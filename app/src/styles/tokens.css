@@ -1,0 +1,23 @@
+:root {
+  color-scheme: dark;
+  --night: #100d18;
+  --wall: #321522;
+  --wood: #60253b;
+  --pink: #e63d59;
+  --shade: #302842;
+  --aqua: #367f88;
+  --text: #d8cbd0;
+  --muted: #ae9aa8;
+  --line: #554052;
+  --soft: #eaa8b2;
+  --paper: #e4d4bd;
+  --pixel: VT, Fusion;
+  --cjk: Fusion;
+  --redink: #803546;
+  --space-unit: 4px;
+  --target: 44px;
+  --dialogue-label: 16px;
+  --pixel-edge: 1px;
+  --brand-face: Yellowtail;
+  --number-face: VT;
+}
