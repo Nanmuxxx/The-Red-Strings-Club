@@ -13,6 +13,8 @@ import {
 import { pluck } from '../audio'
 import { copy, stringName, type Language } from '../bartender/copy'
 import type { StartingPoint } from '../bartender/conversation'
+import { forThisCup, loadProfile, profileKey } from '../private-pantry/profile'
+import { createPrivateRoom } from '../private-pantry/room'
 import { drawStrings } from './board'
 import { recommend, recommendBase } from '../../engines/advanced'
 import type { SearchResult } from '../../domain/mixology/types'
@@ -36,19 +38,36 @@ export function createTuner(
   let ringing: { key: EmotionString; start: number } | null = null
   let frame = 0
   let mode: BenchPlan['mode'] = 'advanced'
-  let pantry = freshPantry()
+  let temporary = freshPantry()
+  let profileRevision: string | null = null
+  const openPrivateRoom = createPrivateRoom(requestAdult)
+  const usePrivate = node('input', '')
+  usePrivate.type = 'checkbox'
+  usePrivate.id = 'usePrivatePantry'
+  const privateLabel = node('label', '', 'inventoryCheck')
+  privateLabel.append(usePrivate, '这杯用我的酒柜与口味')
+  const cabinet = node('button', '私人酒柜', 'word')
+  cabinet.id = 'editPrivatePantry'
+  cabinet.onclick = openPrivateRoom
+  byId('openPantry').after(privateLabel,cabinet)
+  usePrivate.onchange = () => { mode = 'advanced'; render() }
+  function refreshProfile() {
+    if (tuning.levels.length && !byId('tune').hidden) render()
+  }
+  window.addEventListener('pantry-updated',refreshProfile)
+  window.addEventListener('storage',event=>{ if (!event.key || event.key === profileKey) refreshProfile() })
   let searchKey = ''
   let results: SearchResult = { candidates: [], issues: [] }
   let selectedRecipe = 0
   let originalIndex = -1
   let plan: BenchPlan | null = null
   const showPantry = createPantry(value => {
-    pantry = value
+    temporary = value
     mode = 'advanced'
     render()
   })
 
-  byId('openPantry').onclick = () => showPantry(pantry, alcohol)
+  byId('openPantry').onclick = () => showPantry(temporary, alcohol)
   byId('legacyMode').onclick = () => { mode = 'legacy'; render() }
   byId('advancedMode').onclick = () => { mode = 'advanced'; render() }
   byId('candidateChoice').onchange = () => {
@@ -80,6 +99,27 @@ export function createTuner(
   }
 
   function render() {
+    let profile
+    try {
+      const current = loadProfile()
+      profile = current.profile
+      profileRevision = current.raw
+    } catch {
+      plan = null
+      byId('toMix').disabled = true
+      byId('tuneRecipe').textContent = '酒柜安全条件无法读取'
+      byId('tuneReason').textContent = '原始资料已保留。请先恢复本机酒柜。'
+      byId('tuneParts').replaceChildren()
+      byId('formulaNotes').hidden = true
+      return
+    }
+    const pantry = forThisCup(temporary,profile,usePrivate.checked)
+    if (hasSettings(pantry)) mode = 'advanced'
+    const softOnly = usePrivate.checked && profile.zeroOnly
+    if (softOnly) alcohol = false
+    byId('hard').disabled = softOnly
+    byId('hard').title = softOnly ? '私人酒柜已选择只推荐无酒精饮品。' : ''
+    const dislikes = usePrivate.checked ? profile.disliked : []
     const draft = entry()
     const chord = chordInfo(draft)
     const selected = tuning.selected
@@ -115,10 +155,13 @@ export function createTuner(
     let parts: [string, number][] = []
     if (chord && advanced) {
       const constraints = { ...pantry.constraints, adultConfirmed: alcohol }
-      const key = JSON.stringify([draft.chord, draft.key, alcohol, pantry])
+      const key = JSON.stringify([draft.chord, draft.key, alcohol, pantry, dislikes])
       if (key !== searchKey) {
-        results = recommend(draft, pantry.preferences, constraints)
-        const original = recommendBase(draft, pantry.preferences, constraints).candidates[0]
+        const preferred = dislikes.length ? { ...constraints, excluded: [...new Set([...constraints.excluded, ...dislikes])] } : constraints
+        results = recommend(draft, pantry.preferences, preferred)
+        const relaxed = dislikes.length > 0 && !results.candidates.length
+        if (relaxed) results = recommend(draft, pantry.preferences, constraints)
+        const original = recommendBase(draft, pantry.preferences, relaxed ? constraints : preferred).candidates[0]
         originalIndex = -1
         if (original) {
           originalIndex = results.candidates.findIndex(item => item.recipe.id === original.recipe.id &&
@@ -248,13 +291,20 @@ export function createTuner(
       render()
     })
   byId('toMix').onclick = () => {
+    if (!isPlanCurrent()) { render(); return }
     if (chordInfo(entry()) && plan) enterMix(entry(), plan)
   }
   window.addEventListener('resize', () => {
     if (!byId('tune').hidden) draw()
   })
 
+  function isPlanCurrent() {
+    try { return loadProfile().raw === profileRevision } catch { return false }
+  }
   return {
+    openPrivateRoom,
+    isPlanCurrent,
+    get ready() { return !!tuning.levels.length },
     open(text: string, start: StartingPoint, locale: Language) {
       language = locale
       byId('stringKeys').lang = locale
@@ -284,6 +334,9 @@ export function createTuner(
     reset() {
       story = ''
       tuning.levels = []
+      usePrivate.checked = false
+      temporary = freshPantry()
+      mode = 'advanced'
       alcohol = false
     },
     redraw: draw,

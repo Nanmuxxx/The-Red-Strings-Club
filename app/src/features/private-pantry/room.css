@@ -1,0 +1,18 @@
+.inventoryRoom { width:min(48rem,calc(100% - 1rem)); max-height:90dvh; padding:0; color:var(--text); background:var(--night); border:1px solid var(--wood) }
+.inventoryRoom[open] { display:flex; flex-direction:column }
+.inventoryRoom header,.inventoryRoom footer { display:flex; align-items:center; justify-content:space-between; gap:1rem; padding: .8rem 1rem; background:var(--wall) }
+.inventoryRoom h2,.inventoryRoom p { margin:0 }
+.inventoryPages { overflow:auto; padding:1rem; overscroll-behavior:contain }
+.inventoryFilters,.inventorySettings fieldset { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem }
+.inventoryFilters label,.inventorySettings label { display:inline-flex; align-items:center; gap:.45rem }
+.inventoryRoom select { color:var(--text); background:var(--night); border:1px solid var(--line); padding:.4rem; min-height:44px; font:inherit }
+.inventoryRoom .fine { line-height:1.55; margin:.5rem 0 }
+.inventoryRoom .inventoryBins { display:grid; grid-template-columns:repeat(auto-fill,minmax(8rem,1fr)); gap:.45rem; margin:.65rem 0 1rem }
+.inventoryRoom .inventoryCheck { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; cursor:pointer }
+.inventoryBins .inventoryCheck { padding:0 .6rem; border-bottom:3px solid var(--wood); background:#281c29 }
+.inventoryBins .inventoryCheck:has(:checked) { background:#412433; border-color:var(--soft) }
+.inventoryRoom input { accent-color:var(--soft) }
+.inventoryRoom summary { cursor:pointer; padding:.8rem 0; color:var(--soft) }
+.inventorySettings fieldset { margin:.75rem 0; border:1px solid var(--line); padding:.5rem .75rem }
+.inventoryRoom footer button { flex:none }
+@media(max-width:540px){.inventoryRoom footer {flex-wrap:wrap;gap:.25rem}.inventoryRoom footer button{width:100%}.inventoryRoom .inventoryBins{grid-template-columns:repeat(2,minmax(0,1fr))}}
