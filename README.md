@@ -34,7 +34,7 @@ npm run test:e2e
 
 [初赛封存](competition/v0.1/README.md) · [架构与数据流](docs/architecture/ARCHITECTURE.md) · [DrinkSpec](docs/architecture/DRINK_SPEC.md) · [隐私](docs/architecture/SECURITY_AND_PRIVACY.md) · [V0.3 验收与截图](docs/qa/INTELLIGENT_BARTENDER.md) · [V0.2 基线](docs/qa/CHECKPOINT.md) · [后续路线](docs/roadmap/ROADMAP.md)
 
-真实千问验收单独运行。在获得调用授权并启动 5183 端口的服务后执行 `npm run test:ai:live`。三组虚构故事会经过实际代理与酒馆界面，成功后样本和截图位于 `output/playwright/live/`。普通测试使用合成响应和离线规则。
+真实千问验收单独运行。在获得调用授权并启动 5183 端口的服务后执行 `npm run test:ai:live`。四组中英文虚构故事会经过实际代理与酒馆界面，成功后样本和截图位于 `output/playwright/live/`。普通测试使用合成响应和离线规则。
 
 ## 第一杯，试试「比赛散场」
 
