@@ -298,10 +298,15 @@ async function resolve(kind:Kind,id:string,choice:'local'|'cloud') {
   await sync()
 }
 function clearLocal() {
-  invalidate();currentStorage().clear()
-  window.dispatchEvent(new Event('connected-clear-local'))
-  window.dispatchEvent(new Event('connected-records'));window.dispatchEvent(new Event('pantry-updated'))
-  message = '本机资料已清除。';notify()
+  invalidate()
+  let erased = false
+  try {currentStorage().clear();erased = true}
+  finally {
+    window.dispatchEvent(new Event('connected-clear-local'))
+    window.dispatchEvent(new Event('connected-records'));window.dispatchEvent(new Event('pantry-updated'))
+    message = erased ? '本机资料已清除。' : '会话暂存已清除，浏览器阻止访问本机存储。'
+    notify()
+  }
 }
 async function restoreBackup() {
   pause()

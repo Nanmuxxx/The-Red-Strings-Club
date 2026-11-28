@@ -10,7 +10,7 @@ import { buildAdvancedSpec } from '../domain/mixology/spec'
 import { archiveKey, createArchive } from '../services/storage/archive'
 import { legacyKey } from '../services/storage/archive-migration'
 import { type SavedDrink } from '../services/storage/archive-format'
-import { emptyProfile, profileKey } from '../features/private-pantry/profile'
+import { emptyProfile, loadProfile, profileKey, storeProfile } from '../features/private-pantry/profile'
 
 class TestStorage implements Storage {
   data = new Map<string,string>()
@@ -92,6 +92,22 @@ describe('consented, scoped cloud journal',()=>{
     connection.setMember('indigo');expect(get('old')).toBeNull()
     connection.setMember(null);expect(get('old')).toEqual(local)
     expect(currentStorage().getItem('red-strings-member:amber:'+archiveKey+':old')).toBeNull()
+  })
+  it('isolates volatile fallbacks by member and preserves the traveler originals through account switches',async()=>{
+    Object.defineProperty(window,'localStorage',{configurable:true,get:()=>{throw Error('unavailable')}})
+    const repo = createArchive()
+    const r = row('volatile')
+    expect(repo.save(r.id,r.drink,r.story)).toBe(false)
+    const pantry = {...emptyProfile(),available:['apple']}
+    expect(await storeProfile(pantry,null)).toBe(false)
+    connection.setMember('amber')
+    expect(repo.list().items).toHaveLength(0)
+    expect(loadProfile().profile.available).toEqual([])
+    connection.setMember(null)
+    expect(repo.list().items[0].record.story).toBe(entry.story)
+    expect(loadProfile().profile).toEqual(pantry)
+    expect(()=>connection.clearLocal()).toThrow('unavailable')
+    expect(repo.list().items).toHaveLength(0)
   })
   it('drops nested model lines, AI names and extension fields, retaining actual advanced amounts and formula id',()=>{
     const constraints = {allergens:[],excluded:[],available:['apple','soda'],adultConfirmed:false}

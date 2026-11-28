@@ -37,17 +37,16 @@ export function parseProfile(raw: string | null): PantryProfile {
     tools: decoded.constraints.tools!, excluded: decoded.constraints.excluded, allergens: decoded.constraints.allergens,
     frequent: unique(p.frequent), disliked: unique(p.disliked), tastePreferences: decoded.tastePreferences }
 }
-let sessionRaw: string | null = null
+const sessionProfiles = new Map<string|null,string>()
 if (typeof window !== 'undefined') {
-  window.addEventListener('connected-scope', () => { sessionRaw = null })
-  window.addEventListener('connected-clear-local', () => { sessionRaw = null })
+  window.addEventListener('connected-clear-local', () => sessionProfiles.delete(currentMember()))
 }
 function storage() {
   try { return currentStorage() } catch { return null }
 }
 export function loadProfile() {
   const store = storage()
-  const raw = store ? store.getItem(profileKey) : sessionRaw
+  const raw = store ? store.getItem(profileKey) : sessionProfiles.get(currentMember()) ?? null
   return { raw, profile: parseProfile(raw) }
 }
 export async function storeProfile(profile: PantryProfile, expected: string | null) {
@@ -56,10 +55,10 @@ export async function storeProfile(profile: PantryProfile, expected: string | nu
   function write() {
     if (currentMember() !== owner) throw Error('会员身份已更改。')
     const store = storage()
-    if ((store ? store.getItem(profileKey) : sessionRaw) !== expected)
+    if ((store ? store.getItem(profileKey) : sessionProfiles.get(currentMember()) ?? null) !== expected)
       throw Error('另一页已更新酒柜，请合上后重新打开。')
     if (store) store.setItem(profileKey, raw)
-    else sessionRaw = raw
+    else sessionProfiles.set(owner,raw)
     window.dispatchEvent(new Event('pantry-updated'))
     return Boolean(store)
   }

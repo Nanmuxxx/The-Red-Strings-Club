@@ -57,11 +57,16 @@ function legacy(value: unknown, index: number): ShelfItem | null {
 }
 
 export function createArchive(storage: () => Storage = currentStorage) {
-  const temporary = new Map<string, SavedDrink>()
+  const volatile = new Map<string|null,Map<string,SavedDrink>>()
+  function temporary() {
+    const owner = currentMember()
+    let entries = volatile.get(owner)
+    if (!entries) {entries = new Map(); volatile.set(owner,entries)}
+    return entries
+  }
   const owners = new WeakMap<ShelfItem, string | null>()
   if (typeof window !== 'undefined') {
-    window.addEventListener('connected-scope', () => temporary.clear())
-    window.addEventListener('connected-clear-local', () => temporary.clear())
+    window.addEventListener('connected-clear-local', () => volatile.delete(currentMember()))
   }
   function checkOwner(item: ShelfItem) {
     if (owners.has(item) && owners.get(item) !== currentMember()) throw Error('会员身份已更改，请重新打开酒单。')
@@ -78,7 +83,7 @@ export function createArchive(storage: () => Storage = currentStorage) {
   // Each new receipt owns one key. A successful click is durable before navigation,
   // and saving another glass in a second tab cannot replace this glass.
   function list() {
-    const items: ShelfItem[] = Array.from(temporary.values(), (record) => ({
+    const items: ShelfItem[] = Array.from(temporary().values(), (record) => ({
       record,
     }))
     let incomplete = false
@@ -94,7 +99,7 @@ export function createArchive(storage: () => Storage = currentStorage) {
             incomplete = true
             continue
           }
-          if (!temporary.has(row.id)) items.push({ record: row, revision })
+          if (!temporary().has(row.id)) items.push({ record: row, revision })
         } catch {
           incomplete = true
         }
@@ -135,11 +140,11 @@ export function createArchive(storage: () => Storage = currentStorage) {
       const key = archiveKey + ':' + id
       if (db.getItem(key) !== null) throw Error('收藏编号已存在。')
       db.setItem(key, JSON.stringify(row))
-      temporary.delete(id)
+      temporary().delete(id)
       return true
     } catch (err) {
       if (err instanceof Error && err.message === '收藏编号已存在。') throw err
-      temporary.set(id, row)
+      temporary().set(id, row)
       return false
     }
   }
@@ -151,7 +156,7 @@ export function createArchive(storage: () => Storage = currentStorage) {
     const annotation = { ...(item.record.annotation ?? blankAnnotation()), ...update }
     if (!validAnnotation(annotation)) throw Error('题记限 300 字，标签最多 12 个，每个限 40 字。')
     const row = { ...toArchiveRow(item.record, keepStory), annotation }
-    if (temporary.get(row.id) === item.record) { temporary.set(row.id, row); return }
+    if (temporary().get(row.id) === item.record) { temporary().set(row.id, row); return }
     await writeLock(() => {
       const db = storage(), key = archiveKey + ':' + row.id
       if (db.getItem(key) !== item.revision) throw Error('酒单已在其他标签页更改，请重新打开。')
@@ -165,10 +170,10 @@ export function createArchive(storage: () => Storage = currentStorage) {
 
   async function eraseStory(item: ShelfItem) {
     checkOwner(item)
-    if (temporary.get(item.record.id) === item.record) {
+    if (temporary().get(item.record.id) === item.record) {
       const row = {...item.record}
       delete row.story
-      temporary.set(row.id,row)
+      temporary().set(row.id,row)
       return
     }
     await writeLock(() => {
@@ -194,7 +199,7 @@ export function createArchive(storage: () => Storage = currentStorage) {
 
   async function remove(item: ShelfItem) {
     checkOwner(item)
-    if (temporary.get(item.record.id) === item.record) { temporary.delete(item.record.id); return }
+    if (temporary().get(item.record.id) === item.record) { temporary().delete(item.record.id); return }
     await writeLock(() => {
       const db = storage()
       if (item.legacyRow !== undefined) {
@@ -220,7 +225,7 @@ export function createArchive(storage: () => Storage = currentStorage) {
       try {
         for (const row of incoming) {
           const key = archiveKey + ':' + row.id
-          if (db.getItem(key) !== null || temporary.has(row.id)) continue
+          if (db.getItem(key) !== null || temporary().has(row.id)) continue
           db.setItem(key, JSON.stringify(toArchiveRow(row, includeStory)))
           added.push(key)
         }
