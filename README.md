@@ -8,7 +8,19 @@
 
 ![游戏实机画面：暗酒红色的墙纸上亮着红色招牌，Isack 站在木吧台后等你开口。](docs/images/club.png)
 
-## V0.7 Integrated Alpha · 本地验收入口
+## V0.8 Connected Experience · 本机体验
+
+可以直接作为旅客调酒。打开「房间 → 会员卡」可使用本地合成会员查看同步预览。收藏、酒柜和口味在你确认后才开始同步。隐私中心管理 Isack 记忆、设备及删除操作。便携版可直接双击离线运行。
+
+```sh
+npm ci
+npm run build
+npm run preview:web -- --port 8798 --strictPort
+```
+
+本地验收使用 Node 24.22.0。真实模型预算由服务端 `BARTENDER_V08_SESSION_ATTEMPTS` 单独设置，默认 0。[本机 Web](http://127.0.0.1:8798/) · [Portable 单文件](dist/portable/index.html) · [V0.8 验收与证据](docs/v08/ACCEPTANCE.md) · [部署与恢复](docs/v08/PLATFORM.md)
+
+## V0.7 Integrated Alpha · 历史工作树
 
 在集成工作树运行下列命令，然后打开 [本机 Web Edition](http://127.0.0.1:8797/)。无服务端配置时可以完成本地酒保、调酒与收藏的全流程。Portable Edition 双击打开 [单文件](dist/portable/index.html)。
 

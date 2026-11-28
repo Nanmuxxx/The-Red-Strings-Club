@@ -90,4 +90,7 @@ test('reconnecting an offline logout never revokes a replacement cookie for the 
   await expect(page.locator('#memberOpenSync')).toBeVisible()
   const actual = await (await context.request.get('/api/club/session')).json()
   expect(actual.deviceId).toBe(replacement.deviceId)
+  const listing = await context.request.get('/api/club/devices',{headers:{'X-Club-Account':replacement.user.id}})
+  const {devices} = await listing.json()
+  expect(devices.map((item:{id:string})=>item.id)).not.toContain(previous.deviceId)
 })

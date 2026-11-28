@@ -120,7 +120,21 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
       } else throw Error('本机已退出，服务端撤销仍待确认。')
       return
     }
-    if (!next) clearSharedDevice()
+    if (next) {
+      // A replacement login can also settle an old device's queued sign-out for this same member.
+      // The authenticated API verifies the expected owner and deletes only the named device.
+      let devices: string[] = []
+      try {
+        devices = Object.keys(localStorage).filter(k => k.startsWith(revocationPrefix))
+          .map(k => k.slice(revocationPrefix.length))
+          .filter(deviceId => deviceId !== next.deviceId && pendingRevocation({...next,deviceId}))
+      } catch { /* Memory-only sessions have no persisted queue. */ }
+      for (const deviceId of devices) {
+        const result = await request('revoke',{deviceId},next.user.id)
+        if (ticket !== sequence) return
+        if (result.ok) localStorage.removeItem(revocationPrefix + deviceId)
+      }
+    } else clearSharedDevice()
     remember(next)
     assign(next)
   }
