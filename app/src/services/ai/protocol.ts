@@ -1,12 +1,14 @@
 // Wire format used only for a single conversation at the bar.
 import { ordering, type EmotionProfile } from '../../domain/model'
+import { parseMemoryContext, type MemoryContext } from './memory-context'
 import { chordInfo, validLevels } from '../../engines/emotion'
 
 export type Language = 'zh' | 'en'
 type Turn = { role: 'user' | 'isack'; text: string }
 
 export interface BartenderRequest {
-  schemaVersion: '1.0'
+  schemaVersion: '1.0' | '1.1'
+  memory?: MemoryContext
   requestId: string
   consent: true
   language: Language
@@ -51,8 +53,11 @@ function strings(value: unknown, count: number, length: number): string[] {
 }
 
 export function parseRequest(value: unknown): BartenderRequest {
-  const data = objectWith(value, ['schemaVersion', 'requestId', 'consent', 'language', 'turns'])
-  if (data.schemaVersion !== '1.0' || data.consent !== true) invalid()
+  const withMemory = typeof value === 'object' && value !== null && 'schemaVersion' in value && value.schemaVersion === '1.1'
+  const keys = ['schemaVersion', 'requestId', 'consent', 'language', 'turns']
+  if (withMemory) keys.push('memory')
+  const data = objectWith(value, keys)
+  if ((data.schemaVersion !== '1.0' && !withMemory) || data.consent !== true) invalid()
   if (data.language !== 'zh' && data.language !== 'en') invalid()
   const id = data.requestId
   if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{8,80}$/.test(id)) invalid()
@@ -63,7 +68,7 @@ export function parseRequest(value: unknown): BartenderRequest {
     if (turn.role !== role) invalid()
     return { role, text: field(turn.text, role === 'user' ? 180 : 720) }
   })
-  return { schemaVersion: '1.0', requestId: id, consent: true, language: data.language, turns }
+  return { schemaVersion: withMemory ? '1.1' : '1.0', ...(withMemory ? { memory: parseMemoryContext(data.memory) } : {}), requestId: id, consent: true, language: data.language, turns }
 }
 
 function profile(value: unknown): NonNullable<BartenderReply['suggestedEmotionProfile']> {
