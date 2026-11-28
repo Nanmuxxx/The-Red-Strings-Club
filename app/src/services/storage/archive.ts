@@ -1,3 +1,4 @@
+import { currentMember, currentStorage } from '../../connected/scope'
 import type { AnyDrinkSpec } from '../../domain/mixology/spec'
 import { blankAnnotation, record as object, savedDrink, toArchiveRow, validAnnotation, type Annotation, type SavedDrink } from './archive-format'
 export type { SavedDrink } from './archive-format'
@@ -54,8 +55,16 @@ function legacy(value: unknown, index: number): ShelfItem | null {
   }
 }
 
-export function createArchive(storage: () => Storage = () => localStorage) {
+export function createArchive(storage: () => Storage = currentStorage) {
   const temporary = new Map<string, SavedDrink>()
+  const owners = new WeakMap<ShelfItem, string | null>()
+  if (typeof window !== 'undefined') {
+    window.addEventListener('connected-scope', () => temporary.clear())
+    window.addEventListener('connected-clear-local', () => temporary.clear())
+  }
+  function checkOwner(item: ShelfItem) {
+    if (owners.has(item) && owners.get(item) !== currentMember()) throw Error('会员身份已更改，请重新打开酒单。')
+  }
 
   function rows(key: string): unknown[] {
     const raw = storage().getItem(key)
@@ -102,12 +111,17 @@ export function createArchive(storage: () => Storage = () => localStorage) {
     } catch {
       incomplete = true
     }
+    items.forEach(item => owners.set(item, currentMember()))
     return { items, incomplete }
   }
 
   function writeLock<T>(operation: () => T): Promise<T> {
     if (!globalThis.navigator?.locks) return Promise.reject(Error('此浏览器无法锁定本地收藏。请在支持 Web Locks 的本地浏览器打开。'))
-    return navigator.locks.request('red-strings-private-archive-write', operation)
+    const owner = currentMember()
+    return navigator.locks.request('red-strings-private-archive-write', () => {
+      if (currentMember() !== owner) throw Error('会员身份已更改。')
+      return operation()
+    })
   }
 
   function save(id: string, drink: AnyDrinkSpec, story?: string) {
@@ -130,6 +144,7 @@ export function createArchive(storage: () => Storage = () => localStorage) {
   }
 
   async function edit(item: ShelfItem, update: Partial<Annotation>, keepStory = true) {
+    checkOwner(item)
     if (item.legacyRow !== undefined) throw Error('原始调弦记录只供查阅。')
     if (!item.record.archiveVersion) throw Error('请先在「备份与导入」中备份并升级旧收藏，再整理手记。')
     const annotation = { ...(item.record.annotation ?? blankAnnotation()), ...update }
@@ -145,6 +160,7 @@ export function createArchive(storage: () => Storage = () => localStorage) {
   }
 
   async function remove(item: ShelfItem) {
+    checkOwner(item)
     if (temporary.get(item.record.id) === item.record) { temporary.delete(item.record.id); return }
     await writeLock(() => {
       const db = storage()
