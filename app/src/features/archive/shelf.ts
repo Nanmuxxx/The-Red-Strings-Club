@@ -1,3 +1,4 @@
+import { connection } from '../../connected/sync'
 import { byId, flash, node } from '../../app/dom'
 import { artGlass, drawBottle } from '../../art/glass'
 import { menu, voices } from '../../domain/catalog'
@@ -75,7 +76,7 @@ export function createShelf(repository: ArchiveRepository, openSaved: (item: She
     const dialog = modal('选择分享内容')
     const mode = select('本地 JSON 文件', [['recipe', '仅配方与步骤'], ['card', '另附风味与主弦'],
       ...(item.record.story ? [['story', '另附风味、主弦与已保存的故事'] as [string,string]] : [])], 'recipe')
-    dialog.append(mode.label, node('p', '私人题记和标签只保存在自己的备份里。'),
+    dialog.append(mode.label, node('p', '分享文件不含私人题记和标签。'),
       action('下载分享文件', () => {
         download('红弦酒单.json', shareDrink(item.record, mode.el.value as 'recipe' | 'card' | 'story'))
         dialog.close()
@@ -204,7 +205,8 @@ export function createShelf(repository: ArchiveRepository, openSaved: (item: She
       actions.append(fav, action('整理手记', () => edit(item)), action('照原方复做', () => remake(item)), action('分享酒单', () => share(item)))
     }
     const del = action('删除', async () => {
-      if (!confirm('从本机删除「' + d.name + '」及随附的故事？')) return
+      const scope = connection.status().enabled ? '下次同步也会删除云端及其他设备的同一收藏。' : ''
+      if (!confirm('从本机删除「' + d.name + '」及随附的故事？' + scope)) return
       try { await repository.remove(item); render() }
       catch (err) { flash(err instanceof Error ? err.message : '删除未完成，可以重试。') }
     })
