@@ -14,6 +14,25 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
   let timer = 0
   const tabKey = 'rsc-private-tab-v1'
   const activeDeviceKey = 'rsc-private-device-v1'
+  const revocationPrefix = 'rsc-closed-device-v1:'
+  function pendingRevocation(value: MemberSession) {
+    try {
+      const raw = localStorage.getItem(revocationPrefix + value.deviceId)
+      return raw !== null && JSON.parse(raw).owner === value.user.id
+    } catch { return false }
+  }
+  function hasPendingLogout() {
+    try {
+      let pending = false
+      for (const key of Object.keys(localStorage)) {
+        if (!key.startsWith(revocationPrefix)) continue
+        const item = JSON.parse(localStorage.getItem(key) ?? 'null')
+        if (item && Number.isFinite(item.expires) && item.expires > Date.now()) pending = true
+        else localStorage.removeItem(key)
+      }
+      return pending
+    } catch { return false }
+  }
   function remember(value: MemberSession|null) {
     try {
       if (value?.expiresAt) {
@@ -33,7 +52,7 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
       const raw = sessionStorage.getItem(tabKey)
       if (!raw) return
       const known = decode(JSON.parse(raw))
-      if (known.expiresAt && Date.parse(known.expiresAt) > Date.now() && localStorage.getItem(activeDeviceKey) === known.deviceId) {
+      if (!pendingRevocation(known) && known.expiresAt && Date.parse(known.expiresAt) > Date.now() && localStorage.getItem(activeDeviceKey) === known.deviceId) {
         mode = known.mode
         assign(known)
       } else remember(null)
@@ -89,6 +108,18 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
     if (ticket !== sequence) return
     if (reply.mode === 'local-test' || reply.mode === 'access') mode = reply.mode
     const next = response.ok ? decode(reply) : null
+    if (next && pendingRevocation(next)) {
+      // Never expose this workspace, even when the cookie survived an offline sign-out.
+      remember(null)
+      assign(null)
+      // A different cookie can arrive between GET and POST. Revoke only the recorded device.
+      const result = await request('revoke', {deviceId:next.deviceId}, next.user.id)
+      if (result.ok || result.status === 401) {
+        localStorage.removeItem(revocationPrefix + next.deviceId)
+        if (ticket === sequence) changed(null,null)
+      } else throw Error('本机已退出，服务端撤销仍待确认。')
+      return
+    }
     if (!next) clearSharedDevice()
     remember(next)
     assign(next)
@@ -127,6 +158,21 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
     return (await response.json()) as T
   }
 
+  async function logout() {
+    const closing = session
+    if (!closing) return
+    try {
+      const expires = closing.expiresAt ? Date.parse(closing.expiresAt) : NaN
+      if (!Number.isFinite(expires)) throw Error()
+      localStorage.setItem(revocationPrefix + closing.deviceId,JSON.stringify({owner:closing.user.id,expires}))
+    } catch {
+      // When durable storage is unavailable, an acknowledged server revocation still signs out safely.
+      if (!navigator.onLine) throw Error('浏览器无法保存离线退出记录。请联网后退出或关闭本浏览器的全部私人窗口。')
+      await authorized('revoke',{deviceId:closing.deviceId})
+    }
+    forget()
+    if (navigator.onLine) void refresh().catch(() => {})
+  }
   function otherTabChanged() {
     // Other tabs share the cookie. Mask the previous scope before any network request.
     ++sequence
@@ -149,5 +195,5 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
     window.addEventListener('pageshow', event => { if (event.persisted) recheck() })
     window.addEventListener('online', recheck)
   }
-  return { get session() { return session }, get mode() { return mode }, refresh, login, authorized, forget }
+  return { get session() { return session }, get mode() { return mode }, refresh, login, authorized, forget, logout, hasPendingLogout }
 }

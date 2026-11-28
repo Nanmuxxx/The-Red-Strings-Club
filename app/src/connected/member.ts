@@ -139,6 +139,9 @@ export function mountMember({ trigger, portable, archive, clearConversation, onI
           button('隐私中心', () => show('privacy'), 'memberPrivacy')),
         run('退出会员，回到旅客档案','memberReturnGuest',logout,'member-link'))
     } else {
+      if (!portable && auth.hasPendingLogout()) body.append(
+        note('本机会员档案已锁定。联网后，档案室将核对并撤销对应设备的登录。'),
+        run('核对退出状态','memberCheckLogout',async () => { await auth.refresh(); draw() }))
       body.append(note(portable ? '便携酒馆的酒单和酒柜保存在这台设备上。' : '旅客的酒单留在本机。想在另一台设备找回收藏，可以登录后预览并确认同步。'),
         actions(button('继续旅客体验', () => dialog.close(), 'memberGuest','member-primary'),
           ...(!portable ? [button('使用会员身份', async () => {
@@ -277,8 +280,7 @@ export function mountMember({ trigger, portable, archive, clearConversation, onI
       }), 'memberClearCloud')))
   }
   async function logout() {
-    await auth.authorized('logout',{})
-    auth.forget()
+    await auth.logout()
     show('card')
     report('已回到旅客档案。')
   }
