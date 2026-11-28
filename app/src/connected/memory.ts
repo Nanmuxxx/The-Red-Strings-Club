@@ -53,7 +53,7 @@ export function conversationMemory(archive: ArchiveRepository): MemoryContext | 
     const drink = permissions.allowHistory && items.find(i => i.record.id === permissions.historyId)?.record.drink
     if (drink) out.history = { schemaVersion: drink.schemaVersion, category: drink.category, lead: drink.confirmedEmotion.lead }
     const story = permissions.allowStory && items.find(i => i.record.id === permissions.storyId)?.record.story
-    if (story && story.trim()) out.story = story.trim().slice(0,180)
+    if (story && story.slice(0,180).trim()) out.story = story.slice(0,180).trim()
   }
   return Object.keys(out).length ? parseMemoryContext(out) : undefined
 }

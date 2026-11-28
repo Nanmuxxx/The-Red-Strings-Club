@@ -264,10 +264,15 @@ function clearPrivateConversation() {
   conversation.reset()
   showClub()
 }
-window.addEventListener('isack-memory-changed', clearPrivateConversation)
+function refreshMemory() {
+  authorizedSummary = ''
+  naming.close()
+  conversation.memoryChanged()
+}
+window.addEventListener('isack-memory-changed', refreshMemory)
 window.addEventListener('storage', event => {
   const key = scopedKey(event.key)
-  if (key !== undefined && isMemoryStorageKey(key)) clearPrivateConversation()
+  if (key !== undefined && isMemoryStorageKey(key)) refreshMemory()
 })
 mountMember({
   trigger: document.querySelector<HTMLButtonElement>('#memberNav')!,
@@ -280,7 +285,7 @@ mountMember({
       if (dialog.id !== 'memberRoom') dialog.close()
     }
     clearPrivateConversation()
-    shelf.render()
+    shelf.reset()
     // Drop retained canvases, dialog drafts and event closures from the previous member.
     if (previous !== null) location.reload()
   },

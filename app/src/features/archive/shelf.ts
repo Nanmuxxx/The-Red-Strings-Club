@@ -298,5 +298,10 @@ export function createShelf(repository: ArchiveRepository, openSaved: (item: She
     }
     refresh()
   }
-  return { render }
+  return { render, reset() {
+    currentId = ''
+    adultArchive = false
+    Object.assign(filters,{ q:'', month:'', string:'', ingredient:'', flavor:'', loved:false })
+    byId('list').replaceChildren()
+  } }
 }

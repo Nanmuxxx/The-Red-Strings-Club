@@ -177,7 +177,7 @@ export function createConversation(
   function tune(start: StartingPoint) {
     if (state === 'safety' || detectRisk(story.value) || detectRisk(pendingText)) return
     const text = state === 'opening' ? story.value.trim() : original
-    const summary = consent && mode === 'online' && reply?.conversationState === 'suggest' ? reply.storySummary : ''
+    const summary = !sentMemory && consent && mode === 'online' && reply?.conversationState === 'suggest' ? reply.storySummary : ''
     reset(text)
     startTuning(text, start, language, summary)
     setArtPose('listening')
@@ -330,6 +330,10 @@ export function createConversation(
   reset()
   return {
     reset,
+    memoryChanged() {
+      if (sentMemory !== undefined) reset()
+      else if (state === 'consent') repaint()
+    },
     get onlineAvailable() {return available},
     leave() {
       // Navigating away while a request is running revokes its authority over the scene.
