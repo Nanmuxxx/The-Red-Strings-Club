@@ -1,0 +1,87 @@
+{
+  "origin": "Local Chromium screenshots and screen recordings of synthetic QA. The MP4 combines the two original streams and displays them at quarter speed.",
+  "rights": "Project-local QA evidence. Underlying images and fonts retain source registry restrictions; no new distribution license asserted.",
+  "sourceRegistry": "../../qa/v07-art/assets.json",
+  "files": [
+    {
+      "file": "evidence/art/desktop-guest.png",
+      "bytes": 100592,
+      "sha256": "0035bb5d86b26f00006fdaeef20d047b7b97fa9e46649afd5a6f60cf2071d632"
+    },
+    {
+      "file": "evidence/art/desktop-member.png",
+      "bytes": 98965,
+      "sha256": "ee6652744bc0578eb86ce6f1cc44dcd5987b3551f8ea62aac99790d308272f1a"
+    },
+    {
+      "file": "evidence/art/desktop-merge.png",
+      "bytes": 102961,
+      "sha256": "78c3d139b6e5b77d22d348e564bebc2a706f7069946499b98325c758e8507d07"
+    },
+    {
+      "file": "evidence/art/desktop-privacy.png",
+      "bytes": 93786,
+      "sha256": "4a40d104ebd66dcbe0ebdbb754dcb8489f5d64eb53838508d4c52a0169ee70c4"
+    },
+    {
+      "file": "evidence/art/narrow-merge.png",
+      "bytes": 44902,
+      "sha256": "fedeaac6f50ee27fab01aef6263dcbf576784771b11ab6a4e4f45bca3f1179b0"
+    },
+    {
+      "file": "evidence/art/narrow-privacy.png",
+      "bytes": 42419,
+      "sha256": "88ab3ecdbd9f1bd1313c0b693f27500c184cfdedb3cef1c9f6b3373220332640"
+    },
+    {
+      "file": "evidence/art/phone-guest.png",
+      "bytes": 56387,
+      "sha256": "77b70b9109150d4d6d2d58e392cee81f51c4702b1195b115268deb21abecb653"
+    },
+    {
+      "file": "evidence/art/phone-member.png",
+      "bytes": 56145,
+      "sha256": "9f30e193fae56f32ce6b983882e4daefe319276d79ff598918460381dd642cd3"
+    },
+    {
+      "file": "evidence/art/phone-memory.png",
+      "bytes": 48347,
+      "sha256": "149fa76061166e47d0a9dca0890fb340e4284a2d4862a2a7f57c2638c2eda02f"
+    },
+    {
+      "file": "evidence/art/tablet-privacy.png",
+      "bytes": 81309,
+      "sha256": "54483d65f678f9c43378ec826eac0d7bdc83acb9009b4749db9b17ce341792d9"
+    },
+    {
+      "file": "evidence/scenarios/device-a.webm",
+      "bytes": 1145176,
+      "sha256": "fbe571e8abf1ae90fdce99e0ae6a23c90c7095b63310e9d63f0a45a1ea14b44d"
+    },
+    {
+      "file": "evidence/scenarios/device-b-pantry-recipe.png",
+      "bytes": 76503,
+      "sha256": "40a402f76620b085886a0b78ff109c5e1d291f059304d9d185e626e8accd84a3"
+    },
+    {
+      "file": "evidence/scenarios/device-b.webm",
+      "bytes": 1218855,
+      "sha256": "c54a942946be9cca6bf7fcfa79570e1ccbb424d4351822b1abb2463be98787cf"
+    },
+    {
+      "file": "evidence/scenarios/merge-preview.png",
+      "bytes": 85480,
+      "sha256": "6793e261f937015c7a74ec0b90f766815db853c9776cb956f3401f38d71a9f54"
+    },
+    {
+      "file": "evidence/scenarios/offline-recovery-conflict.png",
+      "bytes": 64236,
+      "sha256": "10e00588714a63fc50d3afff124432ca55ba462d12d03bff30bd8dc281023fdf"
+    },
+    {
+      "file": "evidence/scenarios/two-devices.mp4",
+      "bytes": 4290297,
+      "sha256": "eb024eec6462e94e63ad457ace22db5dcef846d10a02942fd596b6e2104dd9de"
+    }
+  ]
+}
