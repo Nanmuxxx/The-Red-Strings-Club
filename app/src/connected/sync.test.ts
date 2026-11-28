@@ -49,21 +49,24 @@ function cloud() {
     }
     const raw = String(init.body)
     uploads.push(raw)
-    const op = JSON.parse(raw).operations[0]
-    operations.push(op.opId)
-    const current = entries.get(keyOf(op))
-    let result
-    if (receipts.has(op.opId)) result = {status:'applied',version:receipts.get(op.opId)}
-    else if (opts.reject === op.id) result = {status:'invalid',version:0}
-    else if ((current?.version ?? 0) !== op.baseVersion) result = {status:'conflict',version:current?.version ?? 0,change:current}
-    else {
-      expect(validCloudValue(op.kind,op.id,op.value)).toBe(true)
-      const c = change(op,op.value)
-      receipts.set(op.opId,c.version)
-      result = {status:'applied',version:c.version}
+    const results = []
+    for (const op of JSON.parse(raw).operations) {
+      operations.push(op.opId)
+      const current = entries.get(keyOf(op))
+      let result
+      if (receipts.has(op.opId)) result = {status:'applied',version:receipts.get(op.opId)}
+      else if (opts.reject === op.id) result = {status:'invalid',version:0}
+      else if ((current?.version ?? 0) !== op.baseVersion) result = {status:'conflict',version:current?.version ?? 0,change:current}
+      else {
+        expect(validCloudValue(op.kind,op.id,op.value)).toBe(true)
+        const c = change(op,op.value)
+        receipts.set(op.opId,c.version)
+        result = {status:'applied',version:c.version}
+      }
+      results.push({...result,opId:op.opId})
     }
     if (opts.loseAck) {opts.loseAck=false;throw TypeError('network')}
-    return Response.json({results:[{...result,opId:op.opId}]})
+    return Response.json({results})
   }))
   return {change,entries,uploads,operations,opts}
 }
@@ -168,6 +171,18 @@ describe('consented, scoped cloud journal',()=>{
     await expect(connection.sync()).rejects.toThrow('部分')
     expect(get('received')?.id).toBe('received')
     api.opts.reject='';await connection.sync();expect(api.entries.get('archive:reject')?.version).toBe(1)
+  })
+  it('bounds UTF-8 request batches and retains oversized records without blocking the rest',async()=>{
+    const api = cloud();connection.setMember('amber');await connection.preview();await connection.confirm()
+    const over = row('over');over.drink.alternatives = ['原'.repeat(23000)];put(over)
+    for (let i=0;i<36;i++) put(row('valid-'+i))
+    await expect(connection.sync()).rejects.toThrow('部分')
+    expect(api.entries.size).toBe(36)
+    expect(api.uploads).toHaveLength(2)
+    expect(api.uploads.every(body=>JSON.parse(body).operations.length<=32 && new TextEncoder().encode(body).length<256*1024)).toBe(true)
+    expect(get('over')!.drink.alternatives[0]).toHaveLength(23000)
+    put(row('over'));await connection.sync()
+    expect(api.entries.get('archive:over')?.version).toBe(1)
   })
   it('removes an explicitly withdrawn story from legacy input, current record and its recoverable merge copy',async()=>{
     cloud();connection.setMember('amber');put(row('current'));await connection.preview();await connection.confirm()

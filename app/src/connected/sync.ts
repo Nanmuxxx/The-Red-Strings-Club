@@ -174,21 +174,40 @@ function stage(db:Storage,b:Book) {
 }
 async function push(s:Session,b:Book) {
   const invalid: string[] = []
-  // Individual operations isolate invalid records and keep even a large receipt below a batch's byte limit.
+  const encoder = new TextEncoder()
+  const batches: Operation[][] = []
+  let batch: Operation[] = [], bytes = 0
   for (const [key,op] of Object.entries(b.pending)) {
-    if (b.conflicts[key]) {delete b.pending[key]; save(s.db,b); continue}
-    const response = await request(s,'push',{operations:[op]})
-    const r = response.results?.[0]
-    if (r?.opId !== op.opId || !Number.isSafeInteger(r.version) || r.version < 0) throw Error('同步回执无法验证。')
-    if (r.status === 'applied') {
-      if (!b.heads[key] || b.heads[key].version < r.version) {
-        b.heads[key] = {...refOf(key),value:op.value,version:r.version,cursor:b.cursor}
-      }
-    } else if (r.status === 'conflict' && validChange(r.change)) {
-      observe(s.db,b,r.change,readRecords(s.db))
-    } else if (r.status === 'invalid') {invalid.push(key)}
-    else throw Error('同步回执无法验证。')
-    delete b.pending[key]
+    if (b.conflicts[key]) {delete b.pending[key]; continue}
+    if (encoder.encode(JSON.stringify(op.value)).length > 64 * 1024) {
+      invalid.push(key)
+      delete b.pending[key]
+      continue
+    }
+    const size = encoder.encode(JSON.stringify(op)).length + 1
+    if (batch.length === 32 || bytes + size > 240 * 1024) {
+      batches.push(batch);batch = [];bytes = 0
+    }
+    batch.push(op);bytes += size
+  }
+  if (batch.length) batches.push(batch)
+  save(s.db,b)
+  for (const operations of batches) {
+    const response = await request(s,'push',{operations})
+    if (!Array.isArray(response.results) || response.results.length !== operations.length) throw Error('同步回执不完整。')
+    for (const [i,op] of operations.entries()) {
+      const key = keyOf(op), r = response.results[i]
+      if (r?.opId !== op.opId || !Number.isSafeInteger(r.version) || r.version < 0) throw Error('同步回执无法验证。')
+      if (r.status === 'applied') {
+        if (!b.heads[key] || b.heads[key].version < r.version) {
+          b.heads[key] = {...refOf(key),value:op.value,version:r.version,cursor:b.cursor}
+        }
+      } else if (r.status === 'conflict' && validChange(r.change)) {
+        observe(s.db,b,r.change,readRecords(s.db))
+      } else if (r.status === 'invalid') invalid.push(key)
+      else throw Error('同步回执无法验证。')
+      delete b.pending[key]
+    }
     save(s.db,b)
     finishWrites(s.db,b)
   }
