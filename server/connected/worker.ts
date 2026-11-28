@@ -44,7 +44,7 @@ export default {
             requiredClaims: ['sub', 'exp', 'email'],
           },
         )
-        return payload.sub!
+        return env.ACCESS_ISSUER + '/' + payload.sub!
       },
     })(request)
   },

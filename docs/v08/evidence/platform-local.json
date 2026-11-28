@@ -2,7 +2,7 @@
   "date": "2026-11-28",
   "node": "24.22.0",
   "unitRunner": "vitest 5.1.2",
-  "isolatedSqliteApiTests": { "passed": 8, "failed": 0 },
+  "isolatedSqliteApiTests": { "passed": 10, "failed": 0 },
   "wrangler": "4.169.0",
   "binding": "CLUB_DB",
   "migration": { "runtime": "local Wrangler D1", "file": "0001_club.sql", "sqlCommandsExecuted": 8, "status": "VERIFIED" },
@@ -10,7 +10,8 @@
     "unsignedSessionHttpStatus": 401,
     "missingAccessAssertionHttpStatus": 401,
     "cacheControl": "private, no-store",
-    "liveIdentityProviderUsed": false
+    "liveIdentityProviderUsed": false,
+    "signedCallbackUnitCheck": "local synthetic RSA issuer, mocked JWKS transport, verified callback and secure session restoration; wrong issuer, wrong audience and expired claims returned 401"
   },
   "localWorkerdWithTestProvider": {
     "database": "local D1 in a fresh temporary directory",

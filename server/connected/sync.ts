@@ -1,4 +1,4 @@
-import { validCloudValue } from '../../app/src/connected/projection'
+import { canonical, validCloudValue } from '../../app/src/connected/projection'
 import { query, type Database, type Row } from './db'
 export interface Device {
   owner: string
@@ -51,7 +51,7 @@ export async function push(db: Database, session: Device, candidate: unknown) {
     new Uint8Array(
       await crypto.subtle.digest(
         'SHA-256',
-        new TextEncoder().encode(JSON.stringify([kind, id, baseVersion, raw])),
+        new TextEncoder().encode(canonical([kind, id, baseVersion, value])),
       ),
     ),
     (byte) => byte.toString(16).padStart(2, '0'),
@@ -62,7 +62,9 @@ export async function push(db: Database, session: Device, candidate: unknown) {
       db,
       `INSERT OR IGNORE INTO operations(owner,op,digest,version)
       SELECT ?,?,?,? WHERE COALESCE((SELECT version FROM entries WHERE owner=? AND kind=? AND id=?),0)=?
-      AND ${activeDevice} AND (SELECT COUNT(*) FROM operations WHERE owner=?)<50000
+      AND ${activeDevice}
+      AND ((SELECT COUNT(*) FROM operations WHERE owner=?)<50000 OR
+           (?=1 AND EXISTS(SELECT 1 FROM entries WHERE owner=? AND kind=? AND id=? AND value IS NOT NULL)))
       AND (? > 0 OR (SELECT COUNT(*) FROM entries WHERE owner=?)<2000)`,
       owner,
       opId,
@@ -76,6 +78,10 @@ export async function push(db: Database, session: Device, candidate: unknown) {
       device,
       Date.now(),
       owner,
+      value === null ? 1 : 0,
+      owner,
+      kind,
+      id,
       baseVersion,
       owner,
     ),
@@ -112,7 +118,8 @@ export async function push(db: Database, session: Device, candidate: unknown) {
     return accepted.digest === digest
       ? { opId, status: 'applied', version: accepted.version }
       : invalid
-  if ((latest?.version ?? 0) === baseVersion) throw Error('write unavailable')
+  if ((latest?.version ?? 0) === baseVersion)
+    return { ...invalid, reason: 'unavailable' }
   return {
     opId,
     status: 'conflict',

@@ -1,4 +1,5 @@
-import { afterEach, beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { SignJWT, exportJWK, generateKeyPair } from 'jose'
 import { clubApi } from './api'
 import { localDatabase } from './local'
 import { emptyProfile } from '../../app/src/features/private-pantry/profile'
@@ -193,6 +194,110 @@ describe('isolated connected API', () => {
       .prepare('UPDATE windows SET hits=40 WHERE bucket=?')
       .run('login')
     expect((await send('login', { alias: 'amber' })).status).toBe(429)
+  })
+  it('binds a verified synthetic Access subject to a secure revocable device', async () => {
+    const env = {
+      CLUB_DB: storage.db,
+      CLUB_SESSION_SECRET: 'fixture-secret'.repeat(4),
+      ACCESS_AUD: 'isolated-app',
+      ACCESS_ISSUER: 'https://rsc-fixture.cloudflareaccess.com',
+    }
+    const keys = await generateKeyPair('RS256')
+    const publicJwk = {
+      ...(await exportJWK(keys.publicKey)),
+      kid: 'fixture',
+      alg: 'RS256',
+    }
+    const resolveKeys = vi.fn(async (address: string | URL) => {
+      expect(String(address)).toBe(env.ACCESS_ISSUER + '/cdn-cgi/access/certs')
+      return Response.json({ keys: [publicJwk] })
+    })
+    vi.stubGlobal('fetch', resolveKeys)
+    try {
+      async function callback(
+        audience: string,
+        issuer: string,
+        expires: string | number,
+      ) {
+        const jwt = await new SignJWT({ email: 'member@example.invalid' })
+          .setProtectedHeader({ alg: 'RS256', kid: 'fixture' })
+          .setSubject('fixture-person')
+          .setAudience(audience)
+          .setIssuer(issuer)
+          .setExpirationTime(expires)
+          .sign(keys.privateKey)
+        return worker.fetch(
+          new Request('https://club.example/api/club/access-login', {
+            headers: { 'cf-access-jwt-assertion': jwt },
+          }),
+          env,
+        )
+      }
+      expect(
+        (await callback('other-app', env.ACCESS_ISSUER, '5m')).status,
+      ).toBe(401)
+      expect(
+        (
+          await callback(
+            env.ACCESS_AUD,
+            'https://different.example.invalid',
+            '5m',
+          )
+        ).status,
+      ).toBe(401)
+      expect(
+        (await callback(env.ACCESS_AUD, env.ACCESS_ISSUER, 1)).status,
+      ).toBe(401)
+      const login = await callback(env.ACCESS_AUD, env.ACCESS_ISSUER, '5m')
+      expect(login.status).toBe(303)
+      expect(login.headers.get('location')).toBe('/')
+      const cookie = login.headers.get('set-cookie')!
+      expect(cookie).toContain('__Host-rsc-session=')
+      expect(cookie).toContain('; Secure')
+      const session = await worker.fetch(
+        new Request('https://club.example/api/club/session', {
+          headers: { cookie: cookie.split(';')[0] },
+        }),
+        env,
+      )
+      expect(await session.json()).toMatchObject({
+        mode: 'access',
+        user: { name: '私人会员' },
+      })
+      expect(resolveKeys).toHaveBeenCalledTimes(1)
+    } finally {
+      vi.unstubAllGlobals()
+    }
+  })
+  it('can delete at the storage cap and reports per-item errors without blocking following operations', async () => {
+    const c = await login()
+    const first = await apply(c, [
+      {
+        ...op,
+        opId: 'oversize',
+        value: { ...op.value, padding: 'x'.repeat(66000) },
+      },
+      op,
+    ])
+    expect(first.map((r: { status: string }) => r.status)).toEqual([
+      'invalid',
+      'applied',
+    ])
+    storage.sql
+      .prepare(
+        `WITH RECURSIVE n(i) AS (SELECT 1 UNION ALL SELECT i+1 FROM n WHERE i<49999)
+      INSERT INTO operations(owner,op,digest,version) SELECT ?, 'fixture-'||i,'fixture',1 FROM n`,
+      )
+      .run(c.id)
+    const atCap = await apply(c, [
+      { ...op, opId: 'full', baseVersion: 1 },
+      { ...op, opId: 'erase', baseVersion: 1, value: null },
+    ])
+    expect(atCap.map((r: { status: string }) => r.status)).toEqual([
+      'invalid',
+      'applied',
+    ])
+    expect((await changes(c))[0].value).toBe(null)
   })
   it('production rejects synthetic identities and missing Access assertion', async () => {
     const env = {
