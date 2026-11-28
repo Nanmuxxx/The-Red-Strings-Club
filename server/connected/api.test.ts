@@ -186,6 +186,22 @@ describe('isolated connected API', () => {
     expect((await send('session', undefined, a)).status).toBe(401)
     expect((await login()).id).not.toBe(a.id)
   })
+  it('keeps names as bound data and private markers out of application logs', async () => {
+    const logged: string[] = []
+    const spies = (['log','info','warn','error','debug'] as const).map(method =>
+      vi.spyOn(console,method).mockImplementation((...args) => { logged.push(JSON.stringify(args)) }))
+    try {
+      const c = await login(), other = await login('indigo')
+      const name = "O'Brien <em>旧纸</em>"
+      const secret = 'local-only-story-marker'
+      expect((await send('profile',{name},c)).status).toBe(200)
+      expect((await (await send('session',undefined,c)).json()).user.name).toBe(name)
+      expect((await (await send('session',undefined,other)).json()).user.name).not.toBe(name)
+      expect((await send('push',{private:secret},c)).status).toBe(400)
+      const text = logged.join(' ')
+      for (const marker of [secret,name,c.cookie,c.id]) expect(text).not.toContain(marker)
+    } finally { for (const spy of spies) spy.mockRestore() }
+  })
   it('enforces expiry and limits', async () => {
     const c = await login()
     storage.sql.prepare('UPDATE devices SET expires=0 WHERE id=?').run(c.device)

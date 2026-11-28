@@ -20,6 +20,12 @@ export async function testHost(edition: 'portable' | 'web') {
     const file = url.pathname === '/' ? '/index.html' : url.pathname
     let data = files.get(file)
     let type = types[extname(file)]
+    if (file === '/api/club/session') {
+      const guest = Buffer.from('{"mode":"local-test","error":401}')
+      rows.push({path:file,status:401,bytes:guest.length})
+      res.writeHead(401,{'Content-Type':'application/json','Cache-Control':'private, no-store'}).end(guest)
+      return
+    }
     const api = file === '/api/bartender/status'
     if (api) { data = Buffer.from('{"available":false,"provider":null}'); type = 'application/json' }
     if (!data) { res.writeHead(404).end(); return }
