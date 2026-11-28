@@ -1,4 +1,5 @@
 import { backupKey, snapshot, readBackup, forgetBackup } from './backup'
+import { legacyKey, archiveKey } from '../services/storage/archive-migration'
 import { type SavedDrink } from '../services/storage/archive-format'
 import { canonical, projectArchive, validCloudValue, type CloudValue, type Kind } from './projection'
 import { describeRecord, keyOf, readRecords, readOriginal, reconcile, refOf, repositoryKey, writeRecord, type Change, type Records, type Ref } from './records'
@@ -109,23 +110,33 @@ async function preview() {
   const s = active()
   const inv = await inventory(s)
   check(s)
-  const local = {...inv.guest,...inv.member}
+  const imported = readBook(s.db).imported
+  const guest = Object.fromEntries(Object.entries(inv.guest).filter(([key]) => !imported.includes(key)))
+  const local = {...guest,...inv.member}
+  const distinct = Object.keys(guest).filter(key => key.startsWith('archive:') && inv.member[key] && !same(inv.member[key],guest[key])).length
+  const rawLegacy = JSON.parse(storageFor(null).getItem(legacyKey) ?? '[]')
+  if (!Array.isArray(rawLegacy)) throw Error('初赛输入存档无法读取，请先检查备份。')
   reviewed = {user:s.user,stamp:inv.stamp}
   return {
-    guestPantryConflict: !readBook(s.db).imported.includes('pantry:profile') && Boolean(inv.member['pantry:profile'] && inv.guest['pantry:profile'] && !same(inv.member['pantry:profile'],inv.guest['pantry:profile'])),
-    localArchives:Object.keys(local).filter(k => k.startsWith('archive:')).length,
+    legacyLocalOnly:rawLegacy.length,
+    guestPantryConflict: !imported.includes('pantry:profile') && Boolean(inv.member['pantry:profile'] && inv.guest['pantry:profile'] && !same(inv.member['pantry:profile'],inv.guest['pantry:profile'])),
+    localArchives:Object.keys(local).filter(k => k.startsWith('archive:')).length + distinct,
     cloudArchives:Object.values(inv.cloud).filter(c => c.kind === 'archive' && c.value !== null).length,
     localPantry:Boolean(local['pantry:profile']),cloudPantry:Boolean(inv.cloud['pantry:profile']?.value),
     collisions:Object.keys(local).filter(k => inv.cloud[k] && !same(inv.cloud[k].value,local[k]) ||
-      inv.member[k] && inv.guest[k] && !same(inv.member[k],inv.guest[k])).length,
+      inv.member[k] && guest[k] && !same(inv.member[k],guest[k])).length,
   }
 }
-function observe(b:Book,c:Change,local:Records) {
+function observe(db:Storage,b:Book,c:Change,local:Records) {
   const key = keyOf(c), head = b.heads[key]
   if (head && head.version >= c.version) return
   const mine = local[key] ?? null
   // A tombstone from before first enrollment also requires an explicit decision to recreate.
-  const result = !head && c.value === null && mine ? {ok:false as const} :
+  const original = c.kind === 'archive' && mine ? JSON.parse(db.getItem(archiveKey + ':' + c.id) ?? 'null') as SavedDrink|null : null
+  const privateContent = original?.story || original?.drink.schemaVersion === '2.0' && original.drink.narrative
+  const differentRecipe = original && c.value && 'drink' in c.value && original.drink.id !== c.value.drink.id
+  // The server has no copy of a device-only story. Require a decision before applying a tombstone to it.
+  const result = (c.value === null && mine && (!head || privateContent)) || differentRecipe ? {ok:false as const} :
     reconcile(c,head?.value ?? null,mine,c.value)
   b.heads[key] = c
   if ((!result.ok || b.conflicts[key]) && !same(mine,c.value)) {
@@ -145,7 +156,7 @@ async function pull(s:Session,b:Book) {
     const p = await page(s,b.cursor)
     check(s)
     const local = readRecords(s.db)
-    for (const c of p.changes) observe(b,c,local)
+    for (const c of p.changes) observe(s.db,b,c,local)
     b.cursor = p.cursor
     save(s.db,b)
     finishWrites(s.db,b)
@@ -174,7 +185,7 @@ async function push(s:Session,b:Book) {
         b.heads[key] = {...refOf(key),value:op.value,version:r.version,cursor:b.cursor}
       }
     } else if (r.status === 'conflict' && validChange(r.change)) {
-      observe(b,r.change,readRecords(s.db))
+      observe(s.db,b,r.change,readRecords(s.db))
     } else if (r.status === 'invalid') {invalid.push(key)}
     else throw Error('同步回执无法验证。')
     delete b.pending[key]
@@ -253,7 +264,7 @@ function status() {
     return {enabled:b?.enabled ?? false,busy,message,conflicts:entries.map(([key,c]) => {
       const ref = refOf(key)
       return {...ref,label:ref.kind === 'pantry' ? '私人酒柜' : ((local[key] ?? c.remote) as {drink?:{name:string}} | null)?.drink?.name ?? '收藏酒单',
-        local:describeRecord(local[key] ?? null),remote:describeRecord(c.remote)}
+        local:describeRecord(local[key] ?? null) + (ref.kind === 'archive' && JSON.parse(currentStorage().getItem(archiveKey + ':' + ref.id) ?? 'null')?.story ? ' · 附本机私人故事' : ''),remote:describeRecord(c.remote)}
     })}
   } catch { return {enabled:false,busy:false,message:'本机存储暂不可用。',conflicts:[]} }
 }

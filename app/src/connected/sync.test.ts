@@ -154,6 +154,9 @@ describe('consented, scoped cloud journal',()=>{
     await connection.resolve('archive','shared','cloud')
     expect(get('shared')?.story).toBe(entry.story);expect(get('shared')?.annotation!.inscription).toBe('异地一行')
     api.change(r,null);await connection.sync();await connection.sync()
+    expect(connection.status().conflicts[0].local).toContain('本机私人故事')
+    expect(api.entries.get('archive:shared')?.value).toBeNull()
+    await connection.resolve('archive','shared','cloud')
     expect(get('shared')).toBeNull();expect(api.entries.get('archive:shared')?.value).toBeNull()
   })
   it('isolates an invalid upload and accepts other records, corrected future edits and incoming changes',async()=>{
