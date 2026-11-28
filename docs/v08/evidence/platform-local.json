@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-28",
+  "node": "24.22.0",
+  "unitRunner": "vitest 5.1.2",
+  "isolatedSqliteApiTests": { "passed": 8, "failed": 0 },
+  "wrangler": "4.169.0",
+  "binding": "CLUB_DB",
+  "migration": { "runtime": "local Wrangler D1", "file": "0001_club.sql", "sqlCommandsExecuted": 8, "status": "VERIFIED" },
+  "productionWorkerOnLocalWorkerd": {
+    "unsignedSessionHttpStatus": 401,
+    "missingAccessAssertionHttpStatus": 401,
+    "cacheControl": "private, no-store",
+    "liveIdentityProviderUsed": false
+  },
+  "localWorkerdWithTestProvider": {
+    "database": "local D1 in a fresh temporary directory",
+    "identity": "two synthetic aliases, three device sessions",
+    "checks": ["two devices map to one member", "second alias maps to different member", "push pantry with CAS", "read exact pantry from second session", "cross-member change feed empty", "stale write conflict", "cloud deletion replicated as tombstone", "delete both synthetic members"],
+    "status": "VERIFIED"
+  },
+  "publicDeployment": false,
+  "remoteD1": false,
+  "modelCalls": 0
+}
