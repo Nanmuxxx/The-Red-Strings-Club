@@ -9,7 +9,7 @@ export type Records = Record<string, Exclude<CloudValue,null>>
 export const keyOf = ({kind,id}: Ref) => kind + ':' + id
 export const refOf = (key: string): Ref => ({kind:key.startsWith('archive:') ? 'archive' : 'pantry',id:key.slice(key.indexOf(':') + 1)})
 export function repositoryKey(key: string) { return key.startsWith(archiveKey + ':') || key === profileKey }
-export function readRecords(db: Storage): Records {
+export function readOriginal(db: Storage): Records {
   const records: Records = {}
   for (let i = 0; i < db.length; i++) {
     const key = db.key(i)
@@ -20,12 +20,15 @@ export function readRecords(db: Storage): Records {
     else {
       const row: unknown = JSON.parse(raw)
       if (!savedDrink(row) || key !== archiveKey + ':' + row.id) throw Error('本机收藏无法验证，请先处理存档。')
-      records['archive:' + row.id] = projectArchive(row)
+      records['archive:' + row.id] = row
     }
   }
   return records
 }
-export function writeRecord(db: Storage, ref: Ref, value: CloudValue) {
+export function readRecords(db: Storage): Records {
+  return Object.fromEntries(Object.entries(readOriginal(db)).map(([k,v]) => [k,'drink' in v ? projectArchive(v) : v]))
+}
+export function writeRecord(db: Storage, ref: Ref, value: CloudValue, original?: SavedDrink) {
   const key = ref.kind === 'pantry' ? profileKey : archiveKey + ':' + ref.id
   if (value === null) {
     if (ref.kind === 'archive') forgetMigrationCopy(db,key)
@@ -34,8 +37,8 @@ export function writeRecord(db: Storage, ref: Ref, value: CloudValue) {
     const row = value as SavedDrink
     const previous: unknown = JSON.parse(db.getItem(key) ?? 'null')
     // A remote annotation change cannot replace a device-only story or AI naming.
-    const next = savedDrink(previous) && canonical(projectArchive(previous).drink) === canonical(row.drink)
-      ? {...row,drink:previous.drink,...(previous.story ? {story:previous.story} : {})} : row
+    const next = original ?? (savedDrink(previous) && canonical(projectArchive(previous).drink) === canonical(row.drink)
+      ? {...row,drink:previous.drink,...(previous.story ? {story:previous.story} : {})} : row)
     db.setItem(key,JSON.stringify(next))
   } else db.setItem(key,JSON.stringify(value))
   if (ref.kind === 'pantry') window.dispatchEvent(new Event('pantry-updated'))

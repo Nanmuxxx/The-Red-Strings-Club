@@ -1,16 +1,17 @@
-import { canonical, validCloudValue, type CloudValue, type Kind } from './projection'
-import { describeRecord, keyOf, readRecords, reconcile, refOf, repositoryKey, writeRecord, type Change, type Records, type Ref } from './records'
+import { backupKey, snapshot, readBackup, forgetBackup } from './backup'
+import { type SavedDrink } from '../services/storage/archive-format'
+import { canonical, projectArchive, validCloudValue, type CloudValue, type Kind } from './projection'
+import { describeRecord, keyOf, readRecords, readOriginal, reconcile, refOf, repositoryKey, writeRecord, type Change, type Records, type Ref } from './records'
 import { currentMember, currentStorage, scopedKey, selectMember, storageFor } from './scope'
 
 interface Operation extends Ref {opId:string; baseVersion:number; value:CloudValue}
 interface Conflict {remote:CloudValue}
-interface PendingWrite {key:string; before:CloudValue; after:CloudValue}
+interface PendingWrite {key:string; before:CloudValue; after:CloudValue; original?:SavedDrink}
 interface Book {
   version:1; enabled:boolean; cursor:number; heads:Record<string,Change>; conflicts:Record<string,Conflict>
   pending:Record<string,Operation>; imported:string[]; writes:PendingWrite[]
 }
 const journalKey = 'red-strings-connected-journal-1'
-const backupKey = 'red-strings-connected-merge-backup-1'
 function readBook(db: Storage): Book {
   const raw = db.getItem(journalKey)
   if (raw === null) return {version:1,enabled:false,cursor:0,heads:{},conflicts:{},pending:{},imported:[],writes:[]}
@@ -28,7 +29,11 @@ function finishWrites(db:Storage,b:Book) {
   const now = readRecords(db)
   for (const w of b.writes) {
     const existing = now[w.key] ?? null
-    if (same(existing,w.before)) writeRecord(db,refOf(w.key),w.after)
+    if (same(existing,w.before)) {
+      writeRecord(db,refOf(w.key),w.after,w.original)
+      if (w.after) now[w.key] = w.after
+      else delete now[w.key]
+    }
     else if (!same(existing,w.after)) b.conflicts[w.key] = {remote:b.heads[w.key]?.value ?? w.after}
   }
   b.writes = []
@@ -95,11 +100,11 @@ async function inventory(s:Session) {
     cursor = p.cursor
     if (!p.more) break
   }
-  const guest = readRecords(storageFor(null)), member = readRecords(s.db)
-  return {guest,member,cloud,cursor,stamp:canonical([guest,member,cursor])}
+  const guestDb = storageFor(null)
+  const guest = readRecords(guestDb), member = readRecords(s.db)
+  const originals = readOriginal(guestDb), before = readOriginal(s.db)
+  return {guest,member,originals,before,cloud,cursor,stamp:canonical([originals,before,cursor])}
 }
-function snapshot(local:Records) { return JSON.stringify({format:'red-strings.connected-backup',version:1,archives:Object.values(local).filter(v=>'drink' in v),pantry:local['pantry:profile'] ?? null},null,2) }
-
 async function preview() {
   const s = active()
   const inv = await inventory(s)
@@ -107,6 +112,7 @@ async function preview() {
   const local = {...inv.guest,...inv.member}
   reviewed = {user:s.user,stamp:inv.stamp}
   return {
+    guestPantryConflict: !readBook(s.db).imported.includes('pantry:profile') && Boolean(inv.member['pantry:profile'] && inv.guest['pantry:profile'] && !same(inv.member['pantry:profile'],inv.guest['pantry:profile'])),
     localArchives:Object.keys(local).filter(k => k.startsWith('archive:')).length,
     cloudArchives:Object.values(inv.cloud).filter(c => c.kind === 'archive' && c.value !== null).length,
     localPantry:Boolean(local['pantry:profile']),cloudPantry:Boolean(inv.cloud['pantry:profile']?.value),
@@ -181,9 +187,9 @@ async function locked<T>(s:Session,fn:()=>Promise<T>):Promise<T> {
   if (!navigator.locks) throw Error('此浏览器无法安全锁定同步日志，请继续使用本机酒柜。')
   return navigator.locks.request('red-strings-sync:' + s.user,async () => {check(s);return fn()})
 }
-async function run(s:Session,merge = false) {
+async function run(s:Session,merge = false,pantryChoice?:'guest'|'member') {
   return locked(s,async () => {
-    let b = readBook(s.db)
+    const b = readBook(s.db)
     if (!merge && !b.enabled) return
     busy = true; message = '正在核对两端资料…'; notify()
     try {
@@ -192,17 +198,19 @@ async function run(s:Session,merge = false) {
         const inv = await inventory(s)
         if (!reviewed || reviewed.user !== s.user || reviewed.stamp !== inv.stamp) throw Error('资料已经变化，请重新预览合并。')
         // Keep a recoverable copy of the pre-merge member workspace. Guest originals stay untouched.
-        s.db.setItem(backupKey,snapshot(inv.member))
+        s.db.setItem(backupKey,snapshot(inv.before))
         for (const [key,value] of Object.entries(inv.guest)) {
           if (b.imported.includes(key)) continue
-          if (!inv.member[key]) b.writes.push({key,before:null,after:value})
+          const original = inv.originals[key]
+          if (!inv.member[key]) b.writes.push({key,before:null,after:value,...('drink' in original ? {original} : {})})
           else if (!same(inv.member[key],value)) {
             if ('drink' in value) {
               const id = crypto.randomUUID()
-              b.writes.push({key:'archive:'+id,before:null,after:{...value,id}})
+              b.writes.push({key:'archive:'+id,before:null,after:{...value,id},original:{...original as SavedDrink,id}})
             } else {
               // Pantry constraints must never be silently unioned across two different owners/workspaces.
-              throw Error('旅客与会员本机各有不同酒柜。请先导出两份酒柜，并在旅客或会员本机清理一份后重新预览。')
+              if (!pantryChoice) throw Error('请选择合并时使用哪一份本机酒柜。')
+              if (pantryChoice === 'guest') b.writes.push({key,before:inv.member[key],after:value})
             }
           }
           b.imported.push(key)
@@ -270,14 +278,13 @@ async function restoreBackup() {
   await locked(s,async () => {
     const raw = s.db.getItem(backupKey)
     if (!raw) throw Error('没有可恢复的合并备份。')
-    const p = JSON.parse(raw)
-    if (p.format !== 'red-strings.connected-backup' || p.version !== 1 || !Array.isArray(p.archives) ||
-        !p.archives.every((v: {id:string}) => v && validCloudValue('archive',v.id,v)) || !validCloudValue('pantry','profile',p.pantry)) throw Error('备份无法验证。')
-    const now = readRecords(s.db), restored:Records = {}
-    for (const row of p.archives) restored['archive:'+row.id] = row
-    if (p.pantry) restored['pantry:profile'] = p.pantry
+    const now = readRecords(s.db), restored = readBackup(raw)
     const b = readBook(s.db)
-    b.writes = [...new Set([...Object.keys(now),...Object.keys(restored)])].map(key=>({key,before:now[key]??null,after:restored[key]??null}))
+    b.writes = [...new Set([...Object.keys(now),...Object.keys(restored)])].map(key => {
+      const original = restored[key]
+      return {key,before:now[key] ?? null,after:original && 'drink' in original ? projectArchive(original) : original ?? null,
+        ...(original && 'drink' in original ? {original} : {})}
+    })
     b.heads = {};b.pending = {};b.conflicts = {};b.cursor = 0;b.imported = []
     save(s.db,b);finishWrites(s.db,b)
     message = '本机已恢复至合并前，同步已暂停。';notify()
@@ -290,8 +297,9 @@ export const connection = {
     message = id ? '会员资料保存在此设备。' : '旅客资料保存在本机。';notify()
     if (id) schedule()
   },
-  preview, confirm:() => run(active(),true), pause,sync,status,resolve,clearLocal,restoreBackup,
+  preview, confirm:(pantryChoice?:'guest'|'member') => run(active(),true,pantryChoice), pause,sync,status,resolve,clearLocal,restoreBackup,
   backup:() => currentStorage().getItem(backupKey),
+  eraseBackupStories:(id?:string) => {reviewed = null; forgetBackup(currentStorage(),id)},
   exportLocal:() => snapshot(readRecords(currentStorage())),
   async clearCloud() {
     pause()
@@ -317,7 +325,7 @@ if (typeof window !== 'undefined') {
       notify()
     }
     if (typeof key === 'string' && repositoryKey(key)) {
-      if (key !== e.key) window.dispatchEvent(new StorageEvent('storage',{key}))
+      if (key !== e.key && key === 'red-strings-private-pantry-v1') window.dispatchEvent(new Event('pantry-updated'))
       schedule()
     }
   })

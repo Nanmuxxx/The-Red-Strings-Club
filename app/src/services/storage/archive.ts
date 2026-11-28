@@ -1,3 +1,4 @@
+import { forgetBackup } from '../../connected/backup'
 import { currentMember, currentStorage } from '../../connected/scope'
 import type { AnyDrinkSpec } from '../../domain/mixology/spec'
 import { blankAnnotation, record as object, savedDrink, toArchiveRow, validAnnotation, type Annotation, type SavedDrink } from './archive-format'
@@ -154,8 +155,40 @@ export function createArchive(storage: () => Storage = currentStorage) {
     await writeLock(() => {
       const db = storage(), key = archiveKey + ':' + row.id
       if (db.getItem(key) !== item.revision) throw Error('酒单已在其他标签页更改，请重新打开。')
-      if (!keepStory && item.record.story) forgetMigrationCopy(db, key)
+      if (!keepStory) {
+        forgetMigrationCopy(db, key)
+        forgetBackup(db,row.id)
+      }
       db.setItem(key, JSON.stringify(row))
+    })
+  }
+
+  async function eraseStory(item: ShelfItem) {
+    checkOwner(item)
+    if (temporary.get(item.record.id) === item.record) {
+      const row = {...item.record}
+      delete row.story
+      temporary.set(row.id,row)
+      return
+    }
+    await writeLock(() => {
+      const db = storage()
+      if (item.legacyRow !== undefined) {
+        const legacyItems = rows(legacyKey)
+        const index = legacyItems.findIndex(row => JSON.stringify(row) === JSON.stringify(item.legacyRow))
+        const original = legacyItems[index]
+        if (!object(original)) throw Error('原记录已变更，请刷新。')
+        legacyItems[index] = {...original,story:''}
+        db.setItem(legacyKey,JSON.stringify(legacyItems))
+      } else {
+        const key = archiveKey + ':' + item.record.id
+        if (db.getItem(key) !== item.revision) throw Error('酒单已更改，请重新打开。')
+        const row = {...item.record}
+        delete row.story
+        forgetMigrationCopy(db,key)
+        forgetBackup(db,row.id)
+        db.setItem(key,JSON.stringify(row))
+      }
     })
   }
 
@@ -174,6 +207,7 @@ export function createArchive(storage: () => Storage = currentStorage) {
         const key = archiveKey + ':' + item.record.id
         if (db.getItem(key) !== item.revision) throw Error('酒单已在其他标签页更改，请重新确认。')
         forgetMigrationCopy(db, key)
+        forgetBackup(db,item.record.id,true)
         db.removeItem(key)
       }
     })
@@ -197,6 +231,6 @@ export function createArchive(storage: () => Storage = currentStorage) {
       return added.length
     })
   }
-  return { list, save, remove, edit, importRows, migration: archiveMigration(storage, writeLock, value => legacy(value, 0) !== null) }
+  return { list, save, remove, edit, eraseStory, importRows, migration: archiveMigration(storage, writeLock, value => legacy(value, 0) !== null) }
 }
 export type ArchiveRepository = ReturnType<typeof createArchive>
