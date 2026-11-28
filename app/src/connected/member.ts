@@ -266,7 +266,7 @@ export function mountMember({ trigger, portable, archive, clearConversation, onI
       }
     } else {
       body.append(actions(run('立即同步','memberSync',async () => { await connection.sync(); done(connection.status().message) },'member-primary'),
-        run('暂停同步','memberPause',() => { connection.pause(); preview = null; done('同步已暂停。') })))
+        run('暂停同步','memberPause',async () => { await connection.pause(); preview = null; done('同步已暂停。') })))
     }
     if (connection.backup()) body.append(group('合并前的本机副本',
       note('此本地副本可能包含已选择保存在收藏中的私人故事。请自行保管下载文件。'),

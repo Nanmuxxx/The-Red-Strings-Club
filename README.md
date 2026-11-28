@@ -15,7 +15,7 @@
 ```sh
 npm ci
 npm run build
-npm run preview:web -- --port 8798 --strictPort
+CLUB_LOCAL_DIR="$HOME/Library/Application Support/RedStringsClub/v08-local-test" npm run preview:web -- --port 8798 --strictPort
 ```
 
 本地验收使用 Node 24.22.0。真实模型预算由服务端 `BARTENDER_V08_SESSION_ATTEMPTS` 单独设置，默认 0。[本机 Web](http://127.0.0.1:8798/) · [Portable 单文件](dist/portable/index.html) · [V0.8 验收与证据](docs/v08/ACCEPTANCE.md) · [部署与恢复](docs/v08/PLATFORM.md)
