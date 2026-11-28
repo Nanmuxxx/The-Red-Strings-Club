@@ -124,10 +124,11 @@ export function mountMember({ trigger, portable, archive, clearConversation, onI
     if (user) {
       body.append(note(auth.session?.mode === 'local-test' ? '本地测试会员 · 仅供这间测试酒馆使用。' : '私人会员档案'),
         actions(button('打开同步手册', () => show('sync'), 'memberOpenSync','member-primary'),
-          button('隐私中心', () => show('privacy'), 'memberPrivacy')))
+          button('隐私中心', () => show('privacy'), 'memberPrivacy')),
+        run('退出会员，回到旅客档案','memberReturnGuest',logout,'member-link'))
     } else {
       body.append(note(portable ? '便携酒馆的酒单和酒柜保存在这台设备上。' : '旅客的酒单留在本机。想在另一台设备找回收藏，可以登录后预览并确认同步。'),
-        actions(button('作为旅客回吧台', () => dialog.close(), 'memberGuest','member-primary'),
+        actions(button('继续旅客体验', () => dialog.close(), 'memberGuest','member-primary'),
           ...(!portable ? [button('使用会员身份', async () => {
             show('login')
             try { await auth.refresh() } catch (error) { report(error instanceof Error ? error.message : '无法连接会员服务。') }
@@ -259,6 +260,12 @@ export function mountMember({ trigger, portable, archive, clearConversation, onI
         await connection.clearCloud(); preview = null; done('云端收藏与酒柜已删除。')
       }), 'memberClearCloud')))
   }
+  async function logout() {
+    await auth.authorized('logout',{})
+    auth.forget()
+    show('card')
+    report('已回到旅客档案。')
+  }
   async function loadDevices() {
     const ticket = generation
     const reply = await auth.authorized<{devices: typeof devices}>('devices')
@@ -287,9 +294,7 @@ export function mountMember({ trigger, portable, archive, clearConversation, onI
         await auth.authorized('profile',{ name:name.value.trim() }); await auth.refresh(); done('称呼已保存。')
       })),
       group('登录设备',list,run('刷新列表','memberReloadDevices',loadDevices)),
-      group('退出或注销',run('退出登录','memberLogout',async () => {
-        await auth.authorized('logout',{}); auth.forget(); show('card'); report('已回到旅客档案。')
-      }),button('注销会员账户', () => confirm('注销会员账户？','将删除当前账户、云端收藏、已登录设备和本机会员档案。旅客原件仍在本机。',async () => {
+      group('退出或注销',run('退出登录','memberLogout',logout),button('注销会员账户', () => confirm('注销会员账户？','将删除当前账户、云端收藏、已登录设备和本机会员档案。旅客原件仍在本机。',async () => {
         await auth.authorized('delete-account',{confirm:true})
         try { await connection.clearLocal(); eraseMemory() } finally { auth.forget() }
         show('card'); report('会员账户已注销。')
