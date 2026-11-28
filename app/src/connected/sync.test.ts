@@ -29,6 +29,11 @@ function row(id:string):SavedDrink {
 }
 function put(record:SavedDrink,db = currentStorage()) {db.setItem(archiveKey+':'+record.id,JSON.stringify(record))}
 function get(id:string) {return JSON.parse(currentStorage().getItem(archiveKey+':'+id) ?? 'null') as SavedDrink|null}
+function deferred() {
+  let resolve!: () => void
+  const promise = new Promise<void>(ok=>{resolve=ok})
+  return {promise,resolve}
+}
 function cloud() {
   const entries = new Map<string,Change>(), receipts = new Map<string,number>()
   const uploads: string[] = [], operations: string[] = []
@@ -74,7 +79,7 @@ beforeEach(()=>{
   vi.stubGlobal('window',Object.assign(new EventTarget(),{localStorage:new TestStorage()}))
   vi.stubGlobal('navigator',{locks:{request:async (_:string,fn:()=>unknown)=>fn()}})
 })
-afterEach(()=>{connection.setMember(null);vi.unstubAllGlobals()})
+afterEach(()=>{connection.setMember(null);vi.useRealTimers();vi.unstubAllGlobals()})
 describe('consented, scoped cloud journal',()=>{
   it('preserves v1 actual pours and stories on device; no upload on login or preview; repeated merge is idempotent',async()=>{
     const local = row('old'), api = cloud()
@@ -106,7 +111,7 @@ describe('consented, scoped cloud journal',()=>{
     connection.setMember(null)
     expect(repo.list().items[0].record.story).toBe(entry.story)
     expect(loadProfile().profile).toEqual(pantry)
-    expect(()=>connection.clearLocal()).toThrow('unavailable')
+    await expect(connection.clearLocal()).rejects.toThrow('unavailable')
     expect(repo.list().items).toHaveLength(0)
   })
   it('drops nested model lines, AI names and extension fields, retaining actual advanced amounts and formula id',()=>{
@@ -187,6 +192,64 @@ describe('consented, scoped cloud journal',()=>{
     await expect(connection.sync()).rejects.toThrow('部分')
     expect(get('received')?.id).toBe('received')
     api.opts.reject='';await connection.sync();expect(api.entries.get('archive:reject')?.version).toBe(1)
+  })
+  it.each(['pause','clearLocal'] as const)('fences a late response and queued writer when a second tab requests %s before storage events arrive',async action=>{
+    vi.useFakeTimers()
+    const api = cloud()
+    connection.setMember('amber');await connection.preview();await connection.confirm()
+    // The second module instance has an independent controller, sharing only durable storage and a FIFO Web Lock.
+    vi.resetModules()
+    const other = (await import('./sync')).connection
+    other.setMember('amber')
+    vi.clearAllTimers()
+    let tail = Promise.resolve<unknown>(undefined)
+    vi.stubGlobal('navigator',{locks:{request:(_:string,fn:()=>unknown)=>{
+      const task = tail.then(fn)
+      tail = task.catch(()=>{})
+      return task
+    }}})
+    const transport = fetch
+    const entered = deferred(), release = deferred()
+    api.change({kind:'archive',id:'late'},projectArchive(row('late')))
+    vi.stubGlobal('fetch',async (path:string,init:RequestInit)=>{
+      const response = await transport(path,init)
+      entered.resolve();await release.promise
+      return response
+    })
+    const pending = connection.sync()
+    await entered.promise
+    const writers = Promise.allSettled([pending,connection.sync()])
+    const withdrawn = other[action]()
+    release.resolve()
+    expect((await writers).map(result=>result.status)).toEqual(['rejected','rejected'])
+    await withdrawn
+    expect(get('late')).toBeNull()
+    expect(api.uploads).toHaveLength(0)
+    expect(connection.status().enabled).toBe(false)
+    if (action === 'clearLocal') expect(currentStorage().length).toBe(0)
+    other.setMember(null)
+  })
+  it('aborts a stalled upload at its deadline and retries the original operation id',async()=>{
+    vi.useFakeTimers()
+    const api = cloud()
+    connection.setMember('amber');await connection.preview();await connection.confirm()
+    put(row('stalled'));vi.clearAllTimers()
+    const transport = fetch, entered = deferred()
+    let stalledId = ''
+    vi.stubGlobal('fetch',async (path:string,init:RequestInit)=>{
+      if (!path.endsWith('/push')) return transport(path,init)
+      stalledId = JSON.parse(String(init.body)).operations[0].opId
+      entered.resolve()
+      return new Promise<Response>((_,reject)=>init.signal!.addEventListener('abort',()=>reject(init.signal!.reason),{once:true}))
+    })
+    const result = expect(connection.sync()).rejects.toThrow('超时')
+    await entered.promise
+    await vi.advanceTimersByTimeAsync(12_001)
+    await result
+    vi.stubGlobal('fetch',transport)
+    await connection.sync()
+    expect(api.operations).toEqual([stalledId])
+    expect(api.entries.get('archive:stalled')?.version).toBe(1)
   })
   it('bounds UTF-8 request batches and retains oversized records without blocking the rest',async()=>{
     const api = cloud();connection.setMember('amber');await connection.preview();await connection.confirm()

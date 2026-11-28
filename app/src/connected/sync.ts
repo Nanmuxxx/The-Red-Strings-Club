@@ -9,10 +9,12 @@ interface Operation extends Ref {opId:string; baseVersion:number; value:CloudVal
 interface Conflict {remote:CloudValue}
 interface PendingWrite {key:string; before:CloudValue; after:CloudValue; original?:SavedDrink}
 interface Book {
-  version:1; enabled:boolean; cursor:number; heads:Record<string,Change>; conflicts:Record<string,Conflict>
+  version:1; enabled:boolean; epoch?:string; cursor:number; heads:Record<string,Change>; conflicts:Record<string,Conflict>
   pending:Record<string,Operation>; imported:string[]; writes:PendingWrite[]
 }
 const journalKey = 'red-strings-connected-journal-1'
+const epochKey = 'red-strings-sync-consent-epoch'
+const requestDeadlineMs = 12_000
 function readBook(db: Storage): Book {
   const raw = db.getItem(journalKey)
   if (raw === null) return {version:1,enabled:false,cursor:0,heads:{},conflicts:{},pending:{},imported:[],writes:[]}
@@ -22,15 +24,17 @@ function readBook(db: Storage): Book {
   }
   return b
 }
-function save(db:Storage,b:Book) {db.setItem(journalKey,JSON.stringify(b))}
+function save(s:Session,b:Book) {check(s);s.db.setItem(journalKey,JSON.stringify(b))}
 function same(a:unknown,b:unknown) {return canonical(a) === canonical(b)}
 // The account-specific journal records intent before primary keys change. A retry replays only unchanged rows.
-function finishWrites(db:Storage,b:Book) {
+function finishWrites(s:Session,b:Book) {
+  const db = s.db
   if (!b.writes.length) return
   const now = readRecords(db)
   for (const w of b.writes) {
     const existing = now[w.key] ?? null
     if (same(existing,w.before)) {
+      check(s)
       writeRecord(db,refOf(w.key),w.after,w.original)
       if (w.after) now[w.key] = w.after
       else delete now[w.key]
@@ -38,11 +42,12 @@ function finishWrites(db:Storage,b:Book) {
     else if (!same(existing,w.after)) b.conflicts[w.key] = {remote:b.heads[w.key]?.value ?? w.after}
   }
   b.writes = []
-  save(db,b)
+  save(s,b)
 }
 
 let generation = 0, busy = false, message = '旅客资料保存在本机。'
-let reviewed: {user:string; stamp:string} | null = null
+let reviewed: {user:string; stamp:string; epoch:string} | null = null
+let knownEpoch: string | null = null
 let timer: ReturnType<typeof setTimeout> | undefined
 let controller = new AbortController()
 function notify() {window.dispatchEvent(new Event('connected-status'))}
@@ -53,32 +58,48 @@ function invalidate() {
   clearTimeout(timer)
   busy = false
   reviewed = null
+  knownEpoch = null
 }
-interface Session {user:string; generation:number; db:Storage; signal:AbortSignal}
-function active(): Session {
+interface Session {user:string; generation:number; db:Storage; signal:AbortSignal; epoch:string}
+function active(rotate = false): Session {
   const user = currentMember()
   if (!user) throw Error('请先打开会员卡。')
-  return {user,generation,db:currentStorage(),signal:controller.signal}
+  const db = currentStorage(), prior = db.getItem(epochKey)
+  const epoch = rotate || !prior ? crypto.randomUUID() : prior
+  if (epoch !== prior) db.setItem(epochKey,epoch)
+  knownEpoch = epoch
+  return {user,generation,db,signal:controller.signal,epoch}
 }
 function check(s:Session) {
-  if (s.generation !== generation || s.user !== currentMember()) throw Error('本次同步已停止。')
+  if (s.generation !== generation || s.user !== currentMember() || s.db.getItem(epochKey) !== s.epoch) {
+    throw Error('本次同步已停止。')
+  }
 }
 async function request(s:Session,path:string,body?:unknown) {
   check(s)
-  const response = await fetch('/api/club/' + path,{
-    method:body === undefined ? 'GET' : 'POST',credentials:'same-origin',cache:'no-store',signal:s.signal,
-    headers:{'X-Club-Account':s.user,...(body === undefined ? {} : {'Content-Type':'application/json'})},
-    ...(body === undefined ? {} : {body:JSON.stringify(body)}),
-  })
-  check(s)
-  if (response.status === 401 || response.status === 403) {
-    window.dispatchEvent(new Event('club-session-invalid'))
-    throw Error('会员会话已失效，请重新登录。')
+  const transport = new AbortController()
+  const cancel = () => transport.abort(s.signal.reason)
+  s.signal.addEventListener('abort',cancel,{once:true})
+  const timeout = setTimeout(() => transport.abort(Error('云端请求超时，操作可稍后重试。')),requestDeadlineMs)
+  try {
+    const response = await fetch('/api/club/' + path,{
+      method:body === undefined ? 'GET' : 'POST',credentials:'same-origin',cache:'no-store',signal:transport.signal,
+      headers:{'X-Club-Account':s.user,...(body === undefined ? {} : {'Content-Type':'application/json'})},
+      ...(body === undefined ? {} : {body:JSON.stringify(body)}),
+    })
+    check(s)
+    if (response.status === 401 || response.status === 403) {
+      window.dispatchEvent(new Event('club-session-invalid'))
+      throw Error('会员会话已失效，请重新登录。')
+    }
+    if (!response.ok) throw Error('云端暂不可用，资料仍在本机。')
+    const data = await response.json()
+    check(s)
+    return data
+  } finally {
+    clearTimeout(timeout)
+    s.signal.removeEventListener('abort',cancel)
   }
-  if (!response.ok) throw Error('云端暂不可用，资料仍在本机。')
-  const data = await response.json()
-  check(s)
-  return data
 }
 function validChange(c:Change) {
   return c && Number.isSafeInteger(c.version) && c.version > 0 && Number.isSafeInteger(c.cursor) && c.cursor > 0 &&
@@ -116,7 +137,7 @@ async function preview() {
   const distinct = Object.keys(guest).filter(key => key.startsWith('archive:') && inv.member[key] && !same(inv.member[key],guest[key])).length
   const rawLegacy = JSON.parse(storageFor(null).getItem(legacyKey) ?? '[]')
   if (!Array.isArray(rawLegacy)) throw Error('初赛输入存档无法读取，请先检查备份。')
-  reviewed = {user:s.user,stamp:inv.stamp}
+  reviewed = {user:s.user,stamp:inv.stamp,epoch:s.epoch}
   return {
     legacyLocalOnly:rawLegacy.length,
     guestPantryConflict: !imported.includes('pantry:profile') && Boolean(inv.member['pantry:profile'] && inv.guest['pantry:profile'] && !same(inv.member['pantry:profile'],inv.guest['pantry:profile'])),
@@ -158,19 +179,20 @@ async function pull(s:Session,b:Book) {
     const local = readRecords(s.db)
     for (const c of p.changes) observe(s.db,b,c,local)
     b.cursor = p.cursor
-    save(s.db,b)
-    finishWrites(s.db,b)
+    save(s,b)
+    finishWrites(s,b)
     if (!p.more) break
   }
 }
-function stage(db:Storage,b:Book) {
+function stage(s:Session,b:Book) {
+  const db = s.db
   const local = readRecords(db)
   for (const key of new Set([...Object.keys(local),...Object.keys(b.heads)])) {
     const value = local[key] ?? null, head = b.heads[key]
     if (b.pending[key] || b.conflicts[key] || same(value,head?.value ?? null)) continue
     b.pending[key] = {...refOf(key),value,opId:crypto.randomUUID(),baseVersion:head?.version ?? 0}
   }
-  save(db,b)
+  save(s,b)
 }
 async function push(s:Session,b:Book) {
   const invalid: string[] = []
@@ -191,7 +213,7 @@ async function push(s:Session,b:Book) {
     batch.push(op);bytes += size
   }
   if (batch.length) batches.push(batch)
-  save(s.db,b)
+  save(s,b)
   for (const operations of batches) {
     const response = await request(s,'push',{operations})
     if (!Array.isArray(response.results) || response.results.length !== operations.length) throw Error('同步回执不完整。')
@@ -208,8 +230,8 @@ async function push(s:Session,b:Book) {
       else throw Error('同步回执无法验证。')
       delete b.pending[key]
     }
-    save(s.db,b)
-    finishWrites(s.db,b)
+    save(s,b)
+    finishWrites(s,b)
   }
   return invalid
 }
@@ -220,13 +242,14 @@ async function locked<T>(s:Session,fn:()=>Promise<T>):Promise<T> {
 async function run(s:Session,merge = false,pantryChoice?:'guest'|'member') {
   return locked(s,async () => {
     const b = readBook(s.db)
-    if (!merge && !b.enabled) return
+    if (!merge && (!b.enabled || b.epoch !== s.epoch)) return
     busy = true; message = '正在核对两端资料…'; notify()
     try {
-      finishWrites(s.db,b)
+      finishWrites(s,b)
       if (merge) {
         const inv = await inventory(s)
-        if (!reviewed || reviewed.user !== s.user || reviewed.stamp !== inv.stamp) throw Error('资料已经变化，请重新预览合并。')
+        check(s)
+        if (!reviewed || reviewed.user !== s.user || reviewed.epoch !== s.epoch || reviewed.stamp !== inv.stamp) throw Error('资料已经变化，请重新预览合并。')
         // Keep a recoverable copy of the pre-merge member workspace. Guest originals stay untouched.
         s.db.setItem(backupKey,snapshot(inv.before))
         for (const [key,value] of Object.entries(inv.guest)) {
@@ -245,12 +268,12 @@ async function run(s:Session,merge = false,pantryChoice?:'guest'|'member') {
           }
           b.imported.push(key)
         }
-        b.enabled = true; save(s.db,b); finishWrites(s.db,b); reviewed = null
+        b.enabled = true; b.epoch = s.epoch; save(s,b); finishWrites(s,b); reviewed = null
       }
       // First replay unacknowledged operations (including lost responses), then consume all newer revisions.
       await push(s,b)
       await pull(s,b)
-      stage(s.db,b)
+      stage(s,b)
       const rejected = await push(s,b)
       await pull(s,b)
       if (rejected.length) throw Error('部分资料未被接收，本机内容保留。请检查后重试。')
@@ -266,13 +289,21 @@ function schedule(delay = 500) {
   if (!currentMember()) return
   timer = setTimeout(() => { if (currentMember()) void sync().catch(()=>{}) },delay)
 }
-async function sync() {return run(active())}
-function pause() {
+async function sync() {
+  if (!currentMember() || !readBook(currentStorage()).enabled) return
+  return run(active())
+}
+async function pause() {
   invalidate()
-  const db = currentStorage(), b = readBook(db)
-  b.enabled = false
-  save(db,b)
-  message = '同步已暂停。';notify()
+  // Publish withdrawal before joining the lock, including when the previous holder is waiting on a response.
+  const s = active(true)
+  await locked(s,async () => {
+    const b = readBook(s.db)
+    b.enabled = false; b.epoch = s.epoch
+    save(s,b)
+    message = '同步已暂停。';notify()
+  })
+  return s
 }
 function status() {
   const user = currentMember()
@@ -280,7 +311,7 @@ function status() {
     const b = user ? readBook(currentStorage()) : null
     const entries = Object.entries(b?.conflicts ?? {})
     const local = entries.length ? readRecords(currentStorage()) : {}
-    return {enabled:b?.enabled ?? false,busy,message,conflicts:entries.map(([key,c]) => {
+    return {enabled:Boolean(b?.enabled && b.epoch && b.epoch === currentStorage().getItem(epochKey)),busy,message,conflicts:entries.map(([key,c]) => {
       const ref = refOf(key)
       return {...ref,label:ref.kind === 'pantry' ? '私人酒柜' : ((local[key] ?? c.remote) as {drink?:{name:string}} | null)?.drink?.name ?? '收藏酒单',
         local:describeRecord(local[key] ?? null) + (ref.kind === 'archive' && JSON.parse(currentStorage().getItem(archiveKey + ':' + ref.id) ?? 'null')?.story ? ' · 附本机私人故事' : ''),remote:describeRecord(c.remote)}
@@ -293,24 +324,35 @@ async function resolve(kind:Kind,id:string,choice:'local'|'cloud') {
     const b = readBook(s.db), key = keyOf({kind,id}), conflict = b.conflicts[key]
     if (!conflict) throw Error('这条冲突已经处理。')
     if (choice === 'cloud') b.writes.push({key,before:readRecords(s.db)[key] ?? null,after:conflict.remote})
-    delete b.conflicts[key];delete b.pending[key];save(s.db,b);finishWrites(s.db,b)
+    delete b.conflicts[key];delete b.pending[key];save(s,b);finishWrites(s,b)
   })
   await sync()
 }
-function clearLocal() {
+async function clearLocal() {
+  const owner = currentMember()
   invalidate()
   let erased = false
-  try {currentStorage().clear();erased = true}
-  finally {
-    window.dispatchEvent(new Event('connected-clear-local'))
-    window.dispatchEvent(new Event('connected-records'));window.dispatchEvent(new Event('pantry-updated'))
-    message = erased ? '本机资料已清除。' : '会话暂存已清除，浏览器阻止访问本机存储。'
-    notify()
+  try {
+    if (owner && navigator.locks) {
+      const s = active(true)
+      // No member namespace is erased while an older writer can still commit to it.
+      await navigator.locks.request('red-strings-sync:' + owner,() => {
+        if (s.db.getItem(epochKey) !== s.epoch) throw Error('本机资料操作已变更，请重新确认。')
+        s.db.clear()
+      })
+    } else currentStorage().clear()
+    erased = true
+  } finally {
+    window.dispatchEvent(new CustomEvent('connected-clear-local',{detail:owner}))
+    if (currentMember() === owner) {
+      window.dispatchEvent(new Event('connected-records'));window.dispatchEvent(new Event('pantry-updated'))
+      message = erased ? '本机资料已清除。' : '会话暂存已清除，请重新检查本机存储。'
+      notify()
+    }
   }
 }
 async function restoreBackup() {
-  pause()
-  const s = active()
+  const s = await pause()
   await locked(s,async () => {
     const raw = s.db.getItem(backupKey)
     if (!raw) throw Error('没有可恢复的合并备份。')
@@ -322,7 +364,7 @@ async function restoreBackup() {
         ...(original && 'drink' in original ? {original} : {})}
     })
     b.heads = {};b.pending = {};b.conflicts = {};b.cursor = 0;b.imported = []
-    save(s.db,b);finishWrites(s.db,b)
+    save(s,b);finishWrites(s,b)
     message = '本机已恢复至合并前，同步已暂停。';notify()
   })
 }
@@ -333,17 +375,16 @@ export const connection = {
     message = id ? '会员资料保存在此设备。' : '旅客资料保存在本机。';notify()
     if (id) schedule()
   },
-  preview, confirm:(pantryChoice?:'guest'|'member') => run(active(),true,pantryChoice), pause,sync,status,resolve,clearLocal,restoreBackup,
+  preview, confirm:(pantryChoice?:'guest'|'member') => run(active(),true,pantryChoice), pause:async () => {await pause()},sync,status,resolve,clearLocal,restoreBackup,
   backup:() => currentStorage().getItem(backupKey),
   eraseBackupStories:(id?:string) => {reviewed = null; forgetBackup(currentStorage(),id)},
   exportLocal:() => snapshot(readRecords(currentStorage())),
   async clearCloud() {
-    pause()
-    const s = active()
+    const s = await pause()
     await locked(s,async () => {
       await request(s,'delete-cloud',{confirm:true})
       const b = readBook(s.db)
-      b.pending = {};b.conflicts = {};save(s.db,b)
+      b.pending = {};b.conflicts = {};save(s,b)
       message = '云端收藏与酒柜已删除，本机资料已保留。';notify()
     })
   },
@@ -356,10 +397,8 @@ if (typeof window !== 'undefined') {
   })
   window.addEventListener('storage',e => {
     const key = scopedKey(e.key)
-    if (key === journalKey) {
-      if (!readBook(currentStorage()).enabled) invalidate()
-      notify()
-    }
+    if (key === epochKey && knownEpoch !== null && currentStorage().getItem(epochKey) !== knownEpoch) invalidate()
+    if (key === journalKey || key === epochKey) notify()
     if (typeof key === 'string' && repositoryKey(key)) {
       if (key !== e.key && key === 'red-strings-private-pantry-v1') window.dispatchEvent(new Event('pantry-updated'))
       schedule()

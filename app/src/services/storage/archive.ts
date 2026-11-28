@@ -66,7 +66,7 @@ export function createArchive(storage: () => Storage = currentStorage) {
   }
   const owners = new WeakMap<ShelfItem, string | null>()
   if (typeof window !== 'undefined') {
-    window.addEventListener('connected-clear-local', () => volatile.delete(currentMember()))
+    window.addEventListener('connected-clear-local', event => volatile.delete((event as CustomEvent<string|null>).detail))
   }
   function checkOwner(item: ShelfItem) {
     if (owners.has(item) && owners.get(item) !== currentMember()) throw Error('会员身份已更改，请重新打开酒单。')

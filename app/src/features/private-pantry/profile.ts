@@ -39,7 +39,7 @@ export function parseProfile(raw: string | null): PantryProfile {
 }
 const sessionProfiles = new Map<string|null,string>()
 if (typeof window !== 'undefined') {
-  window.addEventListener('connected-clear-local', () => sessionProfiles.delete(currentMember()))
+  window.addEventListener('connected-clear-local', event => sessionProfiles.delete((event as CustomEvent<string|null>).detail))
 }
 function storage() {
   try { return currentStorage() } catch { return null }
