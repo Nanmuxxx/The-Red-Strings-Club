@@ -120,7 +120,7 @@ async function preview() {
       inv.member[k] && inv.guest[k] && !same(inv.member[k],inv.guest[k])).length,
   }
 }
-function observe(db:Storage,b:Book,c:Change,local:Records) {
+function observe(b:Book,c:Change,local:Records) {
   const key = keyOf(c), head = b.heads[key]
   if (head && head.version >= c.version) return
   const mine = local[key] ?? null
@@ -145,7 +145,7 @@ async function pull(s:Session,b:Book) {
     const p = await page(s,b.cursor)
     check(s)
     const local = readRecords(s.db)
-    for (const c of p.changes) observe(s.db,b,c,local)
+    for (const c of p.changes) observe(b,c,local)
     b.cursor = p.cursor
     save(s.db,b)
     finishWrites(s.db,b)
@@ -162,7 +162,7 @@ function stage(db:Storage,b:Book) {
   save(db,b)
 }
 async function push(s:Session,b:Book) {
-  let invalid = 0
+  const invalid: string[] = []
   // Individual operations isolate invalid records and keep even a large receipt below a batch's byte limit.
   for (const [key,op] of Object.entries(b.pending)) {
     if (b.conflicts[key]) {delete b.pending[key]; save(s.db,b); continue}
@@ -174,14 +174,14 @@ async function push(s:Session,b:Book) {
         b.heads[key] = {...refOf(key),value:op.value,version:r.version,cursor:b.cursor}
       }
     } else if (r.status === 'conflict' && validChange(r.change)) {
-      observe(s.db,b,r.change,readRecords(s.db))
-    } else if (r.status === 'invalid') { invalid++; continue }
+      observe(b,r.change,readRecords(s.db))
+    } else if (r.status === 'invalid') {invalid.push(key)}
     else throw Error('同步回执无法验证。')
     delete b.pending[key]
     save(s.db,b)
     finishWrites(s.db,b)
   }
-  if (invalid) throw Error('部分资料未被接收，已保留待重试操作。')
+  return invalid
 }
 async function locked<T>(s:Session,fn:()=>Promise<T>):Promise<T> {
   if (!navigator.locks) throw Error('此浏览器无法安全锁定同步日志，请继续使用本机酒柜。')
@@ -221,8 +221,9 @@ async function run(s:Session,merge = false,pantryChoice?:'guest'|'member') {
       await push(s,b)
       await pull(s,b)
       stage(s.db,b)
-      await push(s,b)
+      const rejected = await push(s,b)
       await pull(s,b)
+      if (rejected.length) throw Error('部分资料未被接收，本机内容保留。请检查后重试。')
       message = Object.keys(b.conflicts).length ? '有两份不同的修改，等待你选择。' : '收藏与酒柜已同步。'
     } catch (err) {
       if (s.generation === generation) message = err instanceof Error && err.name !== 'TypeError' ? err.message : '网络暂不可用，修改已保存在本机。'

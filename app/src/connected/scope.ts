@@ -25,9 +25,12 @@ export function storageFor(owner: string | null): Storage {
   return {
     get length() { return keys().length },
     key: i => keys()[i]?.slice(scope.length) ?? null,
-    getItem: key => source.getItem(scope + key),
-    setItem(key, value) { source.setItem(scope + key, value); changed(key) },
-    removeItem(key) { source.removeItem(scope + key); changed(key) },
+    getItem: key => visible(scope + key) ? source.getItem(scope + key) : null,
+    setItem(key, value) {
+      if (!visible(scope + key)) throw Error('不能写入其他资料柜。')
+      source.setItem(scope + key, value); changed(key)
+    },
+    removeItem(key) { if (visible(scope + key)) {source.removeItem(scope + key); changed(key)} },
     clear() { for (const key of keys()) source.removeItem(key); changed('') },
   }
 }
