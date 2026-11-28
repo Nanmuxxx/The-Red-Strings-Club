@@ -12,6 +12,33 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
   let mode: MemberMode | null = null
   let sequence = 0
   let timer = 0
+  const tabKey = 'rsc-private-tab-v1'
+  const activeDeviceKey = 'rsc-private-device-v1'
+  function remember(value: MemberSession|null) {
+    try {
+      if (value?.expiresAt) {
+        sessionStorage.setItem(tabKey, JSON.stringify(value))
+        localStorage.setItem(activeDeviceKey,value.deviceId)
+      } else {
+        sessionStorage.removeItem(tabKey)
+      }
+    } catch { /* Without browser storage the session remains memory-only. */ }
+  }
+  function clearSharedDevice() {
+    try { localStorage.removeItem(activeDeviceKey) } catch { /* Storage is optional. */ }
+  }
+  function restoreOffline() {
+    if (session) return
+    try {
+      const raw = sessionStorage.getItem(tabKey)
+      if (!raw) return
+      const known = decode(JSON.parse(raw))
+      if (known.expiresAt && Date.parse(known.expiresAt) > Date.now() && localStorage.getItem(activeDeviceKey) === known.deviceId) {
+        mode = known.mode
+        assign(known)
+      } else remember(null)
+    } catch { remember(null) }
+  }
   let channel: BroadcastChannel | undefined
   if (!portable && typeof BroadcastChannel !== 'undefined') channel = new BroadcastChannel('red-strings-club-session-v1')
 
@@ -52,12 +79,19 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
   async function refresh() {
     if (portable) return
     const ticket = ++sequence
-    const response = await request('session', undefined, '')
+    let response: Response
+    try { response = await request('session', undefined, '') }
+    catch (error) { if (ticket === sequence) restoreOffline(); throw error }
+    if (ticket !== sequence) return
+    if (response.status >= 500) restoreOffline()
     if (!response.ok && response.status !== 401) throw Error('会员服务暂不可用。')
     const reply: SessionReply = await response.json().catch(() => { throw Error('此地址尚未连接会员服务。') })
     if (ticket !== sequence) return
     if (reply.mode === 'local-test' || reply.mode === 'access') mode = reply.mode
-    assign(response.ok ? decode(reply) : null)
+    const next = response.ok ? decode(reply) : null
+    if (!next) clearSharedDevice()
+    remember(next)
+    assign(next)
   }
 
   async function login(alias: 'amber'|'indigo') {
@@ -66,12 +100,15 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
     if (!res.ok) throw Error('未能打开测试会员档案。')
     const next = decode(await res.json())
     if (ticket !== sequence) { await refresh(); return }
+    remember(next)
     assign(next)
     channel?.postMessage('changed')
   }
 
   function forget() {
     ++sequence
+    clearSharedDevice()
+    remember(null)
     assign(null)
     channel?.postMessage('changed')
   }
@@ -90,13 +127,19 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
     return (await response.json()) as T
   }
 
-  if (channel) channel.onmessage = () => {
+  function otherTabChanged() {
     // Other tabs share the cookie. Mask the previous scope before any network request.
     ++sequence
+    remember(null)
     assign(null)
     void refresh().catch(() => {})
   }
+  if (channel) channel.onmessage = otherTabChanged
   if (!portable) {
+    window.addEventListener('storage', event => {
+      if ((event.key === activeDeviceKey || event.key === null) && session && event.newValue !== session.deviceId) otherTabChanged()
+    })
+    if (!navigator.onLine) queueMicrotask(restoreOffline)
     window.addEventListener('club-session-invalid', () => {
       if (session) forget()
       void refresh().catch(() => {})

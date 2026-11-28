@@ -126,7 +126,7 @@ export function mountMember({ trigger, portable, archive, clearConversation, onI
         actions(button('打开同步手册', () => show('sync'), 'memberOpenSync','member-primary'),
           button('隐私中心', () => show('privacy'), 'memberPrivacy')))
     } else {
-      body.append(note(portable ? '便携酒馆的酒单和酒柜保存在这台设备上。' : '旅客的酒单留在本机。会员可以自选要带往另一台设备的收藏。'),
+      body.append(note(portable ? '便携酒馆的酒单和酒柜保存在这台设备上。' : '旅客的酒单留在本机。想在另一台设备找回收藏，可以登录后预览并确认同步。'),
         actions(button('作为旅客回吧台', () => dialog.close(), 'memberGuest','member-primary'),
           ...(!portable ? [button('使用会员身份', async () => {
             show('login')
@@ -183,8 +183,8 @@ export function mountMember({ trigger, portable, archive, clearConversation, onI
       const row = item.record
       const li = node('li','')
       li.append(node('strong',row.drink.name),note([row.createdAt.slice(0,10),row.story ? '含私人故事' : '无附加故事'].filter(Boolean).join(' · ')))
-      if (row.story && row.archiveVersion && !item.legacyRow) li.append(button('删除私人故事', () => confirm('删除这张酒单的私人故事？',
-        '仅清除本机附在这张酒单上的原文。',async () => { await archive.edit(item, {}, false); connection.eraseBackupStories(); done('私人故事已删除。') })))
+      if (row.story) li.append(button('删除私人故事', () => confirm('删除这张酒单的私人故事？',
+        '仅清除本机附在这张酒单上的原文。',async () => { await archive.eraseStory(item); connection.eraseBackupStories(row.id); done('私人故事已删除。') })))
       li.append(button('删除这张收藏', () => confirm('删除这张收藏？', connection.status().enabled
         ? '本机酒单将删除，删除标记将在下次同步时送往其他设备。' : '本机酒单将删除；重新启用同步时请核对合并预览。',
         async () => { await archive.remove(item); done('收藏已删除。') })))
