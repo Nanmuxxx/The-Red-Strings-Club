@@ -38,28 +38,30 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
   let lines: MixLine[] = []
   let assessment: Assessment | null = null
   const drawMeter = createFlavorMeter()
+  const amountRows: { value: HTMLElement; drain: HTMLButtonElement; add: HTMLButtonElement }[] = []
   const swapFields: HTMLSelectElement[] = []
 
   function updateAssessment() {
     if (plan.mode !== 'advanced') return
     for (const [index, line] of lines.entries()) line.ml = session.amounts[index]
-    assessment = assess(plan.candidate, lines, plan.constraints)
+    assessment = assess(plan.candidate, lines, plan.constraints, 'receipt')
     drawMeter(plan.candidate.target, assessment.estimated, assessment.totalMl)
     const partial = lines.some(line => !line.ml)
     const active = !!tap || !!gesture
     let help = ''
     if (assessment.totalMl && !active) {
-      if (!assessment.valid && !partial) help = assessment.issues[0] ?? ''
-      else if (assessment.valid) help = '配比已通过校验，可以写酒方了。'
+      if (assessment.valid) help = '可以写酒方了，按杯中实量记录。'
+      else if (partial) help = '还差' + session.items.filter((_, i) => !session.amounts[i]).map(([name]) => name).join('、') + '。轻点酒瓶即可补到建议量。'
+      else help = assessment.issues[0] ?? ''
     }
     byId('mixCheck').hidden = !help
     if (byId('mixCheck').textContent !== help) byId('mixCheck').textContent = help
     byId('practice').hidden = assessment.valid || active || assessment.totalMl === 0
-    byId('adjustMix').hidden = assessment.valid || active || partial
+    byId('adjustMix').hidden = active || partial || lines.every((line, i) => line.ml === session.items[i][1])
     for (const field of swapFields) {
       const index = Number(field.dataset.index)
       field.disabled = active || session.amounts[index] > 0
-      field.title = field.disabled ? '这瓶已经倒入，换杯新冰后可以换瓶。' : ''
+      field.title = field.disabled ? '倒空这项原料后可以换瓶。' : ''
     }
   }
 
@@ -74,14 +76,17 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
       time,
       view,
     )
-    byId('amounts').replaceChildren(
-      ...items.map(([name, ml], i) => {
-        const line = node('span', name + ' ')
-        line.append(node('em', amounts[i] + ' / ' + ml + ' mL'))
-        return line
-      }),
-    )
-    const ready = view ? view.withinRecipeLimits : amounts.length > 0 && amounts.every(ml => ml >= 1)
+    for (const [i, row] of amountRows.entries()) {
+      const [name, suggested] = items[i]
+      const amount = amounts[i]
+      const step = drainStep(i)
+      row.value.textContent = amount + ' / ' + suggested + ' mL'
+      row.drain.textContent = '倒出 ' + step + ' mL'
+      row.drain.setAttribute('aria-label', '倒出' + name + ' ' + step + ' 毫升')
+      row.drain.disabled = amount === 0 || !!gesture || !!tap
+      row.add.disabled = amount >= limit(i) || !!gesture || !!tap
+    }
+    const ready = plan.mode === 'advanced' ? assessment?.valid : amounts.length > 0 && amounts.every(ml => ml >= 1)
     byId('take').disabled = !!tap || !!gesture || !ready
   }
 
@@ -105,14 +110,20 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     return Math.min(200, Math.round(ml * 1.5))
   }
 
+  function drainStep(index: number) {
+    const amount = session.amounts[index]
+    const over = amount - session.items[index][1]
+    return Math.min(5, over > 0 ? over : amount || 5)
+  }
+
   function measure(index: number) {
     stop(true)
     const { items, amounts } = session
     const standard = items[index][1],
       from = amounts[index]
-    const target = Math.min(limit(index), from < standard ? standard : from + 5)
+    const target = Math.max(from, standard)
     if (target === from) {
-      flash('这瓶已到本杯上限。')
+      flash(from >= limit(index) ? '这瓶已到本杯上限。' : '已达到建议量。想多加一点，可以补 1 mL。')
       return
     }
     tap = { index, target }
@@ -120,7 +131,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     foley('pour')
     const start = performance.now()
     function tick(now: number) {
-      const fraction = reduced() ? 1 : Math.min(1, (now - start) / 540)
+      const fraction = reduced() ? 1 : Math.min(1, (now - start) / 340)
       amounts[index] = Math.round(from + (target - from) * fraction)
       if (fraction >= 1) stop()
       else {
@@ -142,28 +153,29 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
       pointerId: e.pointerId,
       held: false,
       timer: window.setTimeout(() => {
-        if (!gesture || amounts[index] >= limit(index)) return
+        if (!gesture) return
         gesture.held = true
+        const original = amounts[index]
+        const suggested = items[index][1]
+        const ceiling = original < suggested ? suggested : limit(index)
+        if (original >= ceiling) return
+        const rate = original < suggested ? Math.min(36, Math.max(8, suggested / 3)) : 8
         setArtPose('listening')
         foley('pour')
-        const start = performance.now(),
-          original = amounts[index]
+        const start = performance.now()
         let lastPour = start
         function stream(now: number) {
           if (now - lastPour >= 300) { foley('pour'); lastPour = now }
           amounts[index] = Math.min(
-            limit(index),
-            Math.max(
-              original + 1,
-              Math.round(original + ((now - start) * items[index][1]) / 1350),
-            ),
+            ceiling,
+            original + 1 + Math.floor((now - start) * rate / 1000),
           )
           render(now)
-          if (amounts[index] < limit(index)) frame = requestAnimationFrame(stream)
+          if (amounts[index] < ceiling) frame = requestAnimationFrame(stream)
           else stop()
         }
         frame = requestAnimationFrame(stream)
-      }, 255),
+      }, 360),
     }
     render()
   }
@@ -256,6 +268,27 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
 
   function renderBottles() {
     const { items } = session
+    amountRows.length = 0
+    byId('amounts').replaceChildren(...items.map(([name], i) => {
+      const row = node('div', '', 'pourRow')
+      const label = node('span', name + ' ')
+      const value = node('em', '')
+      label.append(value)
+      const drain = node('button', '')
+      const add = node('button', '补 1 mL')
+      add.setAttribute('aria-label', '补入' + name + ' 1 毫升')
+      drain.onclick = () => {
+        session.amounts[i] = Math.max(0, session.amounts[i] - drainStep(i))
+        render()
+      }
+      add.onclick = () => {
+        session.amounts[i] = Math.min(limit(i), session.amounts[i] + 1)
+        render()
+      }
+      row.append(label, drain, add)
+      amountRows.push({ value, drain, add })
+      return row
+    }))
     const layout = mixLayout(items.length)
     byId('bottleArea').replaceChildren(
       ...items.map(([name, ml], i) => {
@@ -294,7 +327,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
   }
   function serve() {
     if (plan.mode === 'advanced') {
-      const result = assess(plan.candidate, lines, plan.constraints)
+      const result = assess(plan.candidate, lines, plan.constraints, 'receipt')
       if (!result.valid) { render(); return }
       setArtPose('serving')
       finish(buildAdvancedSpec(session.entry, plan.preferences, plan.constraints, plan.candidate, lines, result), session.entry.story)
@@ -354,6 +387,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
       plan = { mode: 'legacy' }
       lines = []
       assessment = null
+      amountRows.length = 0
       session = {
         entry: { story: '', key: 'spark', alcohol: false },
         items: [],

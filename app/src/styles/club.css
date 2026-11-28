@@ -548,6 +548,23 @@ button::-moz-focus-inner {
   margin-top: 10px;
   font-size: 16px;
 }
+.pourRow {
+  display: grid;
+  grid-template-columns: max-content max-content;
+  gap: 4px 8px;
+  align-items: center;
+}
+.pourRow > span { grid-column: 1 / -1; }
+.pourRow button {
+  min-height: 44px;
+  padding: 4px 9px;
+  border: 1px solid #715565;
+  background: #2b202c;
+  color: #edced5;
+  font: inherit;
+}
+.pourRow button:disabled { opacity: .45; }
+.pourRow button:enabled:active { background: #523245; }
 .amounts em {
   font: 20px var(--number-face);
   color: #e8bdc8;

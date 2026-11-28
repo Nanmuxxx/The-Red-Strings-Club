@@ -206,13 +206,12 @@ test('a nonstandard valid pour keeps its exact millilitres in paper, saved recor
   for (const id of ['apple', 'soda']) await page.locator('#availableIngredient').selectOption(id)
   await page.locator('#applyPantry').click()
   await page.locator('#toMix').click()
-  const first = page.locator('.bottleTouch').first()
   const selected = await page.locator('#amounts em').first().innerText()
   const target = Number(selected.split('/')[1].replace('mL', '').trim())
   for (const bottle of await page.locator('.bottleTouch').all()) await bottle.press('Enter')
   await expect(page.locator('#take')).toBeEnabled()
-  await first.press('Enter')
-  const actual = target + 5
+  await page.getByRole('button', { name: '补入苹果汁 1 毫升' }).press('Enter')
+  const actual = target + 1
   await expect(page.locator('#amounts em').first()).toHaveText(actual + ' / ' + target + ' mL')
   await page.locator('#take').click()
   await page.locator('#save').click()

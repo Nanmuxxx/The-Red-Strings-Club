@@ -24,7 +24,7 @@ import { parseNarrative, type Narrative } from '../../services/ai/narrative'
 export interface AdvancedDrinkSpec {
   schemaVersion: '2.0'
   matrixVersion: string
-  engineVersion: '2.0.0'
+  engineVersion: '2.0.0' | '2.1.0'
   ingredientDatabaseVersion: string
   recipeLibraryVersion: string
   id: string
@@ -102,7 +102,7 @@ export function buildAdvancedSpec(
   lines: MixLine[],
   preview: Assessment,
 ): AdvancedDrinkSpec {
-  const actual = assess(candidate, lines, constraints)
+  const actual = assess(candidate, lines, constraints, 'receipt')
   const recommendation = assess(candidate, candidate.lines, constraints)
   const recipe = recipes.find(
     (r) => r.id === candidate.recipe.id && r.version === candidate.recipe.version,
@@ -135,7 +135,8 @@ export function buildAdvancedSpec(
   const spec: AdvancedDrinkSpec = {
     schemaVersion: '2.0',
     matrixVersion: MATRIX_VERSION,
-    engineVersion: '2.0.0',
+    // Existing readers can still open every cup that fits the original recipe rules.
+    engineVersion: actual.withinRecipeLimits ? '2.0.0' : '2.1.0',
     ingredientDatabaseVersion: INGREDIENT_DATABASE_VERSION,
     recipeLibraryVersion: RECIPE_LIBRARY_VERSION,
     stage: 'final',
@@ -216,7 +217,7 @@ export function validateAdvancedSpec(x: unknown): x is AdvancedDrinkSpec {
     !record(x) ||
     x.schemaVersion !== '2.0' ||
     x.matrixVersion !== MATRIX_VERSION ||
-    x.engineVersion !== '2.0.0' ||
+    (x.engineVersion !== '2.0.0' && x.engineVersion !== '2.1.0') ||
     x.stage !== 'final' ||
     x.ingredientDatabaseVersion !== INGREDIENT_DATABASE_VERSION ||
     x.recipeLibraryVersion !== RECIPE_LIBRARY_VERSION ||
@@ -306,7 +307,7 @@ export function validateAdvancedSpec(x: unknown): x is AdvancedDrinkSpec {
     s.tastePreferences,
   )?.target
   if (!target || axes.some((k) => Math.abs(target[k] - s.targetFlavor[k]) > 1e-5)) return false
-  const check = assess(candidate, actual, s.ingredientConstraints)
+  const check = assess(candidate, actual, s.ingredientConstraints, s.engineVersion === '2.0.0' ? 'recommendation' : 'receipt')
   return (
     check.valid &&
     check.totalMl === s.totalVolumeMl &&

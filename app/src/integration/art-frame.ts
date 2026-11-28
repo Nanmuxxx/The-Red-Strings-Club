@@ -38,6 +38,6 @@ export function projectArtFrame(candidate: Candidate, assessment: Assessment, ac
   return Object.freeze({
     protocol: 'rsc.lab.art-frame/1', recipeId: candidate.recipe.id, recipeVersion: candidate.recipe.version,
     pours: Object.freeze(pours), target: Object.freeze({ ...candidate.target }),
-    estimated: Object.freeze({ ...assessment.estimated }), totalMl: assessment.totalMl, withinRecipeLimits: assessment.valid,
+    estimated: Object.freeze({ ...assessment.estimated }), totalMl: assessment.totalMl, withinRecipeLimits: assessment.withinRecipeLimits,
   })
 }

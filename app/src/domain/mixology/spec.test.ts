@@ -24,6 +24,20 @@ describe('sealed advanced cup', () => {
     expect(drink.recommendedRecipe[0]).toMatchObject({ ingredientId: 'apple', slotId: 'orange' })
     expect(JSON.stringify(drink)).not.toContain(entry.story)
   })
+  it('reads personal measures with their own engine revision while preserving older receipt checks', () => {
+    const { best, poured } = glass()
+    poured[0].ml = 12
+    const preview = assess(best, poured, limits, 'receipt')
+    const drink = buildAdvancedSpec(entry, {}, limits, best, poured, preview)
+    expect(drink.engineVersion).toBe('2.1.0')
+    expect(readDrinkSpec(drink)).toBe(true)
+    expect(readDrinkSpec({ ...drink, engineVersion: '2.0.0' })).toBe(false)
+    expect(drink.steps.join(' ')).toContain('12 mL')
+    for (const ml of [0, -1, Infinity, 1.5]) {
+      expect(assess(best, [{ ...poured[0], ml }, ...poured.slice(1)], limits, 'receipt').valid).toBe(false)
+    }
+    expect(assess(best, poured, { ...limits, excluded: ['apple'] }, 'receipt').valid).toBe(false)
+  })
   it('seals only the current valid preview and confirmed flavor target', () => {
     const { best, poured, check } = glass()
     expect(() => buildAdvancedSpec(entry, {}, limits, best, poured, { ...check, totalMl: 10 })).toThrow()

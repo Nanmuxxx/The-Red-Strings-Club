@@ -51,6 +51,7 @@ export interface MixLine {
   ml: number
 }
 export interface Assessment {
+  withinRecipeLimits: boolean
   valid: boolean
   issues: string[]
   warnings: string[]
