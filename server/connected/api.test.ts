@@ -1,0 +1,117 @@
+import {afterEach,beforeEach,describe,expect,it} from 'vitest'
+import {clubApi} from './api'
+import {localDatabase} from './local'
+import {emptyProfile} from '../../app/src/features/private-pantry/profile'
+import worker from './worker'
+import {mkdtempSync,rmSync} from 'node:fs'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
+import {DatabaseSync} from 'node:sqlite'
+
+describe('isolated connected API',()=>{
+  let storage:ReturnType<typeof localDatabase>,api:ReturnType<typeof clubApi>
+  beforeEach(()=>{storage=localDatabase();api=clubApi({db:storage.db,sessionKey:crypto.getRandomValues(new Uint8Array(48)),mode:'local-test'})})
+  afterEach(()=>storage.sql.close())
+  type Client={id:string;cookie:string;device:string}
+  function send(path:string,body?:unknown,client?:Client,more:Record<string,string>={}) {
+    return api(new Request('http://localhost/api/club/'+path,{method:body===undefined?'GET':'POST',headers:{
+      origin:'http://localhost','content-type':'application/json',...(client?{cookie:client.cookie,'x-club-account':client.id}:{}),...more
+    },...(body===undefined?{}:{body:JSON.stringify(body)})}))
+  }
+  async function login(alias='amber'):Promise<Client>{
+    const r=await send('login',{alias})
+    expect(r.status).toBe(200)
+    expect(r.headers.get('set-cookie')).toContain('HttpOnly')
+    const data=await r.json()
+    return {id:data.user.id,device:data.deviceId,cookie:r.headers.get('set-cookie')!.split(';')[0]}
+  }
+  const op={kind:'pantry',id:'profile',opId:'one',baseVersion:0,value:emptyProfile()}
+  async function apply(c:Client,ops:unknown[]=[op]) {return (await (await send('push',{operations:ops},c)).json()).results}
+  async function changes(c:Client) {return (await (await send('changes',undefined,c)).json()).changes}
+
+  it('requires identity, valid signed cookie and same-origin JSON',async()=>{
+    expect((await send('changes')).status).toBe(401)
+    expect((await send('login',{alias:'amber'},undefined,{origin:'https://elsewhere.invalid'})).status).toBe(403)
+    expect((await send('login',{alias:'amber'},undefined,{'content-type':'text/plain'})).status).toBe(415)
+    const c=await login()
+    expect((await send('session',undefined,{...c,cookie:'rsc-test-session=invalid'})).status).toBe(401)
+    expect((await send('session',undefined,c)).headers.get('cache-control')).toContain('no-store')
+    expect((await send('push',{operations:[op]},c,{'x-club-account':'another'})).status).toBe(403)
+  })
+  it('accepts only supported shape and size without echoing private content',async()=>{
+    const c=await login()
+    const marker='private test marker'
+    expect((await send('push',{operations:[],private:marker},c)).status).toBe(400)
+    expect((await send('push',{private:'x'.repeat(270000)},c)).status).toBe(413)
+    expect(await apply(c,[{...op,value:{...op.value,story:marker}},{...op,id:'other'}])).toEqual([expect.objectContaining({status:'invalid'}),expect.objectContaining({status:'invalid'})])
+    expect(await changes(c)).toEqual([])
+  })
+  it('isolates owners with identical resource ids and enforces revocation',async()=>{
+    const a=await login(),b=await login('indigo'),second=await login()
+    expect(second.id).toBe(a.id)
+    await apply(a)
+    expect(await changes(b)).toEqual([])
+    await apply(b,[{...op,value:{...op.value,zeroOnly:false}}])
+    expect((await changes(a))[0].value.zeroOnly).toBe(true)
+    expect((await send('revoke',{deviceId:a.device},b)).status).toBe(200)
+    expect((await send('session',undefined,a)).status).toBe(200)
+    await send('revoke',{deviceId:a.device},second)
+    expect((await send('session',undefined,a)).status).toBe(401)
+    expect((await send('session',undefined,second)).status).toBe(200)
+    await send('logout',{},second)
+    expect((await send('session',undefined,second)).status).toBe(401)
+  })
+  it('detects concurrent version conflicts, deduplicates retries, permits partial batches',async()=>{
+    const a=await login(),b=await login()
+    const replies=await Promise.all([apply(a),apply(b,[{...op,opId:'two'}])])
+    expect(replies.flat().map(r=>r.status).sort()).toEqual(['applied','conflict'])
+    const winner=replies[0][0].status==='applied'?op:{...op,opId:'two'}
+    expect((await apply(a,[winner,{...winner,value:null}])).map((r:{status:string})=>r.status)).toEqual(['applied','invalid'])
+    const first=(await changes(b))[0]
+    await apply(a,[{...op,opId:'three',baseVersion:1,value:null}])
+    const next=await (await send('changes?cursor='+first.cursor,undefined,b)).json()
+    expect(next.changes).toMatchObject([{version:2,value:null}])
+    expect((await apply(a,[winner]))[0].version).toBe(1)
+    expect((await changes(b))[0].value).toBe(null)
+  })
+  it('cloud erasure synchronizes tombstones and account erasure cascades',async()=>{
+    const a=await login(),b=await login()
+    await apply(a)
+    expect((await send('delete-cloud',{confirm:true},a)).status).toBe(200)
+    expect(await changes(b)).toMatchObject([{version:2,value:null}])
+    expect((await send('delete-account',{},b)).status).toBe(400)
+    expect((await send('delete-account',{confirm:true},b)).status).toBe(200)
+    for(const table of ['members','devices','entries','operations']) expect(storage.sql.prepare('SELECT COUNT(*) AS n FROM '+table).get()!.n).toBe(0)
+    expect((await send('session',undefined,a)).status).toBe(401)
+    expect((await login()).id).not.toBe(a.id)
+  })
+  it('enforces expiry and limits',async()=>{
+    const c=await login()
+    storage.sql.prepare('UPDATE devices SET expires=0 WHERE id=?').run(c.device)
+    expect((await send('session',undefined,c)).status).toBe(401)
+    storage.sql.prepare('UPDATE windows SET hits=40 WHERE bucket=?').run('login')
+    expect((await send('login',{alias:'amber'})).status).toBe(429)
+  })
+  it('production rejects synthetic identities and missing Access assertion',async()=>{
+    const env={CLUB_DB:storage.db,CLUB_SESSION_SECRET:'x'.repeat(48),ACCESS_AUD:'test',ACCESS_ISSUER:'https://example.cloudflareaccess.com'}
+    const r=await worker.fetch(new Request('https://club.example/api/club/access-login'),env)
+    expect(r.status).toBe(401)
+    expect((await worker.fetch(new Request('https://club.example/api/club/login',{method:'POST',headers:{origin:'https://club.example','content-type':'application/json'},body:'{"alias":"amber"}'}),env)).status).toBe(401)
+  })
+  it('restores an isolated SQLite snapshot and reopens schema version one',async()=>{
+    const c=await login()
+    await apply(c)
+    const directory=mkdtempSync(join(tmpdir(),'club-migration-'))
+    try {
+      const file=join(directory,'backup.sqlite')
+      storage.sql.prepare('VACUUM INTO ?').run(file)
+      const restored=localDatabase(file)
+      expect(restored.sql.prepare('PRAGMA integrity_check').get()!.integrity_check).toBe('ok')
+      expect(restored.sql.prepare('SELECT value FROM entries').get()!.value).toBe(JSON.stringify(op.value))
+      restored.sql.close()
+      const future=new DatabaseSync(file)
+      future.exec('PRAGMA user_version=2');future.close()
+      expect(()=>localDatabase(file)).toThrow('Unsupported club schema')
+    } finally {rmSync(directory,{recursive:true,force:true})}
+  })
+})
