@@ -56,6 +56,18 @@ export function mountMember({ trigger, portable, archive, clearConversation, onI
       connection.setMember(nextId)
       onIdentityChange(oldId,nextId)
       if (dialog.open) show('card')
+      if (after?.mode === 'access') {
+        try {
+          const resume = sessionStorage.getItem('rsc-open-merge-after-login') === '1'
+          sessionStorage.removeItem('rsc-open-merge-after-login')
+          if (resume) queueMicrotask(() => {
+            if (auth.session?.user.id !== nextId) return
+            if (!dialog.open) dialog.showModal()
+            show('sync')
+            void getPreview().catch(() => report('暂未取得合并预览，请重试。'))
+          })
+        } catch { /* The member card still exposes the manual preview. */ }
+      }
     } else if (dialog.open && page === 'card') draw()
   })
 
@@ -159,6 +171,9 @@ export function mountMember({ trigger, portable, archive, clearConversation, onI
     } else if (auth.mode === 'access') {
       const link = node('a','前往会员登录','member-button member-primary')
       link.href = '/api/club/access-login'
+      link.onclick = () => {
+        try { sessionStorage.setItem('rsc-open-merge-after-login','1') } catch { /* Manual preview remains available. */ }
+      }
       body.append(note('在身份服务中完成登录后，返回酒馆查看合并预览。'),link)
     } else {
       body.append(note('连接档案室后，这里会出现可用的登录方式。'),
@@ -236,6 +251,7 @@ export function mountMember({ trigger, portable, archive, clearConversation, onI
         pantry.add(new Option('保留旅客酒柜','guest'))
         pantry.add(new Option('保留会员本机酒柜','member'))
         body.append(group('合并预览',note('本机待核对 ' + localArchives + ' 张收藏' + (localPantry ? '，含酒柜与偏好。' : '，未保存酒柜。')),
+          ...(preview.legacyLocalOnly ? [note('另有 ' + preview.legacyLocalOnly + ' 条初赛输入记录仅保留在原设备。')] : []),
           note('云端已有 ' + cloudArchives + ' 张收藏' + (cloudPantry ? '，含酒柜与偏好。' : '，未保存酒柜。')),
           note('同编号需核对 ' + collisions + ' 项。确认后先保存本机恢复副本，再合并数据。'),
           ...(guestPantryConflict ? [field('旅客与会员本机的酒柜不同',pantry)] : []),
