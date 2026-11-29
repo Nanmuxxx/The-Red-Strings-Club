@@ -192,7 +192,13 @@ export function createShelf(repository: ArchiveRepository, openSaved: (item: She
     intro.append(text, glass)
     const parts = node('dl','', 'archive-parts')
     for (const p of d.ingredients) parts.append(node('dt',p.name), node('dd', p.amount + ' mL'))
-    paper.append(head, intro, node('b','实际倒入　' + d.totalVolumeMl + ' mL'), parts)
+    paper.append(head, intro)
+    if (row.story) {
+      const story = node('section', '', 'archive-story')
+      story.append(node('h4', '这杯酒的故事'), node('p', row.story))
+      paper.append(story)
+    }
+    paper.append(node('b','实际倒入　' + d.totalVolumeMl + ' mL'), parts)
     if (d.schemaVersion === '3.0') {
       const chord = node('ul', '', 'archive-strings')
       chord.setAttribute('aria-label', '出杯时确认的情绪弦')
