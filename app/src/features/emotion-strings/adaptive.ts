@@ -10,6 +10,7 @@ type Slot = AdaptiveString | null
 /** Empty positions belong to the instrument. Only named strings enter a confirmed profile. */
 export function createAdaptiveInstrument(changed: () => void, selectedSlot: () => number) {
   let slots: Slot[] = Array(6).fill(null)
+  let expressionLevels: number[] = Array(6).fill(0)
   let original: AdaptiveEmotionProfile | null = null
   let confirmed: AdaptiveEmotionProfile | null = null
   let enabled = false
@@ -18,6 +19,10 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
   const dialog = byId('stringEditor')
   const zh = byId('stringZh')
   const en = byId('stringEn')
+
+  const feedback = byId('stringFeedback')
+  let paintedSlot = -1
+  const directionText = (values: FlavorDirection[]) => values.map(value => flavorDirectionNames[value]).join('、')
 
   function invalidate() {
     confirmed = null
@@ -28,12 +33,12 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
       const string = profile?.strings[index]
       return string ? structuredClone(string) : null
     })
+    expressionLevels = slots.map(row => row?.suggestedIntensity ?? 0)
     confirmed = null
-  }
-  function level(string: Slot) {
-    return string?.confirmedIntensity ?? string?.suggestedIntensity ?? 0
+    paintedSlot = -1
   }
   function updateIntents() {
+    byId('intentPreview').textContent = '这根弦将带入' + directionText(intents) + '。'
     for (const button of byId('intentKeys').querySelectorAll('button')) {
       const value = button.value as FlavorDirection
       button.setAttribute('aria-pressed', String(intents.includes(value)))
@@ -87,7 +92,7 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
         JSON.stringify(old.flavorIntent) === JSON.stringify(intents)) { dialog.close(); return }
     const next: AdaptiveString = {
       id: old?.id ?? crypto.randomUUID(), labelZh, labelEn, flavorIntent: [...intents],
-      source: 'USER', suggestedIntensity: null, confirmedIntensity: old ? level(old) : 5, rationale: '',
+      source: 'USER', suggestedIntensity: null, confirmedIntensity: null, rationale: '',
     }
     const strings = slots.map((item, i) => i === editing ? next : item).filter((s): s is AdaptiveString => !!s)
     try {
@@ -97,17 +102,36 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
       return
     }
     slots[editing] = next
+    if (!old) expressionLevels[editing] = 5
+    feedback.textContent = '「' + labelZh + '」已系好，风味已记为' + directionText(next.flavorIntent) + '。'
     dialog.close()
     invalidate()
   }
 
   byId('nameString').onclick = () => edit(selectedSlot())
-  byId('removeString').onclick = () => { slots[selectedSlot()] = null; invalidate() }
-  byId('rejectStrings').onclick = () => { load(null); changed() }
-  byId('restoreStrings').onclick = () => { load(original); changed() }
+  byId('removeString').onclick = () => {
+    const index = selectedSlot()
+    slots[index] = null
+    expressionLevels[index] = 0
+    feedback.textContent = '弦签已卸下。其余琴弦保留原来的强弱。'
+    invalidate()
+    byId('nameString').focus({preventScroll: true})
+  }
+  byId('rejectStrings').onclick = () => {
+    load(null)
+    feedback.textContent = '六根弦都已留白。点一根空弦，从自己的感受开始。'
+    changed()
+    byId('nameString').focus({preventScroll: true})
+  }
+  byId('restoreStrings').onclick = () => {
+    load(original)
+    feedback.textContent = '已恢复 Isack 最初的弦名、风味和建议强度。'
+    changed()
+  }
   byId('sealStrings').onclick = () => {
-    const strings = slots.filter((s): s is AdaptiveString => !!s).map(s => ({...s, confirmedIntensity: level(s)}))
+    const strings = slots.flatMap((string, i) => string ? [{ ...string, confirmedIntensity: expressionLevels[i] }] : [])
     confirmed = parseAdaptiveProfile({schemaVersion:'adaptive-1', strings}, 'confirmed')
+    feedback.textContent = ''
     changed()
     if (!byId('toMix').disabled) byId('toMix').focus({preventScroll:true})
     byId('tuneRecipe').scrollIntoView({block:'nearest'})
@@ -115,22 +139,32 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
 
   function paint(index: number, language: Language) {
     const string = slots[index]
-    byId('letterByline').textContent = string?.source === 'AI' ? 'Isack 的调弦手记' : '你的调弦手记'
+    const suggested = original?.strings.find(row => row.source === 'AI' && row.id === string?.id)
     const english = language === 'en'
-    byId('letterName').textContent = string ? (english ? string.labelEn : string.labelZh) : '这根弦还没有名字'
+    const label = (row: AdaptiveString) => english ? row.labelEn : row.labelZh
+    if (index !== paintedSlot) {
+      byId('stringDetails').open = false
+      paintedSlot = index
+    }
+    byId('letterByline').textContent = '这杯酒的弦签'
+    byId('letterName').textContent = string ? label(string) : '这根弦还没有名字'
     byId('letterTranslation').textContent = string && string.labelZh !== string.labelEn
       ? (english ? string.labelZh : string.labelEn) : ''
-    byId('letterReason').textContent = string
-      ? string.rationale || '这根弦由你命名，强度和风味都可以再调整。'
-      : original ? '系上自己的弦签，或让这里留白。' : '本地手动调弦。给一种感受起个名字，再挑它的味道。'
-    byId('letterFlavor').textContent = string ? [
-      string.suggestedIntensity === null ? '' : '建议 ' + string.suggestedIntensity + '/10',
-      '风味 · ' + string.flavorIntent.map(value => flavorDirectionNames[value]).join('、'),
-    ].filter(Boolean).join('　') : ''
+    byId('stringReadings').hidden = !string
+    byId('observedReading').hidden = !suggested
+    const previousName = suggested && string && label(suggested) !== label(string) ? '「' + label(suggested) + '」 ' : ''
+    byId('suggestedLevel').textContent = suggested ? previousName + suggested.suggestedIntensity + ' / 10' : ''
+    byId('expressionLevel').textContent = string ? expressionLevels[index] + ' / 10' : ''
+    byId('stringDetails').hidden = !string
+    byId('emptyHint').textContent = string ? '' : original ? '轻点空弦，系上自己的弦签。' : '本地手动调弦。给一种感受起个名字，再挑它的味道。'
+    byId('letterReason').textContent = suggested
+      ? 'Isack 写下「' + label(suggested) + '」的缘由：' + suggested.rationale
+      : string ? '你亲手写下了这根弦。' : ''
+    byId('letterFlavor').textContent = string ? '杯里的风味 · ' + directionText(string.flavorIntent) : ''
     byId('nameString').textContent = string ? '改弦名与风味' : '为这根空弦命名'
     byId('removeString').hidden = !string
-    byId('sealStrings').disabled = !!confirmed || !slots.some(s => level(s) > 0)
-    byId('sealStrings').textContent = confirmed ? '已确认这组情绪' : '确认情绪，生成酒方'
+    byId('sealStrings').disabled = !!confirmed || !expressionLevels.some(value => value > 0)
+    byId('sealStrings').textContent = confirmed ? '已确认这杯的表达' : '用这组弦开酒方'
     byId('rejectStrings').disabled = !slots.some(Boolean)
     byId('restoreStrings').hidden = !original
     byId('tuneSelected').textContent = string ? (language === 'en' ? string.labelEn : string.labelZh) : '空弦'
@@ -141,14 +175,16 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
     get enabled() { return enabled },
     get confirmed() { return confirmed },
     get slots() { return slots },
-    get levels() { return slots.map(level) },
+    get levels() { return [...expressionLevels] },
     paint, edit,
     open(profile: AdaptiveEmotionProfile | null, rejected: boolean) {
       original = profile ? structuredClone(profile) : null
       enabled = true
       load(rejected ? null : original)
+      feedback.textContent = rejected && original ? '六根弦都已留白。点一根空弦，从自己的感受开始。' : ''
     },
     reset() {
+      feedback.textContent = ''
       enabled = false
       original = null
       load(null)
@@ -157,9 +193,9 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
       for (const id of ['letterReason','letterName','letterFlavor','letterTranslation'] as const) byId(id).textContent = ''
     },
     adjust(index: number, value: number) {
-      const string = slots[index]
-      if (!string || level(string) === value) return
-      string.confirmedIntensity = value
+      if (!slots[index] || expressionLevels[index] === value) return
+      feedback.textContent = ''
+      expressionLevels[index] = value
       invalidate()
     },
   }

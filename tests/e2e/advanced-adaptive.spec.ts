@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url'
 import { adaptiveStories } from '../fixtures/adaptive-stories'
 import { type AdaptiveDrinkSpec, readDrinkSpec } from '../../app/src/domain/mixology/spec'
 
-const shots = resolve('docs/adaptive/evidence')
+const shots = resolve('docs/adaptive-validation/evidence/tuning')
 const file = pathToFileURL(resolve('dist/portable/index.html')).href
 
 async function capture(page: Page, info: TestInfo, scene: string) {
@@ -48,20 +48,32 @@ test('adaptive story fixture, independent editing, consent, measured receipt and
   await expect(page.locator('#previewStrings')).toContainText('舍不得放手')
   await page.locator('#acceptSuggestion').click()
   await expect(page.locator('.stringKey')).toHaveCount(6)
-  await expect(page.locator('#letterReason')).toHaveText(sample.reply.suggestedEmotionProfile!.strings[0].rationale)
+  const rationale = sample.reply.suggestedEmotionProfile!.strings[0].rationale
+  await expect(page.locator('#letterReason')).toBeHidden()
+  await expect(page.locator('#suggestedLevel')).toHaveText('9 / 10')
+  await expect(page.locator('#expressionLevel')).toHaveText('9 / 10')
   await expect(page.locator('#toMix')).toBeDisabled()
   await capture(page, info, 'adaptive-fixture')
   await page.locator('#sealStrings').click()
   await expect(page.locator('#toMix')).toBeEnabled()
   await page.locator('#weaker').click()
+  await expect(page.locator('#suggestedLevel')).toHaveText('9 / 10')
+  await expect(page.locator('#expressionLevel')).toHaveText('8 / 10')
+  await page.locator('#stringDetails > summary').click()
+  await expect(page.locator('#letterReason')).toContainText(rationale)
+  await capture(page, info, 'expression-detail')
   await expect(page.locator('#toMix')).toBeDisabled()
   await page.locator('#nameString').click()
   await page.locator('#stringZh').fill('听见车门关上的一瞬间想再拉住你的袖口')
   await expect(page.locator('#intentKeys button[value=balanced]')).toHaveAttribute('aria-pressed','true')
   await page.locator('#stringEn').fill('A moment of doubt after hearing the train doors close')
   await page.locator('#intentKeys button[value=tart]').click()
+  await expect(page.locator('#intentPreview')).toContainText('明亮酸味')
+  await capture(page, info, 'flavor-edit')
   await page.locator('#saveString').click()
   await expect(page.locator('#letterFlavor')).toContainText('明亮酸味')
+  await expect(page.locator('#stringFeedback')).toContainText('风味已记为明亮酸味')
+  await expect(page.locator('#suggestedLevel')).toContainText('「舍不得放手」 9 / 10')
   await page.locator('.stringKey').nth(1).click()
   await page.locator('#removeString').click()
   await nameOpenSlot(page, 4, '迟来的坦然', 'fresh')
@@ -98,7 +110,7 @@ test('adaptive story fixture, independent editing, consent, measured receipt and
   expect(posts()).toBe(1)
 })
 
-test('reject and restore original suggestions and keep empty positions', async ({page}) => {
+test('reject and restore original suggestions and keep empty positions', async ({page}, info) => {
   await modelFixture(page, adaptiveStories[2])
   await page.locator('#manualTune').click()
   await expect(page.locator('#sealStrings')).toBeDisabled()
@@ -106,6 +118,9 @@ test('reject and restore original suggestions and keep empty positions', async (
   await page.locator('#restoreStrings').click()
   await expect(page.locator('#letterName')).toContainText('差一点的不甘')
   await page.locator('#rejectStrings').click()
+  await expect(page.locator('#stringFeedback')).toContainText('六根弦都已留白')
+  await expect(page.locator('#stringReadings')).toBeHidden()
+  await capture(page, info, 'rejected')
   await nameOpenSlot(page, 5, '不想定义的夜色', 'round')
   await page.locator('#tuneRange').press('Home')
   await expect(page.locator('#sealStrings')).toBeDisabled()
@@ -117,7 +132,7 @@ test('reject and restore original suggestions and keep empty positions', async (
 test('malformed provider reply can finish locally with one self-named string', async ({page}) => {
   const calls = await modelFixture(page, adaptiveStories[6], true)
   await page.locator('#useLocal').click()
-  await expect(page.locator('#letterReason')).toContainText('本地手动')
+  await expect(page.locator('#emptyHint')).toContainText('本地手动')
   await nameOpenSlot(page, 0, '悬着的一口气', 'bitter')
   await page.locator('#sealStrings').click()
   await page.locator('#toMix').click()
@@ -136,7 +151,7 @@ test('disconnected portable can choose Classic or hand-tune an Adaptive receipt'
   await page.locator('#edit').click()
   await page.locator('#adaptiveStringsMode').click()
   await page.locator('#toMood').click()
-  await expect(page.locator('#letterReason')).toContainText('本地手动')
+  await expect(page.locator('#emptyHint')).toContainText('本地手动')
   await nameOpenSlot(page, 2, '尚未取名的念头', 'round')
   await page.locator('#sealStrings').click()
   await page.locator('#toMix').click()
@@ -201,6 +216,6 @@ test('the review URL opens adaptive by hand with zero quota and sends no story',
   await expect(page.locator('#adaptiveStringsMode')).toHaveAttribute('aria-pressed','true')
   await page.locator('#story').fill('晚班结束后我走过一盏亮灯。')
   await page.locator('#toMood').click()
-  await expect(page.locator('#letterReason')).toContainText('本地手动')
+  await expect(page.locator('#emptyHint')).toContainText('本地手动')
   expect(posted).toEqual([])
 })
