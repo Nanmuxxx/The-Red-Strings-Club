@@ -156,7 +156,8 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
     byId('suggestedLevel').textContent = suggested ? previousName + suggested.suggestedIntensity + ' / 10' : ''
     byId('expressionLevel').textContent = string ? expressionLevels[index] + ' / 10' : ''
     byId('stringDetails').hidden = !string
-    byId('emptyHint').textContent = string ? '' : original ? '轻点空弦，系上自己的弦签。' : '本地手动调弦。给一种感受起个名字，再挑它的味道。'
+    byId('emptyHint').textContent = string || (original && feedback.textContent) ? ''
+      : original ? '留白的琴弦不会参与风味调配。' : '本地手动调弦。给一种感受起个名字，再挑它的味道。'
     byId('letterReason').textContent = suggested
       ? 'Isack 写下「' + label(suggested) + '」的缘由：' + suggested.rationale
       : string ? '你亲手写下了这根弦。' : ''

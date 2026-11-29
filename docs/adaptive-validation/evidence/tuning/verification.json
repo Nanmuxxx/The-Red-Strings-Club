@@ -1,6 +1,6 @@
 {
   "status": "VERIFIED",
-  "sourceCommit": "57e8733",
+  "sourceCommit": "dc7de2b",
   "environment": "Chromium on macOS, independent desktop and simulated touch contexts; reduced motion, offline Portable and isolated Web HTTP fixtures.",
   "basis": "No paid model calls. Open emotion candidates in these screenshots are test fixtures or typed labels. Each actual recipe and receipt was built by the real local engines.",
   "testCommand": "RSC_TEST_PORT=5248 CAPTURE_ADAPTIVE=1 npm run test:e2e -- advanced-adaptive.spec.ts",
@@ -49,15 +49,15 @@
     "docs/adaptive-validation/evidence/tuning/advanced-desktop-classic.png": "cf85526f0c4414abf5b44c5e1c5ecdba876138e93be04ec01b2e566cf93b1c44",
     "docs/adaptive-validation/evidence/tuning/advanced-desktop-edited.png": "122547fc7fb00264a6cd5c49d633145e3ce89a172cc1293cdfffb9b49b7a430a",
     "docs/adaptive-validation/evidence/tuning/advanced-desktop-expression-detail.png": "0082f8f8c0dc24fe7959a7875263b56ba675e4693172dd205214b08686894c95",
-    "docs/adaptive-validation/evidence/tuning/advanced-desktop-flavor-edit.png": "3bf136d7fbdbcfad030ea2ec9018acb836cb97a632f531dea9b40ed118b51ebc",
-    "docs/adaptive-validation/evidence/tuning/advanced-desktop-rejected.png": "1b2b70e3b1b2c976199cbfb533388f2834513e4da8bdcab63521a3b10f347418",
+    "docs/adaptive-validation/evidence/tuning/advanced-desktop-flavor-edit.png": "8c8a11a172f7577eacd240341595cbee796d9989f3e24ee621ea84287c682896",
+    "docs/adaptive-validation/evidence/tuning/advanced-desktop-rejected.png": "d6bfa0ed4cef6e734c8071befa2a15087be03302f46e68fa77e806e55dc499bd",
     "docs/adaptive-validation/evidence/tuning/advanced-mobile-320-long-en.png": "6b28c90952c9e824febac661caf10c8dfdb0b48135980ecd94d093dc433405a6",
     "docs/adaptive-validation/evidence/tuning/advanced-mobile-adaptive-fixture.png": "56d8f777afe9c8169e69135c3af0cf6cf884606b9ae4b0a9eb128f23bd2da026",
     "docs/adaptive-validation/evidence/tuning/advanced-mobile-classic.png": "a9f4fa623584a00db88219e8e88154771baa0e009876c6b0deef78f3d79cde28",
     "docs/adaptive-validation/evidence/tuning/advanced-mobile-edited.png": "e2d6f2b0bebbe8c1358b30886d8947e004804978c8e7db63cc4f1c2bba17815a",
     "docs/adaptive-validation/evidence/tuning/advanced-mobile-expression-detail.png": "bdd29c4ca19acf443e2cbe0e5aa4dd312b6821a25df7d86ef501982fd2c48ee7",
-    "docs/adaptive-validation/evidence/tuning/advanced-mobile-flavor-edit.png": "086d5ece4cc526f8b673828ab9194df0cd22c1198777b57b1a916296eb05c1d3",
-    "docs/adaptive-validation/evidence/tuning/advanced-mobile-rejected.png": "94b42881795ac26c47e053a1ddf4f0dfcc6eef2577369e2dc7ac84ab6ef9c362",
-    "app/src/assets/web-fonts/Club-Interface.woff2": "143075c1e5bdbb8f8f8a3a59e41478850b8f9bb4256ee2d26df296e2eeed1c92"
+    "docs/adaptive-validation/evidence/tuning/advanced-mobile-flavor-edit.png": "5d68b5fc49d8003ede1eb9ba0ff4f843e7a2ed7e5f04b0f808055071dee48963",
+    "docs/adaptive-validation/evidence/tuning/advanced-mobile-rejected.png": "1eb2823f066284e0fa3a28fd3b31ac6b9a6e90c036aba963d6a7510e5ccbaa54",
+    "app/src/assets/web-fonts/Club-Interface.woff2": "f40b17bf123755b17008bfc302879a2cffa70bdf50a21b96a648915537cb7ad5"
   }
 }

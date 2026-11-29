@@ -13,7 +13,7 @@ async function capture(page: Page, info: TestInfo, scene: string) {
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
   if (process.env.CAPTURE_ADAPTIVE !== '1') return
   await mkdir(shots, {recursive:true})
-  await page.screenshot({path:resolve(shots, info.project.name + '-' + scene + '.png'), fullPage:true})
+  await page.screenshot({path:resolve(shots, info.project.name + '-' + scene + '.png'), fullPage:scene !== 'flavor-edit'})
 }
 
 // Authored test data enters only via Playwright's isolated HTTP response.
