@@ -1,5 +1,6 @@
 /** Session and wire format for open emotional expression. Flavor directions are house art choices. */
 export const ADAPTIVE_MAPPING_VERSION = 'adaptive-flavor/1.0' as const
+export const COCKTAIL_MAPPING_VERSION = 'adaptive-cocktail/1.1' as const
 export const flavorDirections = ['balanced', 'tart', 'sweet', 'bitter', 'spiced', 'fresh', 'round'] as const
 export type FlavorDirection = typeof flavorDirections[number]
 export const flavorDirectionNames: Record<FlavorDirection, string> = {
@@ -80,4 +81,30 @@ export function parseAdaptiveProfile(value: unknown, stage: Stage): AdaptiveEmot
 export function leadAdaptiveString(profile: AdaptiveEmotionProfile): AdaptiveString | undefined {
   return profile.strings.reduce<AdaptiveString | undefined>((lead, current) =>
     !lead || (current.confirmedIntensity ?? 0) > (lead.confirmedIntensity ?? 0) ? current : lead, undefined)
+}
+
+/** Starting palettes for hand-named strings. Match whole labels: 摇摆不定 and 坚定
+ * must never share an intent just because their last character is the same. */
+const housePalettes: ReadonlyArray<[string, FlavorDirection[]]> = [
+  ['欢乐 喜悦 高兴 开心 欢喜 幸福 雀跃 joy happy happiness delight', ['sweet', 'fresh']],
+  ['兴奋 振奋 惊喜 兴致勃勃 excitement thrilled surprise', ['fresh', 'tart']],
+  ['成就感 骄傲 自豪 满足 满足感 pride accomplishment satisfaction', ['round', 'sweet']],
+  ['感激 感谢 感恩 感动 温柔 温暖 亲近 珍惜 tenderness warmth gratitude', ['sweet', 'round']],
+  ['眷恋 怀念 思念 不舍 留恋 惆怅 longing nostalgia wistful', ['round', 'bitter']],
+  ['平静 安心 安宁 安定 放松 释然 宁静 peace calm relief', ['fresh', 'round']],
+  ['好奇 期待 盼望 憧憬 好奇心 curiosity anticipation hope', ['fresh', 'spiced']],
+  ['勇气 决心 坚定 毅力 决意 courage resolve determination', ['spiced', 'round']],
+  ['紧张 焦虑 忐忑 不安 慌乱 轻微慌乱 担忧 anxiety anxious nervous', ['tart', 'spiced']],
+  ['愤怒 气愤 生气 恼火 烦躁 烦闷 anger frustration irritation', ['spiced', 'bitter']],
+  ['不甘 不甘心 委屈 憋屈 嫉妒 resentment envy', ['tart', 'bitter']],
+  ['难过 悲伤 悲痛 心酸 失落 失望 sadness grief disappointment', ['bitter', 'tart']],
+  ['孤独 寂寞 空落落 空虚 想家 loneliness homesick', ['bitter', 'round']],
+  ['疲惫 倦意 疲倦 心累 倦怠 tired fatigue exhaustion', ['round']],
+  ['迟疑 犹豫 迷茫 困惑 不确定 尴尬 羞涩 hesitation confusion embarrassment', ['tart', 'fresh']],
+]
+const byEmotion = new Map(housePalettes.flatMap(([labels, intent]) =>
+  labels.split(' ').map(label => [label, intent] as const)))
+
+export function suggestFlavorIntent(label: string): FlavorDirection[] {
+  return [...(byEmotion.get(label.normalize('NFKC').trim().toLowerCase()) ?? ['balanced'])]
 }

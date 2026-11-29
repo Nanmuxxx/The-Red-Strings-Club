@@ -28,6 +28,10 @@ export const sourceRegister = {
   'cuba-libre': ['IBA · Cuba Libre', 'https://iba-world.com/iba-cocktail/cuba-libre/', '白朗姆、可乐与青柠汁'],
   'sunrise': ['IBA · Tequila Sunrise', 'https://iba-world.com/iba-cocktail/tequila-sunrise/', '龙舌兰酒、鲜橙汁与红石榴糖浆'],
   'tiki': ['IBA · IBA Tiki', 'https://iba-world.com/iba-cocktail/iba-tiki/', '菠萝汁、青柠汁与果泥'],
+  'rum-ginger': ['IBA · Dark ’N’ Stormy', 'https://iba-world.com/iba-cocktail/dark-n-stormy/', '朗姆、姜汁汽水与青柠的搭配'],
+  'paloma': ['IBA · Paloma', 'https://iba-world.com/iba-cocktail/paloma/', '龙舌兰、青柠和西柚气泡的搭配'],
+  'pina': ['IBA · Piña Colada', 'https://iba-world.com/iba-cocktail/pina-colada/', '朗姆、椰香与菠萝的搭配'],
+  'espresso-martini': ['IBA · Espresso Martini', 'https://iba-world.com/iba-cocktail/espresso-martini/', '伏特加与浓缩咖啡的搭配'],
   'allergy': ['FDA · Have Food Allergies? Read the Label', 'https://www.fda.gov/consumers/consumer-updates/have-food-allergies-read-label', '产品标签、已知致敏原与交叉接触的限制'],
 } as const
 

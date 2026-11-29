@@ -1,0 +1,124 @@
+{
+  "schemaVersion": "3.0",
+  "matrixVersion": "adaptive-flavor/1.0",
+  "confirmedEmotion": {
+    "schemaVersion": "adaptive-1",
+    "strings": [
+      {
+        "id": "joy",
+        "labelZh": "欢乐",
+        "labelEn": "Joy",
+        "suggestedIntensity": 6,
+        "confirmedIntensity": 3,
+        "rationale": "",
+        "flavorIntent": [
+          "sweet",
+          "fresh"
+        ],
+        "source": "AI"
+      }
+    ]
+  },
+  "storySummary": "这一杯想留下欢乐。",
+  "engineVersion": "2.0.0",
+  "ingredientDatabaseVersion": "2026.11.1",
+  "recipeLibraryVersion": "2026.11.1",
+  "stage": "final",
+  "id": "[3,\"orange-agave\",\"1\",\"cocktail\",\"adaptive-flavor/1.0\",[[\"joy\",\"欢乐\",\"Joy\",6,3,[\"sweet\",\"fresh\"],\"AI\"]],[0,0,0,0,0,0],null,[],[],null,true,[[\"tequila\",\"tequila\",25],[\"orange\",\"orange\",145],[\"grenadine\",\"grenadine\",10]],[[\"tequila\",\"tequila\",25],[\"orange\",\"orange\",145],[\"grenadine\",\"grenadine\",10]]]",
+  "baseRecipeId": "orange-agave",
+  "recipeVersion": "1",
+  "category": "cocktail",
+  "name": "石榴暮光",
+  "targetFlavor": {
+    "acidity": 0.26,
+    "sweetness": 0.49,
+    "bitterness": 0.075,
+    "spice": 0.04,
+    "freshness": 0.625,
+    "body": 0.33
+  },
+  "estimatedFlavor": {
+    "acidity": 0.44121,
+    "sweetness": 0.54722,
+    "bitterness": 0.11125,
+    "spice": 0.08829,
+    "freshness": 0.64167,
+    "body": 0.425
+  },
+  "recommendedRecipe": [
+    {
+      "slotId": "tequila",
+      "ingredientId": "tequila",
+      "ml": 25
+    },
+    {
+      "slotId": "orange",
+      "ingredientId": "orange",
+      "ml": 145
+    },
+    {
+      "slotId": "grenadine",
+      "ingredientId": "grenadine",
+      "ml": 10
+    }
+  ],
+  "ingredients": [
+    {
+      "slotId": "tequila",
+      "ingredientId": "tequila",
+      "name": "龙舌兰酒",
+      "amount": 25,
+      "unit": "mL"
+    },
+    {
+      "slotId": "orange",
+      "ingredientId": "orange",
+      "name": "鲜橙汁",
+      "amount": 145,
+      "unit": "mL"
+    },
+    {
+      "slotId": "grenadine",
+      "ingredientId": "grenadine",
+      "name": "红石榴糖浆",
+      "amount": 10,
+      "unit": "mL"
+    }
+  ],
+  "totalVolumeMl": 180,
+  "steps": [
+    "龙舌兰酒：经会话内成年确认，量取该类未调味基酒；实际酒精度以瓶身标签为准。",
+    "鲜橙汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+    "红石榴糖浆：使用可食用、无酒精的饮品糖浆，核对瓶身标签后量取。",
+    "量取25 mL 龙舌兰酒、145 mL 鲜橙汁、10 mL 红石榴糖浆，倒入杯中，用吧勺拌匀。"
+  ],
+  "tastePreferences": {},
+  "ingredientConstraints": {
+    "adultConfirmed": true,
+    "allergens": [],
+    "excluded": []
+  },
+  "equipment": [
+    "杯子",
+    "量杯",
+    "长勺"
+  ],
+  "validation": {
+    "status": "valid",
+    "issues": []
+  },
+  "explanation": [
+    "清爽度主要来自鲜橙汁，甜度主要来自鲜橙汁。",
+    "按你的六弦与口味，这杯的六维风味距离为 0.090（越小越接近）。",
+    "排序得分 0.093，含替换 0 处、相对原方改动 0 mL 及 3 件工具的折算；分数越低越靠前。",
+    "这杯沿用六弦原来的目标风味。",
+    "整杯 180 mL，沿用基础配方的量。各项用量与占比均在本方范围内。"
+  ],
+  "alternatives": [],
+  "allergenNotes": [
+    "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+  ],
+  "provenance": [
+    "sunrise"
+  ]
+}
