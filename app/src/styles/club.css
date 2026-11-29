@@ -1404,3 +1404,40 @@ button::-moz-focus-inner {
 @media (max-width: 420px) {
   .stringKey span:lang(en) { font-size: 14px; min-height: 2.1em; align-content: end; }
 }
+
+/* Handwritten string tags share the paper, ink and hardware of the original instrument. */
+.adaptiveTuning .stringKey { position: relative; min-width: 0; padding-inline: 2px; }
+.adaptiveTuning .stringKey::before { content: ''; width: 12px; height: 2px; background: var(--peg-color); }
+.adaptiveTuning .stringKey span {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  max-width: 100%; overflow: hidden; overflow-wrap: anywhere; line-height: 1.2;
+}
+.adaptiveTuning .tuneSlip { display: flex; flex-direction: column; align-items: stretch; }
+#letterTranslation { font: 19px/1.2 var(--number-face); color: #714f55; margin: 0 0 12px; }
+#letterTranslation:empty { display: none; }
+.adaptiveTuning .tuneControls label { max-width: 100%; overflow-wrap: anywhere; }
+#stringLetter, #chordReceipt, .adaptiveTuning #tuneSummary { overflow-wrap: anywhere; }
+#stringLetter h3 { font-size: clamp(21px, 3vw, 29px); line-height: 1.25; }
+#letterReason, #letterFlavor { margin: 8px 0; line-height: 1.5; }
+#letterFlavor { color: #79394d; }
+#stringLetter + #recipeModeLabel:not([hidden]) { border-top: 1px dotted #946c74; padding-top: 12px; margin-top: 8px; }
+#stringDecisions, .stringActions, #intentKeys { display: flex; gap: 5px 12px; flex-wrap: wrap; align-items: center; }
+#stringDecisions { margin-top: auto; padding-top: 16px; align-items: center; }
+#stringDecisions .word { color: #71374b; }
+#stringDecisions .solid { background: #5b3041; color: #ffeddb; border-color: #793d51; }
+#stringDecisions .solid:disabled { opacity: .75; }
+#stringDecisions button:focus-visible, #stringLetter button:focus-visible { outline: 2px solid #71374b; }
+#stringDecisions button, .stringActions button, #intentKeys button { min-height: 44px; }
+#stringLetter button { color: #71374b; }
+#stringEditor { width: min(420px, calc(100% - 24px)); max-height: 88dvh; overflow-y: auto; background: var(--paper); color: #483340; padding: 20px; border: 3px double #935b68; }
+#stringEditor::backdrop { background: #120b15cc; }
+#stringEditor h2 { margin: 8px 0 14px; font: 26px var(--pixel); }
+#stringEditor label { display: grid; gap: 3px; margin: 7px 0; }
+#stringEditor input { font: inherit; width: 100%; min-height: 44px; color: #482b38; background: #fbf0dd; border: 1px solid #966f74; padding: 5px 8px; }
+#stringEditor fieldset { min-width: 0; margin: 14px 0; border: 1px dotted #936f73; }
+#stringEditor fieldset p { margin: 3px 0 8px; font-size: 15px; }
+#intentKeys { gap: 6px; }
+#intentKeys button { color: #593543; border: 1px solid #986e75; padding: 3px 7px; }
+#intentKeys [aria-pressed='true'] { background: #573040; color: #ffefdc; box-shadow: inset 0 -3px #a66070; }
+#stringError, #stringEditor .who, #stringEditor .word { color: #773649; }
+#stringEditor .stringActions { justify-content: flex-end; }

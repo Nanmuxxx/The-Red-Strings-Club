@@ -7,11 +7,15 @@ import {
   type Entry,
   type EmotionString,
 } from '../../engines'
+import type { AdaptiveString } from '../../domain/adaptive'
 import type { Tuning } from './index'
+import { stringColor } from './color'
+
 export function drawStrings(
   tuning: Tuning,
   entry: Entry,
   ringing: { key: EmotionString; start: number } | null,
+  slots?: readonly (AdaptiveString | null)[],
 ) {
   const cv = byId('strings'),
     small = cv.clientWidth < 470,
@@ -53,13 +57,13 @@ export function drawStrings(
       r(x, y, 5, 4, '#76525c')
       ln(x + 1, y + 2, x + 3, y + 1, '#352430')
     }
-  const ch = chordInfo(entry)
+  const ch = slots ? null : chordInfo(entry)
   ordering.forEach((key, i) => {
     const x = Math.round((w * (i + 0.5)) / 6),
       v = tuning.levels[i],
       selected = tuning.selected === key,
       main = ch?.main === key,
-      col = voices[key].color
+      col = slots ? (slots[i] ? stringColor(slots[i]!.labelZh) : '#614b5a') : voices[key].color
     const y = Math.round(h - 31 - (v * (h - 61)) / 10),
       radius = 3 + Math.round(v * 0.75)
     r(x - 5, 14, 11, 3, '#674555')

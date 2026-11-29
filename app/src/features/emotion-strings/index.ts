@@ -15,7 +15,9 @@ import { copy, stringName, type Language } from '../bartender/copy'
 import type { StartingPoint } from '../bartender/conversation'
 import { forThisCup, loadProfile, profileKey } from '../private-pantry/profile'
 import { createPrivateRoom } from '../private-pantry/room'
+import { createAdaptiveInstrument } from './adaptive'
 import { drawStrings } from './board'
+import { stringColor } from './color'
 import { recommend, recommendBase } from '../../engines/advanced'
 import type { SearchResult } from '../../domain/mixology/types'
 import { createPantry } from '../mixology/pantry'
@@ -34,6 +36,7 @@ export function createTuner(
   let tuning: Tuning = { levels: [], selected: 'spark', tie: 'spark' }
   let story = ''
   let language: Language = 'zh'
+  const adaptive = createAdaptiveInstrument(render, () => ordering.indexOf(tuning.selected))
   let alcohol = false
   let ringing: { key: EmotionString; start: number } | null = null
   let frame = 0
@@ -76,12 +79,15 @@ export function createTuner(
   }
 
   function entry(): Entry {
+    if (adaptive.enabled) return {
+      story, alcohol, key: ordering[0], ...(adaptive.confirmed ? {adaptive: adaptive.confirmed} : {}),
+    }
     const draft = { story, alcohol, chord: [...tuning.levels], key: tuning.tie }
     return { ...draft, key: chordInfo(draft)?.main ?? tuning.tie }
   }
 
   function draw() {
-    drawStrings(tuning, entry(), ringing)
+    drawStrings(tuning, entry(), ringing, adaptive.enabled ? adaptive.slots : undefined)
   }
 
   function ring() {
@@ -99,6 +105,15 @@ export function createTuner(
   }
 
   function render() {
+    const dynamic = adaptive.enabled
+    if (dynamic) tuning.levels = adaptive.levels
+    byId('tune').classList.toggle('adaptiveTuning', dynamic)
+    byId('stringLetter').hidden = byId('stringDecisions').hidden = !dynamic
+    byId('makeLead').hidden = dynamic
+    byId('legacyMode').parentElement!.hidden = dynamic
+    byId('stringHelp').textContent = dynamic
+      ? '上下拨弦调强弱。Isack 的建议仅作艺术表达，不作心理诊断。'
+      : '点弦选中，上下拖动改变强弱。最响的一根作主弦。'
     let profile
     try {
       const current = loadProfile()
@@ -106,6 +121,7 @@ export function createTuner(
       profileRevision = current.raw
     } catch {
       plan = null
+      for (const id of ['tuneRecipe','tuneReason'] as const) byId(id).hidden = false
       byId('toMix').disabled = true
       byId('tuneRecipe').textContent = '酒柜安全条件无法读取'
       byId('tuneReason').textContent = '原始资料已保留。请先恢复本机酒柜。'
@@ -113,6 +129,7 @@ export function createTuner(
       byId('formulaNotes').hidden = true
       return
     }
+    byId('toMix').hidden = dynamic && !adaptive.confirmed
     const pantry = forThisCup(temporary,profile,usePrivate.checked)
     if (hasSettings(pantry)) mode = 'advanced'
     const softOnly = usePrivate.checked && profile.zeroOnly
@@ -121,7 +138,7 @@ export function createTuner(
     byId('hard').title = softOnly ? '私人酒柜已选择只推荐无酒精饮品。' : ''
     const dislikes = usePrivate.checked ? profile.disliked : []
     const draft = entry()
-    const chord = chordInfo(draft)
+    const chord = dynamic ? null : chordInfo(draft)
     const selected = tuning.selected
     const level = tuning.levels[ordering.indexOf(selected)]
     byId('soft').setAttribute('aria-pressed', String(!alcohol))
@@ -134,6 +151,12 @@ export function createTuner(
       language === 'en' ? stringName(selected, language) + ' strength' : voices[selected].label + '弦强度',
     )
     byId('levelNumber').textContent = level + ' / 10'
+    if (dynamic) {
+      adaptive.paint(ordering.indexOf(selected), language)
+      byId('tuneRange').setAttribute('aria-label', byId('tuneSelected').textContent + '强度')
+    } else {
+      for (const id of ['weaker','stronger','tuneRange'] as const) byId(id).disabled = false
+    }
     const lead = chord?.main === selected
     byId('makeLead').textContent = lead ? '当前主弦' : '定为主弦'
     byId('makeLead').disabled = lead
@@ -148,14 +171,19 @@ export function createTuner(
     byId('recipeModeLabel').textContent = advanced ? 'Isack 的手写酒方 · 风味调配' : 'Isack 的手写酒方 · 初赛原方'
     byId('tuneSummary').textContent =
       chord?.summary ?? '所有弦都已静音。拨响任意一根，就能开出酒方。'
+    if (dynamic) byId('tuneSummary').textContent = adaptive.confirmed?.strings
+      .map(s => s.labelZh + ' ' + s.confirmedIntensity + '/10').join(' · ') ?? ''
+    for (const id of ['recipeModeLabel','tuneRecipe','tuneSummary','tuneReason','tuneParts'] as const) {
+      byId(id).hidden = dynamic && !adaptive.confirmed
+    }
     byId('formulaNotes').hidden = true
     plan = null
     let name = '等待第一根弦'
     let reason = ''
     let parts: [string, number][] = []
-    if (chord && advanced) {
+    if ((chord || adaptive.confirmed) && advanced) {
       const constraints = { ...pantry.constraints, adultConfirmed: alcohol }
-      const key = JSON.stringify([draft.chord, draft.key, alcohol, pantry, dislikes])
+      const key = JSON.stringify([draft.adaptive, draft.chord, draft.key, alcohol, pantry, dislikes])
       if (key !== searchKey) {
         const preferred = dislikes.length ? { ...constraints, excluded: [...new Set([...constraints.excluded, ...dislikes])] } : constraints
         results = recommend(draft, pantry.preferences, preferred)
@@ -209,6 +237,25 @@ export function createTuner(
     }))
     Array.from(byId('stringKeys').children).forEach((button, i) => {
       const key = ordering[i]
+      if (dynamic) {
+        const string = adaptive.slots[i]
+        const name = string ? (language === 'en' ? string.labelEn : string.labelZh) : '空弦'
+        const letters = Array.from(name)
+        const compact = byId('stringKeys').clientWidth < 470
+        const limit = language === 'en' ? (compact ? 12 : 24) : (compact ? 6 : 12)
+        button.firstElementChild!.textContent = letters.length > limit
+          ? letters.slice(0, limit - 4).join('') + '…' + letters.slice(-3).join('')
+          : name
+        button.setAttribute('title', name)
+        button.lastElementChild!.textContent = string ? tuning.levels[i] + '/10' : '＋'
+        button.setAttribute('aria-pressed', String(key === selected))
+        button.setAttribute('aria-label', string ? name + ' ' + tuning.levels[i] + '/10' : '为空弦 ' + (i + 1) + ' 命名')
+        const peg = button as HTMLElement
+        peg.style.setProperty('--peg-color', string ? stringColor(string.labelZh) : '#715464')
+        button.classList.remove('leading')
+        return
+      }
+      button.removeAttribute('title')
       const name = stringName(key, language)
       button.firstElementChild!.textContent = language === 'en'
         ? name.replace('Closeness', 'Close\u00adness').replace('Attachment', 'Attach\u00adment').replace('Curiosity', 'Curi\u00adosity')
@@ -228,7 +275,9 @@ export function createTuner(
   function adjust(value: number) {
     const i = ordering.indexOf(tuning.selected)
     const next = Math.max(0, Math.min(10, Math.round(value)))
+    if (adaptive.enabled && !adaptive.slots[i]) return
     if (next !== tuning.levels[i]) ring()
+    if (adaptive.enabled) { adaptive.adjust(i, next); return }
     tuning.levels[i] = next
     render()
   }
@@ -240,6 +289,8 @@ export function createTuner(
       tuning.selected = key
       ring()
       render()
+      const index = ordering.indexOf(key)
+      if (adaptive.enabled && !adaptive.slots[index]) adaptive.edit(index)
     }
     byId('stringKeys').append(button)
   }
@@ -292,10 +343,13 @@ export function createTuner(
     })
   byId('toMix').onclick = () => {
     if (!isPlanCurrent()) { render(); return }
-    if (chordInfo(entry()) && plan) enterMix(entry(), plan)
+    if (plan && (adaptive.enabled ? adaptive.confirmed : chordInfo(entry()))) enterMix(entry(), plan)
   }
   window.addEventListener('resize', () => {
-    if (!byId('tune').hidden) draw()
+    if (!byId('tune').hidden) {
+      if (adaptive.enabled) render()
+      else draw()
+    }
   })
 
   function isPlanCurrent() {
@@ -308,7 +362,19 @@ export function createTuner(
     open(text: string, start: StartingPoint, locale: Language) {
       language = locale
       byId('stringKeys').lang = locale
-      if (start !== 'local' || story !== text || !tuning.levels.length) {
+      if (typeof start === 'object' && 'mode' in start) {
+        if (!adaptive.enabled || text !== story || start.profile || start.rejected) {
+          adaptive.open(start.profile, !!start.rejected)
+          tuning = {levels: adaptive.levels, selected: ordering[0], tie: ordering[0]}
+        }
+        mode = 'advanced'
+        story = text
+        alcohol = false
+        byId('tuneTitle').textContent = start.profile
+          ? '我听见了这些。哪几根弦，像你的故事？'
+          : '如果这份感受是一根弦，你想叫它什么？'
+      } else if (adaptive.enabled || start !== 'local' || story !== text || !tuning.levels.length) {
+        adaptive.reset()
         const local = suggestLocal(text)
         let profile = local.emotion
         let title = locale === 'zh' ? local.line : copy.en.localTitle
@@ -332,6 +398,10 @@ export function createTuner(
       byId('tuneTitle').focus({ preventScroll: true })
     },
     reset() {
+      adaptive.reset()
+      searchKey = ''
+      results = { candidates: [], issues: [] }
+      plan = null
       story = ''
       tuning.levels = []
       usePrivate.checked = false

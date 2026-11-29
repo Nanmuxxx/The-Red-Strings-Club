@@ -23,6 +23,7 @@ export async function serveAndCollect(page: Page, story: string, exportPath?: st
   const spec = record!.drink
   expect(readDrinkSpec(spec)).toBe(true)
   expect(spec.stage).toBe('final')
+  if (spec.schemaVersion === '3.0') throw Error('Expected a Classic receipt in this walkthrough')
   expect(spec.confirmedEmotion.source).toBe('confirmed')
   expect(spec.ingredients.map(i => i.amount)).toEqual(amounts)
   const download = page.waitForEvent('download')

@@ -4,6 +4,7 @@ import { examples, voices } from '../../domain/catalog'
 import { ordering } from '../../domain/model'
 import type { AdaptiveEmotionProfile } from '../../domain/adaptive'
 import './string-modes.css'
+import { stringColor } from '../emotion-strings/color'
 import { parseAdaptiveReply, parseReply, safetyMessage, safetyReply, type BartenderReply, type BartenderRequest, type ConversationReply } from '../../services/ai/protocol'
 import { copy, stringName, type Language } from './copy'
 import type { MemoryContext } from '../../services/ai/memory-context'
@@ -35,7 +36,9 @@ export function createConversation(
   let language: Language = 'zh'
   let available = false
   let adaptiveService = false
-  let chosenMode: 'adaptive' | 'classic' | undefined
+  const requestedMode = new URLSearchParams(location.search).get('strings')
+  let chosenMode: 'adaptive' | 'classic' | undefined =
+    requestedMode === 'adaptive' || requestedMode === 'classic' ? requestedMode : undefined
   const adaptiveMode = () => chosenMode ? chosenMode === 'adaptive' : available && adaptiveService
   const modes = node('div', '', 'storyStringsMode')
   modes.setAttribute('role', 'group')
@@ -135,11 +138,11 @@ export function createConversation(
     byId('previewReason').textContent = ''
     if (state === 'suggest' && reply?.suggestedEmotionProfile) {
       const rows = reply.schemaVersion === '2.0'
-        ? reply.suggestedEmotionProfile.strings.map(row => ({label: language === 'en' ? row.labelEn : row.labelZh, intensity: row.suggestedIntensity}))
-        : reply.suggestedEmotionProfile.levels.map((intensity, i) => ({label: stringName(ordering[i], language), intensity}))
-      rows.forEach(({label, intensity}, i) => {
+        ? reply.suggestedEmotionProfile.strings.map(row => ({label: language === 'en' ? row.labelEn : row.labelZh, intensity: row.suggestedIntensity, color: stringColor(row.labelZh)}))
+        : reply.suggestedEmotionProfile.levels.map((intensity, i) => ({label: stringName(ordering[i], language), intensity, color: voices[ordering[i]].color}))
+      rows.forEach(({label, intensity, color}) => {
         const part = node('span', label, 'previewString')
-        part.style.setProperty('--string-color', voices[ordering[i]].color)
+        part.style.setProperty('--string-color', color)
         part.append(node('b', String(intensity) + '/10'))
         preview.append(part)
       })

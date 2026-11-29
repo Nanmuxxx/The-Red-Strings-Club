@@ -162,7 +162,7 @@
                 class="stringKeys"
                 aria-label="选择一根心弦"
               ></div>
-              <p class="stringHelp">
+              <p class="stringHelp" id="stringHelp">
                 点弦选中，上下拖动改变强弱。最响的一根作主弦。
               </p>
               <div class="tuneControls">
@@ -180,6 +180,17 @@
               </div>
             </div>
             <aside class="tuneSlip">
+              <div id="stringLetter" hidden>
+                <div class="who" id="letterByline">Isack 的调弦手记</div>
+                <h3 id="letterName"></h3>
+                <p id="letterTranslation"></p>
+                <p id="letterReason"></p>
+                <p id="letterFlavor"></p>
+                <div class="stringActions">
+                  <button class="word" id="nameString">为弦命名</button>
+                  <button class="word" id="removeString">卸下这根弦</button>
+                </div>
+              </div>
               <div class="who" id="recipeModeLabel">Isack 的手写酒方</div>
               <h3 id="tuneRecipe"></h3>
               <p id="tuneSummary"></p>
@@ -191,6 +202,11 @@
                 <label for="candidateChoice">选择酒方</label>
                 <select id="candidateChoice"></select>
               </details>
+              <div id="stringDecisions" hidden>
+                <button id="sealStrings" class="solid">确认情绪，生成酒方</button>
+                <button id="rejectStrings" class="word">全部卸弦</button>
+                <button id="restoreStrings" class="word">恢复 Isack 的建议</button>
+              </div>
             </aside>
           </div>
           <div class="recipeSettings">
@@ -211,6 +227,23 @@
             </div>
           </div>
         </section>
+        <dialog id="stringEditor" aria-labelledby="editorTitle">
+          <form id="stringForm">
+            <div class="who">六弦共鸣琴 · 弦签</div>
+            <h2 id="editorTitle">为这根弦命名</h2>
+            <label>弦名<input id="stringZh" maxlength="32" required></label>
+            <label>英文弦名（选填）<input id="stringEn" maxlength="64"></label>
+            <fieldset><legend>希望在杯里留下什么风味？</legend>
+              <p>可选一到两种。选「均衡」会留下温和的底味。</p>
+              <div id="intentKeys"></div>
+            </fieldset>
+            <p id="stringError" role="status"></p>
+            <div class="stringActions">
+              <button type="button" class="word" id="cancelString">取消</button>
+              <button id="saveString" type="submit" class="solid">系上弦签</button>
+            </div>
+          </form>
+        </dialog>
         <section id="mix" class="chapter" hidden>
           <div class="stage bench">
             <canvas

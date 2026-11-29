@@ -12,7 +12,7 @@ import {
 import { endPourSound, foley } from '../audio'
 import { drawBench, mixLayout } from './bench'
 import { assess, availableSubstitutes } from '../../engines/advanced'
-import { buildAdvancedSpec, type AnyDrinkSpec } from '../../domain/mixology/spec'
+import { buildAdaptiveSpec, buildAdvancedSpec, type AnyDrinkSpec } from '../../domain/mixology/spec'
 import type { Assessment, MixLine } from '../../domain/mixology/types'
 import { ingredientName, type BenchPlan } from './plan'
 import { createFlavorMeter } from './meter'
@@ -183,7 +183,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
   function open(entry: Entry, nextPlan: BenchPlan) {
     stop(true)
     const next = JSON.stringify([
-      entry.story, entry.key, entry.alcohol, entry.chord, nextPlan,
+      entry.story, entry.key, entry.alcohol, entry.chord, entry.adaptive, nextPlan,
     ])
     setArtPose('polishing')
     plan = nextPlan
@@ -330,7 +330,8 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
       const result = assess(plan.candidate, lines, plan.constraints, 'receipt')
       if (!result.valid) { render(); return }
       setArtPose('serving')
-      finish(buildAdvancedSpec(session.entry, plan.preferences, plan.constraints, plan.candidate, lines, result), session.entry.story)
+      const seal = session.entry.adaptive ? buildAdaptiveSpec : buildAdvancedSpec
+      finish(seal(session.entry, plan.preferences, plan.constraints, plan.candidate, lines, result), session.entry.story)
       return
     }
     const finalDrink = buildDrinkSpec(

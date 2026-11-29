@@ -74,7 +74,7 @@ export function exportReceipt(current: Receipt, options = { includeStory: false,
   )
   y += 8
   if (spec.alternatives.length) paragraph(
-    (spec.schemaVersion === '2.0' ? '实倒记录　' : '手边替换　') + spec.alternatives.join(' '),
+    (spec.schemaVersion !== '1.0' ? '实倒记录　' : '手边替换　') + spec.alternatives.join(' '),
     '23px ' + sans,
     '#66544b',
   )

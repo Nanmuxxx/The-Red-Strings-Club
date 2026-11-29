@@ -1,0 +1,206 @@
+import { expect, test, type Page, type TestInfo } from '@playwright/test'
+import { mkdir, readFile } from 'node:fs/promises'
+import { resolve } from 'node:path'
+import { pathToFileURL } from 'node:url'
+import { adaptiveStories } from '../fixtures/adaptive-stories'
+import { type AdaptiveDrinkSpec, readDrinkSpec } from '../../app/src/domain/mixology/spec'
+
+const shots = resolve('docs/adaptive/evidence')
+const file = pathToFileURL(resolve('dist/portable/index.html')).href
+
+async function capture(page: Page, info: TestInfo, scene: string) {
+  await page.evaluate(async () => { await document.fonts.ready; window.scrollTo(0, 0) })
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
+  if (process.env.CAPTURE_ADAPTIVE !== '1') return
+  await mkdir(shots, {recursive:true})
+  await page.screenshot({path:resolve(shots, info.project.name + '-' + scene + '.png'), fullPage:true})
+}
+
+// Authored test data enters only via Playwright's isolated HTTP response.
+async function modelFixture(page: Page, sample = adaptiveStories[1], malformed = false) {
+  let posts = 0
+  await page.route('**/api/bartender/status', route => route.fulfill({json:{available:true, provider:'qwen', adaptive:true}}))
+  await page.route('**/api/bartender', route => {
+    posts++
+    expect(route.request().postDataJSON()).toMatchObject({consent:true,schemaVersion:'2.0'})
+    return route.fulfill({headers:{'X-Bartender-Source':'qwen'}, json:malformed ? {schemaVersion:'2.0'} : sample.reply})
+  })
+  await page.goto('/')
+  await page.locator('#story').fill(sample.story)
+  await page.locator('#toMood').click()
+  await expect(page.locator('#consentSend')).toBeVisible()
+  expect(posts).toBe(0)
+  await page.locator('#consentSend').click()
+  return () => posts
+}
+
+async function nameOpenSlot(page: Page, index: number, label: string, direction: string) {
+  await page.locator('.stringKey').nth(index).click()
+  await page.locator('#stringZh').fill(label)
+  await page.locator('#intentKeys button[value="' + direction + '"]').click()
+  await page.locator('#saveString').click()
+  await expect(page.locator('#stringEditor')).not.toBeVisible()
+}
+
+test('adaptive story fixture, independent editing, consent, measured receipt and PNG', async ({page}, info) => {
+  const sample = adaptiveStories[1]
+  const posts = await modelFixture(page)
+  await expect(page.locator('#previewStrings')).toContainText('舍不得放手')
+  await page.locator('#acceptSuggestion').click()
+  await expect(page.locator('.stringKey')).toHaveCount(6)
+  await expect(page.locator('#letterReason')).toHaveText(sample.reply.suggestedEmotionProfile!.strings[0].rationale)
+  await expect(page.locator('#toMix')).toBeDisabled()
+  await capture(page, info, 'adaptive-fixture')
+  await page.locator('#sealStrings').click()
+  await expect(page.locator('#toMix')).toBeEnabled()
+  await page.locator('#weaker').click()
+  await expect(page.locator('#toMix')).toBeDisabled()
+  await page.locator('#nameString').click()
+  await page.locator('#stringZh').fill('听见车门关上的一瞬间想再拉住你的袖口')
+  await expect(page.locator('#intentKeys button[value=balanced]')).toHaveAttribute('aria-pressed','true')
+  await page.locator('#stringEn').fill('A moment of doubt after hearing the train doors close')
+  await page.locator('#intentKeys button[value=tart]').click()
+  await page.locator('#saveString').click()
+  await expect(page.locator('#letterFlavor')).toContainText('明亮酸味')
+  await page.locator('.stringKey').nth(1).click()
+  await page.locator('#removeString').click()
+  await nameOpenSlot(page, 4, '迟来的坦然', 'fresh')
+  await capture(page, info, 'edited')
+  await page.locator('#sealStrings').click()
+  await page.locator('#toMix').click()
+  for (const button of await page.locator('.bottleTouch').all()) await button.click()
+  await expect(page.locator('#take')).toBeEnabled()
+  await page.getByRole('button', {name:/倒出/}).first().click()
+  await page.locator('#take').click()
+  await expect(page.locator('#chordReceipt')).toContainText('迟来的坦然 5/10')
+  await page.locator('#save').click()
+  const record = await page.evaluate(() => {
+    const key = Object.keys(localStorage).find(k => k.startsWith('red-strings-archive-v2:'))!
+    return JSON.parse(localStorage.getItem(key)!)
+  })
+  const spec = record.drink as AdaptiveDrinkSpec
+  expect(readDrinkSpec(spec)).toBe(true)
+  expect(spec.schemaVersion).toBe('3.0')
+  expect(spec.ingredients[0].amount).toBe(spec.recommendedRecipe[0].ml - 5)
+  expect(spec.confirmedEmotion.strings.map(s => [s.labelZh, s.confirmedIntensity, s.flavorIntent])).toEqual([
+    ['听见车门关上的一瞬间想再拉住你的袖口',8,['tart']], ['盼再见',5,['fresh']], ['迟来的坦然',5,['fresh']],
+  ])
+  expect(JSON.stringify(record)).not.toContain(sample.story)
+  const download = page.waitForEvent('download')
+  await page.locator('#export').click()
+  const image = await download
+  expect((await readFile((await image.path())!)).subarray(0,8).toString('hex')).toBe('89504e470d0a1a0a')
+  if (process.env.CAPTURE_ADAPTIVE === '1' && info.project.name.endsWith('desktop')) await image.saveAs(resolve(shots, 'adaptive-receipt.png'))
+  await page.reload()
+  await page.locator('#savedNav').click()
+  await page.locator('#list button').filter({hasText:'看酒单'}).click()
+  await expect(page.locator('#chordReceipt')).toContainText('迟来的坦然')
+  expect(posts()).toBe(1)
+})
+
+test('reject and restore original suggestions and keep empty positions', async ({page}) => {
+  await modelFixture(page, adaptiveStories[2])
+  await page.locator('#manualTune').click()
+  await expect(page.locator('#sealStrings')).toBeDisabled()
+  await expect(page.locator('.stringKey').filter({hasText:'空弦'})).toHaveCount(6)
+  await page.locator('#restoreStrings').click()
+  await expect(page.locator('#letterName')).toContainText('差一点的不甘')
+  await page.locator('#rejectStrings').click()
+  await nameOpenSlot(page, 5, '不想定义的夜色', 'round')
+  await page.locator('#tuneRange').press('Home')
+  await expect(page.locator('#sealStrings')).toBeDisabled()
+  await page.locator('#stronger').click()
+  await page.locator('#sealStrings').click()
+  await expect(page.locator('#toMix')).toBeEnabled()
+})
+
+test('malformed provider reply can finish locally with one self-named string', async ({page}) => {
+  const calls = await modelFixture(page, adaptiveStories[6], true)
+  await page.locator('#useLocal').click()
+  await expect(page.locator('#letterReason')).toContainText('本地手动')
+  await nameOpenSlot(page, 0, '悬着的一口气', 'bitter')
+  await page.locator('#sealStrings').click()
+  await page.locator('#toMix').click()
+  await page.locator('#standard').click()
+  await expect(page.locator('#chordReceipt')).toContainText('悬着的一口气')
+  expect(calls()).toBe(1)
+})
+
+test('disconnected portable can choose Classic or hand-tune an Adaptive receipt', async ({page}, info) => {
+  await page.context().setOffline(true)
+  await page.goto(file)
+  await page.locator('#story').fill(adaptiveStories[1].story)
+  await page.locator('#toMood').click()
+  await expect(page.locator('.stringKey').first()).toContainText('勇气')
+  await capture(page, info, 'classic')
+  await page.locator('#edit').click()
+  await page.locator('#adaptiveStringsMode').click()
+  await page.locator('#toMood').click()
+  await expect(page.locator('#letterReason')).toContainText('本地手动')
+  await nameOpenSlot(page, 2, '尚未取名的念头', 'round')
+  await page.locator('#sealStrings').click()
+  await page.locator('#toMix').click()
+  await page.locator('#standard').click()
+  await expect(page.locator('#chordReceipt')).toHaveText('尚未取名的念头 5/10')
+})
+
+test('a cancelled adaptive request cannot replace a manually confirmed expression', async ({page}) => {
+  await page.route('**/api/bartender/status', route => route.fulfill({json:{available:true,provider:'qwen',adaptive:true}}))
+  let release!: () => void
+  const delay = new Promise<void>(resolve => { release = resolve })
+  await page.route('**/api/bartender', async route => {
+    await delay
+    await route.fulfill({headers:{'X-Bartender-Source':'qwen'},json:adaptiveStories[0].reply}).catch(() => {})
+  })
+  await page.goto('/')
+  await page.locator('#story').fill(adaptiveStories[0].story)
+  await page.locator('#toMood').click()
+  await page.locator('#consentSend').click()
+  await expect(page.locator('#talk')).toHaveAttribute('data-state','waiting')
+  await page.locator('#cancelTalk').click()
+  await page.locator('#useLocal').click()
+  await nameOpenSlot(page,0,'迟疑里的安心','sweet')
+  await page.locator('#sealStrings').click()
+  release()
+  await page.locator('#toMix').click()
+  await page.locator('#standard').click()
+  await expect(page.locator('#chordReceipt')).toHaveText('迟疑里的安心 5/10')
+})
+
+test('long bilingual names, six strings, keyboard and reduced-motion viewports', async ({page}, info) => {
+  await page.goto(file)
+  await page.locator('#talkLanguage').click()
+  await page.locator('#adaptiveStringsMode').click()
+  await page.locator('#manualTune').click()
+  for (let i = 0; i < 6; i++) {
+    await page.locator('.stringKey').nth(i).click()
+    await page.locator('#stringZh').fill('拿起又放下那封信时说不上名字的感受之' + (i+1))
+    await page.locator('#stringEn').fill('Remembering the unread letter on the last train home ' + (i+1))
+    await page.locator('#saveString').click()
+  }
+  for (const width of [1440,1024,820,768,390,320]) {
+    await page.setViewportSize({width,height:844})
+    await expect(page.locator('#letterName')).toContainText('Remembering')
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
+    expect(overflow, 'horizontal overflow at ' + width).toBe(false)
+  }
+  await page.locator('#nameString').click()
+  await expect(page.locator('#stringZh')).toBeFocused()
+  await page.locator('#stringEditor').press('Escape')
+  await expect(page.locator('#nameString')).toBeFocused()
+  await page.locator('#tuneRange').press('ArrowRight')
+  await expect(page.locator('#levelNumber')).toHaveText('6 / 10')
+  if (info.project.name.endsWith('mobile')) await capture(page, info, '320-long-en')
+})
+
+test('the review URL opens adaptive by hand with zero quota and sends no story', async ({page}) => {
+  const posted: string[] = []
+  page.on('request', request => { if (request.method() === 'POST') posted.push(request.url()) })
+  await page.route('**/api/bartender/status', route => route.fulfill({json:{available:false,provider:null}}))
+  await page.goto('/?strings=adaptive')
+  await expect(page.locator('#adaptiveStringsMode')).toHaveAttribute('aria-pressed','true')
+  await page.locator('#story').fill('晚班结束后我走过一盏亮灯。')
+  await page.locator('#toMood').click()
+  await expect(page.locator('#letterReason')).toContainText('本地手动')
+  expect(posted).toEqual([])
+})

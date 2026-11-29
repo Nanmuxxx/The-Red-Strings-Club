@@ -32,7 +32,7 @@ export function createNaming(repaint: () => void) {
   function open(receipt: Receipt, summary: string, available: boolean) {
     close()
     const drink = receipt.drink
-    if (receipt.from !== 'mix' || drink.schemaVersion !== '2.0' || drink.narrative || !available) return
+    if (receipt.from !== 'mix' || drink.schemaVersion === '1.0' || drink.narrative || !available) return
     panel.hidden = false
     button.disabled = false
     status.textContent = ''
@@ -58,8 +58,9 @@ export function createNaming(repaint: () => void) {
             consent: true,
             summary: include.checked ? summary : '',
             recipe: drink.baseRecipeId,
-            levels: drink.confirmedEmotion.levels,
-            lead: drink.confirmedEmotion.lead,
+            ...(drink.schemaVersion === '3.0' ? {
+              strings: drink.confirmedEmotion.strings.map(({ labelZh, confirmedIntensity }) => ({labelZh, confirmedIntensity})),
+            } : { levels: drink.confirmedEmotion.levels, lead: drink.confirmedEmotion.lead }),
             lines: drink.ingredients.map((p) => ({
               slotId: p.slotId,
               ingredientId: p.ingredientId,
