@@ -19,6 +19,7 @@ test('authorized Beijing Qwen to confirmed Phase 3 cup and an optional named rec
   expect(await hasQwen.json()).toEqual({ available: true, provider: 'qwen' })
 
   await page.goto('/')
+  await page.locator('#classicStringsMode').click()
   await page.locator('#story').fill(story)
   await page.locator('#toMood').click()
   await expect(page.locator('#consentSend')).toBeVisible()

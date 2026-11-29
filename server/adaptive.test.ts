@@ -1,0 +1,80 @@
+import { describe, expect, it, vi } from 'vitest'
+import { parseAdaptiveReply, parseRequest } from '../app/src/services/ai/protocol'
+import { adaptiveStories } from '../tests/fixtures/adaptive-stories'
+import { createBartender } from './bartender'
+import { sessionBudget } from './session-budget'
+
+const env = { DASHSCOPE_API_KEY: 'synthetic-upstream-only' }
+function post(story: string, extension: Record<string, unknown> = {}) {
+  return new Request('http://localhost/api/bartender', {
+    method: 'POST', headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({schemaVersion: '2.0', consent: true, language: 'zh', requestId: crypto.randomUUID(),
+      turns: [{role: 'user', text: story}], ...extension}),
+  })
+}
+function envelope(raw: unknown) {
+  return Response.json({choices: [{finish_reason: 'stop', message: {content: JSON.stringify(raw)}}]})
+}
+const [first] = adaptiveStories
+function compact(reply: typeof first.reply) {
+  const strings = reply.suggestedEmotionProfile!.strings
+  return {...reply, suggestedEmotionProfile: strings.map(({labelZh, labelEn, suggestedIntensity, rationale, flavorIntent}) =>
+    ({labelZh, labelEn, suggestedIntensity, rationale, flavorIntent}))}
+}
+
+describe('adaptive conversation contract with authored upstream fixtures', () => {
+  for (const {id, story, reply} of adaptiveStories) {
+    it('A–G story ' + id + ' preserves its open labels and art directions', async () => {
+      const server = createBartender(env, {budget: sessionBudget('1'), fetchUpstream: async (_url, init) => {
+        const [system, user] = JSON.parse(String(init?.body)).messages
+        expect(system.content).toContain('THIS experience')
+        expect(system.content).not.toContain('Fixed order')
+        expect(user.content).toContain(story)
+        return envelope(compact(reply))
+      }})
+      const response = await server.handle(post(story))
+      expect(response.status).toBe(200)
+      expect(parseAdaptiveReply(await response.json())).toEqual(reply)
+      expect(server.usage().attempts).toBe(1)
+    })
+  }
+  it('advertises adaptive capability without a model call, and requires a valid consented story', async () => {
+    const upstream = vi.fn()
+    const server = createBartender(env, {fetchUpstream: upstream})
+    expect((await server.handle(new Request('http://localhost/api/bartender/status'))).headers.get('X-Bartender-Strings')).toBe('adaptive-1')
+    for (const request of [post(''), post(first.story, {consent: false}), post(first.story, {memory: {story: 'x'.repeat(181)}})]) {
+      expect((await server.handle(request)).status).toBe(400)
+    }
+    const memory = {habit: '先闻一闻'}
+    expect(parseRequest(await post(first.story, {memory}).json()).memory).toEqual(memory)
+    expect(upstream).not.toHaveBeenCalled()
+  })
+  it('rejects a model trying to confirm or issue commands, duplicate labels and invalid tastes', async () => {
+    const good = compact(first.reply)
+    const [row] = good.suggestedEmotionProfile
+    for (const rows of [[], Array(7).fill(row), [row, {...row, labelZh: '另一个名字'}],
+      [{...row, id:'injected'}], [{...row, source:'USER'}], [{...row, confirmedIntensity: 10}], [{...row, setState:'pour'}],
+      [{...row, flavorIntent:['alcohol']}], [{...row, suggestedIntensity:11}], [{...row, rationale:''}]]) {
+      const upstream = vi.fn<typeof fetch>(async () => envelope({...good, suggestedEmotionProfile: rows}))
+      const server = createBartender(env, {fetchUpstream: upstream, budget: sessionBudget('2')})
+      const response = await server.handle(post(first.story))
+      expect(response.status).toBe(502)
+      expect(await response.json()).toEqual({error:{code:'invalid_output'}})
+      expect(upstream).toHaveBeenCalledTimes(2)
+    }
+  })
+  it('repairs output only inside the authorized attempt budget', async () => {
+    const upstream = vi.fn<typeof fetch>(async () => envelope({bad:'prose'}))
+    const server = createBartender(env, {fetchUpstream: upstream, budget: sessionBudget('1')})
+    expect((await server.handle(post(first.story))).status).toBe(429)
+    expect(upstream).toHaveBeenCalledTimes(1)
+  })
+  it('keeps safety replies in the negotiated protocol and sends nothing upstream', async () => {
+    const upstream = vi.fn()
+    const server = createBartender(env, {fetchUpstream: upstream})
+    const response = await server.handle(post('我想自杀。'))
+    expect(parseAdaptiveReply(await response.json())).toMatchObject({conversationState:'safety', suggestedEmotionProfile:null})
+    expect(response.headers.get('X-Bartender-Source')).toBe('local-safety')
+    expect(upstream).not.toHaveBeenCalled()
+  })
+})

@@ -46,6 +46,21 @@ describe('Isack receipt naming contract', () => {
     expect(upstream).toHaveBeenCalledTimes(1)
   })
 
+  it('names the actual glass with only user-confirmed adaptive labels and strengths', async () => {
+    const { levels, lead, ...base } = sample()
+    const strings = [{labelZh: '别扭的关心', confirmedIntensity: 6}, {labelZh: '憋火', confirmedIntensity: 7}]
+    const { service, upstream } = fakeProvider(prose)
+    const res = await service.handle(post({...base, strings}))
+    expect(res.status).toBe(200)
+    const request = JSON.parse(String(upstream.mock.calls[0][1]?.body))
+    expect(JSON.parse(request.messages[1].content).confirmed).toEqual({strings})
+    for (const invalid of [[], [...strings, strings[0]], [{...strings[0], rationale: 'private detail'}],
+      [{...strings[0], confirmedIntensity: 0}], [{...strings[0], confirmedIntensity: 9.5}]]) {
+      expect((await service.handle(post({...base, requestId: crypto.randomUUID(), strings: invalid}))).status).toBe(400)
+    }
+    expect(upstream).toHaveBeenCalledTimes(1)
+  })
+
   it('stops malformed or incomplete recipes and missing consent before the provider', async () => {
     const { service, upstream } = fakeProvider(prose)
     const input = sample()

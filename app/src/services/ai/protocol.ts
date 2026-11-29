@@ -1,4 +1,5 @@
 // Wire format used only for a single conversation at the bar.
+import { parseAdaptiveProfile, type AdaptiveEmotionProfile } from '../../domain/adaptive'
 import { ordering, type EmotionProfile } from '../../domain/model'
 import { parseMemoryContext, type MemoryContext } from './memory-context'
 import { chordInfo, validLevels } from '../../engines/emotion'
@@ -7,7 +8,7 @@ export type Language = 'zh' | 'en'
 type Turn = { role: 'user' | 'isack'; text: string }
 
 export interface BartenderRequest {
-  schemaVersion: '1.0' | '1.1'
+  schemaVersion: '1.0' | '1.1' | '2.0'
   memory?: MemoryContext
   requestId: string
   consent: true
@@ -15,18 +16,23 @@ export interface BartenderRequest {
   turns: Turn[]
 }
 
-export interface BartenderReply {
-  schemaVersion: '1.0'
+type ClassicSuggestion = EmotionProfile & { source: 'suggested' }
+interface DialogueReply<Version extends string, Suggestion> {
+  schemaVersion: Version
   dialogue: string
   conversationState: 'clarify' | 'suggest' | 'safety'
   storySummary: string
   observedEmotions: string[]
-  suggestedEmotionProfile: (EmotionProfile & { source: 'suggested' }) | null
+  suggestedEmotionProfile: Suggestion | null
   suggestionReason: string
   clarificationQuestion: string | null
   readyForTuning: boolean
   optionalChoices: string[]
 }
+
+export type BartenderReply = DialogueReply<'1.0', ClassicSuggestion>
+export type AdaptiveReply = DialogueReply<'2.0', AdaptiveEmotionProfile>
+export type ConversationReply = BartenderReply | AdaptiveReply
 
 function invalid(): never {
   // This message can cross a trust boundary. Keep it independent of input.
@@ -53,11 +59,14 @@ function strings(value: unknown, count: number, length: number): string[] {
 }
 
 export function parseRequest(value: unknown): BartenderRequest {
-  const withMemory = typeof value === 'object' && value !== null && 'schemaVersion' in value && value.schemaVersion === '1.1'
+  if (!value || typeof value !== 'object' || !('schemaVersion' in value)) invalid()
+  const version = value.schemaVersion
+  if (version !== '1.0' && version !== '1.1' && version !== '2.0') invalid()
+  const withMemory = version === '1.1' || (version === '2.0' && Object.hasOwn(value, 'memory'))
   const keys = ['schemaVersion', 'requestId', 'consent', 'language', 'turns']
   if (withMemory) keys.push('memory')
   const data = objectWith(value, keys)
-  if ((data.schemaVersion !== '1.0' && !withMemory) || data.consent !== true) invalid()
+  if (data.consent !== true) invalid()
   if (data.language !== 'zh' && data.language !== 'en') invalid()
   const id = data.requestId
   if (typeof id !== 'string' || !/^[a-zA-Z0-9_-]{8,80}$/.test(id)) invalid()
@@ -68,7 +77,7 @@ export function parseRequest(value: unknown): BartenderRequest {
     if (turn.role !== role) invalid()
     return { role, text: field(turn.text, role === 'user' ? 180 : 720) }
   })
-  return { schemaVersion: withMemory ? '1.1' : '1.0', ...(withMemory ? { memory: parseMemoryContext(data.memory) } : {}), requestId: id, consent: true, language: data.language, turns }
+  return { schemaVersion: version, ...(withMemory ? { memory: parseMemoryContext(data.memory) } : {}), requestId: id, consent: true, language: data.language, turns }
 }
 
 function profile(value: unknown): NonNullable<BartenderReply['suggestedEmotionProfile']> {
@@ -80,19 +89,21 @@ function profile(value: unknown): NonNullable<BartenderReply['suggestedEmotionPr
   return { source: 'suggested', lead, levels }
 }
 
-export function parseReply(value: unknown): BartenderReply {
+function parseDialogue<V extends '1.0' | '2.0', P>(
+  value: unknown, version: V, parseSuggestion: (value: unknown) => P,
+): DialogueReply<V, P> {
   const data = objectWith(value, [
     'schemaVersion', 'dialogue', 'conversationState', 'storySummary', 'observedEmotions',
     'suggestedEmotionProfile', 'suggestionReason', 'clarificationQuestion', 'readyForTuning', 'optionalChoices',
   ])
-  if (data.schemaVersion !== '1.0') invalid()
+  if (data.schemaVersion !== version) invalid()
   const state = data.conversationState
   if (state !== 'clarify' && state !== 'suggest' && state !== 'safety') invalid()
   const ready = state === 'suggest'
   if (data.readyForTuning !== ready) invalid()
   const reason = field(data.suggestionReason, 220, !ready)
   const question = data.clarificationQuestion === null ? null : field(data.clarificationQuestion, 160)
-  const suggestion = data.suggestedEmotionProfile === null ? null : profile(data.suggestedEmotionProfile)
+  const suggestion = data.suggestedEmotionProfile === null ? null : parseSuggestion(data.suggestedEmotionProfile)
   const choices = strings(data.optionalChoices, 3, 60)
   if ((question !== null) !== (state === 'clarify') || (suggestion !== null) !== ready) invalid()
   if ((!ready && reason) || (state !== 'clarify' && choices.length)) invalid()
@@ -100,10 +111,18 @@ export function parseReply(value: unknown): BartenderReply {
   const observedEmotions = strings(data.observedEmotions, 6, 48)
   if (state === 'safety' && (observedEmotions.length || storySummary)) invalid()
   return {
-    schemaVersion: '1.0', dialogue: field(data.dialogue, 420), conversationState: state,
+    schemaVersion: version, dialogue: field(data.dialogue, 420), conversationState: state,
     storySummary, observedEmotions, suggestedEmotionProfile: suggestion,
     suggestionReason: reason, clarificationQuestion: question, readyForTuning: ready, optionalChoices: choices,
   }
+}
+
+export function parseReply(value: unknown): BartenderReply {
+  return parseDialogue(value, '1.0', profile)
+}
+
+export function parseAdaptiveReply(value: unknown): AdaptiveReply {
+  return parseDialogue(value, '2.0', value => parseAdaptiveProfile(value, 'suggested'))
 }
 
 // Local guard for direct disclosures, also available without consent or connectivity.

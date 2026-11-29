@@ -19,6 +19,7 @@ test('metered Beijing Qwen, private pantry, frozen pour, naming and archive repl
   expect(await hasQwen.json()).toEqual({ available: true, provider: 'qwen' })
 
   await page.goto('/')
+  await page.locator('#classicStringsMode').click()
   await page.locator('#houseNav').click()
   await page.locator('[data-room="pantry"]').click()
   const pantry = page.locator('#privatePantry')

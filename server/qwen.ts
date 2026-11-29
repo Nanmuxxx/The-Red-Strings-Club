@@ -1,4 +1,4 @@
-import { parseReply, type BartenderRequest, type BartenderReply } from '../app/src/services/ai/protocol'
+import { parseReply, parseAdaptiveReply, type BartenderRequest, type ConversationReply } from '../app/src/services/ai/protocol'
 import { systemPrompt } from './prompt'
 import { ApiError, readBounded } from './http'
 
@@ -101,6 +101,23 @@ export async function requestJson(
   return JSON.parse(content)
 }
 
+// The provider suggests labels and tastes only. IDs, authorship and confirmation
+// are assigned by the adapter, then validated by the same parser as the browser.
+function expandAdaptiveReply(value: unknown) {
+  if (!value || typeof value !== 'object' || !('suggestedEmotionProfile' in value))
+    throw new TypeError('Invalid adaptive reply')
+  const rows = value.suggestedEmotionProfile
+  if (rows === null) return parseAdaptiveReply(value)
+  if (!Array.isArray(rows) || !rows.length || rows.length > 6) throw new TypeError('Invalid adaptive suggestions')
+  const strings = rows.map((row: unknown, i) => {
+    if (!row || typeof row !== 'object' || Array.isArray(row) ||
+        ['id', 'source', 'confirmedIntensity'].some(key => Object.hasOwn(row, key)))
+      throw new TypeError('Invalid adaptive suggestion')
+    return { ...row, id: 'note-' + (i + 1), source: 'AI', confirmedIntensity: null }
+  })
+  return parseAdaptiveReply({ ...value, suggestedEmotionProfile: { schemaVersion: 'adaptive-1', strings } })
+}
+
 export async function requestQwen(
   config: QwenConfig,
   input: BartenderRequest,
@@ -108,9 +125,10 @@ export async function requestQwen(
   totals: Usage,
   fetchUpstream: typeof fetch,
   reserve?: () => void,
-): Promise<BartenderReply> {
+): Promise<ConversationReply> {
   const lastTurn = input.turns.filter((turn) => turn.role === 'user').length >= 4
-  const instruction = systemPrompt(input.language, lastTurn)
+  const adaptive = input.schemaVersion === '2.0'
+  const instruction = systemPrompt(input.language, lastTurn, adaptive)
   // Historical lines are the words the guest saw. Keeping them inside a data
   // message avoids teaching the model to imitate a prior plain-text answer.
   const history = JSON.stringify({ language: input.language, conversation: input.turns, ...(input.memory ? { authorizedMemory: input.memory } : {}) })
@@ -123,13 +141,14 @@ export async function requestQwen(
     const system =
       attempt === 0
         ? instruction
-        : instruction +
-          '\nYour previous response failed validation. Start from the appropriate JSON example above. Use [] for optionalChoices, null for clarificationQuestion when suggesting, and an integer array for levels. No prose outside the object.'
+        : instruction + (adaptive
+          ? '\nThe response did not match the schema. Check each label, whole-number strength, taste token, and required state field. Return one compact JSON object.'
+          : '\nYour previous response failed validation. Start from the appropriate JSON example above. Use [] for optionalChoices, null for clarificationQuestion when suggesting, and an integer array for levels. No prose outside the object.')
     try {
       const raw = await requestJson(config, system, task, signal, totals, fetchUpstream, 800, reserve)
-      let reply: BartenderReply
+      let reply: ConversationReply
       try {
-        reply = parseReply(raw)
+        reply = adaptive ? expandAdaptiveReply(raw) : parseReply(raw)
       } catch {
         throw new ApiError(502, 'invalid_output')
       }

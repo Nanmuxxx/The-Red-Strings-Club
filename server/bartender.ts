@@ -47,7 +47,7 @@ export function createBartender(
       if (url.pathname === '/api/bartender/status') {
         if (request.method !== 'GET') throw new ApiError(405, 'method')
         const available = Boolean(config) && (options.budget?.available ?? true)
-        return json({ available, provider: available ? 'qwen' : null })
+        return json({ available, provider: available ? 'qwen' : null }, 200, { 'X-Bartender-Strings': 'adaptive-1' })
       }
       const naming = url.pathname === '/api/bartender/narrative'
       if (!naming && url.pathname !== '/api/bartender') throw new ApiError(404, 'not_found')
@@ -83,13 +83,13 @@ export function createBartender(
       for (const turn of input.turns) {
         if (turn.role !== 'user') continue
         const safety = safetyReply(turn.text, input.language)
-        if (safety) return json(safety, 200, { 'X-Bartender-Source': 'local-safety' })
+        if (safety) return json({ ...safety, schemaVersion: input.schemaVersion === '2.0' ? '2.0' : '1.0' }, 200, { 'X-Bartender-Source': 'local-safety' })
       }
       if (!config) throw new ApiError(503, 'unconfigured')
       const reply = await requestQwen(config, input, signal, usage, options.fetchUpstream ?? fetch, options.budget?.reserve)
       signal.throwIfAborted()
       if (reply.conversationState === 'safety')
-        return json(safetyMessage(input.language), 200, { 'X-Bartender-Source': 'local-safety' })
+        return json({ ...safetyMessage(input.language), schemaVersion: reply.schemaVersion }, 200, { 'X-Bartender-Source': 'local-safety' })
       return json(reply, 200, { 'X-Bartender-Source': 'qwen' })
     } catch (error) {
       let failure = error instanceof ApiError ? error : new ApiError(502, 'network')

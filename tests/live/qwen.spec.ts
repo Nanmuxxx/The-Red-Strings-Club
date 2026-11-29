@@ -23,6 +23,7 @@ for (const example of cases) {
       const status = await request.get('/api/bartender/status')
       expect(await status.json(), 'Start this project on port 5183 with an authorized Qwen configuration').toEqual({ available: true, provider: 'qwen' })
       await page.goto('/')
+      await page.locator('#classicStringsMode').click()
       if (example.id === 'ordinary') await page.locator('#talkLanguage').click()
       await page.locator('#story').fill(example.story)
       await page.locator('#toMood').click()

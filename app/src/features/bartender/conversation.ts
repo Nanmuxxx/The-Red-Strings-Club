@@ -2,7 +2,9 @@ import { setArtPose } from '../../art/stage-runtime'
 import { byId, node } from '../../app/dom'
 import { examples, voices } from '../../domain/catalog'
 import { ordering } from '../../domain/model'
-import { parseReply, safetyMessage, safetyReply, type BartenderReply, type BartenderRequest } from '../../services/ai/protocol'
+import type { AdaptiveEmotionProfile } from '../../domain/adaptive'
+import './string-modes.css'
+import { parseAdaptiveReply, parseReply, safetyMessage, safetyReply, type BartenderReply, type BartenderRequest, type ConversationReply } from '../../services/ai/protocol'
 import { copy, stringName, type Language } from './copy'
 import type { MemoryContext } from '../../services/ai/memory-context'
 import { createSpeech } from './speech'
@@ -10,7 +12,8 @@ import { createSpeech } from './speech'
 type State = 'opening' | 'consent' | 'waiting' | 'clarify' | 'suggest' | 'failed' | 'safety'
 type Mode = 'local' | 'online' | 'fallback'
 export type Suggested = NonNullable<BartenderReply['suggestedEmotionProfile']>
-export type StartingPoint = 'local' | 'manual' | Suggested
+export type AdaptiveStart = {mode: 'adaptive'; profile: AdaptiveEmotionProfile | null; rejected?: boolean}
+export type StartingPoint = 'local' | 'manual' | Suggested | AdaptiveStart
 
 const englishExamples = [
   'I walked out after the match. My hands were still shaking.',
@@ -31,11 +34,29 @@ export function createConversation(
   let mode: Mode = 'local'
   let language: Language = 'zh'
   let available = false
+  let adaptiveService = false
+  let chosenMode: 'adaptive' | 'classic' | undefined
+  const adaptiveMode = () => chosenMode ? chosenMode === 'adaptive' : available && adaptiveService
+  const modes = node('div', '', 'storyStringsMode')
+  modes.setAttribute('role', 'group')
+  const adaptiveButton = node('button', '', 'word')
+  adaptiveButton.id = 'adaptiveStringsMode'
+  const classicButton = node('button', '', 'word')
+  classicButton.id = 'classicStringsMode'
+  modes.append(adaptiveButton, classicButton)
+  byId('manualTune').before(modes)
+  function chooseMode(value: 'adaptive' | 'classic') {
+    if (state !== 'opening') return
+    chosenMode = value
+    repaint()
+  }
+  adaptiveButton.onclick = () => chooseMode('adaptive')
+  classicButton.onclick = () => chooseMode('classic')
   let consent = false
   let original = ''
   let pendingText = ''
   let history: BartenderRequest['turns'] = []
-  let reply: BartenderReply | null = null
+  let reply: ConversationReply | null = null
   let sentMemory: string | undefined
   let active: AbortController | null = null
   let generation = 0
@@ -49,6 +70,13 @@ export function createConversation(
   function repaint() {
     const w = words()
     const entry = state === 'opening' || state === 'clarify'
+    const adaptive = adaptiveMode()
+    modes.hidden = state !== 'opening'
+    modes.setAttribute('aria-label', w.stringsMode)
+    adaptiveButton.textContent = w.adaptive
+    classicButton.textContent = w.classic
+    adaptiveButton.setAttribute('aria-pressed', String(adaptive))
+    classicButton.setAttribute('aria-pressed', String(!adaptive))
     byId('talk').dataset.state = state
     byId('talk').lang = language === 'zh' ? 'zh-CN' : 'en'
     byId('aiMode').dataset.mode = mode
@@ -72,10 +100,10 @@ export function createConversation(
     }
     byId('consentSend').textContent = w.consent
     byId('consentLocal').textContent = w.declineCloud
-    byId('previewTitle').textContent = w.preview
+    byId('previewTitle').textContent = reply?.schemaVersion === '2.0' ? w.adaptivePreview : w.preview
     byId('manualTune').textContent = state === 'suggest' ? w.decline : w.manual
     byId('acceptSuggestion').textContent = w.accept
-    byId('useLocal').textContent = w.useLocal
+    byId('useLocal').textContent = adaptive ? w.localStrings : w.useLocal
     byId('clearTalk').textContent = w.clear
     byId('cancelTalk').textContent = w.cancel
     byId('retryTalk').textContent = w.retry
@@ -106,11 +134,13 @@ export function createConversation(
     preview.replaceChildren()
     byId('previewReason').textContent = ''
     if (state === 'suggest' && reply?.suggestedEmotionProfile) {
-      const profile = reply.suggestedEmotionProfile
-      ordering.forEach((key, i) => {
-        const part = node('span', stringName(key, language), 'previewString')
-        part.style.setProperty('--string-color', voices[key].color)
-        part.append(node('b', String(profile.levels[i]) + '/10'))
+      const rows = reply.schemaVersion === '2.0'
+        ? reply.suggestedEmotionProfile.strings.map(row => ({label: language === 'en' ? row.labelEn : row.labelZh, intensity: row.suggestedIntensity}))
+        : reply.suggestedEmotionProfile.levels.map((intensity, i) => ({label: stringName(ordering[i], language), intensity}))
+      rows.forEach(({label, intensity}, i) => {
+        const part = node('span', label, 'previewString')
+        part.style.setProperty('--string-color', voices[ordering[i]].color)
+        part.append(node('b', String(intensity) + '/10'))
         preview.append(part)
       })
       byId('previewReason').textContent = reply.suggestionReason
@@ -145,7 +175,7 @@ export function createConversation(
     say(words().hello)
     repaint()
   }
-  function receive(value: BartenderReply) {
+  function receive(value: ConversationReply) {
     reply = value
     state = value.conversationState
     // Historical samples sometimes include a question in dialogue as well as
@@ -182,6 +212,12 @@ export function createConversation(
     startTuning(text, start, language, summary)
     setArtPose('listening')
   }
+  function localStart(classic: 'local' | 'manual'): StartingPoint {
+    if (!adaptiveMode()) return classic
+    if (reply?.schemaVersion === '2.0' && reply.suggestedEmotionProfile)
+      return {mode: 'adaptive', profile: reply.suggestedEmotionProfile, rejected: true}
+    return {mode: 'adaptive', profile: null}
+  }
   async function checkService() {
     if (!served) return false
     const response = await fetch('/api/bartender/status', {
@@ -193,6 +229,7 @@ export function createConversation(
     }
     if (!response.headers.get('Content-Type')?.includes('application/json')) return false
     const status = await response.json()
+    adaptiveService = response.headers.get('X-Bartender-Strings') === 'adaptive-1' || status?.adaptive === true
     return status?.available === true && status?.provider === 'qwen'
   }
   // No story or identifiers travel in this capability probe.
@@ -228,7 +265,7 @@ export function createConversation(
       }
       sentMemory = snapshot
       const body: BartenderRequest = {
-        schemaVersion: memory ? '1.1' : '1.0', ...(memory ? { memory } : {}), requestId: crypto.randomUUID(), consent: true, language,
+        schemaVersion: adaptiveMode() ? '2.0' : memory ? '1.1' : '1.0', ...(memory ? { memory } : {}), requestId: crypto.randomUUID(), consent: true, language,
         turns: [...history, { role: 'user', text: pendingText }],
       }
       const response = await fetch('/api/bartender', {
@@ -241,7 +278,8 @@ export function createConversation(
         await response.json().catch(() => null)
         throw new Error('provider')
       }
-      const validated = parseReply(await response.json())
+      const raw: unknown = await response.json()
+      const validated = body.schemaVersion === '2.0' ? parseAdaptiveReply(raw) : parseReply(raw)
       if (generation !== ticket) return
       controller.signal.throwIfAborted()
       const source = response.headers.get('X-Bartender-Source')
@@ -272,7 +310,7 @@ export function createConversation(
     const status = await probe
     if (ticket !== generation || state !== 'opening' || story.value.trim() !== input) return
     if (status === null) { fail(); return }
-    if (!status) { tune('local'); return }
+    if (!status || (adaptiveMode() && !adaptiveService)) { tune(localStart('local')); return }
     state = 'consent'
     say(words().consentLine)
     repaint()
@@ -283,7 +321,7 @@ export function createConversation(
     consent = true
     void send()
   }
-  byId('consentLocal').onclick = byId('useLocal').onclick = () => tune('local')
+  byId('consentLocal').onclick = byId('useLocal').onclick = () => tune(localStart('local'))
   byId('cancelTalk').onclick = () => {
     invalidate()
     stopped = true
@@ -301,9 +339,10 @@ export function createConversation(
     void begin()
   }
   byId('toMood').onclick = () => void begin()
-  byId('manualTune').onclick = () => tune('manual')
+  byId('manualTune').onclick = () => tune(localStart('manual'))
   byId('acceptSuggestion').onclick = () => {
-    if (state === 'suggest' && reply?.suggestedEmotionProfile) tune(reply.suggestedEmotionProfile)
+    if (state !== 'suggest' || !reply?.suggestedEmotionProfile) return
+    tune(reply.schemaVersion === '2.0' ? {mode: 'adaptive', profile: reply.suggestedEmotionProfile} : reply.suggestedEmotionProfile)
   }
   byId('clearTalk').onclick = () => {
     reset()
