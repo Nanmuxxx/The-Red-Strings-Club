@@ -31,6 +31,8 @@ test('installed public shell, network-only API, offline four acts and export', a
   expect(await page.evaluate(async () => {
     try { await fetch('/api/bartender/status'); return 'response' } catch { return 'network-error' }
   })).toBe('network-error')
+  await expect(page.locator('#adaptiveStringsMode')).toHaveAttribute('aria-pressed', 'true')
+  await page.locator('#classicStringsMode').click()
   await page.locator('#story').fill(sentinel)
   await page.locator('#toMood').click()
   await expect(page.locator('#useLocal')).toBeVisible()

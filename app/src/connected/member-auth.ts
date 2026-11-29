@@ -5,7 +5,7 @@ export interface MemberSession {
   mode: MemberMode
   expiresAt?: string
 }
-interface SessionReply { user?: MemberSession['user']; deviceId?: string; mode?: MemberMode; expiresAt?: string }
+interface SessionReply { guest?: boolean; user?: MemberSession['user']; deviceId?: string; mode?: MemberMode; expiresAt?: string }
 
 export function createMemberAuth(portable: boolean, changed: (before: MemberSession|null, after: MemberSession|null) => void) {
   let session: MemberSession | null = null
@@ -99,7 +99,7 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
     if (portable) return
     const ticket = ++sequence
     let response: Response
-    try { response = await request('session', undefined, '') }
+    try { response = await request('session?guest=1', undefined, '') }
     catch (error) { if (ticket === sequence) restoreOffline(); throw error }
     if (ticket !== sequence) return
     if (response.status >= 500) restoreOffline()
@@ -107,7 +107,9 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
     const reply: SessionReply = await response.json().catch(() => { throw Error('此地址尚未连接会员服务。') })
     if (ticket !== sequence) return
     if (reply.mode === 'local-test' || reply.mode === 'access') mode = reply.mode
-    const next = response.ok ? decode(reply) : null
+    // A fresh guest gets a read-only handshake. Older servers answer the same query with 401.
+    const guest = reply.guest === true && (reply.mode === 'local-test' || reply.mode === 'access')
+    const next = response.ok && !guest ? decode(reply) : null
     if (next && pendingRevocation(next)) {
       // Never expose this workspace, even when the cookie survived an offline sign-out.
       remember(null)

@@ -21,9 +21,11 @@ export async function testHost(edition: 'portable' | 'web') {
     let data = files.get(file)
     let type = types[extname(file)]
     if (file === '/api/club/session') {
-      const guest = Buffer.from('{"mode":"local-test","error":401}')
-      rows.push({path:file,status:401,bytes:guest.length})
-      res.writeHead(401,{'Content-Type':'application/json','Cache-Control':'private, no-store'}).end(guest)
+      const handshake = url.searchParams.get('guest') === '1'
+      const status = handshake ? 200 : 401
+      const guest = Buffer.from(JSON.stringify(handshake ? {mode:'local-test',guest:true} : {mode:'local-test',error:401}))
+      rows.push({path:file,status,bytes:guest.length})
+      res.writeHead(status,{'Content-Type':'application/json','Cache-Control':'private, no-store'}).end(guest)
       return
     }
     const api = file === '/api/bartender/status'

@@ -6,7 +6,7 @@ test('carries a measured local cup through both archive views, back to its recei
   page.on('request', request => {
     if (request.method() === 'POST') sent.push(request.url())
   })
-  await page.goto('/')
+  await page.goto('/?strings=classic')
   await page.locator('#story').fill(story)
   await page.locator('#toMood').click()
   await expect(page.locator('#advancedMode')).toHaveAttribute('aria-pressed', 'true')

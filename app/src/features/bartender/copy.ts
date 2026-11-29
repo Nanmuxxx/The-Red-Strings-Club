@@ -13,8 +13,10 @@ export function stringName(key: EmotionString, language: Language) {
 export const copy = {
   zh: {
     hello: '坐吧。今天，哪一刻还留在你心里？',
-    stringsMode: '选择琴弦模式', adaptive: '故事弦 · 自定义', classic: '经典六弦',
-    adaptivePreview: '故事弦 · Isack 的理解', localStrings: '留在本地，自己定弦',
+    stringsMode: '选择琴弦模式', adaptive: '故事弦', classic: '经典六弦',
+    observed: '故事里可能有', adaptivePreview: 'Isack 提议的弦 · 起始强度',
+    chooseExpression: '选出这杯想表达的弦　›', quickLocal: '本地快速起音',
+    manualLocal: '本地 · 手动定弦', localStrings: '留在本地，自己定弦',
     story: '今晚的故事', answer: '你的回答', placeholder: '写下今天的一段经历……',
     replyPlaceholder: '你想给这一杯留住什么？', submit: '递给酒保　›', respond: '回答 Isack　›',
     manual: '直接拨弦', decline: '我自己来拨', clear: '清除对话', retry: '重新连线',
@@ -32,7 +34,9 @@ export const copy = {
   en: {
     hello: 'Take a seat. What part of today followed you in?',
     stringsMode: 'Choose string mode', adaptive: 'Story strings', classic: 'Classic six',
-    adaptivePreview: 'Story strings · Isack’s reading', localStrings: 'Name my strings offline',
+    observed: 'Isack may have heard ', adaptivePreview: 'Suggested strings · starting strengths',
+    chooseExpression: 'Choose what this glass expresses　›', quickLocal: 'Quick local tuning',
+    manualLocal: 'Local · tune by hand', localStrings: 'Name my strings offline',
     story: 'Tonight’s story', answer: 'Your answer', placeholder: 'Tell me about a moment from today…',
     replyPlaceholder: 'What would you like to keep?', submit: 'Tell Isack　›', respond: 'Answer Isack　›',
     manual: 'Tune by hand', decline: 'Choose my own strings', clear: 'Clear conversation', retry: 'Try again',

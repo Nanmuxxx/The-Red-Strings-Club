@@ -81,8 +81,8 @@ test('guest merge, two devices, real pantry, offline conflict, deletion and iden
     if (req.method() === 'POST' && req.url().includes('/api/club/')) requests.push(req.postData() ?? '')
   })
   try {
-    await a.goto('/')
-    await b.goto('/')
+    await a.goto('/?strings=classic')
+    await b.goto('/?strings=classic')
     await drawCup(a,story,true)
     const original = await a.evaluate(() => {
       const key = Object.keys(localStorage).find(k => k.startsWith('red-strings-archive-v2:'))!
@@ -228,7 +228,7 @@ test('forgetting a habit drops it and previous replies from the next transport r
     sent.push(route.request().postDataJSON())
     await route.fulfill({headers:{'X-Bartender-Source':'qwen'},json:safetyMessage('zh')})
   })
-  await page.goto('/')
+  await page.goto('/?strings=classic')
   const memory = async () => {await card(page); await page.locator('#memberPrivacy').click(); await page.locator('#memberMemory').click()}
   const habit = '本地合成习惯：只用绿色杯垫'
   await memory()
@@ -256,7 +256,7 @@ test('forgetting a habit drops it and previous replies from the next transport r
 
 test('unavailable membership service leaves guest mixing and collection usable', async ({page}) => {
   await page.route('**/api/club/**',r=>r.fulfill({status:503,json:{error:503}}))
-  await page.goto('/')
+  await page.goto('/?strings=classic')
   await card(page)
   await page.locator('#memberLogin').click()
   await expect(page.locator('#memberRetryLogin')).toBeVisible()
@@ -274,7 +274,7 @@ test('a chosen single receipt supplies only authorized memory fields and is forg
     sent.push(r.request().postDataJSON())
     await r.fulfill({headers:{'X-Bartender-Source':'qwen'},json:safetyMessage('zh')})
   })
-  await page.goto('/')
+  await page.goto('/?strings=classic')
   await drawCup(page,story,true)
   online = true
   await page.reload()

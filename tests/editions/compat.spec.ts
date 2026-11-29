@@ -8,6 +8,8 @@ test('opening, input, tuning, measured serving, private collection and PNG', asy
   page.on('console', msg => { if (/violat.*content security policy/i.test(msg.text())) errors.push(msg.text()) })
   page.on('request', req => { if (/\.m4a/.test(req.url())) audioRequests.push(req.url()) })
   await page.goto('/')
+  await expect(page.locator('#adaptiveStringsMode')).toHaveAttribute('aria-pressed', 'true')
+  await page.locator('#classicStringsMode').click()
   const screenFits = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)
   await expect(page.locator('.roomBg')).toHaveJSProperty('naturalWidth',640)
   await page.evaluate(async () => { await document.fonts.ready })
