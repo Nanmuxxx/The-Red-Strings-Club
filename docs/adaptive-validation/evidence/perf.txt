@@ -1,0 +1,55 @@
+
+perf /127.0.0.1:8886/ @ 1440px
+  PASS  host CPU load (before/after)               17/7 %
+  PASS  total transfer                             294.5 KiB      html 13.5K  css 18.6K  js 75.8K  font 93.1K  img 38.2K  other 55.3K
+  PASS  requests                                   13             12 by load
+  PASS  images bytes                               38.2 KiB       4 files
+  PASS  largest image                              17.1 KiB       assets/club-CplPi1OI.png
+  PASS  JS parsed                                  193.9 KiB      1 files, 75.8K gz
+  PASS  CSS                                        18.6 KiB       1 files
+  WARN  font families                              3              Fusion, VT, Yellowtail
+  PASS  font files                                 3              93.1K
+  PASS  font bytes                                 93.1 KiB
+  PASS  images without width+height                0
+  PASS  below-fold images not lazy                 0
+  PASS  oversized images (natural > 2.2x shown)    0
+  WARN  upscaled images (natural < 0.75x shown)    1              club-CplPi1OI.png 640px for 1278
+  PASS  WebGL live at load                         0
+  PASS  WebGL live at bottom                       0
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..0, max 0ms
+  PASS  blocking time                              0 ms           runs 3, 0..0 ms; at load 0ms
+  PASS  FCP (CPU, relative)                        36 ms          runs 3, 24..44
+  PASS  LCP (CPU, relative)                        36 ms          runs 3, 24..44, img.roomBg
+  PASS  layout shift                               0.004          runs 3, 0.001..0.004; at load 0.004
+  PASS  modules loaded, never mounted              0
+  PASS  broken requests                            0
+  PASS  page height                                1 screens      DOM 441 nodes
+
+perf /127.0.0.1:8886/ @ 390px
+  PASS  host CPU load (before/after)               17/7 %
+  PASS  total transfer                             486.3 KiB      html 54.3K  css 55.5K  js 193.9K  font 91.4K  img 35.9K  other 55.3K
+  PASS  requests                                   13             12 by load
+  PASS  images bytes                               35.9 KiB       4 files
+  PASS  largest image                              0 KiB          assets/club-CplPi1OI.png
+  PASS  JS parsed                                  193.9 KiB      1 files, 0K gz
+  PASS  CSS                                        55.5 KiB       1 files
+  WARN  font families                              3              Fusion, VT, Yellowtail
+  PASS  font files                                 3              91.4K
+  PASS  font bytes                                 91.4 KiB
+  PASS  images without width+height                0
+  PASS  below-fold images not lazy                 0
+  PASS  oversized images (natural > 2.2x shown)    0
+  PASS  WebGL live at load                         0
+  PASS  WebGL live at bottom                       0
+  PASS  WebGL peak live                            0              0 contexts made in all
+  PASS  long tasks                                 0              runs 3, 0..0, max 0ms
+  PASS  blocking time                              0 ms           runs 3, 0..0 ms; at load 0ms
+  PASS  FCP (CPU, relative)                        24 ms          runs 3, 24..44
+  PASS  LCP (CPU, relative)                        24 ms          runs 3, 24..44, img.roomBg
+  PASS  layout shift                               0.000          runs 3, 0.000..0.000; at load 0.000
+  PASS  modules loaded, never mounted              0
+  PASS  broken requests                            0
+  PASS  page height                                1 screens      DOM 441 nodes
+
+SUMMARY /127.0.0.1:8886/: 0 FAIL, 3 WARN  -> WARN

@@ -1,0 +1,179 @@
+{
+  "origin": "fixture:dry-run",
+  "completedSuggestions": 6,
+  "uniqueLabelSets": 1,
+  "distinctLabels": 1,
+  "uniqueFlavorDirectionSets": 1,
+  "allClassicOnly": false,
+  "cases": [
+    {
+      "id": "A",
+      "story": "收到比赛晋级通知，既兴奋，又为终于结束连续几天的忙碌而松了口气。",
+      "source": "fixture:dry-run",
+      "outcome": "suggest",
+      "count": 1,
+      "labels": [
+        "测试弦"
+      ],
+      "intensities": [
+        5
+      ],
+      "strongest": [
+        "测试弦"
+      ],
+      "distinctDirections": [
+        "balanced"
+      ],
+      "labelsOutsideClassic": [
+        "测试弦"
+      ],
+      "observations": [],
+      "proposedExpression": "模拟建议，仅用于测试传输。",
+      "allDistinctRationales": true,
+      "rationaleLengths": [
+        7
+      ]
+    },
+    {
+      "id": "B",
+      "story": "和喜欢的人在站台告别，明知道很快会见面，还是舍不得松开手。",
+      "source": "fixture:dry-run",
+      "outcome": "suggest",
+      "count": 1,
+      "labels": [
+        "测试弦"
+      ],
+      "intensities": [
+        5
+      ],
+      "strongest": [
+        "测试弦"
+      ],
+      "distinctDirections": [
+        "balanced"
+      ],
+      "labelsOutsideClassic": [
+        "测试弦"
+      ],
+      "observations": [],
+      "proposedExpression": "模拟建议，仅用于测试传输。",
+      "allDistinctRationales": true,
+      "rationaleLengths": [
+        7
+      ]
+    },
+    {
+      "id": "C",
+      "story": "明明为考试准备了很久，成绩却不理想，我有些不甘心，又不想就这样放弃。",
+      "source": "fixture:dry-run",
+      "outcome": "suggest",
+      "count": 1,
+      "labels": [
+        "测试弦"
+      ],
+      "intensities": [
+        5
+      ],
+      "strongest": [
+        "测试弦"
+      ],
+      "distinctDirections": [
+        "balanced"
+      ],
+      "labelsOutsideClassic": [
+        "测试弦"
+      ],
+      "observations": [],
+      "proposedExpression": "模拟建议，仅用于测试传输。",
+      "allDistinctRationales": true,
+      "rationaleLengths": [
+        7
+      ]
+    },
+    {
+      "id": "D",
+      "story": "今天什么特别的事情都没有发生，只是在傍晚散步时突然觉得生活很安静。",
+      "source": "fixture:dry-run",
+      "outcome": "suggest",
+      "count": 1,
+      "labels": [
+        "测试弦"
+      ],
+      "intensities": [
+        5
+      ],
+      "strongest": [
+        "测试弦"
+      ],
+      "distinctDirections": [
+        "balanced"
+      ],
+      "labelsOutsideClassic": [
+        "测试弦"
+      ],
+      "observations": [],
+      "proposedExpression": "模拟建议，仅用于测试传输。",
+      "allDistinctRationales": true,
+      "rationaleLengths": [
+        7
+      ]
+    },
+    {
+      "id": "E",
+      "story": "我也不知道自己到底是什么感受，好像有点累，又有点期待。",
+      "source": "fixture:dry-run",
+      "outcome": "suggest",
+      "count": 1,
+      "labels": [
+        "测试弦"
+      ],
+      "intensities": [
+        5
+      ],
+      "strongest": [
+        "测试弦"
+      ],
+      "distinctDirections": [
+        "balanced"
+      ],
+      "labelsOutsideClassic": [
+        "测试弦"
+      ],
+      "observations": [],
+      "proposedExpression": "模拟建议，仅用于测试传输。",
+      "allDistinctRationales": true,
+      "rationaleLengths": [
+        7
+      ]
+    },
+    {
+      "id": "F",
+      "story": "和朋友发生争执，我觉得委屈，也有些生气，但其实很珍惜这段关系。",
+      "source": "fixture:dry-run",
+      "outcome": "suggest",
+      "count": 1,
+      "labels": [
+        "测试弦"
+      ],
+      "intensities": [
+        5
+      ],
+      "strongest": [
+        "测试弦"
+      ],
+      "distinctDirections": [
+        "balanced"
+      ],
+      "labelsOutsideClassic": [
+        "测试弦"
+      ],
+      "observations": [],
+      "proposedExpression": "模拟建议，仅用于测试传输。",
+      "allDistinctRationales": true,
+      "rationaleLengths": [
+        7
+      ]
+    }
+  ],
+  "semanticVerdict": "requires item-by-item review of the actual story, dialogue, labels and rationales"
+}

@@ -1,0 +1,28 @@
+{
+  "runId": "integration-rehearsal-01",
+  "source": "fixture:dry-run",
+  "cap": 9,
+  "startedAt": "2026-11-29T02:49:13.807Z",
+  "model": null,
+  "provider": "in-process dry transport",
+  "completionLimitPerAttempt": 800,
+  "maxClarificationsPerCase": 1,
+  "paidAttempts": 0,
+  "reserved": 8,
+  "usage": {
+    "attempts": 8,
+    "promptTokens": 96,
+    "completionTokens": 160,
+    "unmeteredAttempts": 0
+  },
+  "outcomes": {
+    "A": "suggest",
+    "B": "suggest",
+    "C": "suggest",
+    "D": "suggest",
+    "E": "suggest",
+    "F": "suggest"
+  },
+  "completed": true,
+  "finishedAt": "2026-11-29T02:49:14.018Z"
+}

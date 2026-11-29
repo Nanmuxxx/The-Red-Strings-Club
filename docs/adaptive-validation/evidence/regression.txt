@@ -1,0 +1,31 @@
+# Integration regression results
+
+Local macOS, Node v24.22.0. Each line is extracted from a completed command in this worktree.
+
+unit
+Test Files  17 passed (17)
+Tests  197 passed (197)
+ℹ tests 2
+ℹ pass 2
+ℹ fail 0
+
+build
+Verified identical hashes across two builds and scanned 22 client artifacts.
+
+parity
+16384 archived vs. foundation recipes matched (seed 129).
+
+e2e
+100 passed (48.4s)
+
+connected
+7 passed (13.0s)
+
+editions
+13 passed (23.2s)
+
+replay
+6 passed (7.9s)
+
+perf-idle
+SUMMARY /127.0.0.1:8886/: 0 FAIL, 3 WARN  -> WARN

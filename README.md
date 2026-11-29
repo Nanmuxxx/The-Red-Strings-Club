@@ -8,11 +8,11 @@
 
 ![游戏实机画面：暗酒红色的墙纸上亮着红色招牌，Isack 站在木吧台后等你开口。](docs/images/club.png)
 
-## Adaptive Emotional Strings · 独立验收
+## Adaptive Emotional Strings · 本地集成验收
 
-[打开故事弦](http://127.0.0.1:8874/?strings=adaptive) · [打开经典六弦](http://127.0.0.1:8874/?strings=classic) · [本地启动、截图、计算证据与验收范围](docs/adaptive/ACCEPTANCE.md)
+[进入酒馆](http://127.0.0.1:8886/) · [经典六弦](http://127.0.0.1:8886/?strings=classic) · [集成验收记录](docs/adaptive-validation/ACCEPTANCE.md) · [上一阶段检查点](docs/adaptive/ACCEPTANCE.md)
 
-本分支支持为每段故事命名和调整最多六根情绪弦。当前本地模型额度为零，可在空琴板上选名与风味，并用确认的弦调出一杯无酒精特调。
+Web 从故事弦开始。听完 Isack 对故事的理解，你可以决定这杯要留下什么。模型不可用时，可以直接命名、定味、拨弦和出杯。便携版从经典六弦开始，也可以手动选择故事弦。
 
 ## V0.8 Connected Experience · 本机体验
 

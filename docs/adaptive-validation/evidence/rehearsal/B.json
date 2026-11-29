@@ -1,0 +1,571 @@
+{
+  "source": "fixture:dry-run",
+  "delivery": "recorded reply replayed locally",
+  "story": "和喜欢的人在站台告别，明知道很快会见面，还是舍不得松开手。",
+  "observed": [],
+  "suggestedStrings": {
+    "schemaVersion": "adaptive-1",
+    "strings": [
+      {
+        "id": "note-1",
+        "labelZh": "测试弦",
+        "labelEn": "Fixture string",
+        "suggestedIntensity": 5,
+        "confirmedIntensity": null,
+        "rationale": "手写测试数据。",
+        "flavorIntent": [
+          "balanced"
+        ],
+        "source": "AI"
+      }
+    ]
+  },
+  "guestConfirmed": {
+    "archiveId": "7d68462c-0ebf-40d9-8657-3c4b41cb3110",
+    "cup": {
+      "schemaVersion": "3.0",
+      "matrixVersion": "adaptive-flavor/1.0",
+      "confirmedEmotion": {
+        "schemaVersion": "adaptive-1",
+        "strings": [
+          {
+            "id": "note-1",
+            "labelZh": "测试弦",
+            "labelEn": "Fixture string",
+            "suggestedIntensity": 5,
+            "confirmedIntensity": 5,
+            "rationale": "",
+            "flavorIntent": [
+              "balanced"
+            ],
+            "source": "AI"
+          }
+        ]
+      },
+      "storySummary": "这一杯想留下测试弦。",
+      "engineVersion": "2.0.0",
+      "ingredientDatabaseVersion": "2026.11.1",
+      "recipeLibraryVersion": "2026.11.1",
+      "stage": "final",
+      "id": "[3,\"green-apple\",\"1\",\"zero-proof\",\"adaptive-flavor/1.0\",[[\"note-1\",\"测试弦\",\"Fixture string\",5,5,[\"balanced\"],\"AI\"]],[0,0,0,0,1,0],[\"apple\",\"black-tea\",\"green-tea\",\"jasmine\",\"lemon\",\"lime\",\"milk\",\"oolong\",\"orange\",\"pear\",\"strawberry\",\"water\"],[\"orange\"],[\"milk\"],null,false,[[\"green-tea\",\"green-tea\",100],[\"apple\",\"apple\",70],[\"lemon\",\"lemon\",10]],[[\"green-tea\",\"green-tea\",95],[\"apple\",\"apple\",70],[\"lemon\",\"lemon\",10]]]",
+      "baseRecipeId": "green-apple",
+      "recipeVersion": "1",
+      "category": "zero-proof",
+      "name": "青苹茶信",
+      "targetFlavor": {
+        "acidity": 0.34,
+        "sweetness": 0.36,
+        "bitterness": 0.16,
+        "spice": 0.1,
+        "freshness": 0.76,
+        "body": 0.38
+      },
+      "estimatedFlavor": {
+        "acidity": 0.30095,
+        "sweetness": 0.34,
+        "bitterness": 0.30935,
+        "spice": 0,
+        "freshness": 0.76,
+        "body": 0.24
+      },
+      "recommendedRecipe": [
+        {
+          "slotId": "green-tea",
+          "ingredientId": "green-tea",
+          "ml": 100
+        },
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "ml": 70
+        },
+        {
+          "slotId": "lemon",
+          "ingredientId": "lemon",
+          "ml": 10
+        }
+      ],
+      "ingredients": [
+        {
+          "slotId": "green-tea",
+          "ingredientId": "green-tea",
+          "name": "绿茶汤",
+          "amount": 95,
+          "unit": "mL"
+        },
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "name": "苹果汁",
+          "amount": 70,
+          "unit": "mL"
+        },
+        {
+          "slotId": "lemon",
+          "ingredientId": "lemon",
+          "name": "柠檬汁",
+          "amount": 10,
+          "unit": "mL"
+        }
+      ],
+      "totalVolumeMl": 175,
+      "steps": [
+        "绿茶汤：用饮用水按包装冲泡指定的无糖原料，滤去茶叶或花草，冷却后取茶汤。",
+        "苹果汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+        "柠檬汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+        "量取95 mL 绿茶汤、70 mL 苹果汁、10 mL 柠檬汁，倒入杯中，用吧勺拌匀。"
+      ],
+      "tastePreferences": {
+        "freshness": 1
+      },
+      "ingredientConstraints": {
+        "excluded": [
+          "orange"
+        ],
+        "allergens": [
+          "milk"
+        ],
+        "adultConfirmed": false,
+        "available": [
+          "green-tea",
+          "oolong",
+          "black-tea",
+          "jasmine",
+          "apple",
+          "orange",
+          "lemon",
+          "lime",
+          "pear",
+          "strawberry",
+          "water",
+          "milk"
+        ]
+      },
+      "equipment": [
+        "杯子",
+        "量杯",
+        "长勺"
+      ],
+      "validation": {
+        "status": "valid",
+        "issues": []
+      },
+      "explanation": [
+        "清爽度主要来自绿茶汤，醇厚度主要来自苹果汁。",
+        "按你的六弦与口味，这杯的六维风味距离为 0.097（越小越接近）。",
+        "排序得分 0.102，含替换 0 处、相对原方改动 10 mL 及 3 件工具的折算；分数越低越靠前。",
+        "口味修正（内部刻度）：清爽度 50→76。",
+        "整杯 180 mL，从一种原料移出 5 mL，补给另一种。各项用量与占比均在本方范围内。"
+      ],
+      "alternatives": [
+        "实倒绿茶汤 95 mL，原建议绿茶汤 100 mL。"
+      ],
+      "allergenNotes": [
+        "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+      ],
+      "provenance": [
+        "tea-juice",
+        "tea-classics",
+        "apple",
+        "gin-fizz"
+      ]
+    },
+    "normalized": [
+      {
+        "id": "note-1",
+        "weight": 1,
+        "direction": {
+          "acidity": 0.34,
+          "sweetness": 0.36,
+          "bitterness": 0.16,
+          "spice": 0.1,
+          "freshness": 0.5,
+          "body": 0.38
+        }
+      }
+    ]
+  },
+  "explicitGuestVariants": [
+    {
+      "archiveId": "a968de9f-415c-46f1-8578-cbf4189f4d47",
+      "cup": {
+        "schemaVersion": "3.0",
+        "matrixVersion": "adaptive-flavor/1.0",
+        "confirmedEmotion": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "c6944212-43e6-4743-8c06-912527d2ccd2",
+              "labelZh": "期待",
+              "labelEn": "期待",
+              "suggestedIntensity": null,
+              "confirmedIntensity": 9,
+              "rationale": "",
+              "flavorIntent": [
+                "fresh"
+              ],
+              "source": "USER"
+            },
+            {
+              "id": "bffc8d52-54cc-4bb5-aac7-2c1f200b0751",
+              "labelZh": "温柔",
+              "labelEn": "温柔",
+              "suggestedIntensity": null,
+              "confirmedIntensity": 1,
+              "rationale": "",
+              "flavorIntent": [
+                "round"
+              ],
+              "source": "USER"
+            }
+          ]
+        },
+        "storySummary": "这一杯想留下期待。",
+        "engineVersion": "2.0.0",
+        "ingredientDatabaseVersion": "2026.11.1",
+        "recipeLibraryVersion": "2026.11.1",
+        "stage": "final",
+        "id": "[3,\"green-apple\",\"1\",\"zero-proof\",\"adaptive-flavor/1.0\",[[\"c6944212-43e6-4743-8c06-912527d2ccd2\",\"期待\",\"期待\",null,9,[\"fresh\"],\"USER\"],[\"bffc8d52-54cc-4bb5-aac7-2c1f200b0751\",\"温柔\",\"温柔\",null,1,[\"round\"],\"USER\"]],[0,0,0,0,1,0],[\"apple\",\"black-tea\",\"green-tea\",\"jasmine\",\"lemon\",\"lime\",\"milk\",\"oolong\",\"orange\",\"pear\",\"strawberry\",\"water\"],[\"orange\"],[\"milk\"],null,false,[[\"green-tea\",\"green-tea\",105],[\"apple\",\"apple\",65],[\"lemon\",\"lemon\",10]],[[\"green-tea\",\"green-tea\",100],[\"apple\",\"apple\",65],[\"lemon\",\"lemon\",10]]]",
+        "baseRecipeId": "green-apple",
+        "recipeVersion": "1",
+        "category": "zero-proof",
+        "name": "青苹茶信",
+        "targetFlavor": {
+          "acidity": 0.318,
+          "sweetness": 0.181,
+          "bitterness": 0.094,
+          "spice": 0.045,
+          "freshness": 1,
+          "body": 0.197
+        },
+        "estimatedFlavor": {
+          "acidity": 0.29325,
+          "sweetness": 0.32286,
+          "bitterness": 0.32198,
+          "spice": 0,
+          "freshness": 0.76286,
+          "body": 0.23714
+        },
+        "recommendedRecipe": [
+          {
+            "slotId": "green-tea",
+            "ingredientId": "green-tea",
+            "ml": 105
+          },
+          {
+            "slotId": "apple",
+            "ingredientId": "apple",
+            "ml": 65
+          },
+          {
+            "slotId": "lemon",
+            "ingredientId": "lemon",
+            "ml": 10
+          }
+        ],
+        "ingredients": [
+          {
+            "slotId": "green-tea",
+            "ingredientId": "green-tea",
+            "name": "绿茶汤",
+            "amount": 100,
+            "unit": "mL"
+          },
+          {
+            "slotId": "apple",
+            "ingredientId": "apple",
+            "name": "苹果汁",
+            "amount": 65,
+            "unit": "mL"
+          },
+          {
+            "slotId": "lemon",
+            "ingredientId": "lemon",
+            "name": "柠檬汁",
+            "amount": 10,
+            "unit": "mL"
+          }
+        ],
+        "totalVolumeMl": 175,
+        "steps": [
+          "绿茶汤：用饮用水按包装冲泡指定的无糖原料，滤去茶叶或花草，冷却后取茶汤。",
+          "苹果汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+          "柠檬汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+          "量取100 mL 绿茶汤、65 mL 苹果汁、10 mL 柠檬汁，倒入杯中，用吧勺拌匀。"
+        ],
+        "tastePreferences": {
+          "freshness": 1
+        },
+        "ingredientConstraints": {
+          "excluded": [
+            "orange"
+          ],
+          "allergens": [
+            "milk"
+          ],
+          "adultConfirmed": false,
+          "available": [
+            "green-tea",
+            "oolong",
+            "black-tea",
+            "jasmine",
+            "apple",
+            "orange",
+            "lemon",
+            "lime",
+            "pear",
+            "strawberry",
+            "water",
+            "milk"
+          ]
+        },
+        "equipment": [
+          "杯子",
+          "量杯",
+          "长勺"
+        ],
+        "validation": {
+          "status": "valid",
+          "issues": []
+        },
+        "explanation": [
+          "清爽度主要来自绿茶汤，酸度主要来自苹果汁。",
+          "按你的六弦与口味，这杯的六维风味距离为 0.149（越小越接近）。",
+          "排序得分 0.152，含替换 0 处、相对原方改动 0 mL 及 3 件工具的折算；分数越低越靠前。",
+          "口味修正（内部刻度）：清爽度 87→100。",
+          "整杯 180 mL，沿用基础配方的量。各项用量与占比均在本方范围内。"
+        ],
+        "alternatives": [
+          "实倒绿茶汤 100 mL，原建议绿茶汤 105 mL。"
+        ],
+        "allergenNotes": [
+          "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+        ],
+        "provenance": [
+          "tea-juice",
+          "tea-classics",
+          "apple",
+          "gin-fizz"
+        ]
+      },
+      "normalized": [
+        {
+          "id": "c6944212-43e6-4743-8c06-912527d2ccd2",
+          "weight": 0.9,
+          "direction": {
+            "acidity": 0.34,
+            "sweetness": 0.15,
+            "bitterness": 0.08,
+            "spice": 0.04,
+            "freshness": 0.95,
+            "body": 0.12
+          }
+        },
+        {
+          "id": "bffc8d52-54cc-4bb5-aac7-2c1f200b0751",
+          "weight": 0.1,
+          "direction": {
+            "acidity": 0.12,
+            "sweetness": 0.46,
+            "bitterness": 0.22,
+            "spice": 0.09,
+            "freshness": 0.16,
+            "body": 0.89
+          }
+        }
+      ]
+    },
+    {
+      "archiveId": "24e454ff-015a-421e-ae71-30c1c0adce70",
+      "cup": {
+        "schemaVersion": "3.0",
+        "matrixVersion": "adaptive-flavor/1.0",
+        "confirmedEmotion": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "c6944212-43e6-4743-8c06-912527d2ccd2",
+              "labelZh": "期待",
+              "labelEn": "期待",
+              "suggestedIntensity": null,
+              "confirmedIntensity": 1,
+              "rationale": "",
+              "flavorIntent": [
+                "fresh"
+              ],
+              "source": "USER"
+            },
+            {
+              "id": "bffc8d52-54cc-4bb5-aac7-2c1f200b0751",
+              "labelZh": "温柔",
+              "labelEn": "温柔",
+              "suggestedIntensity": null,
+              "confirmedIntensity": 9,
+              "rationale": "",
+              "flavorIntent": [
+                "round"
+              ],
+              "source": "USER"
+            }
+          ]
+        },
+        "storySummary": "这一杯想留下温柔。",
+        "engineVersion": "2.0.0",
+        "ingredientDatabaseVersion": "2026.11.1",
+        "recipeLibraryVersion": "2026.11.1",
+        "stage": "final",
+        "id": "[3,\"berry-cup\",\"1\",\"zero-proof\",\"adaptive-flavor/1.0\",[[\"c6944212-43e6-4743-8c06-912527d2ccd2\",\"期待\",\"期待\",null,1,[\"fresh\"],\"USER\"],[\"bffc8d52-54cc-4bb5-aac7-2c1f200b0751\",\"温柔\",\"温柔\",null,9,[\"round\"],\"USER\"]],[0,0,0,0,1,0],[\"apple\",\"black-tea\",\"green-tea\",\"jasmine\",\"lemon\",\"lime\",\"milk\",\"oolong\",\"orange\",\"pear\",\"strawberry\",\"water\"],[\"orange\"],[\"milk\"],null,false,[[\"black-tea\",\"black-tea\",90],[\"cranberry\",\"apple\",45],[\"strawberry\",\"strawberry\",45]],[[\"black-tea\",\"black-tea\",85],[\"cranberry\",\"apple\",45],[\"strawberry\",\"strawberry\",45]]]",
+        "baseRecipeId": "berry-cup",
+        "recipeVersion": "1",
+        "category": "zero-proof",
+        "name": "野莓双重奏",
+        "targetFlavor": {
+          "acidity": 0.142,
+          "sweetness": 0.429,
+          "bitterness": 0.206,
+          "spice": 0.085,
+          "freshness": 0.499,
+          "body": 0.813
+        },
+        "estimatedFlavor": {
+          "acidity": 0.29823,
+          "sweetness": 0.38286,
+          "bitterness": 0.33578,
+          "spice": 0,
+          "freshness": 0.52857,
+          "body": 0.5
+        },
+        "recommendedRecipe": [
+          {
+            "slotId": "black-tea",
+            "ingredientId": "black-tea",
+            "ml": 90
+          },
+          {
+            "slotId": "cranberry",
+            "ingredientId": "apple",
+            "ml": 45
+          },
+          {
+            "slotId": "strawberry",
+            "ingredientId": "strawberry",
+            "ml": 45
+          }
+        ],
+        "ingredients": [
+          {
+            "slotId": "black-tea",
+            "ingredientId": "black-tea",
+            "name": "红茶汤",
+            "amount": 85,
+            "unit": "mL"
+          },
+          {
+            "slotId": "cranberry",
+            "ingredientId": "apple",
+            "name": "苹果汁",
+            "amount": 45,
+            "unit": "mL"
+          },
+          {
+            "slotId": "strawberry",
+            "ingredientId": "strawberry",
+            "name": "草莓泥",
+            "amount": 45,
+            "unit": "mL"
+          }
+        ],
+        "totalVolumeMl": 175,
+        "steps": [
+          "红茶汤：用饮用水按包装冲泡指定的无糖原料，滤去茶叶或花草，冷却后取茶汤。",
+          "苹果汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+          "草莓泥：选新鲜成熟的单一水果，去除不可食的皮、籽和核，压细过筛；量取可流动果泥。",
+          "量取85 mL 红茶汤、45 mL 苹果汁、45 mL 草莓泥，倒入摇壶，扣紧后轻摇混合，倒入杯中。"
+        ],
+        "tastePreferences": {
+          "freshness": 1
+        },
+        "ingredientConstraints": {
+          "excluded": [
+            "orange"
+          ],
+          "allergens": [
+            "milk"
+          ],
+          "adultConfirmed": false,
+          "available": [
+            "green-tea",
+            "oolong",
+            "black-tea",
+            "jasmine",
+            "apple",
+            "orange",
+            "lemon",
+            "lime",
+            "pear",
+            "strawberry",
+            "water",
+            "milk"
+          ]
+        },
+        "equipment": [
+          "杯子",
+          "量杯",
+          "带盖摇杯"
+        ],
+        "validation": {
+          "status": "valid",
+          "issues": []
+        },
+        "explanation": [
+          "醇厚度主要来自红茶汤，清爽度主要来自红茶汤。",
+          "按你的六弦与口味，这杯的六维风味距离为 0.158（越小越接近）。",
+          "排序得分 0.186，含替换 1 处、相对原方改动 10 mL 及 3 件工具的折算；分数越低越靠前。",
+          "口味修正（内部刻度）：清爽度 24→50。",
+          "手边缺少蔓越莓果汁饮。这处将蔓越莓果汁饮替为苹果汁。",
+          "整杯 180 mL，从一种原料移出 5 mL，补给另一种。各项用量与占比均在本方范围内。"
+        ],
+        "alternatives": [
+          "实倒红茶汤 85 mL，原建议红茶汤 90 mL。"
+        ],
+        "allergenNotes": [
+          "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+        ],
+        "provenance": [
+          "purees",
+          "tea-juice",
+          "tea-classics",
+          "apple"
+        ]
+      },
+      "normalized": [
+        {
+          "id": "c6944212-43e6-4743-8c06-912527d2ccd2",
+          "weight": 0.1,
+          "direction": {
+            "acidity": 0.34,
+            "sweetness": 0.15,
+            "bitterness": 0.08,
+            "spice": 0.04,
+            "freshness": 0.95,
+            "body": 0.12
+          }
+        },
+        {
+          "id": "bffc8d52-54cc-4bb5-aac7-2c1f200b0751",
+          "weight": 0.9,
+          "direction": {
+            "acidity": 0.12,
+            "sweetness": 0.46,
+            "bitterness": 0.22,
+            "spice": 0.09,
+            "freshness": 0.16,
+            "body": 0.89
+          }
+        }
+      ]
+    }
+  ],
+  "remake": "VERIFIED",
+  "replayUpstreamCalls": 0
+}

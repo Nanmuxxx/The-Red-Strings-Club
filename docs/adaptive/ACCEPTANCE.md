@@ -1,5 +1,7 @@
 # Adaptive Emotional Strings · 本地验收
 
+本页保留上一阶段检查点的体验与实测记录。本轮 Web 默认入口、游客会话与模型验收状态见[集成验收记录](../adaptive-validation/ACCEPTANCE.md)。
+
 [打开自适应验收版](http://127.0.0.1:8874/?strings=adaptive) · [打开经典六弦](http://127.0.0.1:8874/?strings=classic) · [离线单文件](../../dist/portable/index.html)
 
 **IMPLEMENTED**　独立分支 `feat/adaptive-emotional-strings`。远端正式版 `f5aa251` 包含比赛倒酒修正。私有收藏与双设备同步位于 `feat/connected-experience@1d71918`，包版本为 0.8.0。核对本地 Git、远端 heads/tags 和版本文档后，未找到可验证的 V0.8.1 集成提交或标签。本分支从正式版建立，随后合入这份 V0.8 验收点。游戏实现提交为 `8d53eebcfd30b43ff38da81e33d0fe428d5bda3c`。公开比赛链接、初赛归档和原工作树独立保留。

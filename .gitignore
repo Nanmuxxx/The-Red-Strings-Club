@@ -20,3 +20,5 @@ output/playwright/
 /验收截图/
 # Raw validation observations and append-only grant records are curated separately.
 /output/adaptive-validation/
+# Isolated acceptance preview database and its local signing key.
+/.local/acceptance-club/
