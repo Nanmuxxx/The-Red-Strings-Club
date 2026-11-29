@@ -1,4 +1,5 @@
 import { readDrinkSpec, type AnyDrinkSpec } from '../../domain/mixology/spec'
+import { leadLabel } from '../../integration/drink-strings'
 import { readArchiveView } from '../../integration/archive-view'
 
 export const archiveFormat = 'red-strings.personal-archive'
@@ -51,6 +52,19 @@ export function parseBackup(raw: string): SavedDrink[] {
   if (new Set(rows.map(row => row.id)).size !== rows.length) throw Error('备份中有重复的收藏编号。')
   return rows
 }
+/** Include only the final expression a guest chose to attach to a share card. */
+function shareExpression(drink: AnyDrinkSpec) {
+  if (drink.schemaVersion !== '3.0') {
+    return {lead:drink.confirmedEmotion.lead, flavor:drink.schemaVersion === '1.0' ? drink.targetFlavor.notes : drink.estimatedFlavor}
+  }
+  return {
+    lead:leadLabel(drink), schemaVersion:drink.schemaVersion, mappingVersion:drink.matrixVersion,
+    strings:drink.confirmedEmotion.strings.map(({labelZh, labelEn, confirmedIntensity, flavorIntent}) =>
+      ({labelZh, labelEn, confirmedIntensity, flavorIntent:[...flavorIntent]})),
+    targetFlavor:{...drink.targetFlavor}, flavor:{...drink.estimatedFlavor},
+  }
+}
+
 /** Share files intentionally omit full formula IDs, constraints, tags, notes and AI narrative. */
 export function shareDrink(row: SavedDrink, mode: 'recipe' | 'card' | 'story') {
   const result = readArchiveView(row, { includeStory: mode === 'story' })
@@ -58,7 +72,5 @@ export function shareDrink(row: SavedDrink, mode: 'recipe' | 'card' | 'story') {
   const v = result.view
   return { name: v.name, category: v.category, ingredients: v.ingredients, totalVolumeMl: v.totalVolumeMl,
     steps: v.steps, allergenNotes: v.allergenNotes,
-    ...(mode !== 'recipe' ? { lead: row.drink.confirmedEmotion.lead,
-      flavor: row.drink.schemaVersion === '1.0' ? row.drink.targetFlavor.notes : row.drink.estimatedFlavor } : {}),
-    ...(v.story ? { story: v.story } : {}) }
+    ...(mode !== 'recipe' ? shareExpression(row.drink) : {}), ...(v.story ? { story: v.story } : {}) }
 }

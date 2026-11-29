@@ -1,4 +1,5 @@
-import { voices } from '../domain/catalog'
+import { leadLabel } from '../integration/drink-strings'
+import type { DrinkSpec } from '../domain/model'
 import { recipes } from '../domain/mixology/library'
 import { axes, type FlavorVector } from '../domain/mixology/types'
 import type { AnyDrinkSpec } from '../domain/mixology/spec'
@@ -15,20 +16,23 @@ function vector(v: FlavorVector): FlavorVector {
   return Object.fromEntries(axes.map(k => [k, v[k]])) as FlavorVector
 }
 
-/** Project known recipe fields. Optional AI naming contains a full dialogue line; even its name can echo the story. */
+function classicStrings(emotion: DrinkSpec['confirmedEmotion']): DrinkSpec['confirmedEmotion'] {
+  return {source:'confirmed', lead:emotion.lead, levels:[...emotion.levels]}
+}
+/** Project known recipe fields. Optional AI naming contains a dialogue line that can echo the story. */
 function publicDrink(d: AnyDrinkSpec): AnyDrinkSpec {
   const common = {
     id:d.id, stage:d.stage, category:d.category, totalVolumeMl:d.totalVolumeMl,
-    confirmedEmotion:{source:'confirmed' as const, lead:d.confirmedEmotion.lead, levels:[...d.confirmedEmotion.levels]},
-    storySummary:'这一杯想留下' + voices[d.confirmedEmotion.lead].label + '。',
+    storySummary:'这一杯想留下' + leadLabel(d) + '。',
     steps:[...d.steps], alternatives:[...d.alternatives], allergenNotes:[...d.allergenNotes],
   }
   if (d.schemaVersion === '1.0') return {...common, schemaVersion:'1.0', baseRecipeId:d.baseRecipeId,
+    confirmedEmotion:classicStrings(d.confirmedEmotion),
     name:d.name, targetFlavor:{notes:[...d.targetFlavor.notes],accent:d.targetFlavor.accent,accentShare:d.targetFlavor.accentShare},
     ingredients:d.ingredients.map(({ingredientId,name,amount,unit}) => ({ingredientId,name,amount,unit})),
     validation:{status:d.validation.status,issues:[...d.validation.issues]} }
   const constraints = d.ingredientConstraints
-  return {...common, schemaVersion:'2.0', stage:'final', baseRecipeId:d.baseRecipeId,
+  const recipe = {...common, stage:'final' as const, baseRecipeId:d.baseRecipeId,
     matrixVersion:d.matrixVersion, engineVersion:d.engineVersion, ingredientDatabaseVersion:d.ingredientDatabaseVersion,
     recipeLibraryVersion:d.recipeLibraryVersion, recipeVersion:d.recipeVersion,
     name:recipes.find(r => r.id === d.baseRecipeId && r.version === d.recipeVersion)!.name,
@@ -41,8 +45,15 @@ function publicDrink(d: AnyDrinkSpec): AnyDrinkSpec {
     },
     recommendedRecipe:d.recommendedRecipe.map(({slotId,ingredientId,ml}) => ({slotId,ingredientId,ml})),
     ingredients:d.ingredients.map(({slotId,ingredientId,name,amount,unit}) => ({slotId,ingredientId,name,amount,unit})),
-    equipment:[...d.equipment], explanation:[...d.explanation], provenance:[...d.provenance],validation:{status:'valid',issues:[]},
+    equipment:[...d.equipment], explanation:[...d.explanation], provenance:[...d.provenance],validation:{status:'valid' as const,issues:[]},
   }
+  if (d.schemaVersion === '2.0') return {...recipe, schemaVersion:'2.0', confirmedEmotion:classicStrings(d.confirmedEmotion)}
+  return {...recipe, schemaVersion:'3.0', matrixVersion:d.matrixVersion, confirmedEmotion:{
+    schemaVersion:'adaptive-1', strings:d.confirmedEmotion.strings.map(s => ({
+      id:s.id, labelZh:s.labelZh, labelEn:s.labelEn, confirmedIntensity:s.confirmedIntensity,
+      suggestedIntensity:s.suggestedIntensity, source:s.source, rationale:'', flavorIntent:[...s.flavorIntent],
+    })),
+  }}
 }
 export function projectArchive(row: SavedDrink): SavedDrink {
   if (!savedDrink(row)) throw Error('收藏配方无法验证。')

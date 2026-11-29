@@ -5,7 +5,7 @@ export interface ArchiveView {
   readonly protocol: 'rsc.lab.archive-view/1'
   readonly id: string
   readonly createdAt: string
-  readonly schemaVersion: '1.0' | '2.0'
+  readonly schemaVersion: '1.0' | '2.0' | '3.0'
   readonly category: Category
   readonly name: string
   readonly ingredients: readonly Readonly<{ ingredientId: string; name: string; amount: number; unit: 'mL' }>[]
@@ -24,7 +24,7 @@ export function readArchiveView(value: unknown, options: { includeStory?: boolea
   const row = value as Record<string, unknown>
   const drink = row.drink
   if (!drink || typeof drink !== 'object' || !('schemaVersion' in drink)) return { ok: false, reason: 'invalid-record' }
-  if (drink.schemaVersion !== '1.0' && drink.schemaVersion !== '2.0') return { ok: false, reason: 'unsupported-version' }
+  if (drink.schemaVersion !== '1.0' && drink.schemaVersion !== '2.0' && drink.schemaVersion !== '3.0') return { ok: false, reason: 'unsupported-version' }
   if (typeof row.id !== 'string' || !row.id || typeof row.createdAt !== 'string' ||
       (row.story !== undefined && typeof row.story !== 'string') || !readDrinkSpec(drink) || drink.stage !== 'final') {
     return { ok: false, reason: 'invalid-record' }

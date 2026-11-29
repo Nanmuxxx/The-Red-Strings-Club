@@ -1,7 +1,8 @@
 import { connection } from '../../connected/sync'
 import { byId, flash, node } from '../../app/dom'
 import { artGlass, drawBottle } from '../../art/glass'
-import { menu, voices } from '../../domain/catalog'
+import { menu } from '../../domain/catalog'
+import { glassKey, leadLabel, stringLabels } from '../../integration/drink-strings'
 import { ordering } from '../../domain/model'
 import { flavorNotes, type AnyDrinkSpec } from '../../domain/mixology/spec'
 import type { ArchiveRepository, ShelfItem } from '../../services/storage/archive'
@@ -30,6 +31,7 @@ function checkbox(text: string, checked = false) {
 }
 function select(label: string, values: [string, string][], current = '') {
   const el = node('select', '')
+  el.setAttribute('aria-label', label)
   for (const [value, name] of values) el.add(new Option(name, value))
   el.value = current
   return { el, label: field(label, el) }
@@ -74,8 +76,8 @@ export function createShelf(repository: ArchiveRepository, openSaved: (item: She
 
   function share(item: ShelfItem) {
     const dialog = modal('选择分享内容')
-    const mode = select('本地 JSON 文件', [['recipe', '仅配方与步骤'], ['card', '另附风味与主弦'],
-      ...(item.record.story ? [['story', '另附风味、主弦与已保存的故事'] as [string,string]] : [])], 'recipe')
+    const mode = select('本地 JSON 文件', [['recipe', '仅配方与步骤'], ['card', '另附风味与情绪弦'],
+      ...(item.record.story ? [['story', '另附风味、情绪弦与已保存的故事'] as [string,string]] : [])], 'recipe')
     dialog.append(mode.label, node('p', '分享文件不含私人题记和标签。'),
       action('下载分享文件', () => {
         download('红弦酒单.json', shareDrink(item.record, mode.el.value as 'recipe' | 'card' | 'story'))
@@ -183,14 +185,22 @@ export function createShelf(repository: ArchiveRepository, openSaved: (item: She
     head.append(node('span', 'The Red Strings Club'), node('small', timeOf(row)))
     const intro = node('div', '', 'archive-slip-intro')
     const text = node('div','')
-    text.append(node('small', voices[d.confirmedEmotion.lead].label + '弦 · ' + (d.category === 'cocktail' ? '含酒精' : '无酒精')),
+    text.append(node('small', leadLabel(d) + '弦 · ' + (d.category === 'cocktail' ? '含酒精' : '无酒精')),
       node('h3', d.name), node('p', flavors(d).join(' · ')))
     const glass = node('div', '')
-    artGlass(glass, { key: d.confirmedEmotion.lead, alcohol: d.category === 'cocktail', story: '' }, d.ingredients)
+    artGlass(glass, { key: glassKey(d), alcohol: d.category === 'cocktail', story: '' }, d.ingredients)
     intro.append(text, glass)
     const parts = node('dl','', 'archive-parts')
     for (const p of d.ingredients) parts.append(node('dt',p.name), node('dd', p.amount + ' mL'))
     paper.append(head, intro, node('b','实际倒入　' + d.totalVolumeMl + ' mL'), parts)
+    if (d.schemaVersion === '3.0') {
+      const chord = node('ul', '', 'archive-strings')
+      chord.setAttribute('aria-label', '出杯时确认的情绪弦')
+      for (const string of stringLabels(d)) {
+        chord.append(node('li', string.labelZh + ' · ' + string.labelEn + '　' + string.confirmedIntensity + '/10'))
+      }
+      paper.append(chord)
+    }
     if (item.legacyRow) paper.append(node('p','旧版调弦记录 · 当年仅保存了输入，以下为初赛规则回放。'))
     if (a.tags.length) paper.append(node('p', a.tags.map(t => '＃' + t).join('　')))
     if (a.inscription) paper.append(node('p', a.inscription, 'archive-note'))
@@ -236,15 +246,19 @@ export function createShelf(repository: ArchiveRepository, openSaved: (item: She
     const panel = node('div','','archive-filters')
     details.append(node('summary','筛选藏单'), panel)
     const materials = new Map<string,string>()
+    const emotions = new Set<string>()
     const months = new Set<string>(), notes = new Set<string>()
     for (const {record: row} of items) {
       if (row.createdAt) months.add(timeOf(row).slice(0,7))
       row.drink.ingredients.forEach(p => materials.set(p.ingredientId, p.name))
+      const drink = row.drink
+      if (drink.schemaVersion === '3.0') drink.confirmedEmotion.strings.forEach(s => emotions.add(s.labelZh))
+      else emotions.add(leadLabel(drink))
       flavors(row.drink).forEach(n => notes.add(n))
     }
     const pairs = (values: Iterable<string>): [string,string][] => Array.from(values, v => [v,v])
     for (const [key, title, options] of [
-      ['month','月份',pairs([...months].sort().reverse())], ['string','主弦',ordering.map(k => [k, voices[k].label])],
+      ['month','月份',pairs([...months].sort().reverse())], ['string','情绪弦',pairs(emotions)],
       ['ingredient','原料',[...materials]], ['flavor','风味',pairs(notes)],
     ] as [keyof Pick<typeof filters,'month'|'string'|'ingredient'|'flavor'>,string,[string,string][]][]) {
       const picker = select(title, [['','全部'], ...options], filters[key])
@@ -263,10 +277,12 @@ export function createShelf(repository: ArchiveRepository, openSaved: (item: She
       const q = filters.q.trim().toLocaleLowerCase()
       const subset = items.filter(({record: r}) => {
         const d = r.drink, a = r.annotation ?? blankAnnotation(), f = flavors(d)
+        const strings = d.schemaVersion === '3.0' ? stringLabels(d) : []
+        const labels = strings.flatMap(s => [s.labelZh, s.labelEn])
         return (!filters.loved || a.favorite) && (!filters.month || timeOf(r).startsWith(filters.month)) &&
-          (!filters.string || d.confirmedEmotion.lead === filters.string) && (!filters.flavor || f.includes(filters.flavor)) &&
+          (!filters.string || leadLabel(d) === filters.string || labels.includes(filters.string)) && (!filters.flavor || f.includes(filters.flavor)) &&
           (!filters.ingredient || d.ingredients.some(p => p.ingredientId === filters.ingredient)) &&
-          [d.name, r.story ?? '', a.inscription, ...a.tags, ...f, ...d.ingredients.map(p => p.name)].join(' ').toLocaleLowerCase().includes(q)
+          [d.name, leadLabel(d), ...labels, r.story ?? '', a.inscription, ...a.tags, ...f, ...d.ingredients.map(p => p.name)].join(' ').toLocaleLowerCase().includes(q)
       })
       mount.replaceChildren()
       if (!subset.length) { mount.append(node('p','没有符合这些条件的酒单。','archive-empty')); return }
@@ -286,7 +302,8 @@ export function createShelf(repository: ArchiveRepository, openSaved: (item: She
           canvas.width = 64; canvas.height = 90
           canvas.setAttribute('aria-hidden','true')
           const ctx = canvas.getContext('2d')
-          if (ctx) drawBottle(ctx,32,87,ordering.indexOf(d.confirmedEmotion.lead),menu[d.confirmedEmotion.lead].color)
+          const palette = glassKey(d)
+          if (ctx) drawBottle(ctx,32,87,ordering.indexOf(palette),menu[palette].color)
           pick.append(canvas)
         }
         pick.setAttribute('aria-pressed',String(row.id === currentId))

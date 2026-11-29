@@ -65,7 +65,7 @@ describe('private shelf view', () => {
     expect(snapshot).toBe(JSON.stringify(row))
   })
   it('returns typed failures for unrecognised versions, corrupt actual amounts or an unconfirmed stage', () => {
-    const row = { drink: { ...advanced, schemaVersion: '3.0' }, createdAt: '', id: 'invalid' }
+    const row = { drink: { ...advanced, schemaVersion: 'future' }, createdAt: '', id: 'invalid' }
     expect(readArchiveView(row)).toEqual({ ok: false, reason: 'unsupported-version' })
     expect(readArchiveView({ ...row, drink: { ...advanced, totalVolumeMl: 5 } })).toEqual({ ok: false, reason: 'invalid-record' })
     expect(readArchiveView({ ...row, drink: legacyRecommendation })).toEqual({ ok: false, reason: 'invalid-record' })

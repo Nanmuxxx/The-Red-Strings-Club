@@ -1,5 +1,5 @@
 import { node } from '../app/dom'
-import { voices } from '../domain/catalog'
+import { leadLabel } from '../integration/drink-strings'
 import { axisNames } from '../engines/advanced'
 import { loadProfile } from '../features/private-pantry/profile'
 import type { ArchiveRepository } from '../services/storage/archive'
@@ -41,7 +41,7 @@ export function memoryPage(archive: ArchiveRepository, confirm: Confirm, clearCo
       const row = entries.find(item => item.record.id === control.value)?.record
       excerpt.textContent = row ? kind === 'story' ? row.story?.trim().slice(0,180) ?? ''
         : ['配方 ' + row.drink.schemaVersion, row.drink.category === 'cocktail' ? '含酒精' : '无酒精',
-          voices[row.drink.confirmedEmotion.lead].label + '弦'].join(' · ') : '尚未选择酒单。'
+          leadLabel(row.drink) + '弦'].join(' · ') : '尚未选择酒单。'
       consent.input.disabled = !row
       if (!row) consent.input.checked = false
     }

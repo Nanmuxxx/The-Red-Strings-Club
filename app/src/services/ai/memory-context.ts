@@ -4,7 +4,7 @@ import { axes, type TastePreferences } from '../../domain/mixology/types'
 export interface MemoryContext {
   taste?: TastePreferences
   habit?: string
-  history?: { schemaVersion: '1.0' | '2.0'; category: Category; lead: EmotionString }
+  history?: { schemaVersion: '1.0' | '2.0'; category: Category; lead: EmotionString } | { schemaVersion: '3.0'; category: Category; lead: string }
   story?: string
 }
 
@@ -34,11 +34,16 @@ export function parseMemoryContext(v: unknown): MemoryContext {
   if ('story' in v) out.story = shortText(v.story, 180)
   if ('history' in v) {
     const h = v.history
-    if (!object(h) || Object.keys(h).length !== 3 || (h.schemaVersion !== '1.0' && h.schemaVersion !== '2.0') ||
+    if (!object(h) || Object.keys(h).length !== 3 ||
         (h.category !== 'zero-proof' && h.category !== 'cocktail')) invalid()
-    const lead = ordering.find(k => k === h.lead)
-    if (!lead) invalid()
-    out.history = { schemaVersion: h.schemaVersion, category: h.category, lead }
+    if (h.schemaVersion === '3.0') {
+      out.history = { schemaVersion: '3.0', category: h.category, lead: shortText(h.lead, 48) }
+    } else {
+      if (h.schemaVersion !== '1.0' && h.schemaVersion !== '2.0') invalid()
+      const lead = ordering.find(k => k === h.lead)
+      if (!lead) invalid()
+      out.history = { schemaVersion: h.schemaVersion, category: h.category, lead }
+    }
   }
   return out
 }

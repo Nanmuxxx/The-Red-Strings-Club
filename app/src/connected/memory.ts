@@ -1,3 +1,4 @@
+import { leadLabel } from '../integration/drink-strings'
 import { currentStorage } from './scope'
 import { loadProfile } from '../features/private-pantry/profile'
 import type { ArchiveRepository } from '../services/storage/archive'
@@ -51,7 +52,8 @@ export function conversationMemory(archive: ArchiveRepository): MemoryContext | 
   if (permissions.allowHistory || permissions.allowStory) {
     const items = archive.list().items
     const drink = permissions.allowHistory && items.find(i => i.record.id === permissions.historyId)?.record.drink
-    if (drink) out.history = { schemaVersion: drink.schemaVersion, category: drink.category, lead: drink.confirmedEmotion.lead }
+    if (drink && drink.schemaVersion === '3.0') out.history = { schemaVersion: '3.0', category: drink.category, lead: leadLabel(drink) }
+    else if (drink) out.history = { schemaVersion: drink.schemaVersion, category: drink.category, lead: drink.confirmedEmotion.lead }
     const story = permissions.allowStory && items.find(i => i.record.id === permissions.storyId)?.record.story
     if (story && story.slice(0,180).trim()) out.story = story.slice(0,180).trim()
   }

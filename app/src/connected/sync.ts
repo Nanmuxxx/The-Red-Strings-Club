@@ -154,7 +154,7 @@ function observe(db:Storage,b:Book,c:Change,local:Records) {
   const mine = local[key] ?? null
   // A tombstone from before first enrollment also requires an explicit decision to recreate.
   const original = c.kind === 'archive' && mine ? JSON.parse(db.getItem(archiveKey + ':' + c.id) ?? 'null') as SavedDrink|null : null
-  const privateContent = original?.story || original?.drink.schemaVersion === '2.0' && original.drink.narrative
+  const privateContent = original?.story || original && original.drink.schemaVersion !== '1.0' && original.drink.narrative
   const differentRecipe = original && c.value && 'drink' in c.value && original.drink.id !== c.value.drink.id
   // The server has no copy of a device-only story. Require a decision before applying a tombstone to it.
   const result = (c.value === null && mine && (!head || privateContent)) || differentRecipe ? {ok:false as const} :
