@@ -11,6 +11,7 @@ export interface AdaptiveString {
   labelZh: string
   labelEn: string
   suggestedIntensity: number | null
+  /** In the sealed profile this is the guest’s expressive choice for this cup. */
   confirmedIntensity: number | null
   rationale: string
   flavorIntent: FlavorDirection[]

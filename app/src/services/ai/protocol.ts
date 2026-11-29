@@ -22,7 +22,9 @@ interface DialogueReply<Version extends string, Suggestion> {
   dialogue: string
   conversationState: 'clarify' | 'suggest' | 'safety'
   storySummary: string
+  /** Tentative observations about the story, confined to this conversation. */
   observedEmotions: string[]
+  /** Starting points for the expression the guest may want to give this drink. */
   suggestedEmotionProfile: Suggestion | null
   suggestionReason: string
   clarificationQuestion: string | null
