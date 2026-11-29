@@ -1,3 +1,4 @@
+import type { CupDedication } from '../../services/ai/narrative'
 import { setArtPose } from '../../art/stage-runtime'
 import { byId, node } from '../../app/dom'
 import { examples, voices } from '../../domain/catalog'
@@ -23,7 +24,7 @@ const englishExamples = [
 ]
 
 export function createConversation(
-  startTuning: (story: string, start: StartingPoint, language: Language, summary:string) => void,
+  startTuning: (story: string, start: StartingPoint, language: Language, summary:string, naming?: { dedication?: CupDedication }) => void,
   forgetDrink: () => void,
   readMemory: () => MemoryContext | undefined = () => undefined,
 ) {
@@ -232,8 +233,11 @@ export function createConversation(
     if (state === 'safety' || detectRisk(story.value) || detectRisk(pendingText)) return
     const text = state === 'opening' ? story.value.trim() : original
     const summary = !sentMemory && consent && mode === 'online' && reply?.conversationState === 'suggest' ? reply.storySummary : ''
+    const accepted = typeof start === 'object' && ('mode' in start ? !!start.profile : start.source === 'suggested')
+    const naming = accepted && consent && mode === 'online' && reply?.conversationState === 'suggest'
+      ? { dedication: sentMemory ? undefined : reply.cupDedication } : undefined
     reset(text)
-    startTuning(text, start, language, summary)
+    startTuning(text, start, language, summary, naming)
     setArtPose('listening')
   }
   function localStart(classic: 'local' | 'manual'): StartingPoint {
@@ -296,7 +300,7 @@ export function createConversation(
         turns: [...history, { role: 'user', text: pendingText }],
       }
       const response = await fetch((import.meta.env.VITE_BARTENDER_API_ORIGIN || '') + '/api/bartender', {
-        method: 'POST', headers: {'Content-Type':'application/json'},
+        method: 'POST', headers: {'Content-Type':'application/json', Accept:'application/json; cup-title=1'},
         body: JSON.stringify(body), signal: controller.signal, credentials: 'omit',
         cache: 'no-store', redirect: 'error',
       })

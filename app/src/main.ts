@@ -9,6 +9,7 @@ import { byId, flash } from './app/dom'
 import { createScenes, type Scene } from './app/scenes'
 import { initArt } from './art'
 import type { AnyDrinkSpec } from './domain/mixology/spec'
+import { createCupTitle, titleReceipt } from './features/recipe/cup-title'
 import { createNaming } from './features/recipe/naming'
 import { foley, initAudio } from './features/audio'
 import { createTuner } from './features/emotion-strings'
@@ -66,6 +67,20 @@ function showClub() {
 let authorizedSummary = ''
 const naming = createNaming(() => { if (current) renderReceipt(current) })
 
+const cupTitle = createCupTitle((title, pending) => {
+  const heading = document.getElementById('tuneCupName')!
+  heading.hidden = !title && !pending
+  heading.textContent = title?.name ?? (pending ? 'Isack 正在题名…' : '')
+  if (scenes.active === 'mix') bench.refreshTitle()
+  if (title && scenes.active === 'result' && current?.from === 'mix' && !byId('keepStory').disabled) {
+    const titled = titleReceipt(current.drink, title)
+    if (titled !== current.drink) {
+      current.drink = titled
+      renderReceipt(current)
+    }
+  }
+})
+
 function paintSave() {
   if (!current) return
   const saved =
@@ -97,13 +112,13 @@ function finish(drink: AnyDrinkSpec, story: string) {
     return
   }
   if (!lastCup || lastCup.drink.id !== drink.id || lastCup.story !== story) {
-    lastCup = { drink, story, from: 'mix', id: crypto.randomUUID() }
+    lastCup = { drink: titleReceipt(drink, cupTitle.current), story, from: 'mix', id: crypto.randomUUID() }
   }
   foley('glass')
   showReceipt(lastCup)
 }
 
-const bench = createBench(finish)
+const bench = createBench(finish, () => cupTitle.current?.name)
 const tuner = createTuner((entry, plan) => {
   scenes.enter('mix')
   bench.open(entry, plan)
@@ -111,15 +126,20 @@ const tuner = createTuner((entry, plan) => {
 function forgetDrink() {
   current = lastCup = null
   authorizedSummary = ''
+  cupTitle.reset()
   tuner.reset()
   bench.reset()
   byId('echoTune').textContent = ''
   byId('receiptStory').textContent = ''
 }
-const conversation = createConversation((text, start, language, summary) => {
+byId('rejectStrings').addEventListener('click', cupTitle.reject)
+byId('restoreStrings').addEventListener('click', cupTitle.restore)
+const conversation = createConversation((text, start, language, summary, consent) => {
+  current = lastCup = null
   authorizedSummary = summary
   scenes.enter('tune')
   tuner.open(text, start, language)
+  cupTitle.open(consent, tuner.previewForNaming)
 }, forgetDrink, () => conversationMemory(archive))
 function resumeTuning() {
   scenes.enter('tune')
@@ -265,6 +285,7 @@ function clearPrivateConversation() {
   showClub()
 }
 function refreshMemory() {
+  cupTitle.reset()
   authorizedSummary = ''
   naming.close()
   conversation.memoryChanged()

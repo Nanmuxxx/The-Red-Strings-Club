@@ -24,7 +24,7 @@ interface Pour {
   held: boolean
 }
 
-export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void) {
+export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void, cupName: () => string | undefined) {
   let session: MixingSession = {
     entry: { story: '', key: 'spark', alcohol: false },
     items: [],
@@ -180,6 +180,10 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     render()
   }
 
+  function refreshTitle() {
+    if (plan.mode === 'advanced') byId('mixSpeech').textContent = cupName() ?? plan.candidate.recipe.name
+  }
+
   function open(entry: Entry, nextPlan: BenchPlan) {
     stop(true)
     const next = JSON.stringify([
@@ -204,7 +208,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     byId('standard').textContent = advanced ? '取推荐酒方' : '取标准酒方'
     byId('adjustMix').hidden = byId('practice').hidden = byId('mixCheck').hidden = true
     if (plan.mode === 'advanced') {
-      byId('mixSpeech').textContent = plan.candidate.recipe.name
+      refreshTitle()
     } else {
       const drink = menu[entry.key]
       byId('mixSpeech').textContent = drink.name + '　/　' + drink.feeling
@@ -380,6 +384,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
   })
   return {
     open,
+    refreshTitle,
     stop,
     resume: () => open(session.entry, plan),
     reset: () => {
