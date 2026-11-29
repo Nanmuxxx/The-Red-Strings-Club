@@ -249,6 +249,8 @@ test('a named cocktail previews before sealing and keeps the story the guest sav
   await page.locator('#keepStory').check()
   await page.locator('#save').click()
   await page.locator('#savedNav').click()
+  await page.getByRole('button', {name:'确认年龄并看酒单'}).click()
+  await page.locator('#ageConfirm').click()
   await expect(page.locator('.archive-story')).toContainText(source.story)
   await expect(page.locator('#list')).toContainText(cupDedication.name)
   expect(posts()).toBe(1)
