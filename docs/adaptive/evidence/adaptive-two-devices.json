@@ -1,0 +1,95 @@
+{
+  "fixture": "synthetic confirmed strings; local SQLite; two isolated Chromium sessions",
+  "schemaVersion": "3.0",
+  "confirmed": {
+    "schemaVersion": "adaptive-1",
+    "strings": [
+      {
+        "id": "a",
+        "labelZh": "尚未说尽的歉意",
+        "labelEn": "Unspoken remorse",
+        "confirmedIntensity": 4,
+        "suggestedIntensity": 7,
+        "source": "AI",
+        "rationale": "",
+        "flavorIntent": [
+          "tart",
+          "bitter"
+        ]
+      },
+      {
+        "id": "b",
+        "labelZh": "等候和好",
+        "labelEn": "Hope of reconciliation",
+        "confirmedIntensity": 8,
+        "suggestedIntensity": null,
+        "source": "USER",
+        "rationale": "",
+        "flavorIntent": [
+          "round",
+          "sweet"
+        ]
+      }
+    ]
+  },
+  "target": {
+    "acidity": 0.28667,
+    "sweetness": 0.48333,
+    "bitterness": 0.25667,
+    "spice": 0.07667,
+    "freshness": 0.315,
+    "body": 0.59667
+  },
+  "recommended": [
+    {
+      "slotId": "earl-grey",
+      "ingredientId": "earl-grey",
+      "ml": 105
+    },
+    {
+      "slotId": "grape",
+      "ingredientId": "grape",
+      "ml": 50
+    },
+    {
+      "slotId": "blackberry",
+      "ingredientId": "blackberry",
+      "ml": 25
+    }
+  ],
+  "actual": [
+    {
+      "slotId": "earl-grey",
+      "ingredientId": "earl-grey",
+      "name": "伯爵茶汤",
+      "amount": 104,
+      "unit": "mL"
+    },
+    {
+      "slotId": "grape",
+      "ingredientId": "grape",
+      "name": "葡萄果汁饮",
+      "amount": 50,
+      "unit": "mL"
+    },
+    {
+      "slotId": "blackberry",
+      "ingredientId": "blackberry",
+      "name": "黑莓泥",
+      "amount": 25,
+      "unit": "mL"
+    }
+  ],
+  "steps": [
+    "伯爵茶汤：用饮用水按包装冲泡指定的无糖原料，滤去茶叶或花草，冷却后取茶汤。",
+    "葡萄果汁饮：选未发酵、可直接饮用的果汁，核对配料标签后冷藏备用。",
+    "黑莓泥：选新鲜成熟的单一水果，去除不可食的皮、籽和核，压细过筛；量取可流动果泥。",
+    "量取104 mL 伯爵茶汤、50 mL 葡萄果汁饮、25 mL 黑莓泥，倒入杯中，用吧勺拌匀。"
+  ],
+  "equalDeviceAndCloudRecipeId": true,
+  "equalBackupAndRemoteSnapshot": true,
+  "recipeModelCalls": 0,
+  "remoteStory": false,
+  "remoteRationale": false,
+  "remake": "原方复做完成。"
+}

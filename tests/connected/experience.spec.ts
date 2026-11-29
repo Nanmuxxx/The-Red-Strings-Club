@@ -1,6 +1,10 @@
 import { expect, test, type Page } from '@playwright/test'
-import { mkdir, writeFile } from 'node:fs/promises'
+import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
+import type { Entry } from '../../app/src/domain/model'
+import { buildAdaptiveSpec } from '../../app/src/domain/mixology/spec'
+import { recommend, assess } from '../../app/src/engines/advanced'
+import { backupArchive, parseBackup } from '../../app/src/services/storage/archive-format'
 import type { SavedDrink } from '../../app/src/services/storage/archive-format'
 import { safetyMessage, type BartenderRequest } from '../../app/src/services/ai/protocol'
 
@@ -306,4 +310,90 @@ test('a chosen single receipt supplies only authorized memory fields and is forg
   await send()
   expect(sent[3].memory).toEqual(sent[1].memory)
   expect(JSON.stringify(sent[3])).not.toContain(story)
+})
+
+test('adaptive snapshots round-trip through backup, two devices, open-label search and a frozen remake', async ({browser}) => {
+  // Sealed deterministic fixture. All API reads/writes go through the real local SQLite service.
+  const entry: Entry = { key:'spark', alcohol:false, story:'仅在设备甲保留的合成故事 297',
+    adaptive:{schemaVersion:'adaptive-1', strings:[
+      {id:'a', labelZh:'尚未说尽的歉意', labelEn:'Unspoken remorse', source:'AI', suggestedIntensity:7,
+        confirmedIntensity:4, rationale:'仅在对话中出现的解释 297', flavorIntent:['tart','bitter']},
+      {id:'b', labelZh:'等候和好', labelEn:'Hope of reconciliation', source:'USER', suggestedIntensity:null,
+        confirmedIntensity:8, rationale:'', flavorIntent:['round','sweet']},
+    ]} }
+  const limits = {excluded:[], allergens:[], adultConfirmed:false}
+  const recipe = recommend(entry, {}, limits).candidates[0]
+  const actual = recipe.lines.map((l,i) => ({...l, ml:l.ml - (i === 0 ? 1 : 0)}))
+  const drink = buildAdaptiveSpec(entry, {}, limits, recipe, actual, assess(recipe, actual, limits, 'receipt'))
+  const row: SavedDrink = {id:'two-device-adaptive', createdAt:'2026-11-29T00:00:00.000Z', drink, story:entry.story}
+  const a = await browser.newPage({baseURL:origin})
+  const b = await browser.newPage({baseURL:origin, viewport:{width:390,height:844}, hasTouch:true, isMobile:true})
+  const modelRequests: string[] = [], posts: string[] = []
+  for (const page of [a,b]) page.on('request', req => {
+    if (req.method() !== 'POST') return
+    if (req.url().includes('/api/bartender')) modelRequests.push(req.url())
+    if (req.url().includes('/api/club/')) posts.push(req.postData() ?? '')
+  })
+  try {
+    await Promise.all([a.goto('/'), b.goto('/')])
+    await a.locator('#savedNav').click()
+    await a.getByRole('button',{name:'备份与导入'}).click()
+    const drawer = a.getByRole('dialog',{name:'本机收藏备份'})
+    await drawer.getByLabel('选择收藏备份文件').setInputFiles({
+      name:'adaptive.json', mimeType:'application/json', buffer:Buffer.from(JSON.stringify(backupArchive([row], true))),
+    })
+    await drawer.getByLabel('导入备份附带的故事').check()
+    await drawer.getByRole('button',{name:'确认导入'}).click()
+    await expect(a.locator('.archive-strings')).toContainText('尚未说尽的歉意')
+    await login(a,'Indigo')
+    await enable(a)
+    const cloud = (await records(a)).find(item => item.id === row.id)!.value!
+    expect(cloud.drink.confirmedEmotion).toEqual(drink.confirmedEmotion)
+    expect(cloud.drink.targetFlavor).toEqual(drink.targetFlavor)
+    expect(cloud.drink.ingredients).toEqual(drink.ingredients)
+    expect(cloud.drink.id).toBe(drink.id)
+    expect(cloud.story).toBeUndefined()
+
+    await login(b,'Indigo')
+    await enable(b)
+    expect((await session(b)).body.deviceId).not.toBe((await session(a)).body.deviceId)
+    await b.reload()
+    await b.locator('#savedNav').click()
+    await b.getByText('筛选藏单',{exact:true}).click()
+    await b.getByLabel('情绪弦',{exact:true}).selectOption('尚未说尽的歉意')
+    await b.getByLabel('查找酒名、标签或故事').fill('unspoken remorse')
+    await expect(b.locator('.archive-strings li')).toHaveText(['尚未说尽的歉意 · Unspoken remorse　4/10', '等候和好 · Hope of reconciliation　8/10'])
+    await expect(b.locator('.archive-parts dd')).toHaveText(drink.ingredients.map(p => p.amount + ' mL'))
+    await b.getByRole('button',{name:'照原方复做'}).click()
+    const remake = b.getByRole('dialog',{name:'照原方复做'})
+    for (const line of drink.steps) await expect(remake).toContainText(line)
+    for (const control of await remake.getByRole('checkbox').all()) await control.check()
+    await expect(remake.getByRole('status')).toHaveText('原方复做完成。')
+    await remake.getByRole('button',{name:'关闭'}).click()
+    await b.getByRole('button',{name:'分享酒单'}).click()
+    const share = b.getByRole('dialog',{name:'选择分享内容'})
+    await share.getByRole('combobox').selectOption('card')
+    const cardFile = b.waitForEvent('download')
+    await share.getByRole('button',{name:'下载分享文件'}).click()
+    const shared = JSON.parse(await readFile((await (await cardFile).path())!, 'utf8'))
+    expect(shared.strings).toEqual(drink.confirmedEmotion.strings.map(({labelZh,labelEn,confirmedIntensity,flavorIntent}) =>
+      ({labelZh,labelEn,confirmedIntensity,flavorIntent})))
+    expect(shared.targetFlavor).toEqual(drink.targetFlavor)
+    expect(shared).not.toHaveProperty('story')
+    await b.getByRole('button',{name:'备份与导入'}).click()
+    const downloaded = b.waitForEvent('download')
+    await b.getByRole('button',{name:'下载收藏备份'}).click()
+    const path = await (await downloaded).path()
+    const restored = parseBackup(await readFile(path!, 'utf8')).find(item => item.id === row.id)!
+    expect(restored.drink).toEqual(cloud.drink)
+    expect(posts.join(' ')).not.toContain(entry.story)
+    expect(posts.join(' ')).not.toContain(entry.adaptive!.strings[0].rationale)
+    expect(modelRequests).toEqual([])
+    const result = {fixture:'synthetic confirmed strings; local SQLite; two isolated Chromium sessions',
+      schemaVersion:drink.schemaVersion, confirmed:restored.drink.confirmedEmotion, target:drink.targetFlavor,
+      recommended:drink.recommendedRecipe, actual:restored.drink.ingredients, steps:restored.drink.steps,
+      equalDeviceAndCloudRecipeId:true, equalBackupAndRemoteSnapshot:true, recipeModelCalls:modelRequests.length,
+      remoteStory:false, remoteRationale:false, remake:'原方复做完成。'}
+    await writeFile(resolve(evidence,'adaptive-two-devices.json'), JSON.stringify(result,null,2)+'\n')
+  } finally { await Promise.all([a.close(), b.close()]) }
 })
