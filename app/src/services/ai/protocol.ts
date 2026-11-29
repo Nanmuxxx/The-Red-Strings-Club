@@ -108,7 +108,11 @@ function parseDialogue<V extends '1.0' | '2.0', P>(
   const suggestion = data.suggestedEmotionProfile === null ? null : parseSuggestion(data.suggestedEmotionProfile)
   const choices = strings(data.optionalChoices, 3, 60)
   if ((question !== null) !== (state === 'clarify') || (suggestion !== null) !== ready) invalid()
-  if ((!ready && reason) || (state !== 'clarify' && choices.length)) invalid()
+  // Adaptive providers can also return bounded conversational text with a palette.
+  // The client offers choice buttons exclusively during clarification. Such text cannot
+  // edit a string or set a flavor. Classic and safety keep their original contract.
+  const allowsChoices = state === 'clarify' || (version === '2.0' && ready)
+  if ((!ready && reason) || (!allowsChoices && choices.length)) invalid()
   const storySummary = field(data.storySummary, 240, true)
   const observedEmotions = strings(data.observedEmotions, 6, 48)
   if (state === 'safety' && (observedEmotions.length || storySummary)) invalid()

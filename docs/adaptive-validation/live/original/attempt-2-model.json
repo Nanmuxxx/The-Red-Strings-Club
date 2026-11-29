@@ -1,0 +1,15 @@
+{
+  "source": "live:qwen-flash",
+  "currentCase": "A",
+  "requestId": "04a84b03-9a0f-4d4e-9fe0-1097e9dea37f",
+  "attempt": 2,
+  "status": 200,
+  "elapsedMs": 3470,
+  "responseSha256": "09554682d9a2e6ce243266d9c347400d310ecb384c357562c73d4ba3ab89f284",
+  "requestIdFromProvider": "3165556b-0f14-97c9-bb15-02a1d43d547d",
+  "promptTokens": 1254,
+  "completionTokens": 369,
+  "finishReason": "stop",
+  "responseModel": "qwen-flash",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"比赛晋级，又松了口气。想留下哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"收到晋级通知，既兴奋又为忙碌结束而放松。\",\n  \"observedEmotions\": [\n    \"兴奋\",\n    \"如释重负\",\n    \"疲惫后的平静\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"雀跃\",\n      \"labelEn\": \"Elated\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"提到晋级时的兴奋感明显。\",\n      \"flavorIntent\": [\n        \"甜\"\n      ]\n    },\n    {\n      \"labelZh\": \"松了一口气\",\n      \"labelEn\": \"Relieved\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"强调连续忙碌后的终于结束，体现释放感。\",\n      \"flavorIntent\": [\n        \"淡\"\n      ]\n    },\n    {\n      \"labelZh\": \"安静的满足\",\n      \"labelEn\": \"Quiet Satisfaction\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"情绪未完全外放，有内在的平和。\",\n      \"flavorIntent\": [\n        \"平衡\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"兴奋与放松并存，三个情绪层次分别捕捉即时喜悦、压力释放与深层平静，用甜、淡、平衡的风味引导记忆的质地。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [\n    \"保留兴奋的瞬间\",\n    \"让松口气的感觉更浓\",\n    \"只留安静的余韵\"\n  ]\n}"
+}

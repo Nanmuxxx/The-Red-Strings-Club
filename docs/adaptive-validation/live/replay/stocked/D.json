@@ -1,0 +1,268 @@
+{
+  "source": "live:qwen-flash",
+  "delivery": "recorded reply replayed locally",
+  "story": "今天什么特别的事情都没有发生，只是在傍晚散步时突然觉得生活很安静。",
+  "observed": [
+    "平静",
+    "疏离",
+    "轻微的空荡"
+  ],
+  "suggestedStrings": {
+    "schemaVersion": "adaptive-1",
+    "strings": [
+      {
+        "id": "note-1",
+        "labelZh": "静",
+        "labelEn": "Stillness",
+        "suggestedIntensity": 7,
+        "confirmedIntensity": null,
+        "rationale": "客人描述傍晚散步时的无声状态，强调‘什么特别事情都没有发生’，暗示一种深层的宁静感。",
+        "flavorIntent": [
+          "balanced"
+        ],
+        "source": "AI"
+      },
+      {
+        "id": "note-2",
+        "labelZh": "轻",
+        "labelEn": "Lightness",
+        "suggestedIntensity": 5,
+        "confirmedIntensity": null,
+        "rationale": "‘突然觉得生活很安静’中的‘突然’透露出对日常平淡的觉察，带有轻微的失重感。",
+        "flavorIntent": [
+          "fresh"
+        ],
+        "source": "AI"
+      },
+      {
+        "id": "note-3",
+        "labelZh": "空",
+        "labelEn": "Hollow",
+        "suggestedIntensity": 6,
+        "confirmedIntensity": null,
+        "rationale": "安静本身成为一种存在感，暗示情绪上的留白或未被填满的状态。",
+        "flavorIntent": [
+          "round"
+        ],
+        "source": "AI"
+      }
+    ]
+  },
+  "guestConfirmed": {
+    "archiveId": "8470b17f-3305-4295-8aab-2b40a8cb2ae0",
+    "cup": {
+      "schemaVersion": "3.0",
+      "matrixVersion": "adaptive-flavor/1.0",
+      "confirmedEmotion": {
+        "schemaVersion": "adaptive-1",
+        "strings": [
+          {
+            "id": "note-1",
+            "labelZh": "静",
+            "labelEn": "Stillness",
+            "suggestedIntensity": 7,
+            "confirmedIntensity": 7,
+            "rationale": "",
+            "flavorIntent": [
+              "balanced"
+            ],
+            "source": "AI"
+          },
+          {
+            "id": "note-2",
+            "labelZh": "轻",
+            "labelEn": "Lightness",
+            "suggestedIntensity": 5,
+            "confirmedIntensity": 5,
+            "rationale": "",
+            "flavorIntent": [
+              "fresh"
+            ],
+            "source": "AI"
+          },
+          {
+            "id": "note-3",
+            "labelZh": "空",
+            "labelEn": "Hollow",
+            "suggestedIntensity": 6,
+            "confirmedIntensity": 6,
+            "rationale": "",
+            "flavorIntent": [
+              "round"
+            ],
+            "source": "AI"
+          }
+        ]
+      },
+      "storySummary": "这一杯想留下静。",
+      "engineVersion": "2.0.0",
+      "ingredientDatabaseVersion": "2026.11.1",
+      "recipeLibraryVersion": "2026.11.1",
+      "stage": "final",
+      "id": "[3,\"peach-oolong\",\"1\",\"zero-proof\",\"adaptive-flavor/1.0\",[[\"note-1\",\"静\",\"Stillness\",7,7,[\"balanced\"],\"AI\"],[\"note-2\",\"轻\",\"Lightness\",5,5,[\"fresh\"],\"AI\"],[\"note-3\",\"空\",\"Hollow\",6,6,[\"round\"],\"AI\"]],[0,0,0,0,1,0],[\"apple\",\"black-tea\",\"green-tea\",\"jasmine\",\"lemon\",\"lime\",\"milk\",\"oolong\",\"orange\",\"pear\",\"strawberry\",\"water\"],[\"orange\"],[\"milk\"],null,false,[[\"oolong\",\"oolong\",115],[\"peach\",\"pear\",40],[\"apple\",\"apple\",25]],[[\"oolong\",\"oolong\",110],[\"peach\",\"pear\",40],[\"apple\",\"apple\",25]]]",
+      "baseRecipeId": "peach-oolong",
+      "recipeVersion": "1",
+      "category": "zero-proof",
+      "name": "桃园午后",
+      "targetFlavor": {
+        "acidity": 0.26667,
+        "sweetness": 0.335,
+        "bitterness": 0.15778,
+        "spice": 0.08,
+        "freshness": 0.77167,
+        "body": 0.47778
+      },
+      "estimatedFlavor": {
+        "acidity": 0.1762,
+        "sweetness": 0.3,
+        "bitterness": 0.27442,
+        "spice": 0.06861,
+        "freshness": 0.61429,
+        "body": 0.45429
+      },
+      "recommendedRecipe": [
+        {
+          "slotId": "oolong",
+          "ingredientId": "oolong",
+          "ml": 115
+        },
+        {
+          "slotId": "peach",
+          "ingredientId": "pear",
+          "ml": 40
+        },
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "ml": 25
+        }
+      ],
+      "ingredients": [
+        {
+          "slotId": "oolong",
+          "ingredientId": "oolong",
+          "name": "乌龙茶汤",
+          "amount": 110,
+          "unit": "mL"
+        },
+        {
+          "slotId": "peach",
+          "ingredientId": "pear",
+          "name": "梨泥",
+          "amount": 40,
+          "unit": "mL"
+        },
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "name": "苹果汁",
+          "amount": 25,
+          "unit": "mL"
+        }
+      ],
+      "totalVolumeMl": 175,
+      "steps": [
+        "乌龙茶汤：用饮用水按包装冲泡指定的无糖原料，滤去茶叶或花草，冷却后取茶汤。",
+        "梨泥：选新鲜成熟的单一水果，去除不可食的皮、籽和核，压细过筛；量取可流动果泥。",
+        "苹果汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+        "量取110 mL 乌龙茶汤、40 mL 梨泥、25 mL 苹果汁，倒入杯中，用吧勺拌匀。"
+      ],
+      "tastePreferences": {
+        "freshness": 1
+      },
+      "ingredientConstraints": {
+        "excluded": [
+          "orange"
+        ],
+        "allergens": [
+          "milk"
+        ],
+        "adultConfirmed": false,
+        "available": [
+          "green-tea",
+          "oolong",
+          "black-tea",
+          "jasmine",
+          "apple",
+          "orange",
+          "lemon",
+          "lime",
+          "pear",
+          "strawberry",
+          "water",
+          "milk"
+        ]
+      },
+      "equipment": [
+        "杯子",
+        "量杯",
+        "长勺"
+      ],
+      "validation": {
+        "status": "valid",
+        "issues": []
+      },
+      "explanation": [
+        "清爽度主要来自乌龙茶汤，醇厚度主要来自乌龙茶汤。",
+        "按你的六弦与口味，这杯的六维风味距离为 0.092（越小越接近）。",
+        "排序得分 0.119，含替换 1 处、相对原方改动 10 mL 及 3 件工具的折算；分数越低越靠前。",
+        "口味修正（内部刻度）：清爽度 51→77。",
+        "手边缺少桃泥。这处将桃泥替为梨泥。",
+        "整杯 180 mL，从一种原料移出 5 mL，补给另一种。各项用量与占比均在本方范围内。"
+      ],
+      "alternatives": [
+        "实倒乌龙茶汤 110 mL，原建议乌龙茶汤 115 mL。"
+      ],
+      "allergenNotes": [
+        "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+      ],
+      "provenance": [
+        "tea-juice",
+        "purees",
+        "tea-oolong",
+        "apple"
+      ]
+    },
+    "normalized": [
+      {
+        "id": "note-1",
+        "weight": 0.3888888888888889,
+        "direction": {
+          "acidity": 0.34,
+          "sweetness": 0.36,
+          "bitterness": 0.16,
+          "spice": 0.1,
+          "freshness": 0.5,
+          "body": 0.38
+        }
+      },
+      {
+        "id": "note-2",
+        "weight": 0.2777777777777778,
+        "direction": {
+          "acidity": 0.34,
+          "sweetness": 0.15,
+          "bitterness": 0.08,
+          "spice": 0.04,
+          "freshness": 0.95,
+          "body": 0.12
+        }
+      },
+      {
+        "id": "note-3",
+        "weight": 0.3333333333333333,
+        "direction": {
+          "acidity": 0.12,
+          "sweetness": 0.46,
+          "bitterness": 0.22,
+          "spice": 0.09,
+          "freshness": 0.16,
+          "body": 0.89
+        }
+      }
+    ]
+  },
+  "explicitGuestVariants": [],
+  "remake": "VERIFIED",
+  "replayUpstreamCalls": 0
+}

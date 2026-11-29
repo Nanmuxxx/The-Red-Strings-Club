@@ -8,7 +8,7 @@ import { summarizeQuality } from './quality.mjs'
 import { cases, followUp } from './cases.mjs'
 
 const {values} = parseArgs({options:{
-  live:{type:'boolean', default:false}, attempts:{type:'string'}, 'run-id':{type:'string'}, 'env-dir':{type:'string'},
+  live:{type:'boolean', default:false}, attempts:{type:'string'}, 'run-id':{type:'string'}, 'env-dir':{type:'string'}, 'film-url':{type:'string'},
 }})
 const live = values.live
 const cap = Number(values.attempts ?? (live ? 0 : 9))
@@ -18,7 +18,7 @@ if (!/^[a-zA-Z0-9_-]{1,80}$/.test(runId)) throw Error('A distinct run ID is requ
 const cwd = process.cwd()
 const output = resolve(cwd, 'output/adaptive-validation', live ? 'live' : 'fixture', runId)
 const source = live ? 'live:qwen-flash' : 'fixture:dry-run'
-const server = await createServer({configFile:false, root:cwd, envDir:false, server:{middlewareMode:true, hmr:false}, appType:'custom'})
+const server = await createServer({logLevel:'error',configFile:false, root:cwd, envDir:false, server:{middlewareMode:true, hmr:false}, appType:'custom'})
 const atomic = (name, value) => {
   const target = join(output, name)
   writeFileSync(target + '.tmp', JSON.stringify(value, null, 2) + '\n', {flush:true, mode:0o600})
@@ -26,6 +26,7 @@ const atomic = (name, value) => {
 }
 const hash = text => createHash('sha256').update(text).digest('hex')
 
+let film
 try {
   const {createBartender} = await server.ssrLoadModule('/server/bartender.ts')
   const {configureQwen} = await server.ssrLoadModule('/server/qwen.ts')
@@ -63,6 +64,10 @@ try {
     const started = performance.now()
     try {
       if (url !== config.endpoint) throw Error('Endpoint mismatch')
+      // Even a byte-per-token upper estimate plus framing stays below 30,000 input tokens.
+      // Nine such requests at Beijing list price and 800 output tokens cost <= CNY 0.0513.
+      if (Buffer.byteLength(init.body) > 29000 || JSON.parse(init.body).max_tokens > 800)
+        throw new Error('Request exceeds the authorized per-call bound')
       const response = await dispatch(url, init)
       const status = response.status
       // Capture only bounded model output for these synthetic inputs, never request headers.
@@ -92,6 +97,7 @@ try {
     }
   }
   const api = createBartender(env, {budget, fetchUpstream:upstream})
+  if (values['film-url']) film = await (await import('./film.mjs')).openFilm(values['film-url'],output,api)
   const records = cases.map(({id, story}) => ({id, story, source, turns:[], finalReply:null, outcome:'pending'}))
   const manifest = {runId, source, cap, startedAt:new Date().toISOString(),
     model:live ? config.model : null, provider:live ? 'Alibaba Cloud DashScope, Beijing' : 'in-process dry transport',
@@ -116,11 +122,18 @@ try {
       persist()
       return
     }
-    const request = {schemaVersion:'2.0', consent:true, language:'zh', requestId, turns}
+    let request = {schemaVersion:'2.0', consent:true, language:'zh', requestId, turns}
     const before = attempt
-    const response = await api.handle(new Request('http://localhost/api/bartender', {
-      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(request),
-    }))
+    const send = input => {
+      requestId = input.requestId
+      return api.handle(new Request('http://localhost/api/bartender', {
+        method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(input),
+      }))
+    }
+    const filmed = film && ['A','B'].includes(record.id)
+    let response
+    if (filmed) ({request,response}=await film.exchange(record,turns,send))
+    else response=await send(request)
     const body = await response.json()
     const item = {request, status:response.status, attemptNumbers:Array.from({length:attempt-before}, (_, i) => before+i+1),
       sourceHeader:response.headers.get('X-Bartender-Source'),reply:null}
@@ -131,11 +144,16 @@ try {
     } else {
       item.error = body.error?.code || 'http_failure'
       record.outcome = item.error
-      if (['provider_auth', 'provider_limit', 'unconfigured'].includes(item.error)) stop = true
+      if (['provider_auth', 'provider_limit', 'unconfigured', 'network', 'timeout', 'provider_error'].includes(item.error)) stop = true
     }
     record.turns.push(item)
     atomic('case-' + record.id + '.json', record)
     persist()
+    if (filmed && record.outcome !== 'clarify') {
+      // A media capture failure must never cause a second upstream request.
+      try { await film.finish(record) }
+      catch (error) { atomic('film-'+record.id+'-error.json',{message:String(error)}) }
+    }
   }
   // Reserve one first attempt for every still-unseen story the cap can cover.
   const firstPass = records.slice(0, cap)
@@ -162,5 +180,6 @@ try {
   console.log(JSON.stringify({output, ...manifest}, null, 2))
   if (records.some(r => !r.finalReply)) process.exitCode = 2
 } finally {
+  await film?.close()
   await server.close()
 }

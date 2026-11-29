@@ -1,0 +1,15 @@
+{
+  "source": "live:qwen-flash",
+  "currentCase": "B",
+  "requestId": "9ff2666e-bccc-4b99-a44f-c3435f7a0ace",
+  "attempt": 3,
+  "status": 200,
+  "elapsedMs": 1227,
+  "responseSha256": "b8c39aba50e35b30a4ef3d6250db800232c0076b4e56907dc57f6602666e2e34",
+  "requestIdFromProvider": "97426da2-a908-9dbe-beae-1598fe8c282f",
+  "promptTokens": 1223,
+  "completionTokens": 118,
+  "finishReason": "stop",
+  "responseModel": "qwen-flash",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了站台，又说舍不得松手。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是那句没说出口的话，还是手还贴在对方掌心的温度？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": []\n}"
+}

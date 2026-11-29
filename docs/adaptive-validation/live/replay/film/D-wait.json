@@ -1,0 +1,40 @@
+[
+  {
+    "event": "state",
+    "state": "opening",
+    "ms": 39.399999998509884,
+    "pose": "idle",
+    "cancelVisible": false
+  },
+  {
+    "event": "click",
+    "id": "toMood",
+    "ms": 1062.6999999955297
+  },
+  {
+    "event": "state",
+    "state": "consent",
+    "ms": 1064.6000000014901,
+    "pose": "speaking",
+    "cancelVisible": false
+  },
+  {
+    "event": "click",
+    "id": "consentSend",
+    "ms": 1828.1000000014901
+  },
+  {
+    "event": "state",
+    "state": "waiting",
+    "ms": 1829.3999999985099,
+    "pose": "thinking",
+    "cancelVisible": true
+  },
+  {
+    "event": "state",
+    "state": "suggest",
+    "ms": 6218,
+    "pose": "speaking",
+    "cancelVisible": false
+  }
+]

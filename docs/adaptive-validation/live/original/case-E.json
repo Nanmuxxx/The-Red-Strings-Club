@@ -1,0 +1,30 @@
+{
+  "id": "E",
+  "story": "我也不知道自己到底是什么感受，好像有点累，又有点期待。",
+  "source": "live:qwen-flash",
+  "turns": [
+    {
+      "request": {
+        "schemaVersion": "2.0",
+        "consent": true,
+        "language": "zh",
+        "requestId": "852ca97b-c978-4555-b07e-7be19e6a2d82",
+        "turns": [
+          {
+            "role": "user",
+            "text": "我也不知道自己到底是什么感受，好像有点累，又有点期待。"
+          }
+        ]
+      },
+      "status": 429,
+      "attemptNumbers": [
+        8
+      ],
+      "sourceHeader": null,
+      "reply": null,
+      "error": "budget_unavailable"
+    }
+  ],
+  "finalReply": null,
+  "outcome": "budget_unavailable"
+}

@@ -1,0 +1,15 @@
+{
+  "source": "live:qwen-flash",
+  "currentCase": "A",
+  "requestId": "04a84b03-9a0f-4d4e-9fe0-1097e9dea37f",
+  "attempt": 1,
+  "status": 200,
+  "elapsedMs": 3778,
+  "responseSha256": "4970e3550bc272a52e3b147220ff05340c9ae0b1f3b62fb3f469868ba02875f4",
+  "requestIdFromProvider": "cf132d6f-97ef-97a8-8cfd-3153e137f034",
+  "promptTokens": 1224,
+  "completionTokens": 388,
+  "finishReason": "stop",
+  "responseModel": "qwen-flash",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"比赛晋级，又忙完了一段。想留住哪一刻的光？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"收到比赛晋级通知，既兴奋又为忙碌结束松了口气。\",\n  \"observedEmotions\": [\n    \"兴奋\",\n    \"松了一口气\",\n    \"疲惫后的平静\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"雀跃\",\n      \"labelEn\": \"Elated\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"提到晋级时的情绪反应。\",\n      \"flavorIntent\": [\n        \"甜\"\n      ]\n    },\n    {\n      \"labelZh\": \"释然\",\n      \"labelEn\": \"Relieved\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"强调连续忙碌后的放松感。\",\n      \"flavorIntent\": [\n        \"清\"\n      ]\n    },\n    {\n      \"labelZh\": \"轻盈\",\n      \"labelEn\": \"Light\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"忙碌结束带来的身体与心理的轻松。\",\n      \"flavorIntent\": [\n        \"淡\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"你提到了晋级的喜悦和忙碌告一段落的放松，这三股情绪共同构成了此刻的质地——雀跃是结果，释然是过程，轻盈是余韵。它们各自独立，不互相覆盖，适合用甜、清、淡来区分层次。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [\n    \"再加一点心跳的回响\",\n    \"让那口气多停一会儿\",\n    \"就留这三味\"\n  ]\n}"
+}

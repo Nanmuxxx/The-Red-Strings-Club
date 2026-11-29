@@ -1,0 +1,15 @@
+{
+  "source": "live:qwen-flash",
+  "currentCase": "D",
+  "requestId": "4df6be61-94b8-49dd-9cea-6c8e50093475",
+  "attempt": 6,
+  "status": 200,
+  "elapsedMs": 4383,
+  "responseSha256": "72db8b87ccf7c4e62d6d2916f83cced882541d979ba1dfe5545120aebd29b14d",
+  "requestIdFromProvider": "384d624c-364b-966c-9c6c-5e8f6bbf374d",
+  "promptTokens": 1221,
+  "completionTokens": 463,
+  "finishReason": "stop",
+  "responseModel": "qwen-flash",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"傍晚的路，连影子都走得慢了。想留下这份安静，还是它太重了？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"傍晚散步时感到生活异常安静，未发生具体事件，但这种平静带来微妙的情绪波动。\",\n  \"observedEmotions\": [\n    \"平静\",\n    \"疏离\",\n    \"轻微的空荡\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"静\",\n      \"labelEn\": \"Stillness\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"客人描述傍晚散步时的无声状态，强调‘什么特别事情都没有发生’，暗示一种深层的宁静感。\",\n      \"flavorIntent\": [\n        \"balanced\"\n      ]\n    },\n    {\n      \"labelZh\": \"轻\",\n      \"labelEn\": \"Lightness\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"‘突然觉得生活很安静’中的‘突然’透露出对日常平淡的觉察，带有轻微的失重感。\",\n      \"flavorIntent\": [\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"空\",\n      \"labelEn\": \"Hollow\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"安静本身成为一种存在感，暗示情绪上的留白或未被填满的状态。\",\n      \"flavorIntent\": [\n        \"round\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"根据客人提到的‘傍晚散步’与‘生活很安静’，提出以‘静’为基调，辅以‘轻’与‘空’的微妙张力，捕捉那种无事却有感的日常瞬间。三个情感独立且互不重复，分别对应感官、心理与存在层面的体验。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [\n    \"就留这三样\",\n    \"换一个更暖的底色\",\n    \"删掉‘空’，只留安静和轻\"\n  ]\n}"
+}

@@ -10,7 +10,7 @@
 
 ## Adaptive Emotional Strings · 本地集成验收
 
-[进入酒馆](http://127.0.0.1:8886/) · [经典六弦](http://127.0.0.1:8886/?strings=classic) · [集成验收记录](docs/adaptive-validation/ACCEPTANCE.md) · [上一阶段检查点](docs/adaptive/ACCEPTANCE.md)
+[进入酒馆](http://127.0.0.1:8886/) · [经典六弦](http://127.0.0.1:8886/?strings=classic) · [真实千问六案、录像与质量结论](docs/adaptive-validation/live/REVIEW.md) · [前一阶段集成验收记录](docs/adaptive-validation/ACCEPTANCE.md) · [上一阶段检查点](docs/adaptive/ACCEPTANCE.md)
 
 Web 从故事弦开始。听完 Isack 对故事的理解，你可以决定这杯要留下什么。模型不可用时，可以直接命名、定味、拨弦和出杯。便携版从经典六弦开始，也可以手动选择故事弦。
 

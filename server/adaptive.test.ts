@@ -38,6 +38,21 @@ describe('adaptive conversation contract with authored upstream fixtures', () =>
       expect(server.usage().attempts).toBe(1)
     })
   }
+  it('preserves inert suggestion text and still rejects excessive choices or invalid taste IDs', async () => {
+    const sample = compact(first.reply)
+    const choices = ['先保留这份理解']
+    async function check(raw: unknown) {
+      const adapter = createBartender(env, {fetchUpstream: async () => envelope(raw)})
+      return adapter.handle(post(first.story))
+    }
+    const reply = parseAdaptiveReply(await (await check({...sample,optionalChoices:choices})).json())
+    expect(reply.optionalChoices).toEqual(choices)
+    expect(reply.suggestedEmotionProfile).toEqual(first.reply.suggestedEmotionProfile)
+    expect((await check({...sample,optionalChoices:Array(4).fill('a')})).status).toBe(502)
+    expect((await check({...sample,optionalChoices:choices,suggestedEmotionProfile:[
+      {...sample.suggestedEmotionProfile[0],flavorIntent:['淡']},
+    ]})).status).toBe(502)
+  })
   it('advertises adaptive capability without a model call, and requires a valid consented story', async () => {
     const upstream = vi.fn()
     const server = createBartender(env, {fetchUpstream: upstream})

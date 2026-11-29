@@ -1,0 +1,55 @@
+{
+  "id": "E",
+  "story": "我也不知道自己到底是什么感受，好像有点累，又有点期待。",
+  "source": "live:qwen-flash",
+  "delivery": "offline replay of unchanged model content",
+  "attempt": 8,
+  "finalReply": {
+    "schemaVersion": "2.0",
+    "dialogue": "累，又带着点期待。想留哪一种感觉在杯子里？",
+    "conversationState": "suggest",
+    "storySummary": "客人感到疲惫与期待交织，尚未明确要保留哪种情绪。",
+    "observedEmotions": [
+      "疲惫",
+      "隐约的期待",
+      "未明的情绪波动"
+    ],
+    "suggestedEmotionProfile": {
+      "schemaVersion": "adaptive-1",
+      "strings": [
+        {
+          "id": "note-1",
+          "labelZh": "倦意",
+          "labelEn": "Tiredness",
+          "suggestedIntensity": 7,
+          "confirmedIntensity": null,
+          "rationale": "客人主动提及‘有点累’，是当前最明确的身体感受。",
+          "flavorIntent": [
+            "round"
+          ],
+          "source": "AI"
+        },
+        {
+          "id": "note-2",
+          "labelZh": "微光般的期待",
+          "labelEn": "Faint anticipation",
+          "suggestedIntensity": 5,
+          "confirmedIntensity": null,
+          "rationale": "‘又有点期待’暗示一种未被确认的、轻盈的希望。",
+          "flavorIntent": [
+            "fresh"
+          ],
+          "source": "AI"
+        }
+      ]
+    },
+    "suggestionReason": "你提到累和期待并存，两种感受都真实存在。我建议以‘倦意’为主调，用圆润的质地承载身体的重量；再加一点‘微光般的期待’，让那点未落定的光浮在表面。你可以调整它们的比例。",
+    "clarificationQuestion": null,
+    "readyForTuning": true,
+    "optionalChoices": [
+      "就留倦意",
+      "把期待放大一点",
+      "两个都轻轻放着"
+    ]
+  }
+}

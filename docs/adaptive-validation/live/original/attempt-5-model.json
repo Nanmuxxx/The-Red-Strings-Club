@@ -1,0 +1,15 @@
+{
+  "source": "live:qwen-flash",
+  "currentCase": "C",
+  "requestId": "8bca2e8d-b4ca-43ae-b6f9-ebd77695bd24",
+  "attempt": 5,
+  "status": 200,
+  "elapsedMs": 1633,
+  "responseSha256": "df7a8abd6b4b8bb4795c875da36f8c2a43c0de079ef684aaab241482392a0137",
+  "requestIdFromProvider": "10b273c0-aec4-95d1-a8d6-51562915d8c5",
+  "promptTokens": 1253,
+  "completionTokens": 134,
+  "finishReason": "stop",
+  "responseModel": "qwen-flash",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"准备了很久，成绩却没跟上。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是不甘心那段时间的努力，还是不甘心结果没变？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": [\n    \"努力的那些日子\",\n    \"成绩单刚出来时的感觉\",\n    \"还想再试一次\"\n  ]\n}"
+}

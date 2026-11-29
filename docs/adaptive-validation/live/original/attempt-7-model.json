@@ -1,0 +1,15 @@
+{
+  "source": "live:qwen-flash",
+  "currentCase": "D",
+  "requestId": "4df6be61-94b8-49dd-9cea-6c8e50093475",
+  "attempt": 7,
+  "status": 200,
+  "elapsedMs": 1544,
+  "responseSha256": "c95ecfe39112c4ee9a1cba3716aea1e2f71785fb78ff92633c2c3fc709c056bc",
+  "requestIdFromProvider": "d3b86319-49fb-9c47-852e-f2203ba5b1e6",
+  "promptTokens": 1251,
+  "completionTokens": 150,
+  "finishReason": "stop",
+  "responseModel": "qwen-flash",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"傍晚散步时，突然觉得生活很安静。想留下这份安静吗？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [\n    \"平静\",\n    \"疏离\",\n    \"轻微的空荡\"\n  ],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"想留下哪一刻的安静？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": [\n    \"就让这安静停在原地\",\n    \"加一点风声进去\",\n    \"什么也不留\"\n  ]\n}"
+}

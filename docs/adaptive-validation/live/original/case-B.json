@@ -1,0 +1,40 @@
+{
+  "id": "B",
+  "story": "和喜欢的人在站台告别，明知道很快会见面，还是舍不得松开手。",
+  "source": "live:qwen-flash",
+  "turns": [
+    {
+      "request": {
+        "schemaVersion": "2.0",
+        "requestId": "9ff2666e-bccc-4b99-a44f-c3435f7a0ace",
+        "consent": true,
+        "language": "zh",
+        "turns": [
+          {
+            "role": "user",
+            "text": "和喜欢的人在站台告别，明知道很快会见面，还是舍不得松开手。"
+          }
+        ]
+      },
+      "status": 200,
+      "attemptNumbers": [
+        3
+      ],
+      "sourceHeader": "qwen",
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了站台，又说舍不得松手。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是那句没说出口的话，还是手还贴在对方掌心的温度？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    }
+  ],
+  "finalReply": null,
+  "outcome": "budget_unavailable"
+}

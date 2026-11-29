@@ -1,0 +1,27 @@
+[
+  {
+    "stage": "initial",
+    "name": "桃园午后",
+    "parts": "乌龙茶汤\n115 mL\n桃泥\n45 mL\n苹果汁\n20 mL"
+  },
+  {
+    "stage": "renamed",
+    "name": "西柚泡影",
+    "parts": "葡萄柚汁\n70 mL\n接骨木花糖浆\n10 mL\n无糖苏打水\n100 mL"
+  },
+  {
+    "stage": "removed",
+    "name": "番石榴晚风",
+    "parts": "菠萝汁\n80 mL\n凉饮用水\n60 mL\n番石榴泥\n30 mL\n青柠汁\n10 mL"
+  },
+  {
+    "stage": "added",
+    "name": "野莓双重奏",
+    "parts": "红茶汤\n85 mL\n蔓越莓果汁饮\n50 mL\n草莓泥\n45 mL"
+  },
+  {
+    "stage": "final",
+    "name": "番石榴晚风",
+    "parts": "菠萝汁\n80 mL\n凉饮用水\n55 mL\n番石榴泥\n35 mL\n青柠汁\n10 mL"
+  }
+]

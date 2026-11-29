@@ -1,0 +1,49 @@
+{
+  "id": "D",
+  "story": "今天什么特别的事情都没有发生，只是在傍晚散步时突然觉得生活很安静。",
+  "source": "live:qwen-flash",
+  "turns": [
+    {
+      "request": {
+        "schemaVersion": "2.0",
+        "consent": true,
+        "language": "zh",
+        "requestId": "4df6be61-94b8-49dd-9cea-6c8e50093475",
+        "turns": [
+          {
+            "role": "user",
+            "text": "今天什么特别的事情都没有发生，只是在傍晚散步时突然觉得生活很安静。"
+          }
+        ]
+      },
+      "status": 200,
+      "attemptNumbers": [
+        6,
+        7
+      ],
+      "sourceHeader": "qwen",
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "傍晚散步时，突然觉得生活很安静。想留下这份安静吗？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [
+          "平静",
+          "疏离",
+          "轻微的空荡"
+        ],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "想留下哪一刻的安静？",
+        "readyForTuning": false,
+        "optionalChoices": [
+          "就让这安静停在原地",
+          "加一点风声进去",
+          "什么也不留"
+        ]
+      }
+    }
+  ],
+  "finalReply": null,
+  "outcome": "budget_unavailable"
+}

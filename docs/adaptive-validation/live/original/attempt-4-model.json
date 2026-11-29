@@ -1,0 +1,15 @@
+{
+  "source": "live:qwen-flash",
+  "currentCase": "C",
+  "requestId": "8bca2e8d-b4ca-43ae-b6f9-ebd77695bd24",
+  "attempt": 4,
+  "status": 200,
+  "elapsedMs": 5416,
+  "responseSha256": "fb3a5fcc61f61e63a3a0cc6f071f2b487c05344f48e5c82ca8218dba7578a397",
+  "requestIdFromProvider": "8e7fa37e-9062-95bd-be2c-920e54725e91",
+  "promptTokens": 1223,
+  "completionTokens": 411,
+  "finishReason": "stop",
+  "responseModel": "qwen-flash",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"准备了很久，成绩却没出来。想留下的，是那份不甘心，还是还没放下的坚持？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"为考试付出大量努力但结果不理想，内心充满不甘与未尽的坚持。\",\n  \"observedEmotions\": [\n    \"不甘心\",\n    \"疲惫\",\n    \"犹豫\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"不甘\",\n      \"labelEn\": \"Unwillingness to let go\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"反复强调准备很久，说明投入了真实的心力，结果落差带来深层失落。\",\n      \"flavorIntent\": [\n        \" bitter\"\n      ]\n    },\n    {\n      \"labelZh\": \"坚持\",\n      \"labelEn\": \"Persistence\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"不愿放弃的念头在话语中自然浮现，是行动背后的暗流。\",\n      \"flavorIntent\": [\n        \" fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"迟疑\",\n      \"labelEn\": \"Hesitation\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"没有直接说继续或放弃，说明内心仍在权衡，未完全决断。\",\n      \"flavorIntent\": [\n        \" round\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"你提到准备很久却成绩不理想，不甘心是真实的，但‘不想放弃’也说明仍有前行的意愿。这三股情绪交织，构成此刻的真实质地：不甘、坚持与迟疑。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [\n    \"只留不甘\",\n    \"只留坚持\",\n    \"让迟疑也说话\"\n  ]\n}"
+}

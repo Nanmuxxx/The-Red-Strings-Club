@@ -1,0 +1,65 @@
+[
+  {
+    "case": "A",
+    "attempt": 1,
+    "status": 502,
+    "state": null,
+    "rawContentUsedWithoutEdits": true
+  },
+  {
+    "case": "A",
+    "attempt": 2,
+    "status": 502,
+    "state": null,
+    "rawContentUsedWithoutEdits": true
+  },
+  {
+    "case": "B",
+    "attempt": 3,
+    "status": 200,
+    "state": "clarify",
+    "rawContentUsedWithoutEdits": true
+  },
+  {
+    "case": "C",
+    "attempt": 4,
+    "status": 502,
+    "state": null,
+    "rawContentUsedWithoutEdits": true
+  },
+  {
+    "case": "C",
+    "attempt": 5,
+    "status": 200,
+    "state": "clarify",
+    "rawContentUsedWithoutEdits": true
+  },
+  {
+    "case": "D",
+    "attempt": 6,
+    "status": 200,
+    "state": "suggest",
+    "rawContentUsedWithoutEdits": true
+  },
+  {
+    "case": "D",
+    "attempt": 7,
+    "status": 200,
+    "state": "clarify",
+    "rawContentUsedWithoutEdits": true
+  },
+  {
+    "case": "E",
+    "attempt": 8,
+    "status": 200,
+    "state": "suggest",
+    "rawContentUsedWithoutEdits": true
+  },
+  {
+    "case": "F",
+    "attempt": 9,
+    "status": 200,
+    "state": "clarify",
+    "rawContentUsedWithoutEdits": true
+  }
+]

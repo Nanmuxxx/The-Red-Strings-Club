@@ -1,0 +1,232 @@
+{
+  "source": "live:qwen-flash",
+  "delivery": "recorded reply replayed locally",
+  "story": "我也不知道自己到底是什么感受，好像有点累，又有点期待。",
+  "observed": [
+    "疲惫",
+    "隐约的期待",
+    "未明的情绪波动"
+  ],
+  "suggestedStrings": {
+    "schemaVersion": "adaptive-1",
+    "strings": [
+      {
+        "id": "note-1",
+        "labelZh": "倦意",
+        "labelEn": "Tiredness",
+        "suggestedIntensity": 7,
+        "confirmedIntensity": null,
+        "rationale": "客人主动提及‘有点累’，是当前最明确的身体感受。",
+        "flavorIntent": [
+          "round"
+        ],
+        "source": "AI"
+      },
+      {
+        "id": "note-2",
+        "labelZh": "微光般的期待",
+        "labelEn": "Faint anticipation",
+        "suggestedIntensity": 5,
+        "confirmedIntensity": null,
+        "rationale": "‘又有点期待’暗示一种未被确认的、轻盈的希望。",
+        "flavorIntent": [
+          "fresh"
+        ],
+        "source": "AI"
+      }
+    ]
+  },
+  "guestConfirmed": {
+    "archiveId": "ff55e26b-e3fa-4845-ad2e-f48f4d9e765b",
+    "cup": {
+      "schemaVersion": "3.0",
+      "matrixVersion": "adaptive-flavor/1.0",
+      "confirmedEmotion": {
+        "schemaVersion": "adaptive-1",
+        "strings": [
+          {
+            "id": "note-1",
+            "labelZh": "倦意",
+            "labelEn": "Tiredness",
+            "suggestedIntensity": 7,
+            "confirmedIntensity": 7,
+            "rationale": "",
+            "flavorIntent": [
+              "round"
+            ],
+            "source": "AI"
+          },
+          {
+            "id": "note-2",
+            "labelZh": "微光般的期待",
+            "labelEn": "Faint anticipation",
+            "suggestedIntensity": 5,
+            "confirmedIntensity": 5,
+            "rationale": "",
+            "flavorIntent": [
+              "fresh"
+            ],
+            "source": "AI"
+          }
+        ]
+      },
+      "storySummary": "这一杯想留下倦意。",
+      "engineVersion": "2.0.0",
+      "ingredientDatabaseVersion": "2026.11.1",
+      "recipeLibraryVersion": "2026.11.1",
+      "stage": "final",
+      "id": "[3,\"peach-oolong\",\"1\",\"zero-proof\",\"adaptive-flavor/1.0\",[[\"note-1\",\"倦意\",\"Tiredness\",7,7,[\"round\"],\"AI\"],[\"note-2\",\"微光般的期待\",\"Faint anticipation\",5,5,[\"fresh\"],\"AI\"]],[0,0,0,0,1,0],[\"apple\",\"black-tea\",\"green-tea\",\"jasmine\",\"lemon\",\"lime\",\"milk\",\"oolong\",\"orange\",\"pear\",\"strawberry\",\"water\"],[\"orange\"],[\"milk\"],null,false,[[\"oolong\",\"oolong\",115],[\"peach\",\"pear\",45],[\"apple\",\"apple\",20]],[[\"oolong\",\"oolong\",110],[\"peach\",\"pear\",45],[\"apple\",\"apple\",20]]]",
+      "baseRecipeId": "peach-oolong",
+      "recipeVersion": "1",
+      "category": "zero-proof",
+      "name": "桃园午后",
+      "targetFlavor": {
+        "acidity": 0.21167,
+        "sweetness": 0.33083,
+        "bitterness": 0.16167,
+        "spice": 0.06917,
+        "freshness": 0.74917,
+        "body": 0.56917
+      },
+      "estimatedFlavor": {
+        "acidity": 0.16935,
+        "sweetness": 0.29714,
+        "bitterness": 0.27442,
+        "spice": 0.06861,
+        "freshness": 0.61143,
+        "body": 0.46571
+      },
+      "recommendedRecipe": [
+        {
+          "slotId": "oolong",
+          "ingredientId": "oolong",
+          "ml": 115
+        },
+        {
+          "slotId": "peach",
+          "ingredientId": "pear",
+          "ml": 45
+        },
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "ml": 20
+        }
+      ],
+      "ingredients": [
+        {
+          "slotId": "oolong",
+          "ingredientId": "oolong",
+          "name": "乌龙茶汤",
+          "amount": 110,
+          "unit": "mL"
+        },
+        {
+          "slotId": "peach",
+          "ingredientId": "pear",
+          "name": "梨泥",
+          "amount": 45,
+          "unit": "mL"
+        },
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "name": "苹果汁",
+          "amount": 20,
+          "unit": "mL"
+        }
+      ],
+      "totalVolumeMl": 175,
+      "steps": [
+        "乌龙茶汤：用饮用水按包装冲泡指定的无糖原料，滤去茶叶或花草，冷却后取茶汤。",
+        "梨泥：选新鲜成熟的单一水果，去除不可食的皮、籽和核，压细过筛；量取可流动果泥。",
+        "苹果汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+        "量取110 mL 乌龙茶汤、45 mL 梨泥、20 mL 苹果汁，倒入杯中，用吧勺拌匀。"
+      ],
+      "tastePreferences": {
+        "freshness": 1
+      },
+      "ingredientConstraints": {
+        "excluded": [
+          "orange"
+        ],
+        "allergens": [
+          "milk"
+        ],
+        "adultConfirmed": false,
+        "available": [
+          "green-tea",
+          "oolong",
+          "black-tea",
+          "jasmine",
+          "apple",
+          "orange",
+          "lemon",
+          "lime",
+          "pear",
+          "strawberry",
+          "water",
+          "milk"
+        ]
+      },
+      "equipment": [
+        "杯子",
+        "量杯",
+        "长勺"
+      ],
+      "validation": {
+        "status": "valid",
+        "issues": []
+      },
+      "explanation": [
+        "清爽度主要来自乌龙茶汤，醇厚度主要来自乌龙茶汤。",
+        "按你的六弦与口味，这杯的六维风味距离为 0.089（越小越接近）。",
+        "排序得分 0.117，含替换 1 处、相对原方改动 10 mL 及 3 件工具的折算；分数越低越靠前。",
+        "口味修正（内部刻度）：清爽度 49→75。",
+        "手边缺少桃泥。这处将桃泥替为梨泥。",
+        "整杯 180 mL，从一种原料移出 5 mL，补给另一种。各项用量与占比均在本方范围内。"
+      ],
+      "alternatives": [
+        "实倒乌龙茶汤 110 mL，原建议乌龙茶汤 115 mL。"
+      ],
+      "allergenNotes": [
+        "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+      ],
+      "provenance": [
+        "tea-juice",
+        "purees",
+        "tea-oolong",
+        "apple"
+      ]
+    },
+    "normalized": [
+      {
+        "id": "note-1",
+        "weight": 0.5833333333333334,
+        "direction": {
+          "acidity": 0.12,
+          "sweetness": 0.46,
+          "bitterness": 0.22,
+          "spice": 0.09,
+          "freshness": 0.16,
+          "body": 0.89
+        }
+      },
+      {
+        "id": "note-2",
+        "weight": 0.4166666666666667,
+        "direction": {
+          "acidity": 0.34,
+          "sweetness": 0.15,
+          "bitterness": 0.08,
+          "spice": 0.04,
+          "freshness": 0.95,
+          "body": 0.12
+        }
+      }
+    ]
+  },
+  "explicitGuestVariants": [],
+  "remake": "VERIFIED",
+  "replayUpstreamCalls": 0
+}

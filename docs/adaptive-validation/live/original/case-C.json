@@ -1,0 +1,45 @@
+{
+  "id": "C",
+  "story": "明明为考试准备了很久，成绩却不理想，我有些不甘心，又不想就这样放弃。",
+  "source": "live:qwen-flash",
+  "turns": [
+    {
+      "request": {
+        "schemaVersion": "2.0",
+        "consent": true,
+        "language": "zh",
+        "requestId": "8bca2e8d-b4ca-43ae-b6f9-ebd77695bd24",
+        "turns": [
+          {
+            "role": "user",
+            "text": "明明为考试准备了很久，成绩却不理想，我有些不甘心，又不想就这样放弃。"
+          }
+        ]
+      },
+      "status": 200,
+      "attemptNumbers": [
+        4,
+        5
+      ],
+      "sourceHeader": "qwen",
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "准备了很久，成绩却没跟上。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是不甘心那段时间的努力，还是不甘心结果没变？",
+        "readyForTuning": false,
+        "optionalChoices": [
+          "努力的那些日子",
+          "成绩单刚出来时的感觉",
+          "还想再试一次"
+        ]
+      }
+    }
+  ],
+  "finalReply": null,
+  "outcome": "budget_unavailable"
+}

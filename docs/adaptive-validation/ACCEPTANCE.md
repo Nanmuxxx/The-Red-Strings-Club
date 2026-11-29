@@ -1,5 +1,7 @@
 # 故事弦 · 本地集成验收
 
+此页为授权前的历史检查点。授权后的 9 次实际请求、六案原始输出及录屏见[真实千问验收](live/REVIEW.md)。
+
 2026-11-29，`integration/adaptive-validation`，基线 `d28f53a03ed8352955757e5b91888175354f2d57`。工程集成 **VERIFIED**，六案真实模型质量 **BLOCKED**。V0.9 的命名和公开发布留待 Owner 验收。
 
 [本机 Web](http://127.0.0.1:8886/) · [Classic](http://127.0.0.1:8886/?strings=classic) · [Git 与三层语义](INTEGRATION.md)

@@ -98,6 +98,10 @@ export function createConversation(
     const canConnect = available && (!adaptive || adaptiveService)
     byId('aiMode').textContent = localOpening && adaptive && !canConnect ? w.manualLocal : w.mode[mode]
     if (localOpening && canConnect) byId('aiMode').textContent += ' · ' + w.available
+    if (state === 'waiting') {
+      byId('aiMode').dataset.mode = 'online'
+      byId('aiMode').textContent = w.pendingMode
+    }
     byId('talkLanguage').textContent = language === 'zh' ? 'EN' : '中文'
     byId('talkLanguage').setAttribute('aria-label', language === 'zh' ? 'Switch dialogue to English' : '切换对白到中文')
     byId('talkLanguage').disabled = state === 'waiting'
@@ -274,6 +278,9 @@ export function createConversation(
     say(words().waiting)
     repaint()
     byId('cancelTalk').focus({preventScroll:true})
+    const slowReply = window.setTimeout(() => {
+      if (generation === ticket && state === 'waiting') say(words().stillWaiting)
+    }, 5000)
     const deadline = window.setTimeout(() => controller.abort(), 45000)
     try {
       const memory = readMemory()
@@ -310,6 +317,7 @@ export function createConversation(
     } catch {
       if (generation === ticket) fail()
     } finally {
+      clearTimeout(slowReply)
       clearTimeout(deadline)
       if (generation === ticket) active = null
     }

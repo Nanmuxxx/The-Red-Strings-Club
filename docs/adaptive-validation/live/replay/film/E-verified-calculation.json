@@ -1,0 +1,240 @@
+[
+  {
+    "stage": "initial",
+    "name": "桃园午后",
+    "parts": "乌龙茶汤\n115 mL\n桃泥\n45 mL\n苹果汁\n20 mL",
+    "target": {
+      "acidity": 0.21167,
+      "sweetness": 0.33083,
+      "bitterness": 0.16167,
+      "spice": 0.06917,
+      "freshness": 0.48917,
+      "body": 0.56917
+    },
+    "recipeId": "peach-oolong",
+    "ml": [
+      {
+        "slotId": "oolong",
+        "ingredientId": "oolong",
+        "ml": 115
+      },
+      {
+        "slotId": "peach",
+        "ingredientId": "peach",
+        "ml": 45
+      },
+      {
+        "slotId": "apple",
+        "ingredientId": "apple",
+        "ml": 20
+      }
+    ],
+    "weights": [
+      [
+        "倦意",
+        7,
+        [
+          "round"
+        ]
+      ],
+      [
+        "微光般的期待",
+        5,
+        [
+          "fresh"
+        ]
+      ]
+    ]
+  },
+  {
+    "stage": "renamed",
+    "name": "西柚泡影",
+    "parts": "葡萄柚汁\n70 mL\n接骨木花糖浆\n10 mL\n无糖苏打水\n100 mL",
+    "target": {
+      "acidity": 0.66667,
+      "sweetness": 0.1675,
+      "bitterness": 0.10333,
+      "spice": 0.06333,
+      "freshness": 0.775,
+      "body": 0.16667
+    },
+    "recipeId": "grapefruit-spritz",
+    "ml": [
+      {
+        "slotId": "grapefruit",
+        "ingredientId": "grapefruit",
+        "ml": 70
+      },
+      {
+        "slotId": "elderflower-syrup",
+        "ingredientId": "elderflower-syrup",
+        "ml": 10
+      },
+      {
+        "slotId": "soda",
+        "ingredientId": "soda",
+        "ml": 100
+      }
+    ],
+    "weights": [
+      [
+        "想留下的盼头",
+        7,
+        [
+          "tart"
+        ]
+      ],
+      [
+        "微光般的期待",
+        5,
+        [
+          "fresh"
+        ]
+      ]
+    ]
+  },
+  {
+    "stage": "removed",
+    "name": "番石榴晚风",
+    "parts": "菠萝汁\n80 mL\n凉饮用水\n60 mL\n番石榴泥\n30 mL\n青柠汁\n10 mL",
+    "target": {
+      "acidity": 0.9,
+      "sweetness": 0.18,
+      "bitterness": 0.12,
+      "spice": 0.08,
+      "freshness": 0.65,
+      "body": 0.2
+    },
+    "recipeId": "guava-cooler",
+    "ml": [
+      {
+        "slotId": "pineapple",
+        "ingredientId": "pineapple",
+        "ml": 80
+      },
+      {
+        "slotId": "water",
+        "ingredientId": "water",
+        "ml": 60
+      },
+      {
+        "slotId": "guava",
+        "ingredientId": "guava",
+        "ml": 30
+      },
+      {
+        "slotId": "lime",
+        "ingredientId": "lime",
+        "ml": 10
+      }
+    ],
+    "weights": [
+      [
+        "想留下的盼头",
+        7,
+        [
+          "tart"
+        ]
+      ]
+    ]
+  },
+  {
+    "stage": "added",
+    "name": "野莓双重奏",
+    "parts": "红茶汤\n85 mL\n蔓越莓果汁饮\n50 mL\n草莓泥\n45 mL",
+    "target": {
+      "acidity": 0.575,
+      "sweetness": 0.29667,
+      "bitterness": 0.16167,
+      "spice": 0.08417,
+      "freshness": 0.44583,
+      "body": 0.4875
+    },
+    "recipeId": "berry-cup",
+    "ml": [
+      {
+        "slotId": "black-tea",
+        "ingredientId": "black-tea",
+        "ml": 85
+      },
+      {
+        "slotId": "cranberry",
+        "ingredientId": "cranberry",
+        "ml": 50
+      },
+      {
+        "slotId": "strawberry",
+        "ingredientId": "strawberry",
+        "ml": 45
+      }
+    ],
+    "weights": [
+      [
+        "想留下的盼头",
+        7,
+        [
+          "tart"
+        ]
+      ],
+      [
+        "让自己歇一会儿",
+        5,
+        [
+          "round"
+        ]
+      ]
+    ]
+  },
+  {
+    "stage": "final",
+    "name": "番石榴晚风",
+    "parts": "菠萝汁\n80 mL\n凉饮用水\n55 mL\n番石榴泥\n35 mL\n青柠汁\n10 mL",
+    "target": {
+      "acidity": 0.64,
+      "sweetness": 0.27333,
+      "bitterness": 0.15333,
+      "spice": 0.08333,
+      "freshness": 0.48667,
+      "body": 0.43
+    },
+    "recipeId": "guava-cooler",
+    "ml": [
+      {
+        "slotId": "pineapple",
+        "ingredientId": "pineapple",
+        "ml": 80
+      },
+      {
+        "slotId": "water",
+        "ingredientId": "water",
+        "ml": 55
+      },
+      {
+        "slotId": "guava",
+        "ingredientId": "guava",
+        "ml": 35
+      },
+      {
+        "slotId": "lime",
+        "ingredientId": "lime",
+        "ml": 10
+      }
+    ],
+    "weights": [
+      [
+        "想留下的盼头",
+        10,
+        [
+          "tart"
+        ]
+      ],
+      [
+        "让自己歇一会儿",
+        5,
+        [
+          "round"
+        ]
+      ]
+    ]
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "stage": "final",
+    "name": "桃园午后",
+    "parts": "乌龙茶汤\n115 mL\n桃泥\n40 mL\n苹果汁\n25 mL",
+    "target": {
+      "acidity": 0.27714,
+      "sweetness": 0.33857,
+      "bitterness": 0.1581,
+      "spice": 0.08286,
+      "freshness": 0.51,
+      "body": 0.46381
+    },
+    "recipeId": "peach-oolong",
+    "ml": [
+      {
+        "slotId": "oolong",
+        "ingredientId": "oolong",
+        "ml": 115
+      },
+      {
+        "slotId": "peach",
+        "ingredientId": "peach",
+        "ml": 40
+      },
+      {
+        "slotId": "apple",
+        "ingredientId": "apple",
+        "ml": 25
+      }
+    ],
+    "weights": [
+      [
+        "静",
+        10,
+        [
+          "balanced"
+        ]
+      ],
+      [
+        "轻",
+        5,
+        [
+          "fresh"
+        ]
+      ],
+      [
+        "空",
+        6,
+        [
+          "round"
+        ]
+      ]
+    ]
+  }
+]

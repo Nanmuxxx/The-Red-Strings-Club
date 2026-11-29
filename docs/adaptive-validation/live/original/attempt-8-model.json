@@ -1,0 +1,15 @@
+{
+  "source": "live:qwen-flash",
+  "currentCase": "E",
+  "requestId": "852ca97b-c978-4555-b07e-7be19e6a2d82",
+  "attempt": 8,
+  "status": 200,
+  "elapsedMs": 3678,
+  "responseSha256": "aa1deac54706e75c3de19b666e2016dd97e4442564701bb0bb8ff775837292a2",
+  "requestIdFromProvider": "a45393d8-276e-9377-a08c-b7dd1a4eaafb",
+  "promptTokens": 1218,
+  "completionTokens": 352,
+  "finishReason": "stop",
+  "responseModel": "qwen-flash",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"累，又带着点期待。想留哪一种感觉在杯子里？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"客人感到疲惫与期待交织，尚未明确要保留哪种情绪。\",\n  \"observedEmotions\": [\n    \"疲惫\",\n    \"隐约的期待\",\n    \"未明的情绪波动\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"倦意\",\n      \"labelEn\": \"Tiredness\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"客人主动提及‘有点累’，是当前最明确的身体感受。\",\n      \"flavorIntent\": [\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"微光般的期待\",\n      \"labelEn\": \"Faint anticipation\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"‘又有点期待’暗示一种未被确认的、轻盈的希望。\",\n      \"flavorIntent\": [\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"你提到累和期待并存，两种感受都真实存在。我建议以‘倦意’为主调，用圆润的质地承载身体的重量；再加一点‘微光般的期待’，让那点未落定的光浮在表面。你可以调整它们的比例。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [\n    \"就留倦意\",\n    \"把期待放大一点\",\n    \"两个都轻轻放着\"\n  ]\n}"
+}

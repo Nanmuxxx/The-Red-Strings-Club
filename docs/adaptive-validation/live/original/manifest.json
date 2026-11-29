@@ -1,0 +1,28 @@
+{
+  "runId": "owner-20261129-six-stories",
+  "source": "live:qwen-flash",
+  "cap": 9,
+  "startedAt": "2026-11-29T02:59:52.934Z",
+  "model": "qwen-flash",
+  "provider": "Alibaba Cloud DashScope, Beijing",
+  "completionLimitPerAttempt": 800,
+  "maxClarificationsPerCase": 1,
+  "paidAttempts": 9,
+  "reserved": 9,
+  "usage": {
+    "attempts": 9,
+    "promptTokens": 11090,
+    "completionTokens": 2507,
+    "unmeteredAttempts": 0
+  },
+  "outcomes": {
+    "A": "invalid_output",
+    "B": "budget_unavailable",
+    "C": "budget_unavailable",
+    "D": "budget_unavailable",
+    "E": "budget_unavailable",
+    "F": "budget_unavailable"
+  },
+  "completed": true,
+  "finishedAt": "2026-11-29T03:00:20.897Z"
+}

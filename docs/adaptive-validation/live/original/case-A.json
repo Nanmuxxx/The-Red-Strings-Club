@@ -1,0 +1,31 @@
+{
+  "id": "A",
+  "story": "收到比赛晋级通知，既兴奋，又为终于结束连续几天的忙碌而松了口气。",
+  "source": "live:qwen-flash",
+  "turns": [
+    {
+      "request": {
+        "schemaVersion": "2.0",
+        "requestId": "04a84b03-9a0f-4d4e-9fe0-1097e9dea37f",
+        "consent": true,
+        "language": "zh",
+        "turns": [
+          {
+            "role": "user",
+            "text": "收到比赛晋级通知，既兴奋，又为终于结束连续几天的忙碌而松了口气。"
+          }
+        ]
+      },
+      "status": 502,
+      "attemptNumbers": [
+        1,
+        2
+      ],
+      "sourceHeader": null,
+      "reply": null,
+      "error": "invalid_output"
+    }
+  ],
+  "finalReply": null,
+  "outcome": "invalid_output"
+}
