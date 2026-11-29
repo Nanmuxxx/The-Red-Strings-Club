@@ -18,8 +18,8 @@ import { createPrivateRoom } from '../private-pantry/room'
 import { createAdaptiveInstrument } from './adaptive'
 import { drawStrings } from './board'
 import { stringColor } from './color'
-import { recommend, recommendBase } from '../../engines/advanced'
-import type { SearchResult } from '../../domain/mixology/types'
+import { axisNames, recommend, recommendBase } from '../../engines/advanced'
+import { axes, type SearchResult } from '../../domain/mixology/types'
 import { createPantry } from '../mixology/pantry'
 import { freshPantry, ingredientName, hasSettings, type BenchPlan } from '../mixology/plan'
 
@@ -78,13 +78,23 @@ export function createTuner(
     render()
   }
 
-  function entry(): Entry {
+  function entry(expression = adaptive.confirmed): Entry {
     if (adaptive.enabled) return {
-      story, alcohol, key: ordering[0], ...(adaptive.confirmed ? {adaptive: adaptive.confirmed} : {}),
+      story, alcohol, key: ordering[0], ...(expression ? {adaptive: expression} : {}),
     }
     const draft = { story, alcohol, chord: [...tuning.levels], key: tuning.tie }
     return { ...draft, key: chordInfo(draft)?.main ?? tuning.tie }
   }
+
+  const meters = Object.fromEntries(axes.map(axis => {
+    const label = node('label', axisNames[axis])
+    const meter = node('meter', '')
+    meter.min = 0
+    meter.max = 100
+    label.append(meter)
+    byId('previewFlavor').append(label)
+    return [axis, meter]
+  })) as Record<typeof axes[number], HTMLMeterElement>
 
   function draw() {
     drawStrings(tuning, entry(), ringing, adaptive.enabled ? adaptive.slots : undefined)
@@ -112,7 +122,7 @@ export function createTuner(
     byId('makeLead').hidden = dynamic
     byId('legacyMode').parentElement!.hidden = dynamic
     byId('stringHelp').textContent = dynamic
-      ? '上下拨弦，选择这杯酒要表达的强弱。弦上的刻度用于创作，不作心理诊断。'
+      ? '上下拨弦，酒方会随之变化。刻度代表你想在杯里留下的强弱。'
       : '点弦选中，上下拖动改变强弱。最响的一根作主弦。'
     let profile
     try {
@@ -137,7 +147,7 @@ export function createTuner(
     byId('hard').disabled = softOnly
     byId('hard').title = softOnly ? '私人酒柜已选择只推荐无酒精饮品。' : ''
     const dislikes = usePrivate.checked ? profile.disliked : []
-    const draft = entry()
+    const draft = entry(dynamic ? adaptive.preview : null)
     const chord = dynamic ? null : chordInfo(draft)
     const selected = tuning.selected
     const level = tuning.levels[ordering.indexOf(selected)]
@@ -171,17 +181,19 @@ export function createTuner(
     byId('recipeModeLabel').textContent = advanced ? 'Isack 的手写酒方 · 风味调配' : 'Isack 的手写酒方 · 初赛原方'
     byId('tuneSummary').textContent =
       chord?.summary ?? '所有弦都已静音。拨响任意一根，就能开出酒方。'
-    if (dynamic) byId('tuneSummary').textContent = adaptive.confirmed?.strings
-      .map(s => s.labelZh + ' ' + s.confirmedIntensity + '/10').join(' · ') ?? ''
+    if (dynamic) {
+      byId('recipeModeLabel').textContent = adaptive.confirmed ? '已定酒方' : '随弦试配'
+      byId('tuneSummary').textContent = ''
+    }
     for (const id of ['recipeModeLabel','tuneRecipe','tuneSummary','tuneReason','tuneParts'] as const) {
-      byId(id).hidden = dynamic && !adaptive.confirmed
+      byId(id).hidden = dynamic && !draft.adaptive
     }
     byId('formulaNotes').hidden = true
     plan = null
     let name = '等待第一根弦'
     let reason = ''
     let parts: [string, number][] = []
-    if ((chord || adaptive.confirmed) && advanced) {
+    if ((chord || draft.adaptive) && advanced) {
       const constraints = { ...pantry.constraints, adultConfirmed: alcohol }
       const key = JSON.stringify([draft.adaptive, draft.chord, draft.key, alcohol, pantry, dislikes])
       if (key !== searchKey) {
@@ -227,7 +239,19 @@ export function createTuner(
       parts = legacy.ingredients
       reason = tunedExtras(draft, menu[draft.key]).how || menu[draft.key].reason
     }
-    byId('toMix').disabled = !plan
+    byId('toMix').disabled = !plan || (dynamic && !adaptive.confirmed)
+    const flavor = dynamic && plan?.mode === 'advanced' ? plan.candidate.target : null
+    const palette = byId('previewFlavor')
+    palette.hidden = !flavor
+    if (flavor) {
+      for (const axis of axes) {
+        const meter = meters[axis]
+        const value = Math.round(flavor[axis] * 100)
+        meter.value = value
+        meter.textContent = String(value)
+        meter.title = axisNames[axis] + ' ' + value + '/100'
+      }
+    }
     byId('tuneRecipe').textContent = name
     byId('tuneReason').textContent = reason
     byId('tuneParts').replaceChildren(...parts.map(([label, amount]) => {
@@ -358,6 +382,9 @@ export function createTuner(
   return {
     openPrivateRoom,
     isPlanCurrent,
+    get previewForNaming() {
+      return plan?.mode === 'advanced' ? { entry: entry(adaptive.enabled ? adaptive.preview : null), plan } : null
+    },
     get ready() { return !!tuning.levels.length },
     open(text: string, start: StartingPoint, locale: Language) {
       language = locale

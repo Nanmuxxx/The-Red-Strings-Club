@@ -180,6 +180,19 @@
               </div>
             </div>
             <aside class="tuneSlip">
+              <div class="who" id="recipeModeLabel">Isack 的手写酒方</div>
+              <h3 id="tuneCupName" hidden></h3>
+              <h3 id="tuneRecipe"></h3>
+              <p id="tuneSummary"></p>
+              <div id="previewFlavor" role="group" aria-label="目标风味" hidden></div>
+              <div id="tuneParts"></div>
+              <p id="tuneReason"></p>
+              <details id="formulaNotes" class="slipNotes" hidden>
+                <summary>翻看配方依据</summary>
+                <ul id="formulaReasons"></ul>
+                <label for="candidateChoice">选择酒方</label>
+                <select id="candidateChoice"></select>
+              </details>
               <div id="stringLetter" hidden>
                 <div class="who" id="letterByline">Isack 的调弦手记</div>
                 <h3 id="letterName"></h3>
@@ -199,17 +212,6 @@
                   <button class="word" id="removeString">卸下这根弦</button>
                 </div>
               </div>
-              <div class="who" id="recipeModeLabel">Isack 的手写酒方</div>
-              <h3 id="tuneRecipe"></h3>
-              <p id="tuneSummary"></p>
-              <div id="tuneParts"></div>
-              <p id="tuneReason"></p>
-              <details id="formulaNotes" class="slipNotes" hidden>
-                <summary>翻看配方依据</summary>
-                <ul id="formulaReasons"></ul>
-                <label for="candidateChoice">选择酒方</label>
-                <select id="candidateChoice"></select>
-              </details>
               <p id="stringFeedback" role="status" aria-live="polite"></p>
               <div id="stringDecisions" hidden>
                 <button id="sealStrings" class="solid">确认情绪，生成酒方</button>
