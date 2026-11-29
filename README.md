@@ -2,110 +2,57 @@
 
 > 「坐吧。今天，哪一刻还留在你心里？」—— 酒保 Isack
 
-一间为调酒新手开门的像素酒馆。把今晚的经历讲给 Isack，再亲手决定想把哪种感受留在杯里。离开时，你可以带走一张在家也能照着做的酒单。
+一间可以把故事调成鸡尾酒的像素酒馆。讲一段经历，听听酒保 Isack 从中听出了哪些情绪，再亲手拨弦，决定这杯酒要留下什么。有人告别时最舍不得，最后却想为下一次见面调一杯。
 
-**[千问正式网页版 · 自适应情绪弦](https://d6bl5jxzacs0.agentqw.com/)** · [初赛历史版](https://p8hx0gx8m7tl.agentqw.com/)
+**[进入酒馆 · 和 AI 酒保聊聊](https://redstrings-bartender.isack-club-2b72d.workers.dev/)**　·　[直接玩经典六弦](https://redstrings-bartender.isack-club-2b72d.workers.dev/?strings=classic)
 
-正式网页现可手动定弦、调酒和保存本机酒单。当前千问作品托管仅发布 HTML，公网 AI 酒保和会员同步尚未接入。[发布及服务端配置](docs/adaptive-validation/QIANWEN-RELEASE.md)
+网页版无需注册。在线酒保通过 Cloudflare Workers 接入北京地域的千问 `qwen-flash`。你也可以选择「留在本地」，自己为情绪命名。
 
-![游戏实机画面：暗酒红色的墙纸上亮着红色招牌，Isack 站在木吧台后等你开口。](docs/images/club.png)
+![红弦俱乐部的像素吧台，酒保 Isack 站在霓虹招牌下。](docs/images/club.png)
 
-## Adaptive Emotional Strings · 本地集成验收
+## 第一杯，试试《旧音》
 
-[进入酒馆](http://127.0.0.1:8886/) · [经典六弦](http://127.0.0.1:8886/?strings=classic) · [真实千问六案、录像与质量结论](docs/adaptive-validation/live/REVIEW.md) · [前一阶段集成验收记录](docs/adaptive-validation/ACCEPTANCE.md) · [上一阶段检查点](docs/adaptive/ACCEPTANCE.md)
+一次线上试玩里，我们讲了一个修好旧唱机的故事。音乐重新响起，讲故事的人想起了一位老朋友。Isack 听出了「重逢」和「思念」，为这杯酒题名《旧音》。
 
-Web 从故事弦开始。听完 Isack 对故事的理解，你可以决定这杯要留下什么。模型不可用时，可以直接命名、定味、拨弦和出杯。便携版从经典六弦开始，也可以手动选择故事弦。
+![《旧音》的调弦画面。左边把重逢调到了零，留下六分思念；右边显示酒名、六维风味和四种原料的毫升数。](docs/images/isack-tuning.png)
 
-## V0.8 Connected Experience · 本机体验
+<!-- 线上实机截图，使用虚构故事，来自本项目 4bb9cc4 版本。SHA-256: 3d0ec9010499cdf376b478aa27d65754ab54c62b57ca16bdfb09773e0995944c。游戏画面与字体署名见下文。 -->
 
-可以直接作为旅客调酒。打开「房间 → 会员卡」可使用本地合成会员查看同步预览。收藏、酒柜和口味在你确认后才开始同步。隐私中心管理 Isack 记忆、设备及删除操作。便携版可直接双击离线运行。
+1. **讲故事。** 可以写真实或虚构的经历。你同意发送后，Isack 才会收到这段对话。他可能追问一句，也可能直接给出几根弦、建议强度和杯名。六个弦位可以留空。
+2. **调弦，边调边看酒方。** 上下拨动琴弦，或给它改名、换味、增删。右侧纸签会更新目标风味和原料用量。图里把「重逢」从建议的 7 调到 0，保留「思念」的 6；杯名仍是《旧音》，酒方落在带咖啡余味的「香草月台」。
+3. **亲手倒酒。** 默认先开无酒精酒方。选择「鸡尾酒」并确认已达到当地法定饮酒年龄，就能调含酒精的版本。点一下酒瓶取建议量，长按慢倒，也可以逐毫升微调。出杯时，纸酒单会记下实际倒入的用量。
+4. **留下这一晚。** 在「我的酒单」收藏、查看或照原方复做，也可以导出 PNG。公网版的收藏保存在当前浏览器。想把故事一起留下，收藏前勾选附上原文，它就会出现在这张酒单上。
 
-```sh
-npm ci
-npm run build
-CLUB_LOCAL_DIR="$HOME/Library/Application Support/RedStringsClub/v08-local-test" npm run preview:web -- --port 8798 --strictPort
-```
+## 同样两根弦，怎么调出两杯酒？
 
-本地验收使用 Node 24.22.0。真实模型预算由服务端 `BARTENDER_V08_SESSION_ATTEMPTS` 单独设置，默认 0。[本机 Web](http://127.0.0.1:8798/) · [Portable 单文件](dist/portable/index.html) · [V0.8 验收与证据](docs/v08/ACCEPTANCE.md) · [部署与恢复](docs/v08/PLATFORM.md)
+故事弦允许使用开放的情绪词。每根弦都有强弱，也可以兼有两种风味。配方引擎把你最后确认的组合换算成**酸、甜、苦、辛、清爽、醇厚**六项，再从 21 款基础鸡尾酒中筛选和调整配比。启用私人酒柜后，还会考虑手边的原料、工具和口味偏好。
 
-## V0.7 Integrated Alpha · 历史工作树
+下面两杯使用同一个酒柜、同样的两根弦，只交换强度。两杯都是 180 mL，基酒同为 25 mL。
 
-在集成工作树运行下列命令，然后打开 [本机 Web Edition](http://127.0.0.1:8797/)。无服务端配置时可以完成本地酒保、调酒与收藏的全流程。Portable Edition 双击打开 [单文件](dist/portable/index.html)。
+| 留在杯里的情绪 | 基础酒方 | 一杯的配比 |
+| --- | --- | --- |
+| 欢乐 8、思念 2 | 荔枝玫瑰窗 | 伏特加 25 mL、荔枝泥 55 mL、葡萄果汁饮 75 mL、柠檬汁 17 mL、玫瑰糖浆 8 mL |
+| 欢乐 2、思念 8 | 香草月台 | 白朗姆酒 25 mL、无糖燕麦饮 100 mL、冷却浓缩咖啡 40 mL、香草糖浆 15 mL |
 
-```sh
-npm ci
-npm run build
-npm run preview:web -- --port 8797 --strictPort
-```
+小幅拨弦时，当前配方可能仍最合适。酒方保留了这种稳定性，方便你观察甜度或余味怎样随一根弦变化。风味数值是本作的创作设定，实物口感仍待盲品。[算法、权重与七杯实算样例](docs/COCKTAIL-FLAVORS.md)
 
-「房间」通往六弦、调酒台、收藏馆、私人酒柜与设置。在设置切换三套酒馆布景或初版机位。在调弦页勾选「这杯用我的酒柜与口味」后，酒方按已登记原料、工具和口味筛选。明确排除和过敏限制一直生效。收藏馆可切换纸本档案与记忆陈列柜，按保存时的实量逐项复做。
+## 本地运行
 
-[集成验收与实机画面](docs/v07/ACCEPTANCE.md) · [三次额度内的真实千问演示](docs/v07/evidence/live/walkthrough.webm) · [私人存储与恢复](docs/architecture/ARCHIVE_V07.md) · [双构建运维](docs/integration/PLATFORM.md) · [首批无酒精实饮计划](docs/v07/SENSORY.md)
-
-## V0.4 Emotional Mixology Engine · 本地验收版
-
-Node.js 22.12 或更高版本。工程入口为 `app/index.html`，开发服务默认只监听本机。上方在线试玩指向初赛公开作品。
+使用 **Node.js 24**，在仓库根目录运行：
 
 ```sh
 npm ci
-npm run dev -- --port 5184 --strictPort
+npm run dev -- --mode web --port 5173 --strictPort
 ```
 
-打开 [本机酒馆](http://127.0.0.1:5184/)。运行 `npm run build` 后，双击 `dist/index.html` 可离线制作、收藏和导出。浏览器本地收藏按站点或文件路径隔离。再次打开相同地址和相同的浏览器配置即可查看。
+打开 [本机酒馆](http://127.0.0.1:5173/)。没有密钥也能手动调弦、倒酒和收藏。要在本机启用真实千问，把 [.env.example](.env.example) 复制为 `.env.local`，填写服务端的 `DASHSCOPE_API_KEY` 和本次允许的请求次数 `BARTENDER_V08_SESSION_ATTEMPTS`，然后重启服务。示例额度默认为 0。
 
-```sh
-npm run typecheck
-npm test
-node scripts/verify-engine-parity.mjs
-npx playwright install chromium
-npm run build
-npm run test:e2e
-```
+想带一份离线版走，运行 `npm run build:portable`，双击生成的 `dist/portable/index.html`。它默认打开经典六弦，也可以切换到手动故事弦。开发者可用 `npm test` 验证逻辑，用 `node scripts/verify-engine-parity.mjs` 核对 16,384 组历史配方。
 
-在线体验使用千问代理。将仓库根目录的 `.env.example` 复制为 `.env.local`，填入本项目获授权的百炼配置，再重启开发服务。密钥位于服务端。未配置时，直接进店即可使用本地规则。
+## 项目记录与致谢
 
-讲完故事后，你可以授权将本桌对话发给 Isack、继续在本地制作，或跳过故事从零拨弦。Isack 最多追问三次。建议先显示在吧台，接下后仍可改弦。断线时可重试或改走本地路径。完整模型回复通过校验后才逐字显示。默认使用无酒精配方。调酒途中可返回修改。原始经历只在当前页保留，收藏时可主动勾选附上故事。纸酒单和下载图片均取自出杯时确认的实际用量。“我的酒单”支持打开和删除。打开同一来源下的初赛收藏时，仍能查看原酒单中的故事。
+- [真实千问六组故事的原始输出与评审](docs/adaptive-validation/live/REVIEW.md)
+- [初赛封存版本和参赛材料](competition/v0.1/README.md) · [千问作品页发布记录](docs/adaptive-validation/QIANWEN-RELEASE.md)
+- [私人收藏的数据结构与恢复](docs/architecture/ARCHIVE_V07.md) · [会员同步的本地验收记录](docs/v08/ACCEPTANCE.md)
 
-[初赛封存](competition/v0.1/README.md) · [架构与数据流](docs/architecture/ARCHITECTURE.md) · [DrinkSpec](docs/architecture/DRINK_SPEC.md) · [隐私](docs/architecture/SECURITY_AND_PRIVACY.md) · [V0.3 验收与截图](docs/qa/INTELLIGENT_BARTENDER.md) · [V0.2 基线](docs/qa/CHECKPOINT.md) · [后续路线](docs/roadmap/ROADMAP.md)
-
-真实千问验收单独运行。在获得调用授权并启动 5183 端口的服务后执行 `npm run test:ai:live`。四组中英文虚构故事会经过实际代理与酒馆界面，成功后样本和截图位于 `output/playwright/live/`。普通测试使用合成响应和离线规则。
-
-## Phase 3 试玩与验收
-
-默认「风味调配」有 52 种备好可量取的原料和 33 张单杯模板。直接拨弦即可入场。「口味与手边原料」可选少甜、偏酸等倾向，限制库存、工具或排除原料。「配方依据」可查看推荐理由及候选，调酒时杯旁刻度同时显示目标与实倒估计。需要回看初赛六方时，从调弦页选「初赛原方」。已设硬约束须由玩家主动清空后才能切换。
-
-真实千问可在出杯后应邀题名。另勾选可用摘要后，题记可引用该段摘要。按下发送前，酒单可直接保存或导出。感官风味来自原创估计，尚待真实制作。
-
-[本轮验收、三组对比与桌面/手机截图](docs/qa/EMOTIONAL_MIXOLOGY.md) · [配方引擎](docs/architecture/RECIPE_ENGINE.md) · [实验室接入与合并顺序](docs/architecture/PHASE3_INTEGRATION.md)
-
-## 第一杯，试试「比赛散场」
-
-1. **讲一件事。** 在吧台选「比赛散场」，或写下自己的经历。想听店里的原创配乐《吧台余灯》，可以打开放在右上角的留声机。
-2. **拨动六根情绪弦。** 勇气、释然、亲近、喜悦、眷恋、好奇可以同时存在。上下拖动琴弦，看看哪根占得最多。六根弦共同决定目标风味，旁边的候选酒方随口味与原料条件更新。
-3. **亲手倒一杯。** 默认是无酒精特调，也可选鸡尾酒。点一下酒瓶取建议量，或长按慢倒，松手停下。杯中实际倒入的毫升数会写进酒单。
-4. **带走酒方。** 出杯后可以翻看调制步骤、替代原料和量匙换算。收藏存在当前浏览器里，也可以把整张酒单下载为 PNG。
-
-## 初赛原方回放 · 掌声还没散
-
-选「比赛散场」，留下 **70% 勇气、30% 释然**。姜汁汽水带一点辛辣，像刚走下台时还没平复的呼吸。释然的那根弦给梨汁留了 20 mL，让最后一口柔和些。
-
-| 一杯无酒精特调 | 用量 |
-| --- | ---: |
-| 冷乌龙茶 | 45 mL |
-| 青柠汁 | 10 mL |
-| 梨汁 | 20 mL |
-| 姜汁汽水 | 70 mL |
-
-普通玻璃杯装半杯冰，倒入冷茶、青柠汁和梨汁，最后沿杯壁加入姜汁汽水。用勺子从杯底轻提一下就好。手边只有标准量匙也能做，1 汤匙约 15 mL，1 茶匙约 5 mL。
-
-想给同一段经历另一种味道？把「释然」调成主弦，Isack 会换上以乌龙和白梨为主的《雨停在门口》。
-
-## 离线运行
-
-V0.4 运行 `npm run build` 后打开 `dist/index.html`。根目录的 [index.html](./index.html) 是封存的初赛入口。像素场景、字体、音乐和配方逻辑都在这一个文件里。故事匹配与调酒计算在浏览器本地完成。
-
-## 创作与致谢
-
-千问小应用挑战赛 · 浙大专场参赛作品。灵感来自 Deconstructeam 的同名叙事游戏，本项目为非官方独立创意作品。酒保 Isack、酒馆像素场景、配方叙事和配乐《吧台余灯》均为本作创作。[游戏原作](https://store.steampowered.com/app/589780/The_Red_Strings_Club/)
-
-字库采用 Fusion Pixel、VT323 和 Yellowtail。各字体的许可证已内嵌在页面底部的「制作与字库」中。
+本作起于千问小应用挑战赛 · 浙大专场，是受 Deconstructeam 同名游戏启发的非官方独立作品。酒保 Isack、酒馆像素场景和留声机里的《吧台余灯》均为本作创作。界面使用 Fusion Pixel、VT323 和 Yellowtail，字体许可收录在游戏内的「制作与字库」。[游戏原作](https://store.steampowered.com/app/589780/The_Red_Strings_Club/)
