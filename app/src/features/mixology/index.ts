@@ -131,7 +131,9 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
     foley('pour')
     const start = performance.now()
     function tick(now: number) {
-      const fraction = reduced() ? 1 : Math.min(1, (now - start) / 340)
+      // The first animation frame can be stamped before the pointer event.
+      const elapsed = Math.max(0, now - start)
+      const fraction = reduced() ? 1 : Math.min(1, elapsed / 340)
       amounts[index] = Math.round(from + (target - from) * fraction)
       if (fraction >= 1) stop()
       else {
@@ -168,7 +170,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
           if (now - lastPour >= 300) { foley('pour'); lastPour = now }
           amounts[index] = Math.min(
             ceiling,
-            original + 1 + Math.floor((now - start) * rate / 1000),
+            original + 1 + Math.floor(Math.max(0, now - start) * rate / 1000),
           )
           render(now)
           if (amounts[index] < ceiling) frame = requestAnimationFrame(stream)
