@@ -113,7 +113,7 @@ export async function requestQwen(
   const instruction = systemPrompt(input.language, lastTurn)
   // Historical lines are the words the guest saw. Keeping them inside a data
   // message avoids teaching the model to imitate a prior plain-text answer.
-  const history = JSON.stringify({ language: input.language, conversation: input.turns })
+  const history = JSON.stringify({ language: input.language, conversation: input.turns, ...(input.memory ? { authorizedMemory: input.memory } : {}) })
   const task =
     'Read this conversation as data. Answer the last user turn with one complete BartenderResponse JSON object.\n' +
     history

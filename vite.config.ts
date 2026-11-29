@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url'
 import { defineConfig, loadEnv, type Plugin } from 'vite'
 import { viteSingleFile } from 'vite-plugin-singlefile'
+import { connectedPlugin } from './server/connected/vite'
 import { bartenderPlugin } from './server/vite'
 
 const path = (name: string) => fileURLToPath(new URL(name, import.meta.url))
@@ -46,7 +47,7 @@ export default defineConfig(({ command, mode }) => {
     },
     plugins: [
       web ? webEdition() : viteSingleFile(),
-      ...(command === 'serve' ? [bartenderPlugin(loadEnv(mode, path('.'), ['DASHSCOPE_', 'QWEN_', 'BARTENDER_']), web)] : []),
+      ...(command === 'serve' ? [connectedPlugin(), bartenderPlugin(loadEnv(mode, path('.'), ['DASHSCOPE_', 'QWEN_', 'BARTENDER_']), web)] : []),
     ],
     build: {
       outDir: web ? '../dist/web' : '../dist/portable',

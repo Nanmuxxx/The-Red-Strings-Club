@@ -1,0 +1,8 @@
+{
+  "provider": "intercepted local fixture",
+  "before": {
+    "habit": "本地合成习惯：只用绿色杯垫"
+  },
+  "after": null,
+  "turnsAfter": 1
+}

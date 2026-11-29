@@ -1,0 +1,90 @@
+{
+  "formula": {
+    "schemaVersion": "2.0",
+    "fromDeviceA": [
+      {
+        "slotId": "apple",
+        "ingredientId": "apple",
+        "name": "苹果汁",
+        "amount": 75,
+        "unit": "mL"
+      },
+      {
+        "slotId": "ginger-syrup",
+        "ingredientId": "ginger-syrup",
+        "name": "姜糖浆",
+        "amount": 10,
+        "unit": "mL"
+      },
+      {
+        "slotId": "soda",
+        "ingredientId": "soda",
+        "name": "无糖苏打水",
+        "amount": 95,
+        "unit": "mL"
+      }
+    ],
+    "fromCloud": [
+      {
+        "slotId": "apple",
+        "ingredientId": "apple",
+        "name": "苹果汁",
+        "amount": 75,
+        "unit": "mL"
+      },
+      {
+        "slotId": "ginger-syrup",
+        "ingredientId": "ginger-syrup",
+        "name": "姜糖浆",
+        "amount": 10,
+        "unit": "mL"
+      },
+      {
+        "slotId": "soda",
+        "ingredientId": "soda",
+        "name": "无糖苏打水",
+        "amount": 95,
+        "unit": "mL"
+      }
+    ]
+  },
+  "pantry": {
+    "unrestricted": "苹果汁\n75 mL\n姜糖浆\n10 mL\n无糖苏打水\n95 mL",
+    "restricted": "鲜橙汁\n75 mL\n无糖苏打水\n105 mL"
+  },
+  "conflict": "待处理：果园铃响\n\n本机：果园铃响 · 未标喜爱 · 设备乙记下了窗前的雨。\n\n云端：果园铃响 · 未标喜爱 · 设备甲记下了黄铜杯沿。\n\n保留本机版本保留云端版本",
+  "tombstone": {
+    "kind": "archive",
+    "version": 4,
+    "deleted": true
+  },
+  "storyInAnyRequest": false,
+  "memberCup": [
+    "75 mL",
+    "10 mL",
+    "95 mL"
+  ],
+  "cachePaths": [
+    "/assets/Club-Interface-BlJsBqcd.woff2",
+    "/assets/Club-Lettering-ARoNY4bD.woff2",
+    "/assets/Club-Numbers-D058khA8.woff2",
+    "/assets/club-CplPi1OI.png",
+    "/assets/heritage-B31ZZrDQ.png",
+    "/assets/index-DaiaQKy_.js",
+    "/assets/index-PxuJTZgt.css",
+    "/assets/isack-0-YwDem_Re.png",
+    "/assets/isack-1-DUIfwKNs.png",
+    "/assets/isack-2-FjCl7z6r.png",
+    "/assets/isack-3-DWp6TnDt.png",
+    "/assets/isack-shift-hlp--OwT.png",
+    "/glass-192.png",
+    "/glass-512.png",
+    "/",
+    "/manifest.webmanifest"
+  ],
+  "accountDeleted": {
+    "newIdentity": true,
+    "oldLocalKeys": 0,
+    "newCloudRows": 0
+  }
+}

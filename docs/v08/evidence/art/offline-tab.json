@@ -1,0 +1,8 @@
+{
+  "provider": "loopback local-test",
+  "browser": "156.0.8078.4",
+  "browserOffline": true,
+  "restoredMember": true,
+  "freshTabGuest": true,
+  "logoutScrubbedOtherTab": true
+}

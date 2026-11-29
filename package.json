@@ -1,10 +1,10 @@
 {
   "name": "red-strings-club",
-  "version": "0.7.0-alpha",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22.12"
+    "node": "^22.13.0 || >=23.4.0"
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
@@ -21,7 +21,8 @@
     "preview:web": "vite preview --mode web --host 127.0.0.1",
     "test:editions": "playwright test --config playwright.editions.config.ts",
     "measure:editions": "node scripts/measure-editions.mjs",
-    "verify:editions": "node scripts/verify-editions.mjs"
+    "verify:editions": "node scripts/verify-editions.mjs",
+    "test:connected": "playwright test --config playwright.connected.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.64.1",
@@ -30,5 +31,8 @@
     "vite": "8.3.4",
     "vite-plugin-singlefile": "2.3.4",
     "vitest": "5.1.2"
+  },
+  "dependencies": {
+    "jose": "^6.2.18"
   }
 }

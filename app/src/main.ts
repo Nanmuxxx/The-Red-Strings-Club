@@ -1,3 +1,6 @@
+import { scopedKey } from './connected/scope'
+import { mountMember } from './connected/member'
+import { conversationMemory, isMemoryStorageKey } from './connected/memory'
 import { initHouse } from './app/house'
 import { historicalConflict, profileKey } from './features/private-pantry/profile'
 import { brand } from './app/brand'
@@ -117,7 +120,7 @@ const conversation = createConversation((text, start, language, summary) => {
   authorizedSummary = summary
   scenes.enter('tune')
   tuner.open(text, start, language)
-}, forgetDrink)
+}, forgetDrink, () => conversationMemory(archive))
 function resumeTuning() {
   scenes.enter('tune')
   tuner.resume()
@@ -153,6 +156,14 @@ function openSaved(item: ShelfItem) {
   else open()
 }
 const shelf = createShelf(archive, openSaved, requestAdult, historicalConflict)
+window.addEventListener('connected-records', () => {
+  if (scenes.active === 'shelf') shelf.render()
+  else if (scenes.active === 'result' && current?.from === 'shelf') {
+    const saved = archive.list().items.find(item => item.record.id === current!.id)
+    if (saved) showReceipt({ ...current, drink:saved.record.drink, story:saved.record.story ?? '' })
+    else showShelf()
+  } else if (scenes.active === 'result') paintSave()
+})
 function showShelf() {
   if (
     scenes.active !== 'shelf' &&
@@ -218,11 +229,8 @@ byId('export').onclick = () => {
   })
 }
 window.addEventListener('storage', (e) => {
-  if (
-    e.key &&
-    !e.key.startsWith(archiveKey + ':') &&
-    e.key !== 'red-strings-recipes-v1'
-  )
+  const key = scopedKey(e.key)
+  if (key === undefined || (key && !key.startsWith(archiveKey + ':') && key !== 'red-strings-recipes-v1'))
     return
   if (scenes.active === 'shelf') showShelf()
   if (scenes.active === 'result') paintSave()
@@ -235,7 +243,7 @@ function checkPantry() {
   }
 }
 window.addEventListener('pantry-updated', checkPantry)
-window.addEventListener('storage', e => { if (!e.key || e.key === profileKey) checkPantry() })
+window.addEventListener('storage', e => { if (!e.key || scopedKey(e.key) === profileKey) checkPantry() })
 initHouse({
   club:showClub,
   strings:() => { if (tuner.ready) resumeTuning(); else byId('manualTune').click() },
@@ -250,6 +258,38 @@ byId('credits').onclick = () => {
   byId('license').showModal()
 }
 byId('closeCredits').onclick = () => byId('license').close()
+function clearPrivateConversation() {
+  naming.close()
+  forgetDrink()
+  conversation.reset()
+  showClub()
+}
+function refreshMemory() {
+  authorizedSummary = ''
+  naming.close()
+  conversation.memoryChanged()
+}
+window.addEventListener('isack-memory-changed', refreshMemory)
+window.addEventListener('storage', event => {
+  const key = scopedKey(event.key)
+  if (key !== undefined && isMemoryStorageKey(key)) refreshMemory()
+})
+mountMember({
+  trigger: document.querySelector<HTMLButtonElement>('#memberNav')!,
+  archive, portable: import.meta.env.MODE === 'portable' || location.protocol === 'file:',
+  clearConversation: clearPrivateConversation,
+  onIdentityChange(previous: string | null) {
+    afterAgeCheck = null
+    adult = false
+    for (const dialog of document.querySelectorAll<HTMLDialogElement>('dialog[open]')) {
+      if (dialog.id !== 'memberRoom') dialog.close()
+    }
+    clearPrivateConversation()
+    shelf.reset()
+    // Drop retained canvases, dialog drafts and event closures from the previous member.
+    if (previous !== null) location.reload()
+  },
+})
 initAudio()
 showClub()
 void initArt().then(() => {

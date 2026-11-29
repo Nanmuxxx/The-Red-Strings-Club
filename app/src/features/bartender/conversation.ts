@@ -4,6 +4,7 @@ import { examples, voices } from '../../domain/catalog'
 import { ordering } from '../../domain/model'
 import { parseReply, safetyMessage, safetyReply, type BartenderReply, type BartenderRequest } from '../../services/ai/protocol'
 import { copy, stringName, type Language } from './copy'
+import type { MemoryContext } from '../../services/ai/memory-context'
 import { createSpeech } from './speech'
 
 type State = 'opening' | 'consent' | 'waiting' | 'clarify' | 'suggest' | 'failed' | 'safety'
@@ -20,6 +21,7 @@ const englishExamples = [
 export function createConversation(
   startTuning: (story: string, start: StartingPoint, language: Language, summary:string) => void,
   forgetDrink: () => void,
+  readMemory: () => MemoryContext | undefined = () => undefined,
 ) {
   const speech = createSpeech()
   const story = byId('story')
@@ -34,6 +36,7 @@ export function createConversation(
   let pendingText = ''
   let history: BartenderRequest['turns'] = []
   let reply: BartenderReply | null = null
+  let sentMemory: string | undefined
   let active: AbortController | null = null
   let generation = 0
   let stopped = false
@@ -58,6 +61,15 @@ export function createConversation(
     story.placeholder = state === 'clarify' ? w.replyPlaceholder : w.placeholder
     byId('toMood').textContent = state === 'clarify' ? w.respond : w.submit
     byId('consentNote').textContent = w.disclosure
+    if (state === 'consent') {
+      let memory: MemoryContext | undefined
+      try { memory = readMemory() } catch { /* The bar stays usable with unreadable device data. */ }
+      if (memory) {
+        const fields = Object.keys(memory).map(k => ({taste:'口味', habit:'习惯', history:'酒单摘要', story:'故事节选'})[k])
+        byId('consentNote').textContent += language === 'zh' ? ' 本次还会附上已授权的' + fields.join('、') + '。'
+          : ' This request also includes the memory fields you enabled: ' + Object.keys(memory).join(', ') + '.'
+      }
+    }
     byId('consentSend').textContent = w.consent
     byId('consentLocal').textContent = w.declineCloud
     byId('previewTitle').textContent = w.preview
@@ -126,6 +138,7 @@ export function createConversation(
     stopped = false
     reply = null
     history = []
+    sentMemory = undefined
     original = pendingText = ''
     story.value = text
     byId('storyError').textContent = ''
@@ -164,7 +177,7 @@ export function createConversation(
   function tune(start: StartingPoint) {
     if (state === 'safety' || detectRisk(story.value) || detectRisk(pendingText)) return
     const text = state === 'opening' ? story.value.trim() : original
-    const summary = consent && mode === 'online' && reply?.conversationState === 'suggest' ? reply.storySummary : ''
+    const summary = !sentMemory && consent && mode === 'online' && reply?.conversationState === 'suggest' ? reply.storySummary : ''
     reset(text)
     startTuning(text, start, language, summary)
     setArtPose('listening')
@@ -206,8 +219,16 @@ export function createConversation(
     byId('cancelTalk').focus({preventScroll:true})
     const deadline = window.setTimeout(() => controller.abort(), 45000)
     try {
+      const memory = readMemory()
+      const snapshot = JSON.stringify(memory)
+      // A previous reply can echo a forgotten memory. Restart the transcript after a change.
+      if (history.length && sentMemory !== snapshot) {
+        reset()
+        return
+      }
+      sentMemory = snapshot
       const body: BartenderRequest = {
-        schemaVersion: '1.0', requestId: crypto.randomUUID(), consent: true, language,
+        schemaVersion: memory ? '1.1' : '1.0', ...(memory ? { memory } : {}), requestId: crypto.randomUUID(), consent: true, language,
         turns: [...history, { role: 'user', text: pendingText }],
       }
       const response = await fetch('/api/bartender', {
@@ -309,6 +330,10 @@ export function createConversation(
   reset()
   return {
     reset,
+    memoryChanged() {
+      if (sentMemory !== undefined) reset()
+      else if (state === 'consent') repaint()
+    },
     get onlineAvailable() {return available},
     leave() {
       // Navigating away while a request is running revokes its authority over the scene.

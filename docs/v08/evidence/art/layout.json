@@ -1,0 +1,367 @@
+{
+  "browser": "156.0.8078.4",
+  "baseURL": "http://127.0.0.1:8798",
+  "edition": "built Web · local test identity",
+  "checks": [
+    {
+      "name": "desktop",
+      "w": 1440,
+      "h": 900,
+      "view": "guest",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "desktop",
+      "w": 1440,
+      "h": 900,
+      "view": "merge",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "desktop",
+      "w": 1440,
+      "h": 900,
+      "view": "member",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "desktop",
+      "w": 1440,
+      "h": 900,
+      "view": "privacy",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "desktop",
+      "w": 1440,
+      "h": 900,
+      "view": "memory",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "desktop",
+      "w": 1440,
+      "h": 900,
+      "view": "devices",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "tablet",
+      "w": 768,
+      "h": 1024,
+      "view": "guest",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "tablet",
+      "w": 768,
+      "h": 1024,
+      "view": "merge",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "tablet",
+      "w": 768,
+      "h": 1024,
+      "view": "member",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "tablet",
+      "w": 768,
+      "h": 1024,
+      "view": "privacy",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "tablet",
+      "w": 768,
+      "h": 1024,
+      "view": "memory",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "tablet",
+      "w": 768,
+      "h": 1024,
+      "view": "devices",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "phone",
+      "w": 390,
+      "h": 844,
+      "view": "guest",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "phone",
+      "w": 390,
+      "h": 844,
+      "view": "merge",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "phone",
+      "w": 390,
+      "h": 844,
+      "view": "member",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "phone",
+      "w": 390,
+      "h": 844,
+      "view": "privacy",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "phone",
+      "w": 390,
+      "h": 844,
+      "view": "memory",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "phone",
+      "w": 390,
+      "h": 844,
+      "view": "devices",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "narrow",
+      "w": 320,
+      "h": 690,
+      "view": "guest",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "narrow",
+      "w": 320,
+      "h": 690,
+      "view": "merge",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "narrow",
+      "w": 320,
+      "h": 690,
+      "view": "member",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "narrow",
+      "w": 320,
+      "h": 690,
+      "view": "privacy",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "narrow",
+      "w": 320,
+      "h": 690,
+      "view": "memory",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "narrow",
+      "w": 320,
+      "h": 690,
+      "view": "devices",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "small-desktop",
+      "w": 1024,
+      "h": 768,
+      "view": "guest",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "small-desktop",
+      "w": 1024,
+      "h": 768,
+      "view": "merge",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "small-desktop",
+      "w": 1024,
+      "h": 768,
+      "view": "member",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "small-desktop",
+      "w": 1024,
+      "h": 768,
+      "view": "privacy",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "small-desktop",
+      "w": 1024,
+      "h": 768,
+      "view": "memory",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "small-desktop",
+      "w": 1024,
+      "h": 768,
+      "view": "devices",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "portrait",
+      "w": 820,
+      "h": 1180,
+      "view": "guest",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "portrait",
+      "w": 820,
+      "h": 1180,
+      "view": "merge",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "portrait",
+      "w": 820,
+      "h": 1180,
+      "view": "member",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "portrait",
+      "w": 820,
+      "h": 1180,
+      "view": "privacy",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "portrait",
+      "w": 820,
+      "h": 1180,
+      "view": "memory",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    },
+    {
+      "name": "portrait",
+      "w": 820,
+      "h": 1180,
+      "view": "devices",
+      "widthOverflow": 0,
+      "offViewport": false,
+      "tinyTargets": [],
+      "keyboardFocus": true
+    }
+  ]
+}

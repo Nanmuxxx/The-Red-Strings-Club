@@ -1,3 +1,4 @@
+import { currentMember, currentStorage } from '../../connected/scope'
 import type { AnyDrinkSpec } from '../../domain/mixology/spec'
 import { ingredients } from '../../domain/mixology/library'
 import type { IngredientConstraints, TastePreferences } from '../../domain/mixology/types'
@@ -22,7 +23,7 @@ export function emptyProfile(): PantryProfile {
     tools: [], tastePreferences: {}, zeroOnly: true }
 }
 const unique = (values: string[]) => [...new Set(values)]
-function parse(raw: string | null): PantryProfile {
+export function parseProfile(raw: string | null): PantryProfile {
   if (raw === null) return emptyProfile()
   const p = JSON.parse(raw)
   if (p?.version !== 1 || typeof p.zeroOnly !== 'boolean' ||
@@ -36,23 +37,28 @@ function parse(raw: string | null): PantryProfile {
     tools: decoded.constraints.tools!, excluded: decoded.constraints.excluded, allergens: decoded.constraints.allergens,
     frequent: unique(p.frequent), disliked: unique(p.disliked), tastePreferences: decoded.tastePreferences }
 }
-let sessionRaw: string | null = null
+const sessionProfiles = new Map<string|null,string>()
+if (typeof window !== 'undefined') {
+  window.addEventListener('connected-clear-local', event => sessionProfiles.delete((event as CustomEvent<string|null>).detail))
+}
 function storage() {
-  try { return window.localStorage } catch { return null }
+  try { return currentStorage() } catch { return null }
 }
 export function loadProfile() {
   const store = storage()
-  const raw = store ? store.getItem(profileKey) : sessionRaw
-  return { raw, profile: parse(raw) }
+  const raw = store ? store.getItem(profileKey) : sessionProfiles.get(currentMember()) ?? null
+  return { raw, profile: parseProfile(raw) }
 }
 export async function storeProfile(profile: PantryProfile, expected: string | null) {
-  const raw = JSON.stringify(parse(JSON.stringify(profile)))
+  const raw = JSON.stringify(parseProfile(JSON.stringify(profile)))
+  const owner = currentMember()
   function write() {
+    if (currentMember() !== owner) throw Error('会员身份已更改。')
     const store = storage()
-    if ((store ? store.getItem(profileKey) : sessionRaw) !== expected)
+    if ((store ? store.getItem(profileKey) : sessionProfiles.get(currentMember()) ?? null) !== expected)
       throw Error('另一页已更新酒柜，请合上后重新打开。')
     if (store) store.setItem(profileKey, raw)
-    else sessionRaw = raw
+    else sessionProfiles.set(owner,raw)
     window.dispatchEvent(new Event('pantry-updated'))
     return Boolean(store)
   }
