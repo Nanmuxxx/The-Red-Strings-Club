@@ -1,0 +1,287 @@
+{
+  "source": "Synthetic bilingual provider fixture, confirmed by test inputs; zero model calls.",
+  "story": "新版测试用虚构故事：朋友分别后，我独自走回家。",
+  "runs": [
+    {
+      "actual": [
+        {
+          "ingredientId": "black-tea",
+          "ml": 89,
+          "slotId": "black-tea"
+        },
+        {
+          "ingredientId": "cranberry",
+          "ml": 55,
+          "slotId": "cranberry"
+        },
+        {
+          "ingredientId": "strawberry",
+          "ml": 35,
+          "slotId": "strawberry"
+        }
+      ],
+      "category": "zero-proof",
+      "confirmed": {
+        "schemaVersion": "adaptive-1",
+        "strings": [
+          {
+            "confirmedIntensity": 9,
+            "flavorIntent": [
+              "tart",
+              "bitter"
+            ],
+            "id": "a",
+            "labelEn": "Unspoken resentment",
+            "labelZh": "说不出口的不甘",
+            "rationale": "",
+            "source": "AI",
+            "suggestedIntensity": 5
+          },
+          {
+            "confirmedIntensity": 1,
+            "flavorIntent": [
+              "fresh"
+            ],
+            "id": "b",
+            "labelEn": "Ease in solitude",
+            "labelZh": "独处的自在",
+            "rationale": "",
+            "source": "AI",
+            "suggestedIntensity": 5
+          }
+        ]
+      },
+      "constraints": {
+        "adultConfirmed": false,
+        "allergens": [],
+        "excluded": []
+      },
+      "estimated": {
+        "acidity": 0.35764,
+        "bitterness": 0.38693,
+        "body": 0.47765,
+        "freshness": 0.50056,
+        "spice": 0,
+        "sweetness": 0.32067
+      },
+      "mappingVersion": "adaptive-flavor/1.0",
+      "preferences": {
+        "spice": 0.25
+      },
+      "recipe": "berry-cup",
+      "recipeName": "野莓双重奏",
+      "recommended": [
+        {
+          "ingredientId": "black-tea",
+          "ml": 90,
+          "slotId": "black-tea"
+        },
+        {
+          "ingredientId": "cranberry",
+          "ml": 55,
+          "slotId": "cranberry"
+        },
+        {
+          "ingredientId": "strawberry",
+          "ml": 35,
+          "slotId": "strawberry"
+        }
+      ],
+      "score": 0.13896547873881682,
+      "steps": [
+        "红茶汤：用饮用水按包装冲泡指定的无糖原料，滤去茶叶或花草，冷却后取茶汤。",
+        "蔓越莓果汁饮：选未发酵、可直接饮用的果汁，核对配料标签后冷藏备用。",
+        "草莓泥：选新鲜成熟的单一水果，去除不可食的皮、籽和核，压细过筛；量取可流动果泥。",
+        "量取89 mL 红茶汤、55 mL 蔓越莓果汁饮、35 mL 草莓泥，倒入摇壶，扣紧后轻摇混合，倒入杯中。"
+      ],
+      "target": {
+        "acidity": 0.538,
+        "bitterness": 0.44,
+        "body": 0.336,
+        "freshness": 0.5315,
+        "spice": 0.159,
+        "sweetness": 0.159
+      },
+      "totalMl": 179,
+      "validation": {
+        "issues": [],
+        "status": "valid"
+      },
+      "weighted": {
+        "acidity": 0.538,
+        "bitterness": 0.44,
+        "body": 0.336,
+        "freshness": 0.5315,
+        "spice": 0.094,
+        "sweetness": 0.159
+      },
+      "weightsAndDirections": [
+        {
+          "direction": {
+            "acidity": 0.56,
+            "bitterness": 0.48,
+            "body": 0.36,
+            "freshness": 0.485,
+            "spice": 0.1,
+            "sweetness": 0.16
+          },
+          "id": "a",
+          "weight": 0.9
+        },
+        {
+          "direction": {
+            "acidity": 0.34,
+            "bitterness": 0.08,
+            "body": 0.12,
+            "freshness": 0.95,
+            "spice": 0.04,
+            "sweetness": 0.15
+          },
+          "id": "b",
+          "weight": 0.1
+        }
+      ]
+    },
+    {
+      "actual": [
+        {
+          "ingredientId": "grapefruit",
+          "ml": 64,
+          "slotId": "grapefruit"
+        },
+        {
+          "ingredientId": "elderflower-syrup",
+          "ml": 10,
+          "slotId": "elderflower-syrup"
+        },
+        {
+          "ingredientId": "soda",
+          "ml": 105,
+          "slotId": "soda"
+        }
+      ],
+      "category": "zero-proof",
+      "confirmed": {
+        "schemaVersion": "adaptive-1",
+        "strings": [
+          {
+            "confirmedIntensity": 1,
+            "flavorIntent": [
+              "tart",
+              "bitter"
+            ],
+            "id": "a",
+            "labelEn": "Unspoken resentment",
+            "labelZh": "说不出口的不甘",
+            "rationale": "",
+            "source": "AI",
+            "suggestedIntensity": 5
+          },
+          {
+            "confirmedIntensity": 9,
+            "flavorIntent": [
+              "fresh"
+            ],
+            "id": "b",
+            "labelEn": "Ease in solitude",
+            "labelZh": "独处的自在",
+            "rationale": "",
+            "source": "AI",
+            "suggestedIntensity": 5
+          }
+        ]
+      },
+      "constraints": {
+        "adultConfirmed": false,
+        "allergens": [],
+        "excluded": []
+      },
+      "estimated": {
+        "acidity": 0.31429,
+        "bitterness": 0.22084,
+        "body": 0.1352,
+        "freshness": 0.90615,
+        "spice": 0,
+        "sweetness": 0.15754
+      },
+      "mappingVersion": "adaptive-flavor/1.0",
+      "preferences": {
+        "spice": 0.25
+      },
+      "recipe": "grapefruit-spritz",
+      "recipeName": "西柚泡影",
+      "recommended": [
+        {
+          "ingredientId": "grapefruit",
+          "ml": 65,
+          "slotId": "grapefruit"
+        },
+        {
+          "ingredientId": "elderflower-syrup",
+          "ml": 10,
+          "slotId": "elderflower-syrup"
+        },
+        {
+          "ingredientId": "soda",
+          "ml": 105,
+          "slotId": "soda"
+        }
+      ],
+      "score": 0.06663453076078348,
+      "steps": [
+        "葡萄柚汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+        "接骨木花糖浆：使用可食用、无酒精的饮品糖浆，核对瓶身标签后量取。",
+        "无糖苏打水：只用明确标为无酒精的冰镇汽水，开瓶后缓缓倒入。",
+        "量取64 mL 葡萄柚汁、10 mL 接骨木花糖浆，倒入杯中，轻转杯身混匀。",
+        "最后沿杯壁缓缓倒入105 mL 无糖苏打水，保留气泡。"
+      ],
+      "target": {
+        "acidity": 0.362,
+        "bitterness": 0.12,
+        "body": 0.144,
+        "freshness": 0.9035,
+        "spice": 0.111,
+        "sweetness": 0.151
+      },
+      "totalMl": 179,
+      "validation": {
+        "issues": [],
+        "status": "valid"
+      },
+      "weighted": {
+        "acidity": 0.362,
+        "bitterness": 0.12,
+        "body": 0.144,
+        "freshness": 0.9035,
+        "spice": 0.046,
+        "sweetness": 0.151
+      },
+      "weightsAndDirections": [
+        {
+          "direction": {
+            "acidity": 0.56,
+            "bitterness": 0.48,
+            "body": 0.36,
+            "freshness": 0.485,
+            "spice": 0.1,
+            "sweetness": 0.16
+          },
+          "id": "a",
+          "weight": 0.1
+        },
+        {
+          "direction": {
+            "acidity": 0.34,
+            "bitterness": 0.08,
+            "body": 0.12,
+            "freshness": 0.95,
+            "spice": 0.04,
+            "sweetness": 0.15
+          },
+          "id": "b",
+          "weight": 0.9
+        }
+      ]
+    }
+  ]
+}
