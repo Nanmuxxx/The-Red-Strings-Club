@@ -16,6 +16,8 @@
     "test:baseline": "playwright test --project=baseline-desktop --project=baseline-mobile",
     "test:foundation": "playwright test --project=foundation-desktop --project=foundation-mobile",
     "test:ai:live": "playwright test --config playwright.live.config.ts",
+    "build:bartender": "vite build --config vite.bartender.config.ts",
+    "build:qianwen": "vite build --mode qianwen",
     "build:portable": "vite build --mode portable && node scripts/verify-offline-build.mjs",
     "build:web": "vite build --mode web && node scripts/package-web.mjs",
     "preview:web": "vite preview --mode web --host 127.0.0.1",

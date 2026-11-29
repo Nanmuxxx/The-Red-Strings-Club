@@ -244,7 +244,7 @@ export function createConversation(
   }
   async function checkService() {
     if (!served) return false
-    const response = await fetch('/api/bartender/status', {
+    const response = await fetch((import.meta.env.VITE_BARTENDER_API_ORIGIN || '') + '/api/bartender/status', {
       signal: AbortSignal.timeout(3500), cache: 'no-store', credentials: 'omit',
     })
     if (!response.ok) {
@@ -295,7 +295,7 @@ export function createConversation(
         schemaVersion: adaptiveMode() ? '2.0' : memory ? '1.1' : '1.0', ...(memory ? { memory } : {}), requestId: crypto.randomUUID(), consent: true, language,
         turns: [...history, { role: 'user', text: pendingText }],
       }
-      const response = await fetch('/api/bartender', {
+      const response = await fetch((import.meta.env.VITE_BARTENDER_API_ORIGIN || '') + '/api/bartender', {
         method: 'POST', headers: {'Content-Type':'application/json'},
         body: JSON.stringify(body), signal: controller.signal, credentials: 'omit',
         cache: 'no-store', redirect: 'error',

@@ -4,7 +4,9 @@
 
 一间为调酒新手开门的像素酒馆。把今晚的经历讲给 Isack，再亲手决定想把哪种感受留在杯里。离开时，你可以带走一张在家也能照着做的酒单。
 
-**[初赛版 · 在线试玩](https://p8hx0gx8m7tl.agentqw.com/)**
+**[千问正式网页版 · 自适应情绪弦](https://d6bl5jxzacs0.agentqw.com/)** · [初赛历史版](https://p8hx0gx8m7tl.agentqw.com/)
+
+正式网页现可手动定弦、调酒和保存本机酒单。当前千问作品托管仅发布 HTML，公网 AI 酒保和会员同步尚未接入。[发布及服务端配置](docs/adaptive-validation/QIANWEN-RELEASE.md)
 
 ![游戏实机画面：暗酒红色的墙纸上亮着红色招牌，Isack 站在木吧台后等你开口。](docs/images/club.png)
 

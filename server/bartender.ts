@@ -15,7 +15,7 @@ function json(data: unknown, status = 200, headers?: Record<string, string>): Re
 
 export function createBartender(
   env: Record<string, string | undefined>,
-  options: { fetchUpstream?: typeof fetch; timeoutMs?: number; budget?: { readonly available: boolean; reserve(): void } } = {},
+  options: { webOrigin?: string; fetchUpstream?: typeof fetch; timeoutMs?: number; budget?: { readonly available: boolean; reserve(): void } } = {},
 ) {
   const config = configureQwen(env)
   const usage: Usage = { attempts: 0, promptTokens: 0, completionTokens: 0, unmeteredAttempts: 0 }
@@ -41,9 +41,11 @@ export function createBartender(
     let admitted = false
     try {
       const url = new URL(request.url)
-      if (request.headers.has('origin') && request.headers.get('origin') !== url.origin)
+      const origin = request.headers.get('origin')
+      const boundClient = Boolean(options.webOrigin && origin === options.webOrigin)
+      if (origin !== null && origin !== url.origin && !boundClient)
         throw new ApiError(403, 'origin_denied')
-      if (request.headers.get('sec-fetch-site') === 'cross-site') throw new ApiError(403, 'origin_denied')
+      if (request.headers.get('sec-fetch-site') === 'cross-site' && !boundClient) throw new ApiError(403, 'origin_denied')
       if (url.pathname === '/api/bartender/status') {
         if (request.method !== 'GET') throw new ApiError(405, 'method')
         const available = Boolean(config) && (options.budget?.available ?? true)

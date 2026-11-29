@@ -46,7 +46,7 @@ export function createNaming(repaint: () => void) {
       button.disabled = true
       status.textContent = 'Isack 正在写题签。'
       try {
-        const response = await fetch('/api/bartender/narrative', {
+        const response = await fetch((import.meta.env.VITE_BARTENDER_API_ORIGIN || '') + '/api/bartender/narrative', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           credentials: 'omit',

@@ -33,6 +33,9 @@ function webEdition(): Plugin {
 
 export default defineConfig(({ command, mode }) => {
   const web = mode === 'web'
+  const aiOrigin = loadEnv(mode, path('.'), 'VITE_BARTENDER_API_ORIGIN').VITE_BARTENDER_API_ORIGIN
+  if (aiOrigin && (new URL(aiOrigin).origin !== aiOrigin || !aiOrigin.startsWith('https://')))
+    throw new Error('VITE_BARTENDER_API_ORIGIN must be an HTTPS origin without a path or credentials')
   return {
     root: 'app',
     base: web ? '/' : './',
@@ -50,7 +53,7 @@ export default defineConfig(({ command, mode }) => {
       ...(command === 'serve' ? [connectedPlugin(), bartenderPlugin(loadEnv(mode, path('.'), ['DASHSCOPE_', 'QWEN_', 'BARTENDER_']), web)] : []),
     ],
     build: {
-      outDir: web ? '../dist/web' : '../dist/portable',
+      outDir: web ? '../dist/web' : mode === 'qianwen' ? '../dist/qianwen' : '../dist/portable',
       emptyOutDir: true,
       assetsInlineLimit: web ? 0 : () => true,
     },
