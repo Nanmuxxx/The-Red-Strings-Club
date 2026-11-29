@@ -1,5 +1,5 @@
 import { byId, node } from '../../app/dom'
-import { parseNarrative } from '../../services/ai/narrative'
+import { requestNarrative } from '../../services/ai/narrative'
 import type { Receipt } from './receipt'
 
 export function createNaming(repaint: () => void) {
@@ -32,7 +32,8 @@ export function createNaming(repaint: () => void) {
   function open(receipt: Receipt, summary: string, available: boolean) {
     close()
     const drink = receipt.drink
-    if (receipt.from !== 'mix' || drink.schemaVersion === '1.0' || drink.narrative || !available) return
+    if (receipt.from !== 'mix' || drink.schemaVersion === '1.0' || !available) return
+    label.textContent = drink.narrative ? '请 Isack 重新题名' : '请 Isack 题名'
     panel.hidden = false
     button.disabled = false
     status.textContent = ''
@@ -46,39 +47,26 @@ export function createNaming(repaint: () => void) {
       button.disabled = true
       status.textContent = 'Isack 正在写题签。'
       try {
-        const response = await fetch((import.meta.env.VITE_BARTENDER_API_ORIGIN || '') + '/api/bartender/narrative', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          credentials: 'omit',
-          redirect: 'error',
-          cache: 'no-store',
-          signal: AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]),
-          body: JSON.stringify({
-            requestId: crypto.randomUUID(),
-            consent: true,
-            summary: include.checked ? summary : '',
-            recipe: drink.baseRecipeId,
-            ...(drink.schemaVersion === '3.0' ? {
-              strings: drink.confirmedEmotion.strings.map(({ labelZh, confirmedIntensity }) => ({labelZh, confirmedIntensity})),
-            } : { levels: drink.confirmedEmotion.levels, lead: drink.confirmedEmotion.lead }),
-            lines: drink.ingredients.map((p) => ({
-              slotId: p.slotId,
-              ingredientId: p.ingredientId,
-              ml: p.amount,
-            })),
-            adultConfirmed: drink.ingredientConstraints.adultConfirmed,
-          }),
-        })
-        if (!response.ok || response.headers.get('X-Bartender-Source') !== 'qwen')
-          throw new Error('unavailable')
-        const narrative = parseNarrative(await response.json())
+        const narrative = await requestNarrative({
+          summary: include.checked ? summary : '',
+          recipe: drink.baseRecipeId,
+          ...(drink.schemaVersion === '3.0' ? {
+            strings: drink.confirmedEmotion.strings.map(({ labelZh, confirmedIntensity }) => ({labelZh, confirmedIntensity})),
+          } : { levels: drink.confirmedEmotion.levels, lead: drink.confirmedEmotion.lead }),
+          lines: drink.ingredients.map((p) => ({
+            slotId: p.slotId,
+            ingredientId: p.ingredientId,
+            ml: p.amount,
+          })),
+          adultConfirmed: drink.ingredientConstraints.adultConfirmed,
+        }, controller.signal)
         if (active !== controller) return
         receipt.drink = { ...drink, name: narrative.name, narrative }
         repaint()
         close()
       } catch {
         if (active === controller)
-          status.textContent = '题签暂未写成。已保留本地酒名和风味，可直接收藏。'
+          status.textContent = '题签暂未写成。已保留当前酒名和风味，可直接收藏。'
       } finally {
         if (active === controller) {
           active = null

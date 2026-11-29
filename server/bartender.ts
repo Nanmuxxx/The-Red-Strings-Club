@@ -88,7 +88,8 @@ export function createBartender(
         if (safety) return json({ ...safety, schemaVersion: input.schemaVersion === '2.0' ? '2.0' : '1.0' }, 200, { 'X-Bartender-Source': 'local-safety' })
       }
       if (!config) throw new ApiError(503, 'unconfigured')
-      const reply = await requestQwen(config, input, signal, usage, options.fetchUpstream ?? fetch, options.budget?.reserve)
+      const withTitle = !input.memory && request.headers.get('Accept') === 'application/json; cup-title=1'
+      const reply = await requestQwen(config, input, signal, usage, options.fetchUpstream ?? fetch, options.budget?.reserve, withTitle)
       signal.throwIfAborted()
       if (reply.conversationState === 'safety')
         return json({ ...safetyMessage(input.language), schemaVersion: reply.schemaVersion }, 200, { 'X-Bartender-Source': 'local-safety' })

@@ -1,3 +1,4 @@
+import { parseCupDedication, type CupDedication } from './narrative'
 // Wire format used only for a single conversation at the bar.
 import { parseAdaptiveProfile, type AdaptiveEmotionProfile } from '../../domain/adaptive'
 import { ordering, type EmotionProfile } from '../../domain/model'
@@ -22,6 +23,7 @@ interface DialogueReply<Version extends string, Suggestion> {
   dialogue: string
   conversationState: 'clarify' | 'suggest' | 'safety'
   storySummary: string
+  cupDedication?: CupDedication
   /** Tentative observations about the story, confined to this conversation. */
   observedEmotions: string[]
   /** Starting points for the expression the guest may want to give this drink. */
@@ -94,7 +96,9 @@ function profile(value: unknown): NonNullable<BartenderReply['suggestedEmotionPr
 function parseDialogue<V extends '1.0' | '2.0', P>(
   value: unknown, version: V, parseSuggestion: (value: unknown) => P,
 ): DialogueReply<V, P> {
+  const hasDedication = !!value && typeof value === 'object' && Object.hasOwn(value, 'cupDedication')
   const data = objectWith(value, [
+    ...(hasDedication ? ['cupDedication'] : []),
     'schemaVersion', 'dialogue', 'conversationState', 'storySummary', 'observedEmotions',
     'suggestedEmotionProfile', 'suggestionReason', 'clarificationQuestion', 'readyForTuning', 'optionalChoices',
   ])
@@ -102,7 +106,8 @@ function parseDialogue<V extends '1.0' | '2.0', P>(
   const state = data.conversationState
   if (state !== 'clarify' && state !== 'suggest' && state !== 'safety') invalid()
   const ready = state === 'suggest'
-  if (data.readyForTuning !== ready) invalid()
+  if (data.readyForTuning !== ready || (hasDedication && !ready)) invalid()
+  const cupDedication = hasDedication ? parseCupDedication(data.cupDedication) : undefined
   const reason = field(data.suggestionReason, 220, !ready)
   const question = data.clarificationQuestion === null ? null : field(data.clarificationQuestion, 160)
   const suggestion = data.suggestedEmotionProfile === null ? null : parseSuggestion(data.suggestedEmotionProfile)
@@ -119,6 +124,7 @@ function parseDialogue<V extends '1.0' | '2.0', P>(
   return {
     schemaVersion: version, dialogue: field(data.dialogue, 420), conversationState: state,
     storySummary, observedEmotions, suggestedEmotionProfile: suggestion,
+    ...(cupDedication ? {cupDedication} : {}),
     suggestionReason: reason, clarificationQuestion: question, readyForTuning: ready, optionalChoices: choices,
   }
 }

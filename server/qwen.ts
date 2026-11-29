@@ -1,3 +1,4 @@
+import { parseCupDedication } from '../app/src/services/ai/narrative'
 import { parseReply, parseAdaptiveReply, type BartenderRequest, type ConversationReply } from '../app/src/services/ai/protocol'
 import { systemPrompt } from './prompt'
 import { ApiError, readBounded } from './http'
@@ -127,10 +128,11 @@ export async function requestQwen(
   totals: Usage,
   fetchUpstream: typeof fetch,
   reserve?: () => void,
+  withTitle = false,
 ): Promise<ConversationReply> {
   const lastTurn = input.turns.filter((turn) => turn.role === 'user').length >= 4
   const adaptive = input.schemaVersion === '2.0'
-  const instruction = systemPrompt(input.language, lastTurn, adaptive)
+  const instruction = systemPrompt(input.language, lastTurn, adaptive, withTitle)
   // Historical lines are the words the guest saw. Keeping them inside a data
   // message avoids teaching the model to imitate a prior plain-text answer.
   const history = JSON.stringify({ language: input.language, conversation: input.turns, ...(input.memory ? { authorizedMemory: input.memory } : {}) })
@@ -147,7 +149,17 @@ export async function requestQwen(
           ? '\nThe response did not match the schema. Check each label, whole-number strength, taste token, and required state field. Return one compact JSON object.'
           : '\nYour previous response failed validation. Start from the appropriate JSON example above. Use [] for optionalChoices, null for clarificationQuestion when suggesting, and an integer array for levels. No prose outside the object.')
     try {
-      const raw = await requestJson(config, system, task, signal, totals, fetchUpstream, 800, reserve)
+      let raw = await requestJson(config, system, task, signal, totals, fetchUpstream, 800, reserve)
+      // Older cached clients expect exactly the original envelope. An unusable optional
+      // title must never discard valid strings or move the visitor out of the conversation.
+      if (raw && typeof raw === 'object' && 'cupDedication' in raw) {
+        const {cupDedication, ...dialogue} = raw
+        raw = dialogue
+        if (withTitle && 'conversationState' in dialogue && dialogue.conversationState === 'suggest') {
+          try { raw = {...dialogue, cupDedication: parseCupDedication(cupDedication)} }
+          catch { /* The client can request a text-only title from the preview recipe. */ }
+        }
+      }
       let reply: ConversationReply
       try {
         reply = adaptive ? expandAdaptiveReply(raw) : parseReply(raw)
