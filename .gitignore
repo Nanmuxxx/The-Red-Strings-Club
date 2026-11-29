@@ -22,3 +22,7 @@ output/playwright/
 /output/adaptive-validation/
 # Isolated acceptance preview database and its local signing key.
 /.local/acceptance-club/
+# Local Worker state and secret bindings
+.wrangler/
+.dev.vars
+.dev.vars.*

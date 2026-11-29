@@ -1,0 +1,20 @@
+name = "redstrings-bartender"
+main = "server/production-bartender.ts"
+compatibility_date = "2026-04-01"
+workers_dev = true
+preview_urls = false
+
+[build]
+command = "npm run build:web"
+
+[assets]
+directory = "./dist/web"
+run_worker_first = ["/api/*"]
+
+[vars]
+QWEN_PRODUCTION_ATTEMPTS = "unlimited"
+APP_ORIGIN = "https://redstrings-bartender.isack-club-2b72d.workers.dev"
+# DASHSCOPE_API_KEY is a Worker secret, never a browser build variable.
+
+[observability]
+enabled = false
