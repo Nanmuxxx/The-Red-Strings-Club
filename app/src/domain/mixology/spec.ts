@@ -1,3 +1,4 @@
+import { ADAPTIVE_MAPPING_VERSION, leadAdaptiveString, parseAdaptiveProfile, type AdaptiveEmotionProfile } from '../adaptive'
 import { voices } from '../catalog'
 import { ordering, type Category, type DrinkSpec, type Entry } from '../model'
 import { chordInfo, validLevels } from '../../engines/emotion'
@@ -51,7 +52,13 @@ export interface AdvancedDrinkSpec {
   provenance: string[]
   narrative?: Narrative
 }
-export type AnyDrinkSpec = DrinkSpec | AdvancedDrinkSpec
+export interface AdaptiveDrinkSpec extends Omit<AdvancedDrinkSpec, 'schemaVersion' | 'confirmedEmotion' | 'matrixVersion'> {
+  schemaVersion: '3.0'
+  confirmedEmotion: AdaptiveEmotionProfile
+  matrixVersion: typeof ADAPTIVE_MAPPING_VERSION
+}
+export type AnyAdvancedDrinkSpec = AdvancedDrinkSpec | AdaptiveDrinkSpec
+export type AnyDrinkSpec = DrinkSpec | AnyAdvancedDrinkSpec
 
 const flavorNames = axisNames
 export function flavorNotes(profile: FlavorVector) {
@@ -62,27 +69,18 @@ export function flavorNotes(profile: FlavorVector) {
     .join(' · ')
 }
 
-function identity(
-  s: Pick<
-    AdvancedDrinkSpec,
-    | 'baseRecipeId'
-    | 'recipeVersion'
-    | 'confirmedEmotion'
-    | 'ingredients'
-    | 'recommendedRecipe'
-    | 'tastePreferences'
-    | 'ingredientConstraints'
-    | 'category'
-  >,
-) {
+function identity(s: AnyAdvancedDrinkSpec) {
   // A canonical fingerprint of the inputs and the two distinct pours, independent of narration.
   return JSON.stringify([
-    2,
+    s.schemaVersion === '2.0' ? 2 : 3,
     s.baseRecipeId,
     s.recipeVersion,
     s.category,
-    s.confirmedEmotion.lead,
-    s.confirmedEmotion.levels,
+    ...(s.schemaVersion === '2.0' ? [s.confirmedEmotion.lead, s.confirmedEmotion.levels] : [
+      s.matrixVersion, s.confirmedEmotion.strings.map(row => [
+        row.id, row.labelZh, row.labelEn, row.suggestedIntensity, row.confirmedIntensity, row.flavorIntent, row.source,
+      ]),
+    ]),
     axes.map((k) => s.tastePreferences[k] ?? 0),
     s.ingredientConstraints.available?.slice().sort() ?? null,
     s.ingredientConstraints.excluded.slice().sort(),
@@ -94,14 +92,30 @@ function identity(
   ])
 }
 
-export function buildAdvancedSpec(
+function expression(entry: Entry) {
+  if (entry.adaptive !== undefined) {
+    const confirmedEmotion = parseAdaptiveProfile(entry.adaptive, 'confirmed')
+    // Explanations can quote private story text. Only the confirmed expression belongs to a receipt.
+    confirmedEmotion.strings.forEach(row => { row.rationale = '' })
+    return { schemaVersion: '3.0' as const, matrixVersion: ADAPTIVE_MAPPING_VERSION, confirmedEmotion,
+      storySummary: '这一杯想留下' + leadAdaptiveString(confirmedEmotion)!.labelZh + '。' }
+  }
+  const levels = entry.chord?.slice() ?? ordering.map((key) => (key === entry.key ? 10 : 0))
+  const lead = chordInfo({ key: entry.key, chord: levels })?.main
+  if (!lead) throw new RangeError('请先确认本杯的情绪弦。')
+  return { schemaVersion: '2.0' as const, matrixVersion: MATRIX_VERSION,
+    confirmedEmotion: { source: 'confirmed' as const, levels, lead },
+    storySummary: '这一杯想留下' + voices[lead].label + '。' }
+}
+
+function buildSpec(
   entry: Entry,
   preferences: TastePreferences,
   constraints: IngredientConstraints,
   candidate: Candidate,
   lines: MixLine[],
   preview: Assessment,
-): AdvancedDrinkSpec {
+): AnyAdvancedDrinkSpec {
   const actual = assess(candidate, lines, constraints, 'receipt')
   const recommendation = assess(candidate, candidate.lines, constraints)
   const recipe = recipes.find(
@@ -112,8 +126,6 @@ export function buildAdvancedSpec(
     preview.valid &&
     preview.totalMl === actual.totalMl &&
     axes.every((k) => preview.estimated[k] === actual.estimated[k])
-  const levels = entry.chord?.slice() ?? ordering.map((key) => (key === entry.key ? 10 : 0))
-  const lead = chordInfo({ key: entry.key, chord: levels })?.main
   if (
     !recipe ||
     !mapped ||
@@ -121,7 +133,6 @@ export function buildAdvancedSpec(
     axes.some((k) => mapped.target[k] !== candidate.target[k]) ||
     !actual.valid ||
     !recommendation.valid ||
-    !lead ||
     recipe.category !== (entry.alcohol ? 'cocktail' : 'zero-proof')
   )
     throw new RangeError('这杯尚未通过配方校验。')
@@ -132,9 +143,8 @@ export function buildAdvancedSpec(
     amount: line.ml,
     unit: 'mL' as const,
   }))
-  const spec: AdvancedDrinkSpec = {
-    schemaVersion: '2.0',
-    matrixVersion: MATRIX_VERSION,
+  const spec: AnyAdvancedDrinkSpec = {
+    ...expression(entry),
     // Existing readers can still open every cup that fits the original recipe rules.
     engineVersion: actual.withinRecipeLimits ? '2.0.0' : '2.1.0',
     ingredientDatabaseVersion: INGREDIENT_DATABASE_VERSION,
@@ -145,8 +155,6 @@ export function buildAdvancedSpec(
     recipeVersion: recipe.version,
     category: recipe.category,
     name: recipe.name,
-    storySummary: '这一杯想留下' + voices[lead].label + '。',
-    confirmedEmotion: { source: 'confirmed', levels, lead },
     targetFlavor: { ...candidate.target },
     estimatedFlavor: actual.estimated,
     recommendedRecipe: candidate.lines.map((l) => ({ ...l })),
@@ -188,6 +196,19 @@ export function buildAdvancedSpec(
   return spec
 }
 
+type BuildArgs = Parameters<typeof buildSpec>
+
+export function buildAdvancedSpec(...args: BuildArgs): AdvancedDrinkSpec {
+  const spec = buildSpec(...args)
+  if (spec.schemaVersion !== '2.0') throw new RangeError('请使用自适应酒单。')
+  return spec
+}
+export function buildAdaptiveSpec(...args: BuildArgs): AdaptiveDrinkSpec {
+  const spec = buildSpec(...args)
+  if (spec.schemaVersion !== '3.0') throw new RangeError('请先确认故事的情绪弦。')
+  return spec
+}
+
 function record(x: unknown): x is Record<string, unknown> {
   return typeof x === 'object' && x !== null && !Array.isArray(x)
 }
@@ -212,11 +233,11 @@ function line(x: unknown): x is MixLine {
     x.ml > 0
   )
 }
-export function validateAdvancedSpec(x: unknown): x is AdvancedDrinkSpec {
+function validateMeasuredSpec(x: unknown): x is AnyAdvancedDrinkSpec {
   if (
     !record(x) ||
-    x.schemaVersion !== '2.0' ||
-    x.matrixVersion !== MATRIX_VERSION ||
+    (x.schemaVersion !== '2.0' && x.schemaVersion !== '3.0') ||
+    x.matrixVersion !== (x.schemaVersion === '2.0' ? MATRIX_VERSION : ADAPTIVE_MAPPING_VERSION) ||
     (x.engineVersion !== '2.0.0' && x.engineVersion !== '2.1.0') ||
     x.stage !== 'final' ||
     x.ingredientDatabaseVersion !== INGREDIENT_DATABASE_VERSION ||
@@ -242,10 +263,6 @@ export function validateAdvancedSpec(x: unknown): x is AdvancedDrinkSpec {
   if (
     !recipe ||
     !record(e) ||
-    e.source !== 'confirmed' ||
-    !validLevels(e.levels) ||
-    !ordering.some((k) => k === e.lead) ||
-    chordInfo({ key: e.lead as Entry['key'], chord: e.levels })?.main !== e.lead ||
     !record(c) ||
     typeof c.adultConfirmed !== 'boolean' ||
     !strings(c.allergens) ||
@@ -254,6 +271,15 @@ export function validateAdvancedSpec(x: unknown): x is AdvancedDrinkSpec {
     (c.available !== undefined && !strings(c.available))
   )
     return false
+  if (x.schemaVersion === '3.0') {
+    try {
+      const confirmed = parseAdaptiveProfile(e, 'confirmed')
+      if (confirmed.strings.some(row => row.rationale !== '') ||
+          x.storySummary !== '这一杯想留下' + leadAdaptiveString(confirmed)!.labelZh + '。') return false
+    } catch { return false }
+  } else if (e.source !== 'confirmed' || !validLevels(e.levels) ||
+      !ordering.some(k => k === e.lead) ||
+      chordInfo({key: e.lead as Entry['key'], chord: e.levels})?.main !== e.lead) return false
   if (
     !Array.isArray(x.recommendedRecipe) ||
     x.recommendedRecipe.length !== recipe.slots.length ||
@@ -294,7 +320,7 @@ export function validateAdvancedSpec(x: unknown): x is AdvancedDrinkSpec {
     (x.equipment as string[]).length !== recipe.tools.length
   )
     return false
-  const s = x as unknown as AdvancedDrinkSpec
+  const s = x as unknown as AnyAdvancedDrinkSpec
   const candidate: Candidate = {
     recipe,
     lines: s.recommendedRecipe,
@@ -303,7 +329,7 @@ export function validateAdvancedSpec(x: unknown): x is AdvancedDrinkSpec {
     explanation: [],
   }
   const target = targetFlavor(
-    { key: s.confirmedEmotion.lead, chord: s.confirmedEmotion.levels },
+    s.schemaVersion === '3.0' ? { adaptive: s.confirmedEmotion } : { key: s.confirmedEmotion.lead, chord: s.confirmedEmotion.levels },
     s.tastePreferences,
   )?.target
   if (!target || axes.some((k) => Math.abs(target[k] - s.targetFlavor[k]) > 1e-5)) return false
@@ -319,6 +345,12 @@ export function validateAdvancedSpec(x: unknown): x is AdvancedDrinkSpec {
     (s.narrative !== undefined || s.name === recipe.name)
   )
 }
+export function validateAdvancedSpec(value: unknown): value is AdvancedDrinkSpec {
+  return record(value) && value.schemaVersion === '2.0' && validateMeasuredSpec(value)
+}
+export function validateAdaptiveSpec(value: unknown): value is AdaptiveDrinkSpec {
+  return record(value) && value.schemaVersion === '3.0' && validateMeasuredSpec(value)
+}
 export function readDrinkSpec(value: unknown): value is AnyDrinkSpec {
-  return validateDrinkSpec(value) || validateAdvancedSpec(value)
+  return validateDrinkSpec(value) || validateMeasuredSpec(value)
 }
