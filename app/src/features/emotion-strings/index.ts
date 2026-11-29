@@ -112,7 +112,7 @@ export function createTuner(
     byId('makeLead').hidden = dynamic
     byId('legacyMode').parentElement!.hidden = dynamic
     byId('stringHelp').textContent = dynamic
-      ? '上下拨弦调强弱。Isack 的建议仅作艺术表达，不作心理诊断。'
+      ? '上下拨弦，选择这杯酒要表达的强弱。弦上的刻度用于创作，不作心理诊断。'
       : '点弦选中，上下拖动改变强弱。最响的一根作主弦。'
     let profile
     try {
@@ -371,7 +371,7 @@ export function createTuner(
         story = text
         alcohol = false
         byId('tuneTitle').textContent = start.profile
-          ? '我听见了这些。哪几根弦，像你的故事？'
+          ? '故事里有这些声音。这杯酒，你想留下哪几种？'
           : '如果这份感受是一根弦，你想叫它什么？'
       } else if (adaptive.enabled || start !== 'local' || story !== text || !tuning.levels.length) {
         adaptive.reset()

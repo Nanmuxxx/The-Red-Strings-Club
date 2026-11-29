@@ -1441,3 +1441,27 @@ button::-moz-focus-inner {
 #intentKeys [aria-pressed='true'] { background: #573040; color: #ffefdc; box-shadow: inset 0 -3px #a66070; }
 #stringError, #stringEditor .who, #stringEditor .word { color: #773649; }
 #stringEditor .stringActions { justify-content: flex-end; }
+
+#stringReadings {
+  margin: 12px 0 5px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 112px), 1fr));
+  border-block: 1px dotted #a17c7f;
+  padding-block: 9px;
+  gap: 8px;
+}
+#stringReadings dt { color: #705058; font-size: 15px; }
+#stringReadings dd { margin: 3px 0 0; font: 24px/1.1 var(--number-face), var(--pixel); }
+#expressionLevel { color: #713048; }
+#stringDetails { margin: 2px 0 4px; }
+#stringDetails summary { width: fit-content; padding: 10px 2px; min-height: 44px; cursor: pointer; color: #74384a; }
+#stringDetails summary:focus-visible { outline: 2px solid #71374b; }
+#stringDetails[open] summary { border-bottom: 1px dotted #a17c7f; }
+#emptyHint, #stringFeedback, #intentPreview { font: 16px/1.5 var(--pixel); }
+#emptyHint:empty, #stringFeedback:empty { display: none; }
+#stringFeedback { margin: 8px 0 0; color: #703448; border-left: 2px solid #975469; padding-left: 8px; }
+#stringEditor #intentPreview { margin: 10px 0 2px; color: #74384a; }
+@media (max-width: 740px) {
+  .adaptiveTuning #stringDecisions { padding-top: 8px; }
+  .adaptiveTuning #letterTranslation { margin-bottom: 5px; }
+}

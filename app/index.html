@@ -184,8 +184,16 @@
                 <div class="who" id="letterByline">Isack 的调弦手记</div>
                 <h3 id="letterName"></h3>
                 <p id="letterTranslation"></p>
-                <p id="letterReason"></p>
-                <p id="letterFlavor"></p>
+                <dl id="stringReadings">
+                  <div id="observedReading"><dt>Isack 的初始建议</dt><dd id="suggestedLevel"></dd></div>
+                  <div><dt>我想留在杯里</dt><dd id="expressionLevel"></dd></div>
+                </dl>
+                <p id="emptyHint"></p>
+                <details id="stringDetails">
+                  <summary>翻开弦签</summary>
+                  <p id="letterReason"></p>
+                  <p id="letterFlavor"></p>
+                </details>
                 <div class="stringActions">
                   <button class="word" id="nameString">为弦命名</button>
                   <button class="word" id="removeString">卸下这根弦</button>
@@ -202,6 +210,7 @@
                 <label for="candidateChoice">选择酒方</label>
                 <select id="candidateChoice"></select>
               </details>
+              <p id="stringFeedback" role="status" aria-live="polite"></p>
               <div id="stringDecisions" hidden>
                 <button id="sealStrings" class="solid">确认情绪，生成酒方</button>
                 <button id="rejectStrings" class="word">全部卸弦</button>
@@ -236,6 +245,7 @@
             <fieldset><legend>希望在杯里留下什么风味？</legend>
               <p>可选一到两种。选「均衡」会留下温和的底味。</p>
               <div id="intentKeys"></div>
+              <p id="intentPreview" role="status"></p>
             </fieldset>
             <p id="stringError" role="status"></p>
             <div class="stringActions">
