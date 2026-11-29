@@ -16,8 +16,8 @@ function vector(calculate: (axis: Axis, index: number) => number): FlavorVector 
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const round = (value: number) => Number(value.toFixed(5))
 
-export function targetFlavor(entry: Pick<Entry, 'key' | 'chord' | 'adaptive'> | { adaptive: NonNullable<Entry['adaptive']> }, preferences: TastePreferences) {
-  const confirmed = entry.adaptive !== undefined ? mapAdaptive(entry.adaptive) : 'key' in entry && mapChord(entry)
+export function targetFlavor(entry: (Pick<Entry, 'key' | 'chord' | 'adaptive'> | { adaptive: NonNullable<Entry['adaptive']> }) & { alcohol?: boolean }, preferences: TastePreferences) {
+  const confirmed = entry.adaptive !== undefined ? mapAdaptive(entry.adaptive, entry.alcohol === true) : 'key' in entry && mapChord(entry)
   if (!confirmed || !preferences || typeof preferences !== 'object' || Array.isArray(preferences)) return null
   for (const [axis, value] of Object.entries(preferences)) {
     if (!axes.includes(axis as Axis) || !Number.isFinite(value) || Math.abs(value) > 1) return null

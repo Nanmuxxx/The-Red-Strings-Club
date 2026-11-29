@@ -1,4 +1,4 @@
-import { ADAPTIVE_MAPPING_VERSION, leadAdaptiveString, parseAdaptiveProfile, type AdaptiveEmotionProfile } from '../adaptive'
+import { ADAPTIVE_MAPPING_VERSION, COCKTAIL_MAPPING_VERSION, leadAdaptiveString, parseAdaptiveProfile, type AdaptiveEmotionProfile } from '../adaptive'
 import { voices } from '../catalog'
 import { ordering, type Category, type DrinkSpec, type Entry } from '../model'
 import { chordInfo, validLevels } from '../../engines/emotion'
@@ -9,7 +9,7 @@ import {
   recipes,
   toolLabels,
   INGREDIENT_DATABASE_VERSION,
-  RECIPE_LIBRARY_VERSION,
+  RECIPE_LIBRARY_VERSION, PREVIOUS_RECIPE_LIBRARY_VERSION, initialRecipeIds,
 } from './library'
 import {
   axes,
@@ -55,7 +55,7 @@ export interface AdvancedDrinkSpec {
 export interface AdaptiveDrinkSpec extends Omit<AdvancedDrinkSpec, 'schemaVersion' | 'confirmedEmotion' | 'matrixVersion'> {
   schemaVersion: '3.0'
   confirmedEmotion: AdaptiveEmotionProfile
-  matrixVersion: typeof ADAPTIVE_MAPPING_VERSION
+  matrixVersion: typeof ADAPTIVE_MAPPING_VERSION | typeof COCKTAIL_MAPPING_VERSION
 }
 export type AnyAdvancedDrinkSpec = AdvancedDrinkSpec | AdaptiveDrinkSpec
 export type AnyDrinkSpec = DrinkSpec | AnyAdvancedDrinkSpec
@@ -97,7 +97,7 @@ function expression(entry: Entry) {
     const confirmedEmotion = parseAdaptiveProfile(entry.adaptive, 'confirmed')
     // Explanations can quote private story text. Only the confirmed expression belongs to a receipt.
     confirmedEmotion.strings.forEach(row => { row.rationale = '' })
-    return { schemaVersion: '3.0' as const, matrixVersion: ADAPTIVE_MAPPING_VERSION, confirmedEmotion,
+    return { schemaVersion: '3.0' as const, matrixVersion: entry.alcohol ? COCKTAIL_MAPPING_VERSION : ADAPTIVE_MAPPING_VERSION, confirmedEmotion,
       storySummary: '这一杯想留下' + leadAdaptiveString(confirmedEmotion)!.labelZh + '。' }
   }
   const levels = entry.chord?.slice() ?? ordering.map((key) => (key === entry.key ? 10 : 0))
@@ -237,11 +237,13 @@ function validateMeasuredSpec(x: unknown): x is AnyAdvancedDrinkSpec {
   if (
     !record(x) ||
     (x.schemaVersion !== '2.0' && x.schemaVersion !== '3.0') ||
-    x.matrixVersion !== (x.schemaVersion === '2.0' ? MATRIX_VERSION : ADAPTIVE_MAPPING_VERSION) ||
+    (x.schemaVersion === '2.0' ? x.matrixVersion !== MATRIX_VERSION :
+      x.matrixVersion !== ADAPTIVE_MAPPING_VERSION && !(x.category === 'cocktail' && x.matrixVersion === COCKTAIL_MAPPING_VERSION)) ||
     (x.engineVersion !== '2.0.0' && x.engineVersion !== '2.1.0') ||
     x.stage !== 'final' ||
     x.ingredientDatabaseVersion !== INGREDIENT_DATABASE_VERSION ||
-    x.recipeLibraryVersion !== RECIPE_LIBRARY_VERSION ||
+    (x.recipeLibraryVersion !== RECIPE_LIBRARY_VERSION && !(x.recipeLibraryVersion === PREVIOUS_RECIPE_LIBRARY_VERSION &&
+      typeof x.baseRecipeId === 'string' && initialRecipeIds.has(x.baseRecipeId) && x.matrixVersion !== COCKTAIL_MAPPING_VERSION)) ||
     typeof x.name !== 'string' ||
     !x.name.trim() ||
     x.name.length > 120 ||
@@ -329,7 +331,7 @@ function validateMeasuredSpec(x: unknown): x is AnyAdvancedDrinkSpec {
     explanation: [],
   }
   const target = targetFlavor(
-    s.schemaVersion === '3.0' ? { adaptive: s.confirmedEmotion } : { key: s.confirmedEmotion.lead, chord: s.confirmedEmotion.levels },
+    s.schemaVersion === '3.0' ? { adaptive: s.confirmedEmotion, alcohol: s.matrixVersion === COCKTAIL_MAPPING_VERSION } : { key: s.confirmedEmotion.lead, chord: s.confirmedEmotion.levels },
     s.tastePreferences,
   )?.target
   if (!target || axes.some((k) => Math.abs(target[k] - s.targetFlavor[k]) > 1e-5)) return false

@@ -50,7 +50,7 @@ describe('same-origin bartender and Qwen adapter (fabricated upstream)', () => {
     expect(await res.json()).toEqual(suggestion)
     const [endpoint, init] = upstream.mock.calls[0]
     expect(endpoint).toBe('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions')
-    expect(init?.redirect).toBe('error')
+    expect(init?.redirect).toBe('manual')
     expect(new Headers(init?.headers).get('authorization')).toBe('Bearer contract-test-only')
     const payload = JSON.parse(String(init?.body))
     expect(payload).toMatchObject({ model: 'qwen-flash', stream: false, enable_thinking: false,
@@ -60,6 +60,25 @@ describe('same-origin bartender and Qwen adapter (fabricated upstream)', () => {
     expect(payload.messages[1].role).toBe('user')
     expect(JSON.parse(payload.messages[1].content.split('\n').slice(1).join('\n'))).toEqual({ language: 'en', conversation: turns })
     expect(server.usage()).toEqual({ attempts: 1, promptTokens: 30, completionTokens: 40, unmeteredAttempts: 0 })
+  })
+
+  it('only delivers a valid title to a title-aware client and preserves the strings if its title is malformed', async () => {
+    const cupDedication = {name:'灯影',inscription:'窗边的灯还亮着。',dialogue:'这一杯给你。'}
+    for (const [requested,title,expected] of [
+      [false,cupDedication,undefined],
+      [true,cupDedication,cupDedication],
+      [true,{...cupDedication,name:'添加果汁'},undefined],
+    ] as const) {
+      const upstream = vi.fn<typeof fetch>(async () => qwen({...suggestion,cupDedication:title}))
+      const req = post()
+      if (requested) req.headers.set('Accept','application/json; cup-title=1')
+      const res = await createBartender(env,{fetchUpstream:upstream}).handle(req)
+      expect(res.status).toBe(200)
+      const body = await res.json()
+      expect(body.cupDedication).toEqual(expected)
+      expect(body.suggestedEmotionProfile).toEqual(suggestion.suggestedEmotionProfile)
+      expect(upstream).toHaveBeenCalledTimes(1)
+    }
   })
 
   it('can change model and workspace while pinning host, path and protocol', () => {
@@ -133,7 +152,7 @@ describe('same-origin bartender and Qwen adapter (fabricated upstream)', () => {
     expect(upstream).toHaveBeenCalledTimes(2)
   })
 
-  it.each([[401,'provider_auth'],[429,'provider_limit'],[500,'provider_error'],[504,'timeout']])(
+  it.each([[302,'provider_error'],[401,'provider_auth'],[429,'provider_limit'],[500,'provider_error'],[504,'timeout']])(
     'classifies HTTP %s without echoing upstream errors or retrying', async (status, code) => {
       const upstream = vi.fn<typeof fetch>(async () => new Response('private user quote', { status: Number(status) }))
       const res = await createBartender(env, { fetchUpstream: upstream }).handle(post())

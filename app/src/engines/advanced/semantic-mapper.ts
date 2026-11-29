@@ -13,15 +13,29 @@ const palettes: Record<FlavorDirection, readonly [number, number, number, number
 }
 
 /** Only a validated confirmation reaches recipe search. Suggestion strength has no weight here. */
-export function mapAdaptive(profile: AdaptiveEmotionProfile) {
+export function mapAdaptive(profile: AdaptiveEmotionProfile, cocktail = false) {
   let confirmed: AdaptiveEmotionProfile
   try { confirmed = parseAdaptiveProfile(profile, 'confirmed') } catch { return null }
   const total = confirmed.strings.reduce((sum, row) => sum + row.confirmedIntensity!, 0)
   const contributions = confirmed.strings.map(row => {
     const weight = row.confirmedIntensity! / total
-    const direction = axes.map((_, i) => row.flavorIntent.reduce((sum, tag) => sum + palettes[tag][i], 0) / row.flavorIntent.length)
+    const direction = axes.map((_, i) => {
+      const [first, finish] = row.flavorIntent
+      const primary = palettes[first][i]
+      if (!cocktail) return finish ? (primary + palettes[finish][i]) / 2 : primary
+      // The initial taste carries more weight than the finish. Quiet strings
+      // approach a balanced highball even if only one emotion is expressed.
+      const taste = finish ? 0.65 * primary + 0.35 * palettes[finish][i] : primary
+      return palettes.balanced[i] + (taste - palettes.balanced[i]) * row.confirmedIntensity! / 10
+    })
     return { id: row.id, weight, direction: Object.fromEntries(axes.map((axis, i) => [axis, direction[i]])) as FlavorVector }
   })
-  const vector = axes.map(axis => contributions.reduce((sum, row) => sum + row.weight * row.direction[axis], 0))
+  const vector = axes.map(axis => {
+    const mean = contributions.reduce((sum, row) => sum + row.weight * row.direction[axis], 0)
+    if (!cocktail || !['acidity', 'spice', 'bitterness'].includes(axis)) return mean
+    // Keep a little of a distinctly sharp secondary note in a sweet/soft blend.
+    const squared = contributions.reduce((sum, row) => sum + row.weight * row.direction[axis] ** 2, 0)
+    return 0.8 * mean + 0.2 * Math.sqrt(squared)
+  })
   return { vector, lead: leadAdaptiveString(confirmed)!.id, contributions }
 }

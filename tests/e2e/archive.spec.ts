@@ -88,12 +88,13 @@ test('two tabs saving different drinks preserve both entries', async ({ page, co
   await page.reload()
   await page.locator('#savedNav').click()
   await expect(page.locator('#list .savedItem')).toHaveCount(2)
+  await expect(page.locator('.archive-story')).toHaveCount(0)
   await expect(page.locator('#list')).toContainText('掌声还没散')
   await expect(page.locator('#list')).toContainText('下一班月台')
 })
 
 test('both archive rooms share a real poured recipe, tags, favorites, private exports and a frozen remake', async ({ page }, info) => {
-  const story = '凌晨收好会场的最后一卷胶带。'
+  const story = '凌晨收好会场的最后一卷胶带。朋友递给我一张车票，上面用英文连着写了一长串我们约好的地名。\n' + 'Riverside'.repeat(10)
   await page.goto(file)
   await page.locator('#story').fill(story)
   await page.locator('#manualTune').click()
@@ -113,12 +114,16 @@ test('both archive rooms share a real poured recipe, tags, favorites, private ex
   await page.getByLabel('查找酒名、标签或故事').fill('散场')
   await expect(page.locator('.archive-slip')).toContainText(row.drink.name)
   await expect(page.locator('.archive-slip')).toContainText('仅供自己')
+  const savedStory = page.locator('.archive-story p')
+  await expect(savedStory).toHaveText(story)
+  expect(await savedStory.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true)
   const shots = process.env.CAPTURE_ARCHIVE
   const device = info.project.name.endsWith('mobile') ? 'mobile' : 'desktop'
   if (shots) await expect(page.locator('#toast')).toBeHidden()
   if (shots) await page.screenshot({ path: resolve(shots, 'vintage-' + device + '.png'), fullPage:true })
   await page.getByRole('button',{name:'记忆陈列柜'}).click()
   await expect(page.locator('.archive-specimens canvas')).toHaveCount(1)
+  await expect(page.locator('.archive-story p')).toHaveText(story)
   await expect(page.getByRole('button',{name:'已喜爱'})).toHaveAttribute('aria-pressed','true')
   if (shots) await page.screenshot({ path: resolve(shots, 'cabinet-' + device + '.png'), fullPage:true })
   await page.getByRole('button',{name:'照原方复做'}).click()

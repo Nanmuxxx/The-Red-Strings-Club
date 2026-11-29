@@ -24,7 +24,7 @@ interface Pour {
   held: boolean
 }
 
-export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void) {
+export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void, cupName: () => string | undefined) {
   let session: MixingSession = {
     entry: { story: '', key: 'spark', alcohol: false },
     items: [],
@@ -131,7 +131,9 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     foley('pour')
     const start = performance.now()
     function tick(now: number) {
-      const fraction = reduced() ? 1 : Math.min(1, (now - start) / 340)
+      // The first animation frame can be stamped before the pointer event.
+      const elapsed = Math.max(0, now - start)
+      const fraction = reduced() ? 1 : Math.min(1, elapsed / 340)
       amounts[index] = Math.round(from + (target - from) * fraction)
       if (fraction >= 1) stop()
       else {
@@ -168,7 +170,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
           if (now - lastPour >= 300) { foley('pour'); lastPour = now }
           amounts[index] = Math.min(
             ceiling,
-            original + 1 + Math.floor((now - start) * rate / 1000),
+            original + 1 + Math.floor(Math.max(0, now - start) * rate / 1000),
           )
           render(now)
           if (amounts[index] < ceiling) frame = requestAnimationFrame(stream)
@@ -178,6 +180,10 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
       }, 360),
     }
     render()
+  }
+
+  function refreshTitle() {
+    if (plan.mode === 'advanced') byId('mixSpeech').textContent = cupName() ?? plan.candidate.recipe.name
   }
 
   function open(entry: Entry, nextPlan: BenchPlan) {
@@ -204,7 +210,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
     byId('standard').textContent = advanced ? '取推荐酒方' : '取标准酒方'
     byId('adjustMix').hidden = byId('practice').hidden = byId('mixCheck').hidden = true
     if (plan.mode === 'advanced') {
-      byId('mixSpeech').textContent = plan.candidate.recipe.name
+      refreshTitle()
     } else {
       const drink = menu[entry.key]
       byId('mixSpeech').textContent = drink.name + '　/　' + drink.feeling
@@ -380,6 +386,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void)
   })
   return {
     open,
+    refreshTitle,
     stop,
     resume: () => open(session.entry, plan),
     reset: () => {

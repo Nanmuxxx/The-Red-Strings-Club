@@ -28,6 +28,9 @@
 .archive-slip-intro { display:grid; grid-template-columns:minmax(0,1fr) 84px; gap:8px; margin:18px 0; align-items:center; }
 .archive-slip-intro p { color:#543742; }
 .archive-slip .glassart { width:84px; height:auto; }
+.archive-story { margin:0 0 20px; padding-inline-start:12px; border-inline-start:2px solid #a66d71; }
+.archive-story h4 { margin:0 0 4px; color:#713f4c; font:16px var(--pixel); }
+.archive-story p { margin:0; color:#482c39; font:18px/1.55 var(--pixel); white-space:pre-wrap; overflow-wrap:anywhere; }
 .archive-parts { display:grid; grid-template-columns:1fr auto; border-top:1px dashed #936e68; border-bottom:1px dashed #936e68; padding:12px 0; margin:8px 0 16px; gap:4px; }
 .archive-parts dd { margin:0; }
 .archive-slip .archive-button, .archive-slip .ghost { color:#482c39; background:#eedfc6; border:1px solid #9a7069; }

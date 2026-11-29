@@ -1,6 +1,6 @@
 import { byId, node } from '../../app/dom'
 import {
-  flavorDirections, flavorDirectionNames, parseAdaptiveProfile,
+  flavorDirections, flavorDirectionNames, parseAdaptiveProfile, suggestFlavorIntent,
   type AdaptiveEmotionProfile, type AdaptiveString, type FlavorDirection,
 } from '../../domain/adaptive'
 import type { Language } from '../bartender/copy'
@@ -72,14 +72,14 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
     zh.focus()
   }
 
-  // A new meaning needs a fresh flavor choice. The neutral default is always visible.
+  // Reflect the new meaning immediately; the guest can replace either taste on the label.
   zh.oninput = () => {
     if (en.value === slots[editing]?.labelEn) en.value = ''
-    intents = ['balanced']
+    intents = suggestFlavorIntent(zh.value.trim() || en.value.trim())
     updateIntents()
   }
   en.oninput = () => {
-    intents = ['balanced']
+    intents = suggestFlavorIntent(en.value.trim() || zh.value.trim())
     updateIntents()
   }
   byId('cancelString').onclick = () => dialog.close()
@@ -128,9 +128,13 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
     feedback.textContent = '已恢复 Isack 最初的弦名、风味和建议强度。'
     changed()
   }
-  byId('sealStrings').onclick = () => {
+  function currentExpression() {
+    if (!expressionLevels.some(level => level > 0)) return null
     const strings = slots.flatMap((string, i) => string ? [{ ...string, confirmedIntensity: expressionLevels[i] }] : [])
-    confirmed = parseAdaptiveProfile({schemaVersion:'adaptive-1', strings}, 'confirmed')
+    return parseAdaptiveProfile({schemaVersion:'adaptive-1', strings}, 'confirmed')
+  }
+  byId('sealStrings').onclick = () => {
+    confirmed = currentExpression()
     feedback.textContent = ''
     changed()
     if (!byId('toMix').disabled) byId('toMix').focus({preventScroll:true})
@@ -175,6 +179,7 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
   return {
     get enabled() { return enabled },
     get confirmed() { return confirmed },
+    get preview() { return confirmed ?? currentExpression() },
     get slots() { return slots },
     get levels() { return [...expressionLevels] },
     paint, edit,

@@ -180,7 +180,7 @@ test('failed on-demand naming keeps the same validated local drink', async ({ pa
   expect(sent).toBe(0)
   await page.locator('.naming summary').click()
   await page.locator('#nameWithIsack').click()
-  await expect(page.locator('.naming [role=status]')).toContainText('已保留本地酒名')
+  await expect(page.locator('.naming [role=status]')).toContainText('已保留当前酒名')
   await expect(page.locator('#drinkName')).toHaveText(title)
   expect(await page.locator('#ingredients').innerText()).toBe(before)
   await page.locator('#save').click()

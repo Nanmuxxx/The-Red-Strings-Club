@@ -3,7 +3,8 @@ import type { SourceId } from './sources'
 import type { IngredientData, RecipeSlot, RecipeTemplate } from './types'
 
 export const INGREDIENT_DATABASE_VERSION = '2026.11.1'
-export const RECIPE_LIBRARY_VERSION = '2026.11.1'
+export const PREVIOUS_RECIPE_LIBRARY_VERSION = '2026.11.1'
+export const RECIPE_LIBRARY_VERSION = '2026.11.2'
 
 /** These are house guides for one serving, measured before ice. Each slot
  * explicitly permits its own substitutions; the same ingredient may have
@@ -27,7 +28,7 @@ function recipe(id: string, name: string, method: Method, sources: SourceId[], s
   return { id, version: '1', name, category, method, sources, tools: [...assemblyTools[method]], slots }
 }
 
-export const recipes: RecipeTemplate[] = [
+const initialRecipes: RecipeTemplate[] = [
   recipe('green-apple', '青苹茶信', 'stir', ['tea-juice'], [
     pour('green-tea', 105, 'oolong'), pour('apple', 65, 'orange'), pour('lemon', 10, 'lime'),
   ]),
@@ -126,6 +127,64 @@ export const recipes: RecipeTemplate[] = [
   ], 'cocktail'),
   recipe('orange-agave', '石榴暮光', 'stir', ['sunrise'], [
     fixed('tequila'), pour('orange', 145), pour('grenadine', 10),
+  ], 'cocktail'),
+]
+
+export const initialRecipeIds = new Set(initialRecipes.map(row => row.id))
+
+// House long drinks, measured before ice. These additions share the
+// existing 25:155 spirit-to-mixers envelope; only mixers trade volume.
+export const recipes: RecipeTemplate[] = [...initialRecipes,
+  recipe('pear-jasmine-gin', '梨花未眠', 'stir', ['tea-jasmine', 'purees'], [
+    fixed('gin'), pour('jasmine', 95), pour('pear', 50), pour('elderflower-syrup', 10),
+  ], 'cocktail'),
+  recipe('gin-garden', '薄荷露台', 'build', ['tea-herbs', 'gin-fizz'], [
+    fixed('gin'), pour('peppermint', 70), pour('lime', 10), pour('soda', 75),
+  ], 'cocktail'),
+  recipe('gin-peel', '黄昏橘皮', 'build', ['tonics', 'sea-breeze'], [
+    fixed('gin'), pour('grapefruit', 50), pour('tonic', 105),
+  ], 'cocktail'),
+  recipe('gin-ginger-tea', '姜柚雨线', 'build', ['rum-ginger', 'tea-classics', 'sea-breeze'], [
+    fixed('gin'), pour('earl-grey', 60), pour('grapefruit', 55), pour('ginger-beer', 40),
+  ], 'cocktail'),
+  recipe('gin-ginger-lemon', '柠姜电台', 'build', ['gin-fizz', 'rum-ginger'], [
+    fixed('gin'), pour('lemon', 25), pour('ginger-beer', 115), pour('ginger-syrup', 15),
+  ], 'cocktail'),
+  recipe('rum-mango', '金色倒影', 'shake', ['tiki', 'purees'], [
+    fixed('rum'), pour('mango', 50), pour('pineapple', 95), pour('lime', 10),
+  ], 'cocktail'),
+  recipe('rum-coconut', '海边旧信', 'shake', ['pina', 'coconut'], [
+    fixed('rum'), pour('coconut-water', 95), pour('banana', 35), pour('pineapple', 25),
+  ], 'cocktail'),
+  recipe('rum-storm', '风暴前沿', 'build', ['rum-ginger', 'mixers'], [
+    fixed('rum'), pour('ginger-beer', 115), pour('grapefruit', 25), pour('lime', 15),
+  ], 'cocktail'),
+  recipe('rum-vanilla', '香草月台', 'shake', ['latte', 'vanilla', 'espresso-martini'], [
+    fixed('rum'), pour('oat', 100), pour('espresso', 40), pour('vanilla-syrup', 15),
+  ], 'cocktail'),
+  recipe('vodka-coffee', '深夜黑胶', 'stir', ['cold-brew', 'espresso-martini'], [
+    fixed('vodka'), pour('cold-brew', 120), pour('espresso', 25), pour('simple-syrup', 10),
+  ], 'cocktail'),
+  recipe('vodka-rose', '荔枝玫瑰窗', 'shake', ['purees', 'florals'], [
+    fixed('vodka'), pour('lychee', 55), pour('grape', 75), pour('lemon', 15), pour('rose-syrup', 10),
+  ], 'cocktail'),
+  recipe('vodka-apple', '苹果绿光', 'build', ['apple', 'gin-fizz'], [
+    fixed('vodka'), pour('apple', 90), pour('lemon', 15), pour('soda', 50),
+  ], 'cocktail'),
+  recipe('vodka-berry-tea', '莓色墨水', 'shake', ['tea-classics', 'purees'], [
+    fixed('vodka'), pour('earl-grey', 85), pour('blackberry', 40), pour('cranberry', 30),
+  ], 'cocktail'),
+  recipe('agave-paloma', '青柚午后', 'build', ['paloma'], [
+    fixed('tequila'), pour('grapefruit', 85), pour('lime', 15), pour('soda', 55),
+  ], 'cocktail'),
+  recipe('agave-ginger', '沙丘余火', 'stir', ['tea-rooibos', 'spice-latte'], [
+    fixed('tequila'), pour('rooibos', 80), pour('apple', 55), pour('ginger-syrup', 20),
+  ], 'cocktail'),
+  recipe('agave-passion', '橙光低音', 'shake', ['tiki', 'sunrise'], [
+    fixed('tequila'), pour('orange', 85), pour('guava', 50), pour('lime', 20),
+  ], 'cocktail'),
+  recipe('agave-tea-tonic', '茶岭远雷', 'build', ['tea-oolong', 'tonics'], [
+    fixed('tequila'), pour('oolong', 70), pour('tonic', 65), pour('ginger-syrup', 20),
   ], 'cocktail'),
 ]
 
