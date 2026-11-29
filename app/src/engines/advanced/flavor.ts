@@ -1,6 +1,7 @@
 import { axes, type Axis, type FlavorVector, type IngredientData, type MixLine,
   type TastePreferences } from '../../domain/mixology/types'
 import type { Entry } from '../../domain/model'
+import { mapAdaptive } from './semantic-mapper'
 import { mapChord } from './matrix'
 
 export const axisNames: Record<Axis, string> = {
@@ -15,8 +16,8 @@ function vector(calculate: (axis: Axis, index: number) => number): FlavorVector 
 const clamp = (value: number) => Math.max(0, Math.min(1, value))
 const round = (value: number) => Number(value.toFixed(5))
 
-export function targetFlavor(entry: Pick<Entry, 'key' | 'chord'>, preferences: TastePreferences) {
-  const confirmed = mapChord(entry)
+export function targetFlavor(entry: Pick<Entry, 'key' | 'chord' | 'adaptive'>, preferences: TastePreferences) {
+  const confirmed = entry.adaptive === undefined ? mapChord(entry) : mapAdaptive(entry.adaptive)
   if (!confirmed || !preferences || typeof preferences !== 'object' || Array.isArray(preferences)) return null
   for (const [axis, value] of Object.entries(preferences)) {
     if (!axes.includes(axis as Axis) || !Number.isFinite(value) || Math.abs(value) > 1) return null

@@ -1,3 +1,5 @@
+import type { AdaptiveEmotionProfile } from './adaptive'
+
 /** Stable order of the six knobs in v0.1 and wire version 1.0. */
 export const ordering = ['spark', 'rain', 'warm', 'bright', 'quiet', 'fresh'] as const
 export type EmotionString = typeof ordering[number]
@@ -9,6 +11,7 @@ export interface Entry {
   key: EmotionString
   story: string
   alcohol: boolean
+  adaptive?: AdaptiveEmotionProfile
   chord?: number[]
   amounts?: number[]
 }
