@@ -37,9 +37,10 @@ export function createConversation(
   let available = false
   let adaptiveService = false
   const requestedMode = new URLSearchParams(location.search).get('strings')
-  let chosenMode: 'adaptive' | 'classic' | undefined =
-    requestedMode === 'adaptive' || requestedMode === 'classic' ? requestedMode : undefined
-  const adaptiveMode = () => chosenMode ? chosenMode === 'adaptive' : available && adaptiveService
+  // Connection capability selects a provider, never the kind of instrument a guest opens.
+  let chosenMode: 'adaptive' | 'classic' = requestedMode === 'classic' || requestedMode === 'adaptive'
+    ? requestedMode : served ? 'adaptive' : 'classic'
+  const adaptiveMode = () => chosenMode === 'adaptive'
   const modes = node('div', '', 'storyStringsMode')
   modes.setAttribute('role', 'group')
   const adaptiveButton = node('button', '', 'word')
@@ -48,6 +49,9 @@ export function createConversation(
   classicButton.id = 'classicStringsMode'
   modes.append(adaptiveButton, classicButton)
   byId('manualTune').before(modes)
+  const observations = node('p', '', 'observedFeelings')
+  observations.id = 'observedFeelings'
+  byId('previewTitle').before(observations)
   function chooseMode(value: 'adaptive' | 'classic') {
     if (state !== 'opening') return
     chosenMode = value
@@ -70,6 +74,13 @@ export function createConversation(
     setArtPose(state === 'waiting' ? 'thinking' : 'speaking')
     speech.say(text, words().reveal)
   }
+  function localAction() {
+    return state === 'opening' && !adaptiveMode() && served && story.value.trim() !== '' ? 'local' : 'manual'
+  }
+  function labelManualAction() {
+    const w = words()
+    byId('manualTune').textContent = state === 'suggest' ? w.decline : localAction() === 'local' ? w.quickLocal : w.manual
+  }
   function repaint() {
     const w = words()
     const entry = state === 'opening' || state === 'clarify'
@@ -83,8 +94,10 @@ export function createConversation(
     byId('talk').dataset.state = state
     byId('talk').lang = language === 'zh' ? 'zh-CN' : 'en'
     byId('aiMode').dataset.mode = mode
-    byId('aiMode').textContent = w.mode[mode] +
-      (state === 'opening' && mode === 'local' && available ? ' · ' + w.available : '')
+    const localOpening = state === 'opening' && mode === 'local'
+    const canConnect = available && (!adaptive || adaptiveService)
+    byId('aiMode').textContent = localOpening && adaptive && !canConnect ? w.manualLocal : w.mode[mode]
+    if (localOpening && canConnect) byId('aiMode').textContent += ' · ' + w.available
     byId('talkLanguage').textContent = language === 'zh' ? 'EN' : '中文'
     byId('talkLanguage').setAttribute('aria-label', language === 'zh' ? 'Switch dialogue to English' : '切换对白到中文')
     byId('talkLanguage').disabled = state === 'waiting'
@@ -103,9 +116,12 @@ export function createConversation(
     }
     byId('consentSend').textContent = w.consent
     byId('consentLocal').textContent = w.declineCloud
+    const observed = state === 'suggest' && reply?.schemaVersion === '2.0' ? reply.observedEmotions : []
+    observations.hidden = !observed.length
+    observations.textContent = observed.length ? w.observed + observed.join(language === 'zh' ? '、' : ', ') : ''
     byId('previewTitle').textContent = reply?.schemaVersion === '2.0' ? w.adaptivePreview : w.preview
-    byId('manualTune').textContent = state === 'suggest' ? w.decline : w.manual
-    byId('acceptSuggestion').textContent = w.accept
+    labelManualAction()
+    byId('acceptSuggestion').textContent = reply?.schemaVersion === '2.0' ? w.chooseExpression : w.accept
     byId('useLocal').textContent = adaptive ? w.localStrings : w.useLocal
     byId('clearTalk').textContent = w.clear
     byId('cancelTalk').textContent = w.cancel
@@ -150,6 +166,7 @@ export function createConversation(
     }
   }
   function onInput() {
+    labelManualAction()
     speech.finish()
     setArtPose(story.value ? 'listening' : 'idle')
     byId('count').textContent = story.value.length + ' / 180'
@@ -342,7 +359,7 @@ export function createConversation(
     void begin()
   }
   byId('toMood').onclick = () => void begin()
-  byId('manualTune').onclick = () => tune(localStart('manual'))
+  byId('manualTune').onclick = () => tune(localStart(localAction()))
   byId('acceptSuggestion').onclick = () => {
     if (state !== 'suggest' || !reply?.suggestedEmotionProfile) return
     tune(reply.schemaVersion === '2.0' ? {mode: 'adaptive', profile: reply.suggestedEmotionProfile} : reply.suggestedEmotionProfile)

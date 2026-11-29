@@ -4,7 +4,7 @@ import { resolve } from 'node:path'
 
 test('environment selection, reduced motion and the actual advanced pour drive the scene', async ({ page }, info) => {
   await page.route('**/api/bartender/status', route => route.fulfill({json:{available:false}}))
-  await page.goto('/')
+  await page.goto('/?strings=classic')
   const root = page.locator('html')
   const canvas = page.locator('#clubStage')
   const pixels = () => canvas.evaluate((el: HTMLCanvasElement) => el.toDataURL())

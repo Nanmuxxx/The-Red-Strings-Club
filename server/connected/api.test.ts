@@ -67,6 +67,18 @@ describe('isolated connected API', () => {
     return (await (await send('changes', undefined, c)).json()).changes
   }
 
+  it('lets a fresh guest discover membership without opening a protected session or creating a cookie', async () => {
+    const guest = await send('session?guest=1')
+    expect(guest.status).toBe(200)
+    expect(await guest.json()).toEqual({mode:'local-test', guest:true})
+    expect(guest.headers.get('cache-control')).toContain('no-store')
+    expect(guest.headers.has('set-cookie')).toBe(false)
+    expect((await send('session')).status).toBe(401)
+    expect((await send('changes?guest=1')).status).toBe(401)
+    const member = await login()
+    expect(await (await send('session?guest=1', undefined, member)).json()).toEqual(await (await send('session', undefined, member)).json())
+  })
+
   it('requires identity, valid signed cookie and same-origin JSON', async () => {
     expect((await send('changes')).status).toBe(401)
     expect(

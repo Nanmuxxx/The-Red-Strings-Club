@@ -14,3 +14,5 @@
   text-underline-offset: 5px;
 }
 #previewStrings .previewString { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
+
+.observedFeelings { overflow-wrap: anywhere; }

@@ -182,7 +182,11 @@ export function clubApi(options: Options) {
       .map((s) => s.trim())
       .find((s) => s.startsWith(cookieName + '='))
       ?.slice(cookieName.length + 1)
-    if (!token) fail(401)
+    if (!token) {
+      if (route === 'GET session' && url.searchParams.get('guest') === '1')
+        return json(200, {mode, guest:true})
+      fail(401)
+    }
     let device: string
     try {
       const { payload } = await jwtVerify(token, sessionKey, {

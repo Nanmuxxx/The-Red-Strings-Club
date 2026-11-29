@@ -169,7 +169,7 @@ test('failed on-demand naming keeps the same validated local drink', async ({ pa
     expect(route.request().postDataJSON().summary).toBe('')
     return route.fulfill({ status: 502, json: { error: { code: 'invalid_output' } } })
   })
-  await page.goto('/')
+  await page.goto('/?strings=classic')
   await page.locator('#story').fill(story)
   await page.locator('#toMood').click()
   await page.locator('#consentLocal').click()
