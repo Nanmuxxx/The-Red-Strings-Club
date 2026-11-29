@@ -50,7 +50,7 @@ describe('same-origin bartender and Qwen adapter (fabricated upstream)', () => {
     expect(await res.json()).toEqual(suggestion)
     const [endpoint, init] = upstream.mock.calls[0]
     expect(endpoint).toBe('https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions')
-    expect(init?.redirect).toBe('error')
+    expect(init?.redirect).toBe('manual')
     expect(new Headers(init?.headers).get('authorization')).toBe('Bearer contract-test-only')
     const payload = JSON.parse(String(init?.body))
     expect(payload).toMatchObject({ model: 'qwen-flash', stream: false, enable_thinking: false,
@@ -133,7 +133,7 @@ describe('same-origin bartender and Qwen adapter (fabricated upstream)', () => {
     expect(upstream).toHaveBeenCalledTimes(2)
   })
 
-  it.each([[401,'provider_auth'],[429,'provider_limit'],[500,'provider_error'],[504,'timeout']])(
+  it.each([[302,'provider_error'],[401,'provider_auth'],[429,'provider_limit'],[500,'provider_error'],[504,'timeout']])(
     'classifies HTTP %s without echoing upstream errors or retrying', async (status, code) => {
       const upstream = vi.fn<typeof fetch>(async () => new Response('private user quote', { status: Number(status) }))
       const res = await createBartender(env, { fetchUpstream: upstream }).handle(post())

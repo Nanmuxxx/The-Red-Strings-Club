@@ -66,7 +66,9 @@ export async function requestJson(
   totals.unmeteredAttempts++
   const response = await fetchUpstream(config.endpoint, {
     method: 'POST',
-    redirect: 'error',
+    // Workers supports manual redirects. The non-2xx check below rejects them
+    // without forwarding the Authorization header to another destination.
+    redirect: 'manual',
     signal,
     headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + config.key },
     body: JSON.stringify({
