@@ -18,3 +18,5 @@ output/playwright/
 /红弦俱乐部-一页作品介绍.pdf
 /红弦俱乐部-源文件.zip
 /验收截图/
+# Raw validation observations and append-only grant records are curated separately.
+/output/adaptive-validation/
