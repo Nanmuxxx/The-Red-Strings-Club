@@ -4,6 +4,7 @@ import { resolve } from 'node:path'
 import type { BartenderReply, BartenderRequest } from '../../app/src/services/ai/protocol'
 import ordinarySample from '../../docs/qa/isack/live/ordinary/sample.json' with { type: 'json' }
 import { parseReply } from '../../app/src/services/ai/protocol'
+import { adaptiveStories } from '../fixtures/adaptive-stories'
 import { serveAndCollect } from '../support/serve-drink'
 
 const story = '我把修好的收音机还给外婆。她没说话，把天线朝我这边挪了挪。'
@@ -214,4 +215,34 @@ test('recorded Qwen reply · suggestion shows a statement and offers the knobs',
   await expect(page.locator('#line')).toHaveText('You noticed the shadow move while you were still there.')
   await page.locator('#acceptSuggestion').click()
   await expect(page.locator('#tune')).toBeVisible()
+})
+
+test('authored A–G · capable server defaults to adaptive, consent precedes every distinct preview', async ({ page }) => {
+  await page.route('**/api/bartender/status', route => route.fulfill({
+    headers: {'X-Bartender-Strings': 'adaptive-1'}, json: {available: true, provider: 'qwen'},
+  }))
+  const sent: BartenderRequest[] = []
+  await page.route('**/api/bartender', async route => {
+    const body = route.request().postDataJSON() as BartenderRequest
+    sent.push(body)
+    const sample = adaptiveStories.find(item => item.story === body.turns[0].text)
+    await route.fulfill({headers: {'X-Bartender-Source': 'qwen'}, json: sample?.reply ?? {}})
+  })
+  await page.goto('/')
+  await expect(page.locator('#adaptiveStringsMode')).toHaveAttribute('aria-pressed', 'true')
+  for (const [index, sample] of adaptiveStories.entries()) {
+    await page.locator('#story').fill(sample.story)
+    await page.locator('#toMood').click()
+    await expect(page.locator('#consentSend')).toBeVisible()
+    expect(sent).toHaveLength(index)
+    await page.locator('#consentSend').click()
+    const labels = sample.reply.suggestedEmotionProfile!.strings.map(row => row.labelZh)
+    const preview = page.locator('#previewStrings .previewString')
+    await expect(preview).toHaveCount(labels.length)
+    await expect(preview).toContainText(labels)
+    expect(sent[index]).toMatchObject({schemaVersion:'2.0', consent:true, turns:[{role:'user', text:sample.story}]})
+    expect(sent[index]).not.toHaveProperty('memory')
+    await page.locator('#clearTalk').click()
+    await expect(preview).toHaveCount(0)
+  }
 })
