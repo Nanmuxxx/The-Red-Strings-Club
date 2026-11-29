@@ -1,7 +1,7 @@
 import type { Entry } from '../../domain/model'
 import { axes, type Candidate, type IngredientConstraints, type MixLine, type RecipeTemplate,
   type SearchResult, type TastePreferences } from '../../domain/mixology/types'
-import { recipes } from '../../domain/mixology/library'
+import { initialRecipeIds, recipes } from '../../domain/mixology/library'
 import { constraintIssue, ingredientById, ingredientIssue, slotOptions, toolsIssue } from './catalog'
 import { axisNames, flavorDistance, targetFlavor } from './flavor'
 import { assess } from './validator'
@@ -9,17 +9,17 @@ import { assess } from './validator'
 /** A work budget keeps the same inputs reproducible on a phone and on a desktop. */
 export const searchLimits = { templates: 50, slots: 8, slotVisits: 96, substitutions: 4, variants: 49, returned: 5 } as const
 
-function measuredVariants(lines: MixLine[], recipe: RecipeTemplate): MixLine[][] {
+function measuredVariants(lines: MixLine[], recipe: RecipeTemplate, adaptiveCocktail: boolean): MixLine[][] {
   const variants = [lines]
   // Count both directions for every pair before trying a larger transfer.
-  const amounts = recipe.category === 'cocktail' ? [2, 5, 10, 15] : [5]
+  const amounts = adaptiveCocktail ? [2, 5, 10, 15] : [5]
   for (const ml of amounts) {
     for (const [from, donor] of lines.entries()) {
       if (ingredientById.get(donor.ingredientId)?.alcoholic || donor.ml - ml < recipe.slots[from].minMl) continue
       for (const [to, receiver] of lines.entries()) {
         if (from === to || ingredientById.get(receiver.ingredientId)?.alcoholic || receiver.ml + ml > recipe.slots[to].maxMl) continue
         variants.push(lines.map((line, i) => ({ ...line, ml: line.ml + (i === from ? -ml : i === to ? ml : 0) })))
-        if (variants.length >= searchLimits.variants) return variants
+        if (variants.length >= (adaptiveCocktail ? searchLimits.variants : 17)) return variants
       }
     }
   }
@@ -66,11 +66,11 @@ function assignments(recipe: RecipeTemplate, limits: IngredientConstraints, reas
 
 type Target = NonNullable<ReturnType<typeof targetFlavor>>
 
-function bestForRecipe(recipe: RecipeTemplate, target: Target, options: MixLine[][], limits: IngredientConstraints, baseOnly: boolean) {
+function bestForRecipe(recipe: RecipeTemplate, target: Target, options: MixLine[][], limits: IngredientConstraints, baseOnly: boolean, adaptiveCocktail: boolean) {
   let best: Candidate | undefined
   const nominal = recipe.slots.reduce((sum, slot) => sum + slot.ml, 0)
   for (const assignment of options) {
-    for (const lines of baseOnly ? [assignment] : measuredVariants(assignment, recipe)) {
+    for (const lines of baseOnly ? [assignment] : measuredVariants(assignment, recipe, adaptiveCocktail)) {
       const result = assess({ recipe }, lines, limits)
       if (!result.valid) continue
       const distance = flavorDistance(target.target, result.estimated)
@@ -114,7 +114,9 @@ function search(entry: Entry, preferences: TastePreferences, limits: IngredientC
   const category = entry.alcohol ? 'cocktail' : 'zero-proof'
   const reasons = new Set<string>()
   const candidates: Candidate[] = []
-  for (const recipe of recipes.filter(row => row.category === category).slice(0, searchLimits.templates)) {
+  const adaptiveCocktail = category === 'cocktail' && !!entry.adaptive
+  const library = recipes.filter(row => row.category === category && (adaptiveCocktail || initialRecipeIds.has(row.id)))
+  for (const recipe of library.slice(0, searchLimits.templates)) {
     if (!recipe.slots.length || recipe.slots.length > searchLimits.slots) continue
     const missingTool = toolsIssue(recipe, limits)
     if (missingTool) {
@@ -123,7 +125,7 @@ function search(entry: Entry, preferences: TastePreferences, limits: IngredientC
     }
     const options = assignments(recipe, limits, reasons)
     const usable = baseOnly ? options.filter(lines => lines.every(line => line.ingredientId === line.slotId)) : options
-    const best = bestForRecipe(recipe, target, usable, limits, baseOnly)
+    const best = bestForRecipe(recipe, target, usable, limits, baseOnly, adaptiveCocktail)
     if (best) candidates.push(best)
   }
   // A stable ASCII id tie-break makes selection independent of locale.
