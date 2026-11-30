@@ -16,6 +16,7 @@ export function drawStrings(
   entry: Entry,
   ringing: { key: EmotionString; start: number } | null,
   slots?: readonly (AdaptiveString | null)[],
+  suggested: number | null = null,
 ) {
   const cv = byId('strings'),
     small = cv.clientWidth < 470,
@@ -98,6 +99,10 @@ export function drawStrings(
       v ? col : '#67505b',
     )
     r(x - 1, y - 1, 3, 3, v ? '#f0d8ce' : '#967985')
+    if (selected && slots && suggested !== null) {
+      const mark = Math.round(h - 31 - (suggested * (h - 61)) / 10)
+      r(x - 20, mark, 7, 2, '#d8afa1')
+    }
     if (selected) {
       r(x - radius - 5, y - 2, 2, 5, '#f3d4cc')
       r(x + radius + 4, y - 2, 2, 5, '#f3d4cc')
