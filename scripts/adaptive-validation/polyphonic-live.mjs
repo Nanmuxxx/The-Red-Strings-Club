@@ -6,7 +6,7 @@ import { setTimeout as delay } from 'node:timers/promises'
 import { createServer, loadEnv } from 'vite'
 
 const [flag, envDir, phase, ...ids] = process.argv.slice(2)
-if (flag !== '--live' || !envDir || !['pilot','final'].includes(phase) || !ids.length)
+if (flag !== '--live' || !envDir || !['pilot','final','checked'].includes(phase) || !ids.length)
   throw Error('An authorized evaluation requires --live, the Beijing configuration directory, phase and fictional case IDs.')
 const root = resolve('docs/polyphonic/ai')
 const results = join(root,'live')

@@ -88,6 +88,29 @@ describe('adaptive conversation contract with authored upstream fixtures', () =>
     expect((await deliver('application/json; cup-title=1', ordinary)).status).toBe(200)
     expect((await deliver('application/json; layers=1', {...ordinary, suggestedEmotionProfile:[{...rows[0],stance:'confirmed'}]})).status).toBe(502)
   })
+  it('fills absent suggest actions only for negotiated layers and verifies an exact guest clue', async () => {
+    const ordinary = compact(first.reply)
+    const {optionalChoices: _actions, ...withoutActions} = ordinary
+    const quote = '为她开心'
+    const row = {...ordinary.suggestedEmotionProfile[0], stance:'possible', evidence:quote, rationale:quote}
+    async function deliver(raw: unknown, accept = 'application/json; layers=1') {
+      const request = post('我确实为她开心，也羡慕她。')
+      request.headers.set('Accept', accept)
+      return createBartender(env,{fetchUpstream:async () => envelope(raw)}).handle(request)
+    }
+    const candidate = {...withoutActions, suggestedEmotionProfile:[row]}
+    const reply = await (await deliver(candidate)).json()
+    expect(reply.optionalChoices).toEqual([])
+    expect(reply.suggestedEmotionProfile.strings[0]).toMatchObject({stance:'possible',rationale:'「为她开心」'})
+    expect(reply.suggestedEmotionProfile.strings[0]).not.toHaveProperty('evidence')
+    expect((await deliver({...candidate, suggestedEmotionProfile:[{...row,evidence:'不属于这段故事'}]})).status).toBe(502)
+    expect((await deliver({...candidate, suggestedEmotionProfile:[{...row,rationale:'想象中的动作'}]})).status).toBe(502)
+    expect((await deliver(withoutActions,'application/json')).status).toBe(502)
+    expect((await deliver({...candidate, optionalChoices:null})).status).toBe(502)
+    const clarification = {...withoutActions,conversationState:'clarify', suggestedEmotionProfile:null,
+      clarificationQuestion:'要先试拨吗？',suggestionReason:'',readyForTuning:false}
+    expect((await deliver(clarification)).status).toBe(502)
+  })
   it('advertises adaptive capability without a model call, and requires a valid consented story', async () => {
     const upstream = vi.fn()
     const server = createBartender(env, {fetchUpstream: upstream})
