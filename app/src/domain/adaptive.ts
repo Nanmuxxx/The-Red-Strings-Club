@@ -11,6 +11,8 @@ export interface AdaptiveString {
   id: string
   labelZh: string
   labelEn: string
+  /** A tentative invitation is silent until the guest explicitly plays it. Session only. */
+  stance?: 'possible'
   suggestedIntensity: number | null
   /** In the sealed profile this is the guest’s expressive choice for this cup. */
   confirmedIntensity: number | null
@@ -52,7 +54,8 @@ export function parseAdaptiveProfile(value: unknown, stage: Stage): AdaptiveEmot
       envelope.strings.length > 6 || (stage !== 'draft' && !envelope.strings.length)) invalid()
   const ids = new Set<string>(), zhLabels = new Set<string>(), enLabels = new Set<string>()
   const strings = Array.from(envelope.strings, (raw): AdaptiveString => {
-    const row = record(raw, ['id', 'labelZh', 'labelEn', 'suggestedIntensity', 'confirmedIntensity', 'rationale', 'flavorIntent', 'source'])
+    const tentative = raw !== null && typeof raw === 'object' && Object.hasOwn(raw, 'stance')
+    const row = record(raw, [...(tentative ? ['stance'] : []), 'id', 'labelZh', 'labelEn', 'suggestedIntensity', 'confirmedIntensity', 'rationale', 'flavorIntent', 'source'])
     const id = shortText(row.id, 48)
     const labelZh = shortText(row.labelZh, 32), labelEn = shortText(row.labelEn, 64)
     const zh = duplicateKey(labelZh), en = duplicateKey(labelEn)
@@ -63,6 +66,7 @@ export function parseAdaptiveProfile(value: unknown, stage: Stage): AdaptiveEmot
     const suggestedIntensity = intensity(row.suggestedIntensity)
     const confirmedIntensity = intensity(row.confirmedIntensity)
     const source = row.source
+    if (tentative && (row.stance !== 'possible' || source !== 'AI' || stage === 'confirmed')) invalid()
     if (source !== 'AI' && source !== 'USER' && source !== 'LOCAL_FALLBACK') invalid()
     if (source === 'AI' && suggestedIntensity === null) invalid()
     if (stage === 'suggested' && (source !== 'AI' || confirmedIntensity !== null)) invalid()
@@ -71,7 +75,7 @@ export function parseAdaptiveProfile(value: unknown, stage: Stage): AdaptiveEmot
     if (!Array.isArray(row.flavorIntent) || row.flavorIntent.length < 1 || row.flavorIntent.length > 2) invalid()
     const flavorIntent = Array.from(row.flavorIntent, direction)
     if (new Set(flavorIntent).size !== flavorIntent.length || (flavorIntent.length > 1 && flavorIntent.includes('balanced'))) invalid()
-    return { id, labelZh, labelEn, suggestedIntensity, confirmedIntensity, rationale, flavorIntent, source }
+    return { ...(tentative ? { stance: 'possible' as const } : {}), id, labelZh, labelEn, suggestedIntensity, confirmedIntensity, rationale, flavorIntent, source }
   })
   if (stage === 'confirmed' && !strings.some(row => (row.confirmedIntensity ?? 0) > 0)) invalid()
   return { schemaVersion: 'adaptive-1', strings }
