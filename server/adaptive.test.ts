@@ -53,6 +53,27 @@ describe('adaptive conversation contract with authored upstream fixtures', () =>
       {...sample.suggestedEmotionProfile[0],flavorIntent:['淡']},
     ]})).status).toBe(502)
   })
+  it('recovers a misplaced Qwen dedication only for a negotiated layered title', async () => {
+    const sample = compact(first.reply)
+    const title = {name:'余音', inscription:'最后一盏灯', dialogue:'给留在排练厅的你。'}
+    async function deliver(choices:unknown[], accept:string) {
+      const req = post(first.story)
+      req.headers.set('Accept',accept)
+      const server = createBartender(env,{fetchUpstream:async () => envelope({...sample,optionalChoices:choices})})
+      return server.handle(req)
+    }
+    const accept = 'application/json; layers=1; cup-title=1'
+    const response = await deliver([title],accept)
+    expect(response.status).toBe(200)
+    const reply = parseAdaptiveReply(await response.json())
+    expect(reply.cupDedication).toEqual(title)
+    expect(reply.optionalChoices).toEqual([])
+    expect((await deliver([title],'application/json; layers=1')).status).toBe(502)
+    expect((await deliver([{unexpected:true}],accept)).status).toBe(502)
+    const invalidTitle = await deliver([{...title,dialogue:'加入朗姆酒'}],accept)
+    expect(invalidTitle.status).toBe(200)
+    expect(await invalidTitle.json()).not.toHaveProperty('cupDedication')
+  })
   it('removes a single redundant neutral accent only at the upstream boundary', async () => {
     const sample = compact(first.reply)
     for (const [tokens, expected] of [

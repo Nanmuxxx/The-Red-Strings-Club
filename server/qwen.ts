@@ -186,6 +186,17 @@ export async function requestQwen(
           : '\nYour previous response failed validation. Start from the appropriate JSON example above. Use [] for optionalChoices, null for clarificationQuestion when suggesting, and an integer array for levels. No prose outside the object.')
     try {
       let raw = await requestJson(config, system, task, signal, totals, fetchUpstream, 800, reserve)
+      // Qwen sometimes places the cup dedication in a one-item action list.
+      // Recover only that known shape for clients that requested a title.
+      if (withLayers && withTitle && raw && typeof raw === 'object' &&
+          'conversationState' in raw && raw.conversationState === 'suggest' &&
+          !Object.hasOwn(raw, 'cupDedication') && 'optionalChoices' in raw &&
+          Array.isArray(raw.optionalChoices) && raw.optionalChoices.length === 1) {
+        const title: unknown = raw.optionalChoices[0]
+        if (title && typeof title === 'object' && Object.hasOwn(title, 'name') &&
+            Object.hasOwn(title, 'inscription') && Object.hasOwn(title, 'dialogue'))
+          raw = {...raw, optionalChoices:[], cupDedication:title}
+      }
       // Older cached clients expect exactly the original envelope. An unusable optional
       // title must never discard valid strings or move the visitor out of the conversation.
       if (raw && typeof raw === 'object' && 'cupDedication' in raw) {

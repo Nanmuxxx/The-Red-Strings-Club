@@ -13,7 +13,7 @@ export function layeredPrompt(language: Language, lastTurn: boolean, withTitle: 
     'suggest 给出1–6行，每行含 labelZh、labelEn、suggestedIntensity（0–10整数）、flavorIntent、evidence。evidence 是客人原话的连续短片段，最多65字符。只需输出一次，不必重复写 rationale。只在邀请客人尝试一种间接感受时加 "stance":"possible" 和 reading：用一个短句解释这个细节与该感受可能的联系，用试探语气，不添加新事实，最多64字符。不得把自己的推测写进引文。suggest 时 readyForTuning=true，clarificationQuestion=null，suggestionReason 极短。禁止 ids、source、confirmedIntensity。',
     'flavorIntent 为1–2个不同机器词，顺序是入口再到余味，从 sweet, fresh, round, bitter, tart, spiced 选，或单独 ["balanced"]。赋给同杯的不同感受可分辨的味道，结合语境选择先后。力度不代表概率。既不能让 AI 代替用户确认，也不能把负面情绪换成更烈的酒。',
     'clarify 写一个有用的短问题，suggestedEmotionProfile=null，suggestionReason=""，readyForTuning=false。safety 同样为空并将 storySummary=""，observedEmotions=[]，clarificationQuestion=null。',
-    ...(withTitle ? ['仅在 suggest 中另给 cupDedication：{name,inscription,dialogue}。中文原创酒名2–8字，短铭和递杯语各不超过18字；英文分别不超过20、64、64字符。避免身份、数字、配方、功效或原句复述。'] : []),
+    ...(withTitle ? ['在 suggest 中将酒名写入顶层字段 cupDedication，值是包含 name、inscription、dialogue 的对象。与它并列的字段 optionalChoices 始终是空数组 []，其中不放酒名对象。中文原创酒名2–8字，短铭和递杯语各不超过18字；英文分别不超过20、64、64字符。避免身份、数字、配方、功效或原句复述。'] : []),
     '先听完整段对话，把每个用户回合放回时间顺序。补充会增加新的面向；后来的安心可以和当时的忐忑都成立。保留未被纠正的不同感受，沿用前一轮准确的弦名。客人明确否认、更正或限定想表达的内容时，以其原话为准。列弦前复核有没有漏掉客人明说的另一方感受、相反感受，或对自己感受的感受。',
     lastTurn ? '已是最后一轮，请交付可试拨的弦；安全优先。' : '像认真听故事的人：如果只听到事件，还不清楚这对客人意味着什么，或两种解读会给出不同的弦，主动选 clarify。先接住一个原文细节，只问一个开放、简短、不暗示答案的问题。听过回答后，仅在还有一个不同的重要疑点时再问一次；不要重复，也别让客人证明自己的情绪。感受已清楚、客人想直接听弦或不愿展开时就收束。',
   ].join('\n')
