@@ -1,0 +1,287 @@
+{
+  "browser": "156.0.8078.4",
+  "rows": [
+    {
+      "width": 320,
+      "height": 568,
+      "touch": true,
+      "scenes": [
+        {
+          "id": "club",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 4,
+          "heapUsedBytes": 2707560
+        },
+        {
+          "id": "tune",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4530448
+        },
+        {
+          "id": "mix",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4706128
+        },
+        {
+          "id": "result",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.7,
+          "canvases": 1,
+          "heapUsedBytes": 4562624
+        },
+        {
+          "id": "shelf",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.7,
+          "canvases": 1,
+          "heapUsedBytes": 5035648
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "touch": true,
+      "scenes": [
+        {
+          "id": "club",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 4,
+          "heapUsedBytes": 2703848
+        },
+        {
+          "id": "tune",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 3889168
+        },
+        {
+          "id": "mix",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.7,
+          "canvases": 1,
+          "heapUsedBytes": 3734208
+        },
+        {
+          "id": "result",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.7,
+          "canvases": 1,
+          "heapUsedBytes": 4561840
+        },
+        {
+          "id": "shelf",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.7,
+          "canvases": 1,
+          "heapUsedBytes": 5034824
+        }
+      ]
+    },
+    {
+      "width": 430,
+      "height": 932,
+      "touch": true,
+      "scenes": [
+        {
+          "id": "club",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.7,
+          "canvases": 4,
+          "heapUsedBytes": 2696504
+        },
+        {
+          "id": "tune",
+          "overflow": 0,
+          "frameMedianMs": 16.6,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4529352
+        },
+        {
+          "id": "mix",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4704792
+        },
+        {
+          "id": "result",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4558344
+        },
+        {
+          "id": "shelf",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.7,
+          "canvases": 1,
+          "heapUsedBytes": 5031304
+        }
+      ]
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "touch": true,
+      "scenes": [
+        {
+          "id": "club",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.7,
+          "canvases": 4,
+          "heapUsedBytes": 2683752
+        },
+        {
+          "id": "tune",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4537960
+        },
+        {
+          "id": "mix",
+          "overflow": 0,
+          "frameMedianMs": 16.6,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4684136
+        },
+        {
+          "id": "result",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4569840
+        },
+        {
+          "id": "shelf",
+          "overflow": 0,
+          "frameMedianMs": 16.6,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 5042804
+        }
+      ]
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "touch": false,
+      "scenes": [
+        {
+          "id": "club",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 4,
+          "heapUsedBytes": 2665008
+        },
+        {
+          "id": "tune",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4613052
+        },
+        {
+          "id": "mix",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4667888
+        },
+        {
+          "id": "result",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4058112
+        },
+        {
+          "id": "shelf",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.7,
+          "canvases": 1,
+          "heapUsedBytes": 4531952
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "touch": false,
+      "scenes": [
+        {
+          "id": "club",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 4,
+          "heapUsedBytes": 2691504
+        },
+        {
+          "id": "tune",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4148404
+        },
+        {
+          "id": "mix",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.7,
+          "canvases": 1,
+          "heapUsedBytes": 4026060
+        },
+        {
+          "id": "result",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4056264
+        },
+        {
+          "id": "shelf",
+          "overflow": 0,
+          "frameMedianMs": 16.7,
+          "frameMaxMs": 16.8,
+          "canvases": 1,
+          "heapUsedBytes": 4530144
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+gate: checking http://127.0.0.1:5376/ (gaming); this takes a few minutes on a CPU Chrome
+gate: rounds used up; 21 FAIL open
+  FAIL copy-headline    (the page)  [1440]
+       the page has no visible h1
+       fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
+  FAIL photo-upscale    section#club > div.stage.room > div.roomInner > img.roomBg "img: 暗酒红花纹墙纸、木吧台与角落卡座组成的低分辨率酒馆  [1440]
+       club-CplPi1OI.png: 640x230 shown at 1278x458, blown up 2.00x
+       fix: use a source at least as wide as the picture is shown (twice that for sharp screens)
+  FAIL photo-print      section#club > div.stage.room > div.roomInner "club-CplPi1OI.png"  [1440, 390]
+       the photograph club-CplPi1OI.png is drawn over by a print (a halftone, dither or engraving canvas) in the hero: its sky and light parts drop out to the page's ground
+       fix: show the photograph plain (in colour, or greyed into the palette with CSS); a print belongs on a software page's secondary picture at most
+  FAIL photo-print      section#club > div.stage.room "club-CplPi1OI.png"  [1440, 390]
+       the photograph club-CplPi1OI.png is drawn over by a print (a halftone, dither or engraving canvas) in the hero: its sky and light parts drop out to the page's ground
+       fix: show the photograph plain (in colour, or greyed into the palette with CSS); a print belongs on a software page's secondary picture at most
+  FAIL moment-none      (the page)  [1440]
+       a gaming page (--type) deals no moment: every kind carries one, two on a long page (moments.md)
+       fix: deal one (moments.mjs pick --page gaming) and mount it in its own section
+  FAIL hero-screen      section#club "红弦俱乐部 The Red Strings Club 酒保 · Isack 本地"  [1440]
+       the hero ends at 859px on a 900px screen, 41px above the fold: it ends at the fold, 1px either way (SR-1)
+       fix: make the hero exactly one screen (height: 100svh, its content fitted inside), never taller or shorter
+  FAIL hero-screen      div.world > footer.legal "受同名游戏《The Red Strings Club》启发的非官方独立创意作品。"  [1440]
+       27px of the next section shows on the first screen (from 873px on a 900px screen): nothing below the hero shows at load (SR-1)
+       fix: end the hero at the fold so nothing of the next section shows at load (hero height: 100svh)
+  FAIL section-height   div.world > footer.legal "受同名游戏《The Red Strings Club》启发的非官方独立创意作品。"  [1440]
+       the section is 57px tall (0.1 screens), 843px short of one screen (900px): every section after the hero is one screen or two, 2px either way (SR-2)
+       fix: set the section to one screen or two (height: calc(var(--h,1) * 100vh), --h 1 or 2) and cut or split its content to fit
+  FAIL section-height   section#club "红弦俱乐部 The Red Strings Club 酒保 · Isack 本地"  [1440]
+       the section starts at 68px, 68px below the screen grid (0 x 900px): sections start on whole screens (SR-2)
+       fix: make every section above it exactly one or two screens tall, so this one starts on a whole screen
+  FAIL one-section      div.world > footer.legal "受同名游戏《The Red Strings Club》启发的非官方独立创意作品。"  [1440]
+       the screen at scroll 42px (the top of section 1) shows 57px of section 2 and the content of 2 sections, over 24px each beside section 1: a screen shows one section (another may peek 8px, 24px WARN) (SR-4)
+       fix: make each section exactly one screen or two, so a screen shows one section and no neighbour peeks
+  FAIL one-section      div#talk "酒保 · Isack 本地 · 手动定弦 EN 坐吧。今天，哪一刻还留在你心里？"  [1440]
+       a band: a box 90% of the section wide on a ground of its own that holds the heading or the intro: the section's own ground is the band (SR-4)
+       fix: put every block of <main> in a <section>, and give a band its own section instead of a ground inside one
+  FAIL container-edges  div.world > footer.legal "受同名游戏《The Red Strings Club》启发的非官方独立创意作品。"  [1440]
+       the content of section 2 runs 98px from the left and 98px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px (one container, equal margins, 2px either way) (SR-6)
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  div.world > header.hud "红弦俱乐部/I · The Club 房间 我的酒单 留声机Ⅱ"  [1440]
+       the nav's content runs 83px from the left and 83px from the right (read from its outermost blocks: no .wrap): the page's container starts at 80px (one container, equal margins, 2px either way) (SR-6)
+       fix: use one container on every section and the nav (.wrap): one margin left and right, 64-120px on a desktop, 16-24px on a phone
+  FAIL container-edges  a.skip "进入游戏"  [1440]
+       a <a> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  div.world "红弦俱乐部/I · The Club 房间 我的酒单 留声机Ⅱ 红弦俱乐部 Th"  [1440]
+       a <div> at the top of the page, outside header.nav, main, footer.closing and nav.actionbar (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  section#club "红弦俱乐部 The Red Strings Club 酒保 · Isack 本地"  [1440]
+       the section needs exactly one in-flow child .wrap (it has 2 in-flow children, 0 .wrap) (and 1 more like it: "受同名游戏《The Red Strings Cl") (SR-6)
+       fix: build the page as header.nav, a main of sections (each one in-flow .wrap plus background layers) and footer.closing
+  FAIL container-edges  span#count "0 / 180"  [1440]
+       1 text block starts on a left line at x 1075, 995px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  label#storyLabel "今晚的故事"  [1440]
+       2 text blocks start on a left line at x 167, 87px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also "或者从这里说起") (SR-6)
+       fix: start the text on the container's left, or on the one split line every split shares
+  FAIL container-edges  div#talk "酒保 · Isack 本地 · 手动定弦 EN 坐吧。今天，哪一刻还留在你心里？"  [1440]
+       a box over half the container wide runs 141-1299px, not on the container's lines at 80-1360px (SR-6)
+       fix: run the picture or box from the container's left line to its right line, or put it in a row or a split
+  FAIL off-grid         div#storyExamples > button.word:nth-of-type(1) "比赛散场"  [390]
+       left edge at 34px, 11px off a common edge of its section at 23px (6 elements, like span); 1 more in this section off the grid too (button#adaptiveStringsMode at 36px)
+       fix: move it onto the page margin, or the column edge its section uses
+  FAIL container        page  [1440, 390]
+       no .wrap
+       fix: put the content in one .wrap
+  4 WARN (not blocking), first: heading-scale (the page); effect-kind canvas#setBack; skip-link a.skip "进入游戏"; share-meta head
+Stop fixing: put these open FAILs and the waivers in your report, then finish.
+GATE: OPEN 21 (rounds used up)

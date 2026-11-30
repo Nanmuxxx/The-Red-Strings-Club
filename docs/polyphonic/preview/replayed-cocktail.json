@@ -1,0 +1,47 @@
+{
+  "source": "local browser replay of final-exam-regret, 0 upstream calls",
+  "story": "这次没考好。我一直怪自己最后一刻改掉了对的答案，想到这儿心口就疼。收好卷子的时候，我还是圈出了明天要重做的那题。",
+  "before": {
+    "name": "莓色墨水",
+    "parts": "伏特加\n25 mL\n伯爵茶汤\n80 mL\n黑莓泥\n40 mL\n蔓越莓果汁饮\n35 mL",
+    "axes": [
+      37,
+      26,
+      37,
+      10,
+      46,
+      45
+    ]
+  },
+  "after": {
+    "name": "莓色墨水",
+    "parts": "伏特加\n25 mL\n伯爵茶汤\n80 mL\n黑莓泥\n40 mL\n蔓越莓果汁饮\n35 mL",
+    "axes": [
+      34,
+      32,
+      30,
+      22,
+      43,
+      45
+    ]
+  },
+  "actual": [
+    {
+      "name": "伏特加",
+      "ml": 25
+    },
+    {
+      "name": "伯爵茶汤",
+      "ml": 80
+    },
+    {
+      "name": "黑莓泥",
+      "ml": 40
+    },
+    {
+      "name": "蔓越莓果汁饮",
+      "ml": 35
+    }
+  ],
+  "name": "莓色墨水"
+}
