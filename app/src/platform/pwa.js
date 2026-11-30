@@ -10,7 +10,8 @@ function showStatus() {
 window.addEventListener('online', showStatus)
 window.addEventListener('offline', showStatus)
 showStatus()
-if ('serviceWorker' in navigator) {
+// The offline manifest and worker are emitted by the production Web build.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
   navigator.serviceWorker.register('/sw.js', { updateViaCache: 'none' }).then(registration => {
     function check() {
       updateReady = Boolean(registration.waiting && navigator.serviceWorker.controller)

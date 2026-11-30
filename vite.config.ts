@@ -11,7 +11,8 @@ function webEdition(): Plugin {
     name: 'web-edition',
     transformIndexHtml: {
       order: 'pre',
-      handler: html => html.replace('isack-0.png?inline', 'isack-0.png').replace('</head>', '<link rel="manifest" href="/manifest.webmanifest"></head>')
+      handler: (html, context) => html.replace('isack-0.png?inline', 'isack-0.png')
+        .replace('</head>', context.server ? '</head>' : '<link rel="manifest" href="/manifest.webmanifest"></head>')
         .replace('<main id="main"', '<p class="fine" id="platformNotice" role="status" hidden></p><main id="main"')
         .replace('</body>', '<script type="module" src="/src/platform/pwa.js"></script></body>'),
     },

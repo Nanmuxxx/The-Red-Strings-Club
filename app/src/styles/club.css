@@ -78,14 +78,15 @@ button::-moz-focus-inner {
 .skip {
   position: fixed;
   left: 14px;
-  top: -90px;
+  top: 8px;
   background: var(--text);
   color: var(--night);
   z-index: 9;
   padding: 8px;
 }
-.skip:focus {
-  top: 8px;
+.skip:not(:focus) {
+  clip-path: inset(50%);
+  pointer-events: none;
 }
 [hidden] {
   display: none !important;
