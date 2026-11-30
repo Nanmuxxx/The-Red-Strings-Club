@@ -1,0 +1,241 @@
+{
+  "source": "live:qwen-flash",
+  "delivery": "recorded reply replayed locally",
+  "story": "明明为考试准备了很久，成绩却不理想，我有些不甘心，又不想就这样放弃。",
+  "observed": [
+    "不甘心",
+    "坚持"
+  ],
+  "suggestedStrings": {
+    "schemaVersion": "adaptive-1",
+    "strings": [
+      {
+        "id": "note-1",
+        "labelZh": "不甘",
+        "labelEn": "Resentment",
+        "suggestedIntensity": 7,
+        "confirmedIntensity": null,
+        "rationale": "提到‘不甘心’，明确表达了对结果的不满情绪。",
+        "flavorIntent": [
+          "bitter",
+          "spiced"
+        ],
+        "source": "AI"
+      },
+      {
+        "id": "note-2",
+        "labelZh": "坚持",
+        "labelEn": "Persistence",
+        "suggestedIntensity": 6,
+        "confirmedIntensity": null,
+        "rationale": "说出‘不想就这样放弃’，体现未中断的决心。",
+        "flavorIntent": [
+          "round",
+          "fresh"
+        ],
+        "source": "AI"
+      }
+    ]
+  },
+  "guestConfirmed": {
+    "archiveId": "69ce27f4-db6d-4046-a1cd-2cda5b0b8ff1",
+    "cup": {
+      "schemaVersion": "3.0",
+      "matrixVersion": "adaptive-flavor/1.0",
+      "confirmedEmotion": {
+        "schemaVersion": "adaptive-1",
+        "strings": [
+          {
+            "id": "note-1",
+            "labelZh": "不甘",
+            "labelEn": "Resentment",
+            "suggestedIntensity": 7,
+            "confirmedIntensity": 7,
+            "rationale": "",
+            "flavorIntent": [
+              "bitter",
+              "spiced"
+            ],
+            "source": "AI"
+          },
+          {
+            "id": "note-2",
+            "labelZh": "坚持",
+            "labelEn": "Persistence",
+            "suggestedIntensity": 6,
+            "confirmedIntensity": 6,
+            "rationale": "",
+            "flavorIntent": [
+              "round",
+              "fresh"
+            ],
+            "source": "AI"
+          }
+        ]
+      },
+      "storySummary": "这一杯想留下不甘。",
+      "engineVersion": "2.0.0",
+      "ingredientDatabaseVersion": "2026.11.1",
+      "recipeLibraryVersion": "2026.11.2",
+      "stage": "final",
+      "id": "[3,\"peach-oolong\",\"1\",\"zero-proof\",\"adaptive-flavor/1.0\",[[\"note-1\",\"不甘\",\"Resentment\",7,7,[\"bitter\",\"spiced\"],\"AI\"],[\"note-2\",\"坚持\",\"Persistence\",6,6,[\"round\",\"fresh\"],\"AI\"]],[0,0,0,0,1,0],[\"apple\",\"black-tea\",\"green-tea\",\"jasmine\",\"lemon\",\"lime\",\"milk\",\"oolong\",\"orange\",\"pear\",\"strawberry\",\"water\"],[\"orange\"],[\"milk\"],null,false,[[\"oolong\",\"oolong\",120],[\"peach\",\"pear\",40],[\"apple\",\"apple\",20]],[[\"oolong\",\"oolong\",115],[\"peach\",\"pear\",40],[\"apple\",\"apple\",20]]]",
+      "baseRecipeId": "peach-oolong",
+      "recipeVersion": "1",
+      "category": "zero-proof",
+      "name": "未竟",
+      "targetFlavor": {
+        "acidity": 0.24077,
+        "sweetness": 0.25923,
+        "bitterness": 0.34923,
+        "spice": 0.29385,
+        "freshness": 0.69654,
+        "body": 0.49154
+      },
+      "estimatedFlavor": {
+        "acidity": 0.16668,
+        "sweetness": 0.28286,
+        "bitterness": 0.28435,
+        "spice": 0.07109,
+        "freshness": 0.61143,
+        "body": 0.45714
+      },
+      "recommendedRecipe": [
+        {
+          "slotId": "oolong",
+          "ingredientId": "oolong",
+          "ml": 120
+        },
+        {
+          "slotId": "peach",
+          "ingredientId": "pear",
+          "ml": 40
+        },
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "ml": 20
+        }
+      ],
+      "ingredients": [
+        {
+          "slotId": "oolong",
+          "ingredientId": "oolong",
+          "name": "乌龙茶汤",
+          "amount": 115,
+          "unit": "mL"
+        },
+        {
+          "slotId": "peach",
+          "ingredientId": "pear",
+          "name": "梨泥",
+          "amount": 40,
+          "unit": "mL"
+        },
+        {
+          "slotId": "apple",
+          "ingredientId": "apple",
+          "name": "苹果汁",
+          "amount": 20,
+          "unit": "mL"
+        }
+      ],
+      "totalVolumeMl": 175,
+      "steps": [
+        "乌龙茶汤：用饮用水按包装冲泡指定的无糖原料，滤去茶叶或花草，冷却后取茶汤。",
+        "梨泥：选新鲜成熟的单一水果，去除不可食的皮、籽和核，压细过筛；量取可流动果泥。",
+        "苹果汁：使用洗净的单一水果取汁，滤去籽与粗渣，只量取果汁。",
+        "量取115 mL 乌龙茶汤、40 mL 梨泥、20 mL 苹果汁，倒入杯中，用吧勺拌匀。"
+      ],
+      "tastePreferences": {
+        "freshness": 1
+      },
+      "ingredientConstraints": {
+        "excluded": [
+          "orange"
+        ],
+        "allergens": [
+          "milk"
+        ],
+        "adultConfirmed": false,
+        "available": [
+          "green-tea",
+          "oolong",
+          "black-tea",
+          "jasmine",
+          "apple",
+          "orange",
+          "lemon",
+          "lime",
+          "pear",
+          "strawberry",
+          "water",
+          "milk"
+        ]
+      },
+      "equipment": [
+        "杯子",
+        "量杯",
+        "长勺"
+      ],
+      "validation": {
+        "status": "valid",
+        "issues": []
+      },
+      "explanation": [
+        "清爽度主要来自乌龙茶汤，醇厚度主要来自乌龙茶汤。",
+        "按你的六弦与口味，这杯的六维风味距离为 0.106（越小越接近）。",
+        "排序得分 0.132，含替换 1 处、相对原方改动 0 mL 及 3 件工具的折算；分数越低越靠前。",
+        "口味修正（内部刻度）：清爽度 44→70。",
+        "手边缺少桃泥。这处将桃泥替为梨泥。",
+        "整杯 180 mL，沿用基础配方的量。各项用量与占比均在本方范围内。"
+      ],
+      "alternatives": [
+        "实倒乌龙茶汤 115 mL，原建议乌龙茶汤 120 mL。"
+      ],
+      "allergenNotes": [
+        "风味为估计值。配料会随品牌变化，过敏原与交叉接触请核对实物标签。"
+      ],
+      "provenance": [
+        "tea-juice",
+        "purees",
+        "tea-oolong",
+        "apple"
+      ],
+      "narrative": {
+        "name": "未竟",
+        "inscription": "光在未落处",
+        "dialogue": "这杯，留着没说完的话。",
+        "flavor": "清爽度 · 醇厚度"
+      }
+    },
+    "normalized": [
+      {
+        "id": "note-1",
+        "weight": 0.5384615384615384,
+        "direction": {
+          "acidity": 0.25,
+          "sweetness": 0.22,
+          "bitterness": 0.52,
+          "spice": 0.49,
+          "freshness": 0.33499999999999996,
+          "body": 0.48
+        }
+      },
+      {
+        "id": "note-2",
+        "weight": 0.46153846153846156,
+        "direction": {
+          "acidity": 0.23,
+          "sweetness": 0.305,
+          "bitterness": 0.15,
+          "spice": 0.065,
+          "freshness": 0.5549999999999999,
+          "body": 0.505
+        }
+      }
+    ]
+  },
+  "explicitGuestVariants": [],
+  "remake": "VERIFIED",
+  "replayUpstreamCalls": 0
+}
