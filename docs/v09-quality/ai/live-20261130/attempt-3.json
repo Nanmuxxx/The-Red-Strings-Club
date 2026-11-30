@@ -1,0 +1,15 @@
+{
+  "number": 3,
+  "case": "B",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 1848,
+  "elapsedMs": 1849,
+  "input": 1614,
+  "output": 140,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "2283bbd5fd698427bc0d4d3f6c7f72b8d09a092f0cd609f69b7ee2b1f289af22",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了很快会见面，又说自己舍不得松开手。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是想留住牵手的温度，还是站台的影子？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": [\n    \"牵手的温度\",\n    \"站台的影子\",\n    \"转身前那声轻叹\"\n  ]\n}"
+}

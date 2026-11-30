@@ -1,0 +1,98 @@
+{
+  "casesChecked": 34,
+  "themes": 10,
+  "promptSha256": "6f6da1734a825a4904e59a09b66037a46c8fc284ef810ab37ca6e23cc8f28b0f",
+  "networkModelCalls": 0,
+  "archivedAttempts": [
+    {
+      "id": "A",
+      "attempt": 1,
+      "recordedModel": "qwen-flash",
+      "contentSha256": "5c190cfd422a49411eb9d9e205d663fcf365fdec7c808a3e3296dfcf2afc1aa0",
+      "elapsedMs": 3778,
+      "http": 502,
+      "state": "invalid_output",
+      "localReads": 2
+    },
+    {
+      "id": "A",
+      "attempt": 2,
+      "recordedModel": "qwen-flash",
+      "contentSha256": "3577a18539dc465c7d2fa4bed54152ab89fec90777f4cf780c5deb1ac80b78eb",
+      "elapsedMs": 3470,
+      "http": 502,
+      "state": "invalid_output",
+      "localReads": 2
+    },
+    {
+      "id": "B",
+      "attempt": 3,
+      "recordedModel": "qwen-flash",
+      "contentSha256": "2e0c4db73c7f3a977d78fd0e8a5b33b47f946df236d0a7b032085b50cbf6f326",
+      "elapsedMs": 1227,
+      "http": 200,
+      "state": "clarify",
+      "localReads": 1
+    },
+    {
+      "id": "C",
+      "attempt": 4,
+      "recordedModel": "qwen-flash",
+      "contentSha256": "f5c61fc6ed8c54cb2304fb5f691c6c6f6857fb6bc25e7b569a1bb3ca0e323a3e",
+      "elapsedMs": 5416,
+      "http": 502,
+      "state": "invalid_output",
+      "localReads": 2
+    },
+    {
+      "id": "C",
+      "attempt": 5,
+      "recordedModel": "qwen-flash",
+      "contentSha256": "344784b4165026625621a75a748c5cd74affd851d464c170224308f387caf09b",
+      "elapsedMs": 1633,
+      "http": 200,
+      "state": "clarify",
+      "localReads": 1
+    },
+    {
+      "id": "D",
+      "attempt": 6,
+      "recordedModel": "qwen-flash",
+      "contentSha256": "745f6e0dc0bc63b4615d32bc765c793923b4eace7f021ae2465c103f3fde66a9",
+      "elapsedMs": 4383,
+      "http": 200,
+      "state": "suggest",
+      "localReads": 1
+    },
+    {
+      "id": "D",
+      "attempt": 7,
+      "recordedModel": "qwen-flash",
+      "contentSha256": "104ac1f8acb503a68d61476016a45659fe8533d81ecc3cb8e7f2273d6c17ad1c",
+      "elapsedMs": 1544,
+      "http": 200,
+      "state": "clarify",
+      "localReads": 1
+    },
+    {
+      "id": "E",
+      "attempt": 8,
+      "recordedModel": "qwen-flash",
+      "contentSha256": "fe0a902f5849bde85e156792ad4393131969ff45a276215e61e52f478baf148e",
+      "elapsedMs": 3678,
+      "http": 200,
+      "state": "suggest",
+      "localReads": 1
+    },
+    {
+      "id": "F",
+      "attempt": 9,
+      "recordedModel": "qwen-flash",
+      "contentSha256": "b58d4ba5f1f2bde35a9f179c0bb1d08a99fe14b4ef799d34d163620ed4889902",
+      "elapsedMs": 1197,
+      "http": 200,
+      "state": "clarify",
+      "localReads": 1
+    }
+  ]
+}

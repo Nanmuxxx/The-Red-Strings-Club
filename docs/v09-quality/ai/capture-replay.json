@@ -1,0 +1,398 @@
+{
+  "networkCalls": 0,
+  "packets": {
+    "accepted": 43,
+    "total": 48
+  },
+  "initialPackets": {
+    "accepted": 39,
+    "total": 42
+  },
+  "callbacksWithAnyUsableCapturedPacket": 40,
+  "results": [
+    {
+      "number": 1,
+      "id": "A",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 2,
+      "id": "A",
+      "trial": "first",
+      "primary": false,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 3,
+      "id": "B",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 4,
+      "id": "C",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 5,
+      "id": "D",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 6,
+      "id": "D",
+      "trial": "first",
+      "primary": false,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 7,
+      "id": "E",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 8,
+      "id": "F",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 9,
+      "id": "07",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 10,
+      "id": "08",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 11,
+      "id": "09",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 12,
+      "id": "10",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 13,
+      "id": "11",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 14,
+      "id": "12",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 15,
+      "id": "13",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 16,
+      "id": "14",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 17,
+      "id": "15",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 18,
+      "id": "16",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 19,
+      "id": "17",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 20,
+      "id": "18",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 21,
+      "id": "19",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 22,
+      "id": "20",
+      "trial": "first",
+      "primary": true,
+      "status": 502,
+      "result": "invalid_output"
+    },
+    {
+      "number": 23,
+      "id": "20",
+      "trial": "first",
+      "primary": false,
+      "status": 502,
+      "result": "invalid_output"
+    },
+    {
+      "number": 24,
+      "id": "21",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 25,
+      "id": "22",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 26,
+      "id": "23",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 27,
+      "id": "24",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 28,
+      "id": "25",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 29,
+      "id": "26",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 30,
+      "id": "26",
+      "trial": "first",
+      "primary": false,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 31,
+      "id": "27",
+      "trial": "first",
+      "primary": true,
+      "status": 502,
+      "result": "invalid_output"
+    },
+    {
+      "number": 32,
+      "id": "27",
+      "trial": "first",
+      "primary": false,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 33,
+      "id": "28",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 34,
+      "id": "29",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 35,
+      "id": "30",
+      "trial": "first",
+      "primary": true,
+      "status": 502,
+      "result": "invalid_output"
+    },
+    {
+      "number": 36,
+      "id": "30",
+      "trial": "first",
+      "primary": false,
+      "status": 502,
+      "result": "invalid_output"
+    },
+    {
+      "number": 37,
+      "id": "31",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 38,
+      "id": "32",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 39,
+      "id": "33",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 40,
+      "id": "34",
+      "trial": "first",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 41,
+      "id": "B",
+      "trial": "repeat",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 42,
+      "id": "D",
+      "trial": "repeat",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 43,
+      "id": "13",
+      "trial": "repeat",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 44,
+      "id": "21",
+      "trial": "repeat",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 45,
+      "id": "23",
+      "trial": "repeat",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    },
+    {
+      "number": 46,
+      "id": "28",
+      "trial": "repeat",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 47,
+      "id": "29",
+      "trial": "repeat",
+      "primary": true,
+      "status": 200,
+      "result": "clarify"
+    },
+    {
+      "number": 48,
+      "id": "33",
+      "trial": "repeat",
+      "primary": true,
+      "status": 200,
+      "result": "suggest"
+    }
+  ]
+}

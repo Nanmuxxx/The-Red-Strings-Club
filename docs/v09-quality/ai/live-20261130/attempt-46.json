@@ -1,0 +1,15 @@
+{
+  "number": 46,
+  "case": "28",
+  "trial": "repeat",
+  "status": 200,
+  "headerMs": 1831,
+  "elapsedMs": 1833,
+  "input": 1619,
+  "output": 113,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "1f810720f7a904268ab709b2dd8f98814b3478c77ed32151fe70baaba55ec9bd",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你合上电脑，没说话。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是想留住第一版的念头，还是合上电脑时的那阵静？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": []\n}"
+}

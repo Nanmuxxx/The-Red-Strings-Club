@@ -1,0 +1,15 @@
+{
+  "number": 6,
+  "case": "D",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4260,
+  "elapsedMs": 4262,
+  "input": 1642,
+  "output": 380,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "38b878e9e5cc53d565f51dfa0611af9943b06dc17b99a8f9032dbe93b2b7bfd2",
+  "responseSha256": "c0fc8bbc501738fb58cd1d35b56b310e2ec4b905da18bb720a03a7d6fb3541fc",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"傍晚的路，连影子都走得慢了。想留下哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"傍晚散步时感受到生活中的宁静，一种平淡却深刻的安静。\",\n  \"observedEmotions\": [\n    \"平静\",\n    \"疏离\",\n    \"轻微的空旷感\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"静\",\n      \"labelEn\": \"Stillness\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"客人提到‘生活很安静’，强调的是日常中未被打破的平和状态。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"空\",\n      \"labelEn\": \"Hollow\",\n      \"suggestedIntensity\": 4,\n      \"rationale\": \"‘突然觉得’暗示了一种内在的轻度震荡，不是悲伤，而是感知到寂静后的回响。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"balanced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"客人描述的是一种非事件性的安静，重点在‘傍晚散步’与‘突然’之间的微妙张力。静是主调，空是底色，用圆润与清新的组合承载这种无波的深度。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"暮息\",\n    \"inscription\": \"步履无声，心却有痕。\",\n    \"dialogue\": \"这杯，留着你走过的光。\"\n  }\n}"
+}

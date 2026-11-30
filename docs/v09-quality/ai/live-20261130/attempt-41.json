@@ -1,0 +1,15 @@
+{
+  "number": 41,
+  "case": "B",
+  "trial": "repeat",
+  "status": 200,
+  "headerMs": 4522,
+  "elapsedMs": 4522,
+  "input": 1614,
+  "output": 488,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "32e88c160518d3b72673f8970f25cb6ce8aea9759220fcdfc8b4c90c3f3c451f",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"站台的风把衣角吹得发颤，你却还攥着那截没松开的袖口。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"在站台与喜欢的人告别，明知很快会再见，仍不舍得松手。\",\n  \"observedEmotions\": [\n    \"不舍\",\n    \"温柔\",\n    \"轻微的焦虑\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"不舍\",\n      \"labelEn\": \"Reluctance\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"反复强调‘舍不得松开手’，动作本身比言语更重。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"bitter\"\n      ]\n    },\n    {\n      \"labelZh\": \"温柔\",\n      \"labelEn\": \"Tenderness\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"明知会再见却仍难舍，是克制中的温柔。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"轻微的焦虑\",\n      \"labelEn\": \"Mild Anxiety\",\n      \"suggestedIntensity\": 4,\n      \"rationale\": \"‘明知道很快会见面’的补充，暗示对分离的微妙不安。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"你没有说‘等我’或‘别走’，只是握紧了袖口——这沉默的坚持，比任何话语都更接近此刻的心意。三股情绪交织：不舍是主调，温柔是底色，那点未言明的焦虑像风里的一丝凉。若要留下这一瞬，可从这三味中选一或调和。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"未尽\",\n    \"inscription\": \"风起时，袖口未松\",\n    \"dialogue\": \"这杯不为告别，只为那未落下的手。\"\n  }\n}"
+}

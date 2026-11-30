@@ -1,0 +1,15 @@
+{
+  "number": 9,
+  "case": "07",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 1689,
+  "elapsedMs": 1690,
+  "input": 1614,
+  "output": 127,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "b28a9d44a40deb8f58bb307ac30aff7105f628be2900ebb6b0a0403157ce9ec5",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了灯灭，又说自己还在笑。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [\n    \"疲惫\",\n    \"隐秘的喜悦\"\n  ],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是游完后的放松，还是更衣柜前那个瞬间最想留住？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": []\n}"
+}

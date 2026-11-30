@@ -1,0 +1,15 @@
+{
+  "number": 17,
+  "case": "15",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4054,
+  "elapsedMs": 4054,
+  "input": 1618,
+  "output": 368,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "b16462c4e39726a6169bee7263cf9b624713c8c6a2aa82bd1f4404456f1ad36f",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你洗碗时的力道，像是在和谁较劲。想留下哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"洗碗时用力擦拭，表面讲和，内心仍有未平之气。\",\n  \"observedEmotions\": [\n    \"用力\",\n    \"矛盾\",\n    \"克制\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"用力\",\n      \"labelEn\": \"Force\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"洗碗时越擦越用力，动作本身是情绪的具象化。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"spiced\"\n      ]\n    },\n    {\n      \"labelZh\": \"矛盾\",\n      \"labelEn\": \"Conflict\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"明明讲和了，却仍无法停止用力，说明内心未完全释然。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"round\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"用力与克制并存，表明情绪未完全平复。以苦与辛为前调，回甘与圆融收尾，呼应表面和解与内在张力。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"余温\",\n    \"inscription\": \"水痕未干，心事已轻\",\n    \"dialogue\": \"这杯留着，水痕未干，心事已轻。\"\n  }\n}"
+}

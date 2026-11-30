@@ -1,0 +1,15 @@
+{
+  "number": 31,
+  "case": "27",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 3938,
+  "elapsedMs": 3939,
+  "input": 1612,
+  "output": 302,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "590f98e93207f2a105e93fcabe7847a482386f03871b93f0aa67ab3cf7836673",
+  "responseSha256": "48e09792820fd4d905cc8f08ead88e9c951ded2e3d46a5e261b42e8c37d33089",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"The bus came on time. You sat by the window. Two shops opened. No big feelings today.\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"A quiet moment on a bus ride, watching small changes in the city with no strong emotion attached.\",\n  \"observedEmotions\": [\n    \"calm\",\n    \"detached\",\n    \"quiet\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"平静\",\n      \"labelEn\": \"Calm\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"The guest described routine events without emotional emphasis, suggesting a neutral, steady presence.\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"The guest noted the bus arriving on time and two shops opening—ordinary details observed with no strong feeling. The calm, detached tone suggests a gentle balance between stillness and subtle change, best expressed as round and fresh.\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"晨隙\",\n    \"inscription\": \"窗边的光，不急也不迟。\",\n    \"dialogue\": \"Here’s the morning gap—no rush, no weight.\"\n  }\n}"
+}

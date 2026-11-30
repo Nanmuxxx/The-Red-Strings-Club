@@ -1,0 +1,15 @@
+{
+  "number": 10,
+  "case": "08",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4310,
+  "elapsedMs": 4310,
+  "input": 1620,
+  "output": 389,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "b8e06c8985fe2a6290d6fc8ad9fea5b8509eb4cdc02409f9f66362e9582e813a",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"奖状上没你的名字，但灯亮了。想留下哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"程序让灯亮起，虽未获认可，仍想铭记那瞬间的光。\",\n  \"observedEmotions\": [\n    \"隐忍\",\n    \"微光中的坚持\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"微光\",\n      \"labelEn\": \"Faint Light\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"灯亮是实际发生的动作，且被明确强调为记忆点。\",\n      \"flavorIntent\": [\n        \"fresh\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"未被承认\",\n      \"labelEn\": \"Unrecognized\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"奖状无名，但未否定其贡献，情绪在克制中。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"spiced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"你提到灯亮是真实发生的事，且是想记住的时刻。未被署名的情绪与那一刻的光形成张力，以‘微光’和‘未被承认’为基底，用清新的初感与圆润的余韵平衡，保留沉默中的重量。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"光痕\",\n    \"inscription\": \"不署名的光，也照过夜。\",\n    \"dialogue\": \"这杯，给你那盏没名字的灯。\"\n  }\n}"
+}

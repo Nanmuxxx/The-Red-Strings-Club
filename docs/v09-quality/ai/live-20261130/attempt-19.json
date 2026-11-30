@@ -1,0 +1,15 @@
+{
+  "number": 19,
+  "case": "17",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 3882,
+  "elapsedMs": 3883,
+  "input": 1616,
+  "output": 356,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "a2032cd287e82b9dcafea28b5fee53591143e575471eefa898d08515dca63ac8",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"声音发抖，讲完就停了。想留下的，是那句‘讲完了’。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"在演示中声音颤抖，但最终完成了讲述。现在只想为完成这件小事举杯。\",\n  \"observedEmotions\": [\n    \"紧张\",\n    \"释然\",\n    \"轻微的自我肯定\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"颤抖\",\n      \"labelEn\": \"Trembling\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"声音发抖是真实的身体反应，说明过程有压力。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"讲完\",\n      \"labelEn\": \"Finished\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"强调‘讲完了’，是此刻最想要记住的行动结果。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"round\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"颤抖是过程中的真实痕迹，而‘讲完了’是主动完成的轻盈时刻。两者并置，形成一种克制的庆祝。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"讲完\",\n    \"inscription\": \"声颤未落，话已落地。\",\n    \"dialogue\": \"这杯，敬你讲完的瞬间。\"\n  }\n}"
+}

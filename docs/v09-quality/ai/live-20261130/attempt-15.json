@@ -1,0 +1,15 @@
+{
+  "number": 15,
+  "case": "13",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 3081,
+  "elapsedMs": 3081,
+  "input": 1616,
+  "output": 289,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "590f98e93207f2a105e93fcabe7847a482386f03871b93f0aa67ab3cf7836673",
+  "responseSha256": "d1642a0fcda932231786f2e180824ec5cdaef133e7601987ce8e8c23d3451d28",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"The train’s whistle faded. You held the ticket stub like a promise. Which kindness stays?\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"A farewell at a station, where only the kindness of goodbye remains.\",\n  \"observedEmotions\": [\n    \"lonely\",\n    \"quietly sad\",\n    \"wistful\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"告别之暖\",\n      \"labelEn\": \"Warm Goodbye\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"The guest specifically asks to keep only the kindness of the goodbye, not the pain of parting.\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"round\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"The guest names the core wish: preserving only the kindness in the goodbye, not the loneliness or loss. The emotional focus is on gentle closure, not sorrow.\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"余温\",\n    \"inscription\": \"别时一握，未尽之言。\",\n    \"dialogue\": \"Keep the warmth. Let the rest fade.\"\n  }\n}"
+}

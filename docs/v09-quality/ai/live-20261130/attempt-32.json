@@ -1,0 +1,15 @@
+{
+  "number": 32,
+  "case": "27",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 2902,
+  "elapsedMs": 2903,
+  "input": 1642,
+  "output": 343,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "2627b97b6a0c69b8be776bb05bf143259bdebd4c25a585ac1932c9837b035d5b",
+  "responseSha256": "e64dd74424fdd8c714f42be32a96cb2cd86e113d87803900283447815f1c4ff4",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"The bus came on time. You sat by the window. Two shops opened. No big feelings today. Which bit stays?\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"A quiet moment on a bus, watching shops open without strong emotion.\",\n  \"observedEmotions\": [\n    \"calm\",\n    \"unmoved\",\n    \"ordinary\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"平静\",\n      \"labelEn\": \"Calm\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"The guest described a routine event with no emotional charge.\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"寻常\",\n      \"labelEn\": \"Ordinary\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"They emphasized 'no big feelings' and focused on small details.\",\n      \"flavorIntent\": [\n        \"balanced\",\n        \"tart\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"The guest highlighted routine timing and visual details without emotional weight. The calm of the moment and its ordinary texture are central to what they want preserved.\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"晨隙\",\n    \"inscription\": \"窗边的光，不说话。\",\n    \"dialogue\": \"Two shops opened. The bus stayed on time.\"\n  }\n}"
+}

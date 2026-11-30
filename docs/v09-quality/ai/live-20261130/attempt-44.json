@@ -1,0 +1,15 @@
+{
+  "number": 44,
+  "case": "21",
+  "trial": "repeat",
+  "status": 200,
+  "headerMs": 4018,
+  "elapsedMs": 4019,
+  "input": 1613,
+  "output": 355,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "baf92b12aff3f1c7ab86a8cb9d21ca776060350619b140bb23fbd60c672e5430",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"胸口像塞了棉花。想留下这沉甸甸的空，还是让它轻一点？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"一种难以言说的沉重感在胸口蔓延，像是被什么堵住又无法解释。\",\n  \"observedEmotions\": [\n    \"压抑\",\n    \"迷茫\",\n    \"滞重\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"滞重\",\n      \"labelEn\": \"Heaviness\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"客人明确提到胸口像塞了棉花，是身体对情绪的直接反馈。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"bitter\"\n      ]\n    },\n    {\n      \"labelZh\": \"迷茫\",\n      \"labelEn\": \"Confusion\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"客人说‘不确定它是什么’，表明认知与感受之间存在断裂。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"滞重感来自身体的具象描述，迷茫则来自认知上的空白。两者并存，形成内在张力。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"棉心\",\n    \"inscription\": \"压不垮的空，也填不满的静。\",\n    \"dialogue\": \"一杯给那说不出的沉。\"\n  }\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "number": 13,
+  "case": "11",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 1574,
+  "elapsedMs": 1574,
+  "input": 1618,
+  "output": 120,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "00c43bfb551192fcb04c554bb4b97c6c8b00e21c41182989543b2cc56a29abff",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了扔鞋，又说手停在原处。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是那双鞋的痕迹，还是手停住的空当，更让你记得？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": []\n}"
+}

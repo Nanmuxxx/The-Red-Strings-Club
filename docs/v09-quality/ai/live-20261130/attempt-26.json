@@ -1,0 +1,15 @@
+{
+  "number": 26,
+  "case": "23",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 3803,
+  "elapsedMs": 3803,
+  "input": 1612,
+  "output": 335,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "590f98e93207f2a105e93fcabe7847a482386f03871b93f0aa67ab3cf7836673",
+  "responseSha256": "b927b1d182dee2d8aa2baae42dbbf00a469f6d2232cb73095c91bfc85198c6fc",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"Pride first. Envy stays quiet.\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"A moment of shared triumph, with pride as the anchor and envy as a faint echo.\",\n  \"observedEmotions\": [\n    \"pride\",\n    \"envy\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"骄傲\",\n      \"labelEn\": \"Pride\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"The guest explicitly names pride as the main feeling to keep.\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"羡慕\",\n      \"labelEn\": \"Envy\",\n      \"suggestedIntensity\": 3,\n      \"rationale\": \"Mentioned as secondary, not dominant.\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"Pride is named as the central emotion to preserve, with envy as a subtle undertone. The balance favors sweetness and roundness for pride, while envy is kept light with tart and fresh notes.\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"双光\",\n    \"inscription\": \"光在她身上，也在你心里。\",\n    \"dialogue\": \"The glass holds both—light and shadow.\"\n  }\n}"
+}

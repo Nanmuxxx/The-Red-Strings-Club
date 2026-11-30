@@ -1,0 +1,15 @@
+{
+  "number": 12,
+  "case": "10",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 2246,
+  "elapsedMs": 2247,
+  "input": 1620,
+  "output": 121,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "6008d39607fd2224909ed6fad6f7a4224ef1479323567db738c90e2fb21c65ac",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了错过末班车，又说自己在站牌旁看雨。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是雨落下来那一刻，还是雨停后站牌还亮着的光？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": []\n}"
+}

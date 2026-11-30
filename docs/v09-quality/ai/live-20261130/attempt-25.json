@@ -1,0 +1,15 @@
+{
+  "number": 25,
+  "case": "22",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 1738,
+  "elapsedMs": 1739,
+  "input": 1618,
+  "output": 115,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "74aa3e5768e9b42dc0da4c4ee56dfd20558f4c4482670d8da9ff2050e90f3268",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了工作调动通过，又说自己笑了却没说话。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是笑完就沉默，还是笑的时候心里有别的东西？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": []\n}"
+}

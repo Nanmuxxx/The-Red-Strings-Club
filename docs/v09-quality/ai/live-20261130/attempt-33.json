@@ -1,0 +1,15 @@
+{
+  "number": 33,
+  "case": "28",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 1644,
+  "elapsedMs": 1645,
+  "input": 1619,
+  "output": 134,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "c42aefbf3f1bbb1b83c30be1e4bbab9fc8e6e4eeedd0de530e23381636fe2de1",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你合上电脑，没说话。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是想留住改稿时的专注，还是合上电脑后的那阵安静？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": [\n    \"改稿时的手感\",\n    \"合上电脑的那声轻响\"\n  ]\n}"
+}

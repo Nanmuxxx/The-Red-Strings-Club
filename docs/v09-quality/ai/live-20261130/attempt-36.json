@@ -1,0 +1,15 @@
+{
+  "number": 36,
+  "case": "30",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4283,
+  "elapsedMs": 4284,
+  "input": 1642,
+  "output": 349,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "2627b97b6a0c69b8be776bb05bf143259bdebd4c25a585ac1932c9837b035d5b",
+  "responseSha256": "a54aeebeea8690e8a0a422233a9cf38e85034d2cf2660c344ac788f6a4f540c7",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"The sandwich was still on the desk at three. You didn’t eat it.\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"A meeting ran late, leaving a sandwich untouched on the desk.\",\n  \"observedEmotions\": [\n    \"frustrated\",\n    \"tired\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"拖延\",\n      \"labelEn\": \"delayed\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"The sandwich remained uneaten past lunchtime, a quiet marker of time lost.\",\n      \"flavorIntent\": [\n        \"round\",\n        \"bitter\"\n      ]\n    },\n    {\n      \"labelZh\": \"疲惫\",\n      \"labelEn\": \"tired\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"The mention of the clock and unattended food suggests accumulated fatigue.\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"The lingering sandwich symbolizes time lost to routine demands—both the weight of delay and the quiet exhaustion that follows. The taste begins round, like the day’s slow drag, then ends with a faint bitterness from what wasn’t eaten.\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"未食\",\n    \"inscription\": \"Still waiting on the plate.\",\n    \"dialogue\": \"The sandwich stayed. So did you.\"\n  }\n}"
+}

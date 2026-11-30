@@ -1,0 +1,15 @@
+{
+  "number": 11,
+  "case": "09",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4795,
+  "elapsedMs": 4797,
+  "input": 1620,
+  "output": 364,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "4f98277c76a3950ae2cafda5145be2aa86d7b84701df335e2d4f0c812b5d7f99",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你捏着多买的票，又说早知道发消息。想留哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"电影散场后，客人仍握着多买的票，迟疑是否该发消息。\",\n  \"observedEmotions\": [\n    \"犹豫\",\n    \"轻微遗憾\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"未言\",\n      \"labelEn\": \"Unspoken\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"客人提到多买的票和未发送的消息，暗示未表达的联系或机会。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"滞留\",\n      \"labelEn\": \"Held\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"票在手中未丢，象征一种未完成的停留或等待。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"round\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"票是实物的留白，消息是未出口的言语。两者都指向一个未完成的瞬间，用圆润与微酸平衡记忆的余温。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"余票\",\n    \"inscription\": \"未启的字幕，未发的讯息。\",\n    \"dialogue\": \"这张票，只等你决定它要走多远。\"\n  }\n}"
+}

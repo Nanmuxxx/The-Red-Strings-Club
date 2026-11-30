@@ -1,0 +1,15 @@
+{
+  "number": 2,
+  "case": "A",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 5144,
+  "elapsedMs": 5146,
+  "input": 1645,
+  "output": 330,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "38b878e9e5cc53d565f51dfa0611af9943b06dc17b99a8f9032dbe93b2b7bfd2",
+  "responseSha256": "156d218d723004104c043845c89d57e3a12d2c1d7fa90d77c7a3b3e5a0f2c3ff",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"比赛晋级，又松了口气。想留下哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"收到晋级通知，既兴奋又因忙碌结束而放松。\",\n  \"observedEmotions\": [\n    \"兴奋\",\n    \"如释重负\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"兴奋\",\n      \"labelEn\": \"Excitement\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"提到晋级，情绪明显上扬。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"如释重负\",\n      \"labelEn\": \"Relief\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"强调连续忙碌后的放松，有明显的释放感。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"balanced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"兴奋来自晋级的喜悦，如释重负源于长期压力的终结。两者并存，甜与圆润的平衡能承载这份复杂情绪。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"松弦\",\n    \"inscription\": \"忙尽处，心始轻。\",\n    \"dialogue\": \"这杯，敬你终于停下的脚步。\"\n  }\n}"
+}

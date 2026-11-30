@@ -1,0 +1,15 @@
+{
+  "number": 7,
+  "case": "E",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 1730,
+  "elapsedMs": 1731,
+  "input": 1609,
+  "output": 118,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "cb05dcb6439ebbce4a5a51a3a9ea1797deebc13a3c83688835d004f598ba3ff7",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了累，又说有点期待。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [\n    \"疲惫\",\n    \"隐约的期待\"\n  ],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是身体的累，还是心里的？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": []\n}"
+}

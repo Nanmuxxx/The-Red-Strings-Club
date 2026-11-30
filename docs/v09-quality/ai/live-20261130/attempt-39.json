@@ -1,0 +1,15 @@
+{
+  "number": 39,
+  "case": "33",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 3876,
+  "elapsedMs": 3877,
+  "input": 1647,
+  "output": 331,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "429fe3cba04de3dfc7f4a55e77616c4bda23ddadd7aed05e7680b3aa6c318e4a",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"跑上楼喘得厉害，却只留下一点好奇。想留住哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"跑上楼后站在门口，喘息未定，只愿保留那点好奇。\",\n  \"observedEmotions\": [\n    \"疲惫\",\n    \"好奇\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"好奇\",\n      \"labelEn\": \"Curiosity\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"客人明确表示杯里只要一点好奇。\",\n      \"flavorIntent\": [\n        \"fresh\",\n        \"balanced\"\n      ]\n    },\n    {\n      \"labelZh\": \"疲惫\",\n      \"labelEn\": \"Exhaustion\",\n      \"suggestedIntensity\": 4,\n      \"rationale\": \"客人提到气喘吁吁地跑上楼。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"tart\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"好奇是客人主动选择保留的情绪，疲惫是身体状态的自然痕迹。两者并存，但以好奇为主调。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"门隙\",\n    \"inscription\": \"喘息未定，心已先至。\",\n    \"dialogue\": \"一杯留着门缝里的光。\"\n  }\n}"
+}

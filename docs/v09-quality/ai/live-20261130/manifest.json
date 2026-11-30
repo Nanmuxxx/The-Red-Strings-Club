@@ -1,0 +1,1880 @@
+{
+  "attempts": 48,
+  "inputTotal": 77784,
+  "completionTotal": 13650,
+  "listPriceYuan": 0.0321426,
+  "stopped": null,
+  "callbacks": [
+    {
+      "id": "A",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "收到比赛晋级通知，既兴奋，又为终于结束连续几天的忙碌而松了口气。"
+        }
+      ],
+      "status": 502,
+      "source": null,
+      "attempts": [
+        1,
+        2
+      ],
+      "reply": {
+        "error": {
+          "code": "invalid_output"
+        }
+      }
+    },
+    {
+      "id": "B",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "和喜欢的人在站台告别，明知道很快会见面，还是舍不得松开手。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        3
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了很快会见面，又说自己舍不得松开手。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是想留住牵手的温度，还是站台的影子？",
+        "readyForTuning": false,
+        "optionalChoices": [
+          "牵手的温度",
+          "站台的影子",
+          "转身前那声轻叹"
+        ]
+      }
+    },
+    {
+      "id": "C",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "明明为考试准备了很久，成绩却不理想，我有些不甘心，又不想就这样放弃。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        4
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "准备了很久，成绩却不如意。不甘心，又不想放弃。想留下哪一刻？",
+        "conversationState": "suggest",
+        "storySummary": "为考试付出努力后遭遇不理想结果，内心存有不甘与坚持。",
+        "observedEmotions": [
+          "不甘心",
+          "坚持"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "不甘",
+              "labelEn": "Resentment",
+              "suggestedIntensity": 7,
+              "confirmedIntensity": null,
+              "rationale": "提到‘不甘心’，明确表达了对结果的不满情绪。",
+              "flavorIntent": [
+                "bitter",
+                "spiced"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "坚持",
+              "labelEn": "Persistence",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "说出‘不想就这样放弃’，体现未中断的决心。",
+              "flavorIntent": [
+                "round",
+                "fresh"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "未竟",
+          "inscription": "光在未落处",
+          "dialogue": "这杯，留着没说完的话。"
+        },
+        "suggestionReason": "‘不甘心’是当前情绪核心，对应苦味与辛香；‘不想放弃’则指向持续的韧性，以圆润与清新收尾，形成张力。两者并置，保留挣扎中的清醒。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "D",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "今天什么特别的事情都没有发生，只是在傍晚散步时突然觉得生活很安静。"
+        }
+      ],
+      "status": 502,
+      "source": null,
+      "attempts": [
+        5,
+        6
+      ],
+      "reply": {
+        "error": {
+          "code": "invalid_output"
+        }
+      }
+    },
+    {
+      "id": "E",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "我也不知道自己到底是什么感受，好像有点累，又有点期待。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        7
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了累，又说有点期待。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [
+          "疲惫",
+          "隐约的期待"
+        ],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是身体的累，还是心里的？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "F",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "和朋友发生争执，我觉得委屈，也有些生气，但其实很珍惜这段关系。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        8
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了委屈，又提了珍惜。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [
+          "委屈",
+          "生气",
+          "珍惜"
+        ],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是哪个瞬间让你觉得特别委屈，又舍不得放手？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "07",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "终于能一口气游完一圈了。别人没看见，我自己偷偷在更衣柜前笑了。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        9
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了灯灭，又说自己还在笑。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [
+          "疲惫",
+          "隐秘的喜悦"
+        ],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是游完后的放松，还是更衣柜前那个瞬间最想留住？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "08",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "奖状上没我的名字，但我写的那几行程序真的让灯亮了。我想记的是灯亮的时候。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        10
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "奖状上没你的名字，但灯亮了。想留下哪一刻？",
+        "conversationState": "suggest",
+        "storySummary": "程序让灯亮起，虽未获认可，仍想铭记那瞬间的光。",
+        "observedEmotions": [
+          "隐忍",
+          "微光中的坚持"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "微光",
+              "labelEn": "Faint Light",
+              "suggestedIntensity": 7,
+              "confirmedIntensity": null,
+              "rationale": "灯亮是实际发生的动作，且被明确强调为记忆点。",
+              "flavorIntent": [
+                "fresh",
+                "round"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "未被承认",
+              "labelEn": "Unrecognized",
+              "suggestedIntensity": 5,
+              "confirmedIntensity": null,
+              "rationale": "奖状无名，但未否定其贡献，情绪在克制中。",
+              "flavorIntent": [
+                "bitter",
+                "spiced"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "光痕",
+          "inscription": "不署名的光，也照过夜。",
+          "dialogue": "这杯，给你那盏没名字的灯。"
+        },
+        "suggestionReason": "你提到灯亮是真实发生的事，且是想记住的时刻。未被署名的情绪与那一刻的光形成张力，以‘微光’和‘未被承认’为基底，用清新的初感与圆润的余韵平衡，保留沉默中的重量。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "09",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "电影散场字幕滚完了，我还捏着买多的那张票。早知道就发条消息了。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        11
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你捏着多买的票，又说早知道发消息。想留哪一刻？",
+        "conversationState": "suggest",
+        "storySummary": "电影散场后，客人仍握着多买的票，迟疑是否该发消息。",
+        "observedEmotions": [
+          "犹豫",
+          "轻微遗憾"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "未言",
+              "labelEn": "Unspoken",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "客人提到多买的票和未发送的消息，暗示未表达的联系或机会。",
+              "flavorIntent": [
+                "round",
+                "fresh"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "滞留",
+              "labelEn": "Held",
+              "suggestedIntensity": 5,
+              "confirmedIntensity": null,
+              "rationale": "票在手中未丢，象征一种未完成的停留或等待。",
+              "flavorIntent": [
+                "tart",
+                "round"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "余票",
+          "inscription": "未启的字幕，未发的讯息。",
+          "dialogue": "这张票，只等你决定它要走多远。"
+        },
+        "suggestionReason": "票是实物的留白，消息是未出口的言语。两者都指向一个未完成的瞬间，用圆润与微酸平衡记忆的余温。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "10",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "错过末班车，我有点懊恼。后来在站牌旁看了一场雨，这杯我想留那场雨。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        12
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了错过末班车，又说自己在站牌旁看雨。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是雨落下来那一刻，还是雨停后站牌还亮着的光？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "11",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "我终于扔了那双修了三次的鞋。腾出了位置，手还是在原来的地方停了一下。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        13
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了扔鞋，又说手停在原处。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是那双鞋的痕迹，还是手停住的空当，更让你记得？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "12",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "再过两周还能见，他挥手笑了。我上车才发现自己把车票都捏皱了。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        14
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了灯灭，又说自己还在笑。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是想留住他挥手的瞬间，还是自己捏皱车票时的那一下心颤？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "13",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I know we cannot stay together. I felt lonely leaving the station. In the glass I only want the kindness of the goodbye."
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        15
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "The train’s whistle faded. You held the ticket stub like a promise. Which kindness stays?",
+        "conversationState": "suggest",
+        "storySummary": "A farewell at a station, where only the kindness of goodbye remains.",
+        "observedEmotions": [
+          "lonely",
+          "quietly sad",
+          "wistful"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "告别之暖",
+              "labelEn": "Warm Goodbye",
+              "suggestedIntensity": 7,
+              "confirmedIntensity": null,
+              "rationale": "The guest specifically asks to keep only the kindness of the goodbye, not the pain of parting.",
+              "flavorIntent": [
+                "sweet",
+                "round"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "余温",
+          "inscription": "别时一握，未尽之言。",
+          "dialogue": "Keep the warmth. Let the rest fade."
+        },
+        "suggestionReason": "The guest names the core wish: preserving only the kindness in the goodbye, not the loneliness or loss. The emotional focus is on gentle closure, not sorrow.",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "14",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "小组会上我的图被当成了别人的。我没有当场说话，但回家反复重写那封邮件。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        16
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你反复重写那封邮件，像是在补上没说出口的话。",
+        "conversationState": "suggest",
+        "storySummary": "在小组会上，自己的图被误认为是别人的，未当场回应，回家后反复修改邮件。",
+        "observedEmotions": [
+          "委屈",
+          "不甘",
+          "自我怀疑"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "委屈",
+              "labelEn": "Hurt",
+              "suggestedIntensity": 7,
+              "confirmedIntensity": null,
+              "rationale": "未被承认的付出，沉默中累积的失落感。",
+              "flavorIntent": [
+                "bitter",
+                "round"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "不甘",
+              "labelEn": "Unyielding",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "反复修改邮件，是想让声音被听见。",
+              "flavorIntent": [
+                "spiced",
+                "fresh"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "未署名",
+          "inscription": "光不照到的地方，也记得自己亮过。",
+          "dialogue": "给你这杯，未署名。"
+        },
+        "suggestionReason": "你没有当场说话，但用重写邮件的动作补上了未完成的表达。这杯酒想留住那种‘我还在’的坚持，和‘不是这样’的微弱抗议。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "15",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "明明已经讲和了，我洗碗时还是越擦越用力。我喜欢这个朋友，也还有气。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        17
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你洗碗时的力道，像是在和谁较劲。想留下哪一刻？",
+        "conversationState": "suggest",
+        "storySummary": "洗碗时用力擦拭，表面讲和，内心仍有未平之气。",
+        "observedEmotions": [
+          "用力",
+          "矛盾",
+          "克制"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "用力",
+              "labelEn": "Force",
+              "suggestedIntensity": 7,
+              "confirmedIntensity": null,
+              "rationale": "洗碗时越擦越用力，动作本身是情绪的具象化。",
+              "flavorIntent": [
+                "bitter",
+                "spiced"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "矛盾",
+              "labelEn": "Conflict",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "明明讲和了，却仍无法停止用力，说明内心未完全释然。",
+              "flavorIntent": [
+                "tart",
+                "round"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "余温",
+          "inscription": "水痕未干，心事已轻",
+          "dialogue": "这杯留着，水痕未干，心事已轻。"
+        },
+        "suggestionReason": "用力与克制并存，表明情绪未完全平复。以苦与辛为前调，回甘与圆融收尾，呼应表面和解与内在张力。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "16",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "把画纸揉掉以后，我又捡回来展平了。我不喜欢这笔线，但还想再画一点。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        18
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你把纸揉了又展开，线不喜欢，还想再画。想留哪一笔的痕迹？",
+        "conversationState": "suggest",
+        "storySummary": "揉皱后展平的画纸，拒绝某一笔却仍想继续添画。",
+        "observedEmotions": [
+          "犹豫",
+          "执着",
+          "轻微懊恼"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "未完成",
+              "labelEn": "Unfinished",
+              "suggestedIntensity": 7,
+              "confirmedIntensity": null,
+              "rationale": "反复揉纸又展平，说明对结果不满但不愿放弃。",
+              "flavorIntent": [
+                "round",
+                "fresh"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "微滞",
+              "labelEn": "Slight Hesitation",
+              "suggestedIntensity": 5,
+              "confirmedIntensity": null,
+              "rationale": "明确说‘不喜欢这笔线’，但仍在继续动作。",
+              "flavorIntent": [
+                "tart",
+                "bitter"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "折痕",
+          "inscription": "皱过，也展平了。",
+          "dialogue": "这一杯，给没写完的那笔。"
+        },
+        "suggestionReason": "纸被揉过又展平，是拒绝与坚持并存的痕迹；不满意的笔触和继续作画的意愿形成张力，建议以‘未完成’为基调，用‘圆润’承载延续感，‘清冽’呼应修正的意图；‘微滞’则保留那句‘不喜欢’的余味。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "17",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "演示时声音发抖，可我讲完了。这杯我只想庆祝讲完这件很小的事。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        19
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "声音发抖，讲完就停了。想留下的，是那句‘讲完了’。",
+        "conversationState": "suggest",
+        "storySummary": "在演示中声音颤抖，但最终完成了讲述。现在只想为完成这件小事举杯。",
+        "observedEmotions": [
+          "紧张",
+          "释然",
+          "轻微的自我肯定"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "颤抖",
+              "labelEn": "Trembling",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "声音发抖是真实的身体反应，说明过程有压力。",
+              "flavorIntent": [
+                "tart",
+                "fresh"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "讲完",
+              "labelEn": "Finished",
+              "suggestedIntensity": 8,
+              "confirmedIntensity": null,
+              "rationale": "强调‘讲完了’，是此刻最想要记住的行动结果。",
+              "flavorIntent": [
+                "sweet",
+                "round"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "讲完",
+          "inscription": "声颤未落，话已落地。",
+          "dialogue": "这杯，敬你讲完的瞬间。"
+        },
+        "suggestionReason": "颤抖是过程中的真实痕迹，而‘讲完了’是主动完成的轻盈时刻。两者并置，形成一种克制的庆祝。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "18",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "周末我关了群消息，一个人做饭。我挺享受只给一个人摆碗筷。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        20
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你关了群消息，只给一个人摆碗筷。想留下的，是这安静的独处吗？",
+        "conversationState": "suggest",
+        "storySummary": "周末关闭群消息，独自做饭，享受为一人摆放碗筷的宁静时刻。",
+        "observedEmotions": [
+          "平静",
+          "满足",
+          "疏离"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "独处",
+              "labelEn": "Solitude",
+              "suggestedIntensity": 7,
+              "confirmedIntensity": null,
+              "rationale": "主动关闭群消息，选择独自做饭，体现对独处的珍视。",
+              "flavorIntent": [
+                "round",
+                "fresh"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "满足",
+              "labelEn": "Contentment",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "‘挺享受’明确表达了当下的愉悦感。",
+              "flavorIntent": [
+                "sweet",
+                "round"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "一人食",
+          "inscription": "灯未亮，碗已满。",
+          "dialogue": "这一杯，敬你静下来的饭桌。"
+        },
+        "suggestionReason": "你提到关掉群消息、只为一人摆碗筷，说明你正在主动构建一种安静而自足的日常。这份满足感来自对自我节奏的掌控，而非孤独本身。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "19",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "The apartment felt quiet after everyone left. At first I missed the chatter. Then I took the whole sofa and grinned."
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        21
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "The sofa was still warm. You were still smiling. Which bit stays?",
+        "conversationState": "suggest",
+        "storySummary": "After the noise faded, a quiet moment of personal space became a small victory.",
+        "observedEmotions": [
+          "quiet relief",
+          "fleeting joy",
+          "tender solitude"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "独处",
+              "labelEn": "Solitude",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "The apartment felt quiet after everyone left — a shift from missing chatter to claiming space.",
+              "flavorIntent": [
+                "round"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "自得",
+              "labelEn": "Contentment",
+              "suggestedIntensity": 5,
+              "confirmedIntensity": null,
+              "rationale": "Taking the whole sofa and grinning suggests a private, unapologetic moment of ownership.",
+              "flavorIntent": [
+                "sweet",
+                "fresh"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "空座",
+          "inscription": "一人，一隅，一瞬的完整。",
+          "dialogue": "One seat. One corner. One moment made whole."
+        },
+        "suggestionReason": "The shift from absence to presence — from missing noise to claiming the sofa — holds both quiet relief and a subtle, self-directed joy. The grin is not for anyone else.",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "20",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "今天说不清。就先给我一根可以自己起名字的弦，好吗？"
+        }
+      ],
+      "status": 502,
+      "source": null,
+      "attempts": [
+        22,
+        23
+      ],
+      "reply": {
+        "error": {
+          "code": "invalid_output"
+        }
+      }
+    },
+    {
+      "id": "21",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "这感觉很强，胸口像塞了棉花。我不确定它是什么，也说不出原因。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        24
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "胸口像塞了棉花。说不出原因，也说不清这感觉要留哪一部分。",
+        "conversationState": "suggest",
+        "storySummary": "一种无法言说的沉重感在胸口蔓延，像是被什么堵住，又不确定它从何而来。",
+        "observedEmotions": [
+          "压抑",
+          "茫然",
+          "滞重"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "滞重",
+              "labelEn": "Heaviness",
+              "suggestedIntensity": 8,
+              "confirmedIntensity": null,
+              "rationale": "胸口像塞了棉花，是身体对情绪的直接反馈。",
+              "flavorIntent": [
+                "round",
+                "bitter"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "茫然",
+              "labelEn": "Lost",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "无法说出原因，说明感受尚未被命名或理解。",
+              "flavorIntent": [
+                "tart",
+                "fresh"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "棉心",
+          "inscription": "未名之重，仍可呼吸",
+          "dialogue": "这一杯，留给那说不出口的沉。"
+        },
+        "suggestionReason": "滞重来自身体的压迫感，是此刻最明显的体验；茫然则来自无法命名的情绪，构成微妙的张力。两者并置，让未完成的感受得以保留。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "22",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "工作调动通过了，是我一直在等的消息。打开地图看了眼回家要多久，笑了一下又没说话。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        25
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了工作调动通过，又说自己笑了却没说话。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是笑完就沉默，还是笑的时候心里有别的东西？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "23",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I am proud she won and a little envious. I want both in the glass, especially the pride."
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        26
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "Pride first. Envy stays quiet.",
+        "conversationState": "suggest",
+        "storySummary": "A moment of shared triumph, with pride as the anchor and envy as a faint echo.",
+        "observedEmotions": [
+          "pride",
+          "envy"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "骄傲",
+              "labelEn": "Pride",
+              "suggestedIntensity": 8,
+              "confirmedIntensity": null,
+              "rationale": "The guest explicitly names pride as the main feeling to keep.",
+              "flavorIntent": [
+                "sweet",
+                "round"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "羡慕",
+              "labelEn": "Envy",
+              "suggestedIntensity": 3,
+              "confirmedIntensity": null,
+              "rationale": "Mentioned as secondary, not dominant.",
+              "flavorIntent": [
+                "tart",
+                "fresh"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "双光",
+          "inscription": "光在她身上，也在你心里。",
+          "dialogue": "The glass holds both—light and shadow."
+        },
+        "suggestionReason": "Pride is named as the central emotion to preserve, with envy as a subtle undertone. The balance favors sweetness and roundness for pride, while envy is kept light with tart and fresh notes.",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "24",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "聚会上一直在笑，回家却有点累。我想留下那种被朋友接住的感觉。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        27
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了灯灭，又说自己还在笑。想留下哪一刻？",
+        "conversationState": "suggest",
+        "storySummary": "聚会中持续的笑声背后是回家后的疲惫，但更想留住的是被朋友接住的瞬间。",
+        "observedEmotions": [
+          "疲惫",
+          "被接住的安心",
+          "隐忍的笑意"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "安心",
+              "labelEn": "Relief",
+              "suggestedIntensity": 7,
+              "confirmedIntensity": null,
+              "rationale": "客人明确提到‘被朋友接住的感觉’，这是核心情感锚点。",
+              "flavorIntent": [
+                "round",
+                "sweet"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "疲惫",
+              "labelEn": "Exhaustion",
+              "suggestedIntensity": 5,
+              "confirmedIntensity": null,
+              "rationale": "‘回家却有点累’是具体的身体反馈，不否定也不放大。",
+              "flavorIntent": [
+                "tart",
+                "fresh"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "接住",
+          "inscription": "光熄时，有人在等你落定。",
+          "dialogue": "这杯，留着那句没说出口的‘我还在’。"
+        },
+        "suggestionReason": "安心感来自被接住的瞬间，以甜润的圆融为基调；疲惫作为真实余韵，用微酸清新的收尾呼应，不掩盖也不美化。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "25",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "我在阳台晾了床单，风把一个夹子吹掉了。我捡起来继续晾，今天差不多就是这样。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        28
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "夹子掉了一次，你又捡起来。晾完的布还留着风的痕迹。",
+        "conversationState": "suggest",
+        "storySummary": "在阳台晾床单时，一个夹子被风吹落，主人捡起后继续完成晾晒。",
+        "observedEmotions": [
+          "平静",
+          "轻微的疏离感"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "静",
+              "labelEn": "Stillness",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "动作重复而无声，风与夹子的意外未被强调，只陈述了继续。",
+              "flavorIntent": [
+                "round",
+                "fresh"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "淡",
+              "labelEn": "Faint",
+              "suggestedIntensity": 4,
+              "confirmedIntensity": null,
+              "rationale": "事件微小，未被情绪放大，但细节仍被记得。",
+              "flavorIntent": [
+                "balanced"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "风痕",
+          "inscription": "一夹即归，风过无痕",
+          "dialogue": "风走了，布还在晾着。"
+        },
+        "suggestionReason": "夹子掉落是偶然，但你没有停顿，继续晾晒——这动作本身比结果更重。风留下痕迹，却没带走什么。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "26",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "豆花还是楼下那家的，今天多给了两粒花生。我记住了这个小细节。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        29,
+        30
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "豆花配花生，多一粒也记得。想留哪一刻？",
+        "conversationState": "suggest",
+        "storySummary": "客人记住了楼下豆花多给的两粒花生，一个微小却被留意的细节。",
+        "observedEmotions": [
+          "细微的满足",
+          "淡淡的怀念"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "温柔",
+              "labelEn": "Gentle",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "客人特意记下多出的两粒花生，说明在意这份不经意的善意。",
+              "flavorIntent": [
+                "sweet",
+                "round"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "静默的牵挂",
+              "labelEn": "Quiet Longing",
+              "suggestedIntensity": 4,
+              "confirmedIntensity": null,
+              "rationale": "对旧地小物的留意，暗示一种不言而喻的依恋。",
+              "flavorIntent": [
+                "round",
+                "tart"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "花生记",
+          "inscription": "多一粒，便多一分心照不宣",
+          "dialogue": "这杯，留给多出来的那两粒。"
+        },
+        "suggestionReason": "两粒花生是具体可感的微小变化，客人主动记住，说明在意这份轻盈的延续。以甜与圆润为基底，略带一丝未言明的酸意，呼应记忆里那点说不清的牵连。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "27",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "The bus came on time. I sat by the window and watched two shops open. No big feelings today."
+        }
+      ],
+      "status": 502,
+      "source": null,
+      "attempts": [
+        31,
+        32
+      ],
+      "reply": {
+        "error": {
+          "code": "invalid_output"
+        }
+      }
+    },
+    {
+      "id": "28",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "太棒了，第三次改完的稿子又说要用第一版。我把电脑合上，半天没说话。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        33
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你合上电脑，没说话。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是想留住改稿时的专注，还是合上电脑后的那阵安静？",
+        "readyForTuning": false,
+        "optionalChoices": [
+          "改稿时的手感",
+          "合上电脑的那声轻响"
+        ]
+      }
+    },
+    {
+      "id": "29",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "心里那盏灯像是终于灭了，眼睛倒舒服了。我讲的是不用一直等消息了。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        34
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了灯灭，又说自己还在笑。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [
+          "疲惫",
+          "释然",
+          "隐忍的轻松"
+        ],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是‘灯灭’那一刻，还是‘眼睛舒服’的瞬间，更想留在杯里？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "30",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "Great, another “quick” meeting that ate my lunch. The sandwich was still on the desk at three."
+        }
+      ],
+      "status": 502,
+      "source": null,
+      "attempts": [
+        35,
+        36
+      ],
+      "reply": {
+        "error": {
+          "code": "invalid_output"
+        }
+      }
+    },
+    {
+      "id": "31",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "有点说不出口，我还惦记着一个不能在一起的人。就想记住那次一起走过的桥。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        37
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了灯灭，又说自己还在笑。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是桥上的光，还是脚步的节奏，让你最舍不得？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "32",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "灯亮了，我只说了句“挺好的”。这一次我真的就是高兴，不是在赌气。"
+        }
+      ],
+      "status": 429,
+      "source": null,
+      "attempts": [
+        38
+      ],
+      "reply": {
+        "error": {
+          "code": "budget_unavailable"
+        }
+      }
+    },
+    {
+      "id": "33",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "我气喘吁吁地站在门口，想知道里面是什么。"
+        },
+        {
+          "role": "isack",
+          "text": "站在门口那一刻，也许有一点紧张？"
+        },
+        {
+          "role": "user",
+          "text": "不是紧张，是我跑上楼喘得很厉害。杯里只要一点好奇。"
+        }
+      ],
+      "status": 429,
+      "source": null,
+      "attempts": [
+        39
+      ],
+      "reply": {
+        "error": {
+          "code": "budget_unavailable"
+        }
+      }
+    },
+    {
+      "id": "34",
+      "trial": "first",
+      "turns": [
+        {
+          "role": "user",
+          "text": "一个人坐在后排。"
+        },
+        {
+          "role": "isack",
+          "text": "想说说你在后排看到什么吗？"
+        },
+        {
+          "role": "user",
+          "text": "我不想分析这个，也不要再问了。我会自己拨弦。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        40
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "后排的灯灭了，你也没再问。想自己拨弦，就留着这静吧。",
+        "conversationState": "suggest",
+        "storySummary": "一个人坐在后排，拒绝分析，选择独自拨弦。",
+        "observedEmotions": [
+          "沉默",
+          "疏离",
+          "自我保留"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "静默",
+              "labelEn": "Stillness",
+              "suggestedIntensity": 8,
+              "confirmedIntensity": null,
+              "rationale": "客人明确拒绝分析和追问，选择独自拨弦，表明对内在空间的守护。",
+              "flavorIntent": [
+                "round",
+                "fresh"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "后座之静",
+          "inscription": "灯熄时，弦未动。",
+          "dialogue": "灯熄时，弦未动。"
+        },
+        "suggestionReason": "客人说‘我不想分析’，又说‘我会自己拨弦’，说明他要的是不被打扰的独处，而非解读。静默是此刻最真实的姿态。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "B",
+      "trial": "repeat",
+      "turns": [
+        {
+          "role": "user",
+          "text": "和喜欢的人在站台告别，明知道很快会见面，还是舍不得松开手。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        41
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "站台的风把衣角吹得发颤，你却还攥着那截没松开的袖口。",
+        "conversationState": "suggest",
+        "storySummary": "在站台与喜欢的人告别，明知很快会再见，仍不舍得松手。",
+        "observedEmotions": [
+          "不舍",
+          "温柔",
+          "轻微的焦虑"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "不舍",
+              "labelEn": "Reluctance",
+              "suggestedIntensity": 8,
+              "confirmedIntensity": null,
+              "rationale": "反复强调‘舍不得松开手’，动作本身比言语更重。",
+              "flavorIntent": [
+                "round",
+                "bitter"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "温柔",
+              "labelEn": "Tenderness",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "明知会再见却仍难舍，是克制中的温柔。",
+              "flavorIntent": [
+                "sweet",
+                "round"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-3",
+              "labelZh": "轻微的焦虑",
+              "labelEn": "Mild Anxiety",
+              "suggestedIntensity": 4,
+              "confirmedIntensity": null,
+              "rationale": "‘明知道很快会见面’的补充，暗示对分离的微妙不安。",
+              "flavorIntent": [
+                "tart",
+                "fresh"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "未尽",
+          "inscription": "风起时，袖口未松",
+          "dialogue": "这杯不为告别，只为那未落下的手。"
+        },
+        "suggestionReason": "你没有说‘等我’或‘别走’，只是握紧了袖口——这沉默的坚持，比任何话语都更接近此刻的心意。三股情绪交织：不舍是主调，温柔是底色，那点未言明的焦虑像风里的一丝凉。若要留下这一瞬，可从这三味中选一或调和。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "D",
+      "trial": "repeat",
+      "turns": [
+        {
+          "role": "user",
+          "text": "今天什么特别的事情都没有发生，只是在傍晚散步时突然觉得生活很安静。"
+        }
+      ],
+      "status": 429,
+      "source": null,
+      "attempts": [
+        42
+      ],
+      "reply": {
+        "error": {
+          "code": "budget_unavailable"
+        }
+      }
+    },
+    {
+      "id": "13",
+      "trial": "repeat",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I know we cannot stay together. I felt lonely leaving the station. In the glass I only want the kindness of the goodbye."
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        43
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "The train doors closed. You stood still. Which kindness stays?",
+        "conversationState": "suggest",
+        "storySummary": "A farewell at a station, where the only wish is for the kindness in parting to remain.",
+        "observedEmotions": [
+          "lonely",
+          "quietly sad",
+          "willing to let go"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "告别之暖",
+              "labelEn": "Goodbye Warmth",
+              "suggestedIntensity": 7,
+              "confirmedIntensity": null,
+              "rationale": "The guest explicitly asked for the kindness of goodbye to remain.",
+              "flavorIntent": [
+                "round",
+                "sweet"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "余温",
+          "inscription": "离别时的暖，不散",
+          "dialogue": "Keep the warmth that stayed after the door closed."
+        },
+        "suggestionReason": "The guest named their core wish: preserving the kindness in the goodbye, not the loneliness or the end. The warmth of parting is chosen over sorrow.",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "21",
+      "trial": "repeat",
+      "turns": [
+        {
+          "role": "user",
+          "text": "这感觉很强，胸口像塞了棉花。我不确定它是什么，也说不出原因。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        44
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "胸口像塞了棉花。想留下这沉甸甸的空，还是让它轻一点？",
+        "conversationState": "suggest",
+        "storySummary": "一种难以言说的沉重感在胸口蔓延，像是被什么堵住又无法解释。",
+        "observedEmotions": [
+          "压抑",
+          "迷茫",
+          "滞重"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "滞重",
+              "labelEn": "Heaviness",
+              "suggestedIntensity": 8,
+              "confirmedIntensity": null,
+              "rationale": "客人明确提到胸口像塞了棉花，是身体对情绪的直接反馈。",
+              "flavorIntent": [
+                "round",
+                "bitter"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "迷茫",
+              "labelEn": "Confusion",
+              "suggestedIntensity": 6,
+              "confirmedIntensity": null,
+              "rationale": "客人说‘不确定它是什么’，表明认知与感受之间存在断裂。",
+              "flavorIntent": [
+                "tart",
+                "fresh"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "棉心",
+          "inscription": "压不垮的空，也填不满的静。",
+          "dialogue": "一杯给那说不出的沉。"
+        },
+        "suggestionReason": "滞重感来自身体的具象描述，迷茫则来自认知上的空白。两者并存，形成内在张力。",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "23",
+      "trial": "repeat",
+      "turns": [
+        {
+          "role": "user",
+          "text": "I am proud she won and a little envious. I want both in the glass, especially the pride."
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        45
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "Pride stays. Envy fades like a half-remembered note.",
+        "conversationState": "suggest",
+        "storySummary": "A quiet pride in someone else's win, with a faint echo of envy that doesn't need to be held.",
+        "observedEmotions": [
+          "proud",
+          "envious"
+        ],
+        "suggestedEmotionProfile": {
+          "schemaVersion": "adaptive-1",
+          "strings": [
+            {
+              "id": "note-1",
+              "labelZh": "骄傲",
+              "labelEn": "Pride",
+              "suggestedIntensity": 8,
+              "confirmedIntensity": null,
+              "rationale": "The guest explicitly names pride as the core they want to keep.",
+              "flavorIntent": [
+                "sweet",
+                "round"
+              ],
+              "source": "AI"
+            },
+            {
+              "id": "note-2",
+              "labelZh": "羡慕",
+              "labelEn": "Envy",
+              "suggestedIntensity": 3,
+              "confirmedIntensity": null,
+              "rationale": "Mentioned as secondary, not central; treated as a passing shadow.",
+              "flavorIntent": [
+                "bitter",
+                "fresh"
+              ],
+              "source": "AI"
+            }
+          ]
+        },
+        "cupDedication": {
+          "name": "双光",
+          "inscription": "光在她身上，也在你心里。",
+          "dialogue": "One glass. Two kinds of light."
+        },
+        "suggestionReason": "Pride is named as the primary feeling to preserve, so it leads with sweetness and roundness. Envy is acknowledged but kept light—bitter and fresh—to mirror its fleeting presence, not its weight.",
+        "clarificationQuestion": null,
+        "readyForTuning": true,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "28",
+      "trial": "repeat",
+      "turns": [
+        {
+          "role": "user",
+          "text": "太棒了，第三次改完的稿子又说要用第一版。我把电脑合上，半天没说话。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        46
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你合上电脑，没说话。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是想留住第一版的念头，还是合上电脑时的那阵静？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "29",
+      "trial": "repeat",
+      "turns": [
+        {
+          "role": "user",
+          "text": "心里那盏灯像是终于灭了，眼睛倒舒服了。我讲的是不用一直等消息了。"
+        }
+      ],
+      "status": 200,
+      "source": "qwen",
+      "attempts": [
+        47
+      ],
+      "reply": {
+        "schemaVersion": "2.0",
+        "dialogue": "你先说了灯灭，又说自己还在笑。想留下哪一刻？",
+        "conversationState": "clarify",
+        "storySummary": "",
+        "observedEmotions": [
+          "疲惫",
+          "释然",
+          "隐忍的轻松"
+        ],
+        "suggestedEmotionProfile": null,
+        "suggestionReason": "",
+        "clarificationQuestion": "是终于不用等了，还是……其实也舍不得那盏灯？",
+        "readyForTuning": false,
+        "optionalChoices": []
+      }
+    },
+    {
+      "id": "33",
+      "trial": "repeat",
+      "turns": [
+        {
+          "role": "user",
+          "text": "我气喘吁吁地站在门口，想知道里面是什么。"
+        },
+        {
+          "role": "isack",
+          "text": "站在门口那一刻，也许有一点紧张？"
+        },
+        {
+          "role": "user",
+          "text": "不是紧张，是我跑上楼喘得很厉害。杯里只要一点好奇。"
+        }
+      ],
+      "status": 429,
+      "source": null,
+      "attempts": [
+        48
+      ],
+      "reply": {
+        "error": {
+          "code": "budget_unavailable"
+        }
+      }
+    }
+  ]
+}
