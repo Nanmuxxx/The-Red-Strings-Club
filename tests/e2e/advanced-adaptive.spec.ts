@@ -303,3 +303,41 @@ test('a pantry with no usable ingredients still shows the expressed target', asy
   await page.locator('#sealStrings').click()
   await expect(page.locator('#toMix')).toBeDisabled()
 })
+
+test('an invitation contributes only after the guest plays it', async ({page}, info) => {
+  const sample = structuredClone(adaptiveStories[2])
+  const invitation = sample.reply.suggestedEmotionProfile!.strings[1]
+  invitation.stance = 'possible'
+  sample.reply.observedEmotions = ['不甘', '想重来']
+  await modelFixture(page, sample)
+  await expect(page.locator('#previewStrings')).toContainText('待试拨')
+  await page.locator('#acceptSuggestion').click()
+  const meters = () => page.locator('#previewFlavor meter').evaluateAll(items => items.map(item => (item as HTMLMeterElement).value))
+  const prior = await meters()
+  await page.locator('.stringKey').nth(1).click()
+  await expect(page.locator('#expressionLevel')).toHaveText('0 / 10')
+  await expect(page.locator('#tryString')).toBeVisible()
+  await page.locator('#stringDetails summary').click()
+  await expect(page.locator('#letterReason')).toContainText(invitation.rationale)
+  if (process.env.CAPTURE_LAYERS === '1') {
+    const dir = resolve('docs/polyphonic-strings')
+    await mkdir(dir, {recursive:true})
+    await page.screenshot({path:resolve(dir, info.project.name + '-invitation.png'), fullPage:true})
+  }
+  await page.locator('#tryString').click()
+  await expect(page.locator('#expressionLevel')).toHaveText('7 / 10')
+  expect(await meters()).not.toEqual(prior)
+  await page.locator('#tuneRange').press('Home')
+  expect(await meters()).toEqual(prior)
+  await page.locator('#sealStrings').click()
+  await page.locator('#toMix').click()
+  await page.locator('#standard').click()
+  await expect(page.locator('#chordReceipt')).not.toContainText(invitation.labelZh)
+  await page.locator('#save').click()
+  const record = await page.evaluate(() => {
+    const key = Object.keys(localStorage).find(k => k.startsWith('red-strings-archive-v2:'))!
+    return JSON.parse(localStorage.getItem(key)!)
+  })
+  expect(readDrinkSpec(record.drink)).toBe(true)
+  expect(record.drink.confirmedEmotion.strings).toHaveLength(2)
+})

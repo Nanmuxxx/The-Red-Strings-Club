@@ -26,3 +26,5 @@ output/playwright/
 .wrangler/
 .dev.vars
 .dev.vars.*
+
+/.local/polyphonic-owner/
