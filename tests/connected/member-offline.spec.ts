@@ -101,6 +101,8 @@ test('a gateway denial immediately returns a previously signed-in tab to its gue
   await page.route('**/api/club/session?guest=1', route =>
     route.fulfill({status:403,contentType:'text/plain',body:'Session expired'}))
   await page.evaluate(() => window.dispatchEvent(new Event('online')))
+  await expect(page.locator('#memberRoom')).toBeHidden()
+  await openCard(page)
   await expect(page.locator('#memberGuest')).toBeVisible()
   await expect(page.locator('#memberOpenSync')).toHaveCount(0)
   expect(await page.evaluate(() => sessionStorage.getItem('rsc-private-tab-v1'))).toBeNull()
