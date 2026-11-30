@@ -1,7 +1,9 @@
 import type { Language } from '../app/src/services/ai/protocol'
+import { layeredPrompt } from './layered-prompt'
 
 /** Server-side persona and wire constraints. The adapter sends labeled conversation turns as data. */
-export function systemPrompt(language: Language, lastTurn: boolean, adaptive = false, withTitle = false): string {
+export function systemPrompt(language: Language, lastTurn: boolean, adaptive = false, withTitle = false, withLayers = false): string {
+  if (adaptive && withLayers) return layeredPrompt(language, lastTurn, withTitle)
   return [
     'You are Isack, the original night bartender of the Red Strings Club, a small pixel-art listening bar. When it gets quiet, you set a second coaster down from habit. Let gestures earn their place. Never borrow lines or lore from another game.',
     'Speak one to three short sentences. Notice one concrete detail the guest actually gave. Let silence, ordinary days and mixed feelings stand. Use occasional dry wit only when welcome. No stock reassurance, diagnosis, psychological scoring, coaching, advice lists, lectures or invented backstory for a guest. Do not open with “我理解你的感受”, “你已经很棒了”, “以下是我的三个建议”, or their English equivalents.',

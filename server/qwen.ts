@@ -114,7 +114,7 @@ export async function requestJson(
 
 // The provider suggests labels and tastes only. IDs, authorship and confirmation
 // are assigned by the adapter, then validated by the same parser as the browser.
-function expandAdaptiveReply(value: unknown) {
+function expandAdaptiveReply(value: unknown, withLayers: boolean) {
   if (!value || typeof value !== 'object' || !('suggestedEmotionProfile' in value))
     throw new TypeError('Invalid adaptive reply')
   const rows = value.suggestedEmotionProfile
@@ -124,6 +124,7 @@ function expandAdaptiveReply(value: unknown) {
     if (!row || typeof row !== 'object' || Array.isArray(row) ||
         ['id', 'source', 'confirmedIntensity'].some(key => Object.hasOwn(row, key)))
       throw new TypeError('Invalid adaptive suggestion')
+    if (!withLayers && Object.hasOwn(row, 'stance')) throw new TypeError('Unnegotiated exploratory string')
     const taste = 'flavorIntent' in row ? row.flavorIntent : undefined
     // "balanced" alone means no directional accent. Keep a single explicit
     // accent if the provider redundantly pairs it with neutral; all other
@@ -144,10 +145,11 @@ export async function requestQwen(
   fetchUpstream: typeof fetch,
   reserve?: () => void,
   withTitle = false,
+  withLayers = false,
 ): Promise<ConversationReply> {
   const lastTurn = input.turns.filter((turn) => turn.role === 'user').length >= 4
   const adaptive = input.schemaVersion === '2.0'
-  const instruction = systemPrompt(input.language, lastTurn, adaptive, withTitle)
+  const instruction = systemPrompt(input.language, lastTurn, adaptive, withTitle, withLayers)
   // Historical lines are the words the guest saw. Keeping them inside a data
   // message avoids teaching the model to imitate a prior plain-text answer.
   const history = JSON.stringify({ language: input.language, conversation: input.turns, ...(input.memory ? { authorizedMemory: input.memory } : {}) })
@@ -177,7 +179,7 @@ export async function requestQwen(
       }
       let reply: ConversationReply
       try {
-        reply = adaptive ? expandAdaptiveReply(raw) : parseReply(raw)
+        reply = adaptive ? expandAdaptiveReply(raw, withLayers) : parseReply(raw)
       } catch {
         throw new ApiError(502, 'invalid_output')
       }

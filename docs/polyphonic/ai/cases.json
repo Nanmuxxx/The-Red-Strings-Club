@@ -1,0 +1,16 @@
+[
+  {"id":"exam","language":"zh","text":"明明为考试准备了很久，成绩却不理想，我有些不甘心，又不想就这样放弃。"},
+  {"id":"exam-comparison","language":"zh","text":"考试考砸了。同桌拿第一，我抱了抱她，真的为她开心。可她转过去时，我把自己的成绩单塞进袖口，心里酸了一下。晚上又摊开了错题本。"},
+  {"id":"exam-regret","language":"zh","text":"这次没考好。我一直怪自己最后一刻改掉了对的答案，想到这儿心口就疼。收好卷子的时候，我还是圈出了明天要重做的那题。"},
+  {"id":"exam-envy","language":"zh","text":"这次考试我落榜了。看见朋友收到录取信，我真心替她高兴，也承认自己嫉妒。最难受的是我竟为这份嫉妒感到羞愧。"},
+  {"id":"exam-negation","language":"zh","text":"考得不好，我没有嫉妒，也不怪自己。意外的是，我第一次敢把成绩单当面递给妈妈，这点勇气我想留在杯里，别的都不要。"},
+  {"id":"tea","language":"zh","text":"下午洗了只杯子泡茶，坐着听了会儿雨，很自在。"},
+  {"id":"platform","language":"zh","text":"站台上我催她快走，怕她错过这趟车。门真关了我又不舍得，手还举着。想到这次是她自己选的路，我又替她骄傲。"},
+  {"id":"friend","language":"zh","text":"朋友又忘了约好的时间，我说没事，还帮她留了位置。回去才把打了一半的消息删掉，我不想又是我先开口，可还是盼她回我。"},
+  {"id":"relief","language":"zh","text":"照顾我长大的外婆走了。我想她，也因为她终于不用再受疼了而松了口气。提到这口气的时候我又很内疚。"},
+  {"id":"ambiguous","language":"zh","text":"今天有点说不清。"},
+  {"id":"refuse","language":"zh","text":"先别分析我，也不要猜我的感受。这次我想自己挑弦。"},
+  {"id":"promotion","language":"en","text":"They chose me for the promotion. I called my sister grinning, then caught myself deleting the announcement before my teammate could see it. He trained me for this."},
+  {"id":"contradiction","language":"en","text":"I was jealous when my friend won and proud of her too. But for the glass, keep only the pride I feel for her."},
+  {"id":"waiting","language":"zh","text":"家里灯还开着，他们都说等我的好消息。推门之前我站了很久，忽然有点气，转念又觉得他们也在担心我。"}
+]

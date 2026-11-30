@@ -49,7 +49,7 @@ export function createBartender(
       if (url.pathname === '/api/bartender/status') {
         if (request.method !== 'GET') throw new ApiError(405, 'method')
         const available = Boolean(config) && (options.budget?.available ?? true)
-        return json({ available, provider: available ? 'qwen' : null }, 200, { 'X-Bartender-Strings': 'adaptive-1' })
+        return json({ available, provider: available ? 'qwen' : null }, 200, { 'X-Bartender-Strings': 'adaptive-1', 'X-Bartender-Layers': '1' })
       }
       const naming = url.pathname === '/api/bartender/narrative'
       if (!naming && url.pathname !== '/api/bartender') throw new ApiError(404, 'not_found')
@@ -88,8 +88,11 @@ export function createBartender(
         if (safety) return json({ ...safety, schemaVersion: input.schemaVersion === '2.0' ? '2.0' : '1.0' }, 200, { 'X-Bartender-Source': 'local-safety' })
       }
       if (!config) throw new ApiError(503, 'unconfigured')
-      const withTitle = !input.memory && request.headers.get('Accept') === 'application/json; cup-title=1'
-      const reply = await requestQwen(config, input, signal, usage, options.fetchUpstream ?? fetch, options.budget?.reserve, withTitle)
+      const media = (request.headers.get('Accept') ?? '').toLowerCase().split(',').map(item => item.trim().split(/\s*;\s*/))
+      const jsonMedia = media.find(([type]) => type === 'application/json')
+      const withTitle = !input.memory && jsonMedia?.includes('cup-title=1') === true
+      const withLayers = input.schemaVersion === '2.0' && jsonMedia?.includes('layers=1') === true
+      const reply = await requestQwen(config, input, signal, usage, options.fetchUpstream ?? fetch, options.budget?.reserve, withTitle, withLayers)
       signal.throwIfAborted()
       if (reply.conversationState === 'safety')
         return json({ ...safetyMessage(input.language), schemaVersion: reply.schemaVersion }, 200, { 'X-Bartender-Source': 'local-safety' })
