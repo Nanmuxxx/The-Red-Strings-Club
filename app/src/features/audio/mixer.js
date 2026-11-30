@@ -4,8 +4,8 @@ import { playCue } from './foley.js'
 
 /** Create one mixer per Art Lab. Call setEnabled(true) directly from a user gesture. */
 export function createSound(score) {
-  let context, master, rain, noise
-  let volume = 0.55
+  let context, master, rain, noise, scoreLevel, rainLevel, effectsLevel
+  let mix = { master: 0.55, music: 1, rain: 1, effects: 1, muted: false }
   let enabled = false
   let authorized = false
   let pageAway = false
@@ -30,7 +30,7 @@ export function createSound(score) {
     peakControl.release.value = 0.11
     master.connect(peakControl).connect(context.destination)
 
-    const scoreLevel = context.createGain()
+    scoreLevel = context.createGain()
     scoreLevel.gain.value = 0.38
     context.createMediaElementSource(score).connect(scoreLevel).connect(master)
 
@@ -39,9 +39,11 @@ export function createSound(score) {
     rain = context.createBufferSource()
     rain.buffer = textures.rain
     rain.loop = true
-    const rainLevel = context.createGain()
+    rainLevel = context.createGain()
     rainLevel.gain.value = 0.50
     rain.connect(rainLevel).connect(master)
+    effectsLevel = context.createGain()
+    effectsLevel.connect(master)
     rain.start()
   }
 
@@ -59,12 +61,14 @@ export function createSound(score) {
     void context.suspend().catch(() => {})
   }
 
-  function setVolume(value) {
-    if (!Number.isFinite(value)) return
-    volume = Math.max(0, Math.min(1, value))
-    if (audible() && context?.state === 'running') {
-      master.gain.setTargetAtTime(volume, context.currentTime, 0.016)
-    }
+  function setMix(value) {
+    mix = { ...value }
+    if (!audible() || context?.state !== 'running') return
+    const now = context.currentTime
+    scoreLevel.gain.setTargetAtTime(0.38 * mix.music, now, 0.016)
+    rainLevel.gain.setTargetAtTime(0.50 * mix.rain, now, 0.016)
+    effectsLevel.gain.setTargetAtTime(mix.effects, now, 0.016)
+    master.gain.setTargetAtTime(mix.muted ? 0 : mix.master, now, 0.016)
   }
 
   async function apply() {
@@ -84,7 +88,7 @@ export function createSound(score) {
       await Promise.race([started, interrupted])
       if (token !== revision || !audible()) return false
       authorized = true
-      setVolume(volume)
+      setMix(mix)
       return true
     } catch {
       if (token === revision) {
@@ -107,13 +111,15 @@ export function createSound(score) {
   }
 
   function cue(name, index = 0) {
-    if (!audible() || !authorized || context?.state !== 'running' || !volume) return false
+    if (!audible() || !authorized || context?.state !== 'running' || mix.muted || !mix.master) return false
+    const rainCue = name === 'rain'
+    if (!(rainCue ? mix.rain : mix.effects)) return false
     if (name === 'string' && (!Number.isInteger(index) || index < 0 || index > 5)) return false
     if (voices.size >= 48) return false
     const key = name === 'string' ? name + index : name
     const at = context.currentTime
     if (at - (lastCue.get(key) ?? -Infinity) < 0.065) return false
-    const played = playCue(name, index, { context, output: master, noise, voices, pouring })
+    const played = playCue(name, index, { context, output: rainCue ? rainLevel : effectsLevel, noise, voices, pouring })
     if (played) lastCue.set(key, at)
     return played
   }
@@ -143,5 +149,5 @@ export function createSound(score) {
     for (const voice of pouring) voice.stop()
     pouring.clear()
   }
-  return { setEnabled, setVolume, cue, endPour, destroy }
+  return { setEnabled, setMix, cue, endPour, destroy }
 }

@@ -2,11 +2,18 @@ import { artSettings } from '../../assets/registry'
 import { byId, flash } from '../../app/dom'
 import { ordering, type EmotionString } from '../../engines'
 import { createSound, type Cue } from './mixer.js'
+import { readSoundPreferences, saveSoundPreferences, type SoundPreferences } from './preferences'
 
+const preferences = readSoundPreferences()
 let sound: ReturnType<typeof createSound> | undefined
 export function foley(cue: Exclude<Cue, 'string'>) { sound?.cue(cue) }
 export function pluck(key: EmotionString) { sound?.cue('string', ordering.indexOf(key)) }
-export function setVolume(fraction: number) { sound?.setVolume(fraction) }
+export function currentMix() { return { ...preferences } }
+export function changeMix(update: Partial<SoundPreferences>) {
+  Object.assign(preferences, update)
+  saveSoundPreferences(preferences)
+  sound?.setMix(preferences)
+}
 
 export function endPourSound() { sound?.endPour() }
 
@@ -14,6 +21,7 @@ export function initAudio() {
   const score = byId('audio')
   const button = byId('music')
   sound = createSound(score)
+  sound.setMix(preferences)
   let wantsSound = false
   let sequence = 0
   function musicUI() {

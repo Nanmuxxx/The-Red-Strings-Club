@@ -129,6 +129,7 @@ const tags = {
   take: 'button',
   standard: 'button',
   resetMix: 'button',
+  undoPour: 'button',
   backChoice: 'button',
   result: 'section',
   backMood: 'button',

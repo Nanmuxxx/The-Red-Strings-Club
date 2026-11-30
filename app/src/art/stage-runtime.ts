@@ -1,5 +1,6 @@
 import { createStage, type Direction, type Pose } from './stage'
-import { foley, setVolume } from '../features/audio'
+import { changeMix, currentMix, foley } from '../features/audio'
+import { soundChannels, type SoundChannel } from '../features/audio/preferences'
 import { flash, node } from '../app/dom'
 import './stage.css'
 
@@ -45,19 +46,30 @@ export async function initStage() {
   select.id = 'artDirection'
   for (const [id, name] of Object.entries(names)) select.add(new Option(name, id))
   cameraLabel.append(select)
-  const volumeLabel = node('label', '总音量')
-  const volume = node('input', '')
-  volume.type = 'range'
-  volume.min = '0'
-  volume.max = '100'
-  volume.value = '55'
-  volume.oninput = () => setVolume(volume.valueAsNumber / 100)
-  volumeLabel.append(volume)
+  const levels = currentMix()
+  const balance = node('div', '', 'soundBalance')
+  for (const key of Object.keys(soundChannels) as SoundChannel[]) {
+    const label = node('label', soundChannels[key])
+    const volume = node('input', '')
+    volume.type = 'range'
+    volume.min = '0'
+    volume.max = '100'
+    volume.value = String(Math.round(levels[key] * 100))
+    volume.oninput = () => changeMix({ [key]: volume.valueAsNumber / 100 })
+    label.append(volume)
+    balance.append(label)
+  }
+  const muteLabel = node('label', '')
+  const mute = node('input', '')
+  mute.type = 'checkbox'
+  mute.checked = levels.muted
+  mute.onchange = () => changeMix({ muted: mute.checked })
+  muteLabel.append(mute, '全部静音')
   const motionLabel = node('label', '')
   const pause = node('input', '')
   pause.type = 'checkbox'
   motionLabel.append(pause, '静止画面')
-  controls.append(cameraLabel, volumeLabel, motionLabel)
+  controls.append(cameraLabel, motionLabel, balance, muteLabel)
   ;(document.querySelector('#settingsArt') ?? document.querySelector('#club')!).append(controls)
   const root = document.documentElement
   const original = room.querySelector<HTMLElement>('.roomInner')!
