@@ -53,6 +53,23 @@ describe('adaptive conversation contract with authored upstream fixtures', () =>
       {...sample.suggestedEmotionProfile[0],flavorIntent:['淡']},
     ]})).status).toBe(502)
   })
+  it('removes a single redundant neutral accent only at the upstream boundary', async () => {
+    const sample = compact(first.reply)
+    for (const [tokens, expected] of [
+      [['round','balanced'], ['round']], [['balanced','fresh'], ['fresh']], [['balanced'], ['balanced']],
+      [['balanced','alcohol'], null], [['balanced','balanced'], null], [['round','round'], null],
+      [['balanced','round','fresh'], null],
+    ] as const) {
+      const adapter = createBartender(env, {fetchUpstream: async () => envelope({...sample,
+        suggestedEmotionProfile: [{...sample.suggestedEmotionProfile[0], flavorIntent:tokens}]})})
+      const res = await adapter.handle(post(first.story))
+      expect(res.status).toBe(expected ? 200 : 502)
+      if (expected) {
+        expect(parseAdaptiveReply(await res.json()).suggestedEmotionProfile?.strings[0].flavorIntent).toEqual(expected)
+        expect(adapter.usage().attempts).toBe(1)
+      }
+    }
+  })
   it('advertises adaptive capability without a model call, and requires a valid consented story', async () => {
     const upstream = vi.fn()
     const server = createBartender(env, {fetchUpstream: upstream})

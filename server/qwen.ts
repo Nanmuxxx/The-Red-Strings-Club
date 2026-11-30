@@ -124,7 +124,14 @@ function expandAdaptiveReply(value: unknown) {
     if (!row || typeof row !== 'object' || Array.isArray(row) ||
         ['id', 'source', 'confirmedIntensity'].some(key => Object.hasOwn(row, key)))
       throw new TypeError('Invalid adaptive suggestion')
-    return { ...row, id: 'note-' + (i + 1), source: 'AI', confirmedIntensity: null }
+    const taste = 'flavorIntent' in row ? row.flavorIntent : undefined
+    // "balanced" alone means no directional accent. Keep a single explicit
+    // accent if the provider redundantly pairs it with neutral; all other
+    // shape, vocabulary, duplication and authorship checks still apply.
+    const flavorIntent = Array.isArray(taste) && taste.length === 2 && taste.includes('balanced') && taste[0] !== taste[1]
+      ? taste.filter(value => value !== 'balanced')
+      : taste
+    return { ...row, flavorIntent, id: 'note-' + (i + 1), source: 'AI', confirmedIntensity: null }
   })
   return parseAdaptiveReply({ ...value, suggestedEmotionProfile: { schemaVersion: 'adaptive-1', strings } })
 }
