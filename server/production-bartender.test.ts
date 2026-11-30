@@ -1,5 +1,5 @@
 import {expect,it,vi} from 'vitest'
-import {productionBartender} from './production-bartender'
+import worker, {productionBartender} from './production-bartender'
 
 it('publishes capabilities only on the bound origin and only under the explicit production grant',async()=>{
   const origin = 'https://example.test'
@@ -56,4 +56,17 @@ it('advertises the guest-only archive without opening any member API', async () 
   expect((await get('/api/club/session')).status).toBe(404)
   expect((await get('/api/club/changes')).status).toBe(404)
   expect(upstream).not.toHaveBeenCalled()
+})
+
+it('isolates the burst limit for guests on different Cloudflare connections',async()=>{
+  const origin = 'https://bar.test'
+  const env = {APP_ORIGIN:origin}
+  const post = (address:string) => worker.fetch(new Request(origin+'/api/bartender',{
+    method:'POST',headers:{Origin:origin,'CF-Connecting-IP':address,'Content-Type':'application/json'},
+    body:JSON.stringify({schemaVersion:'2.0',language:'zh',consent:true,requestId:crypto.randomUUID(),
+      turns:[{role:'user',text:'今天去散步了。'}]}),
+  }),env)
+  for (let i=0;i<12;i++) expect((await post('192.0.2.1')).status).toBe(503)
+  expect((await post('192.0.2.1')).status).toBe(429)
+  expect((await post('192.0.2.2')).status).toBe(503)
 })

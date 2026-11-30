@@ -55,7 +55,7 @@ export default {
       handle = productionBartender(env)
       instances.set(env,handle)
     }
-    // Use one shared window when a trusted platform per-client identity is unavailable.
-    return handle(request,'public')
+    // Workers supplies the connecting address at its edge. Keep the rate window in memory.
+    return handle(request, request.headers.get('CF-Connecting-IP') || 'public')
   },
 }

@@ -13,6 +13,7 @@ import { extendPalette, selectedProfile, type ListeningPalette } from './listeni
 import { createSpeech } from './speech'
 
 type State = 'opening' | 'consent' | 'waiting' | 'clarify' | 'suggest' | 'failed' | 'safety'
+type Failure = 'failure' | 'busy' | 'timeout' | 'invalidReply' | 'unavailable'
 type Mode = 'local' | 'online' | 'fallback'
 export type Suggested = NonNullable<BartenderReply['suggestedEmotionProfile']>
 export type AdaptiveStart = {mode: 'adaptive'; profile: AdaptiveEmotionProfile | null; rejected?: boolean}
@@ -83,6 +84,7 @@ export function createConversation(
   let sentMemory: string | undefined
   let active: AbortController | null = null
   let generation = 0
+  let failure: Failure = 'failure'
   let stopped = false
   const words = () => copy[language]
 
@@ -114,6 +116,7 @@ export function createConversation(
     const canConnect = available && (!adaptive || adaptiveService)
     byId('aiMode').textContent = localOpening && adaptive && !canConnect ? w.manualLocal : w.mode[mode]
     if (localOpening && canConnect) byId('aiMode').textContent += ' · ' + w.available
+    if (state === 'failed' && !stopped && failure !== 'failure') byId('aiMode').textContent = w.waitingRetry
     if (state === 'waiting') {
       byId('aiMode').dataset.mode = 'online'
       byId('aiMode').textContent = w.pendingMode
@@ -305,7 +308,7 @@ export function createConversation(
   async function checkService() {
     if (!served) return false
     const response = await fetch((import.meta.env.VITE_BARTENDER_API_ORIGIN || '') + '/api/bartender/status', {
-      signal: AbortSignal.timeout(3500), cache: 'no-store', credentials: 'omit',
+      signal: AbortSignal.timeout(8000), cache: 'no-store', credentials: 'omit',
     })
     if (!response.ok) {
       if (response.status === 404 || response.status === 405) return false
@@ -318,13 +321,16 @@ export function createConversation(
     return status?.available === true && status?.provider === 'qwen'
   }
   // No story or identifiers travel in this capability probe.
-  let probe = checkService().then(value => { available = value; repaint(); return value })
+  const probeService = () => checkService().then(value => { available = value; repaint(); return value })
     .catch(() => null)
 
-  function fail() {
+  let probe = probeService()
+
+  function fail(reason: Failure = 'failure') {
+    failure = reason
     state = 'failed'
     mode = 'fallback'
-    say(words().failure)
+    say(words()[failure])
     repaint()
     byId('retryTalk').focus({preventScroll:true})
   }
@@ -343,6 +349,7 @@ export function createConversation(
       if (generation === ticket && state === 'waiting') say(words().stillWaiting)
     }, 5000)
     const deadline = window.setTimeout(() => controller.abort(), 45000)
+    let failureReason: Failure = 'failure'
     try {
       const memory = readMemory()
       const snapshot = JSON.stringify(memory)
@@ -362,14 +369,20 @@ export function createConversation(
         cache: 'no-store', redirect: 'error',
       })
       if (!response.ok) {
-        // Consume the proxy's short, structured error body before releasing the request.
-        await response.json().catch(() => null)
-        throw new Error('provider')
+        const problem = await response.json().catch(() => null)
+        if (generation !== ticket) return
+        const code = problem?.error?.code
+        if (response.status === 429) fail('busy')
+        else if (response.status === 504) fail('timeout')
+        else if (code === 'invalid_output') fail('invalidReply')
+        else fail('unavailable')
+        return
       }
+      failureReason = 'invalidReply'
       const raw: unknown = await response.json()
       const validated = body.schemaVersion === '2.0' ? parseAdaptiveReply(raw) : parseReply(raw)
       if (generation !== ticket) return
-      controller.signal.throwIfAborted()
+      if (controller.signal.aborted) { fail('timeout'); return }
       const source = response.headers.get('X-Bartender-Source')
       if (source !== 'qwen' && !(source === 'local-safety' && validated.conversationState === 'safety')) throw new Error('source')
       if (validated.conversationState === 'clarify' && (finishNow || body.turns.length >= (supportsLayers && adaptiveMode() ? 5 : 7))) throw new Error('turn limit')
@@ -378,7 +391,7 @@ export function createConversation(
         palette = extendPalette(earlier ? palette : null, validated.suggestedEmotionProfile)
       receive(validated.conversationState === 'safety' ? safetyMessage(language) : validated)
     } catch {
-      if (generation === ticket) fail()
+      if (generation === ticket) fail(controller.signal.aborted ? 'timeout' : failureReason)
     } finally {
       clearTimeout(slowReply)
       clearTimeout(deadline)
@@ -404,7 +417,12 @@ export function createConversation(
     }
     original = input
     const ticket = ++generation
-    const status = await probe
+    let status = await probe
+    // A background check can fail on a cold connection, before the guest starts writing.
+    if (status === null && ticket === generation && state === 'opening') {
+      probe = probeService()
+      status = await probe
+    }
     if (ticket !== generation || state !== 'opening' || story.value.trim() !== input) return
     if (status === null) { fail(); return }
     if (!status || (adaptiveMode() && !adaptiveService)) { tune(localStart('local')); return }
@@ -432,7 +450,7 @@ export function createConversation(
     if (consent) { void send(); return }
     const text = original
     reset(text)
-    probe = checkService().then(value => { available = value; return value }).catch(() => null)
+    probe = probeService()
     void begin()
   }
   byId('toMood').onclick = () => void begin()
@@ -487,7 +505,7 @@ export function createConversation(
     if (state === 'opening') say(words().hello)
     else if (state === 'consent') say(words().consentLine)
     else if (state === 'clarify' && earlier && !pendingText && reply?.conversationState === 'suggest') say(detailQuestion())
-    else if (state === 'failed') say(stopped ? words().stopped : words().failure)
+    else if (state === 'failed') say(stopped ? words().stopped : words()[failure])
     else if (state === 'safety') say(safetyMessage(language).dialogue)
   }
   for (const button of exampleButtons) {

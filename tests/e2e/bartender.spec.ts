@@ -125,6 +125,30 @@ test('fixture · network failure permits retry or manual tuning', async ({ page 
   expect(sent[1].turns).toEqual(sent[0].turns)
 })
 
+test('a failed opening probe can recover before consent and a busy bartender can retry the same story', async ({page}) => {
+  let probes = 0
+  const sent: BartenderRequest[] = []
+  await page.route('**/api/bartender/status', route => ++probes === 1
+    ? route.abort('failed') : route.fulfill({json:{available:true,provider:'qwen'}}))
+  await page.route('**/api/bartender', route => {
+    sent.push(route.request().postDataJSON())
+    return sent.length === 1 ? route.fulfill({status:429,json:{error:{code:'rate_limited'}}})
+      : route.fulfill({headers:{'X-Bartender-Source':'qwen'},json:response})
+  })
+  await page.goto('/?strings=classic')
+  await page.locator('#story').fill(story)
+  await page.locator('#toMood').click()
+  await expect(page.locator('#consentSend')).toBeVisible()
+  expect(probes).toBe(2)
+  expect(sent).toHaveLength(0)
+  await page.locator('#consentSend').click()
+  await expect(page.locator('#line')).toContainText('请求较多')
+  await expect(page.locator('#aiMode')).toHaveText('等待重试')
+  await page.locator('#retryTalk').click()
+  await expect(page.locator('#suggestionPreview')).toBeVisible()
+  expect(sent.map(r => r.turns)).toEqual(Array(2).fill([{role:'user',text:story}]))
+})
+
 test('fixture · cancel before a late response and clear the current session', async ({ page }) => {
   // Deliver the response even after cancellation to exercise the generation guard.
   await page.addInitScript(() => {

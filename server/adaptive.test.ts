@@ -109,6 +109,24 @@ describe('adaptive conversation contract with authored upstream fixtures', () =>
     expect((await deliver('application/json; cup-title=1', ordinary)).status).toBe(200)
     expect((await deliver('application/json; layers=1', {...ordinary, suggestedEmotionProfile:[{...rows[0],stance:'confirmed'}]})).status).toBe(502)
   })
+  it('keeps valid layered replies when Qwen overexplains or marks a follow-up ready',async()=>{
+    const sample = compact(first.reply)
+    async function deliver(raw:unknown) {
+      const req = post(first.story)
+      req.headers.set('Accept','application/json; layers=1')
+      return createBartender(env,{fetchUpstream:async()=>envelope(raw)}).handle(req)
+    }
+    const longReason = 'One moment stayed with you. ' + 'It mattered. '.repeat(20)
+    const reading = await deliver({...sample,suggestionReason:longReason})
+    expect(reading.status).toBe(200)
+    expect((await reading.json()).suggestionReason).toBe('One moment stayed with you.')
+    const followup = {...sample,conversationState:'clarify',suggestedEmotionProfile:null,
+      suggestionReason:'',clarificationQuestion:'站台上发生了什么？',readyForTuning:true}
+    const question = await deliver(followup)
+    expect(question.status).toBe(200)
+    expect((await question.json()).readyForTuning).toBe(false)
+    expect((await deliver({...followup,clarificationQuestion:null})).status).toBe(502)
+  })
   it('fills absent suggest actions only for negotiated layers and verifies an exact guest clue', async () => {
     const ordinary = compact(first.reply)
     const {optionalChoices: _actions, ...withoutActions} = ordinary

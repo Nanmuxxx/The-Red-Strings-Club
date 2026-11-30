@@ -118,7 +118,13 @@ function expandAdaptiveReply(value: unknown, withLayers: boolean, input: Bartend
   if (!value || typeof value !== 'object' || !('suggestedEmotionProfile' in value))
     throw new TypeError('Invalid adaptive reply')
   const rows = value.suggestedEmotionProfile
-  if (rows === null) return parseAdaptiveReply(value)
+  if (rows === null) {
+    // A follow-up with no strings cannot open tuning, even if Qwen sets its UI flag.
+    if (withLayers && 'conversationState' in value && value.conversationState === 'clarify' &&
+        'readyForTuning' in value && value.readyForTuning === true)
+      return parseAdaptiveReply({...value, readyForTuning:false})
+    return parseAdaptiveReply(value)
+  }
   if (!Array.isArray(rows) || !rows.length || rows.length > 6) throw new TypeError('Invalid adaptive suggestions')
   const strings = rows.map((row: unknown, i) => {
     if (!row || typeof row !== 'object' || Array.isArray(row) ||
@@ -152,7 +158,11 @@ function expandAdaptiveReply(value: unknown, withLayers: boolean, input: Bartend
   // Older wire contracts and real follow-up choices remain strictly validated.
   const suggestDefaults = withLayers && 'conversationState' in value && value.conversationState === 'suggest' &&
     !Object.hasOwn(value, 'optionalChoices') ? {optionalChoices: []} : {}
-  return parseAdaptiveReply({ ...value, ...suggestDefaults, suggestedEmotionProfile: { schemaVersion: 'adaptive-1', strings } })
+  // Keep a complete sentence when only the model's explanatory aside exceeds the display limit.
+  const reason = withLayers && 'suggestionReason' in value ? value.suggestionReason : undefined
+  const shortReason = typeof reason === 'string' && reason.length > 220
+    ? reason.match(/^.{1,219}?[。！？.!?](?=\s|$|[\u3400-\u9fff])/u)?.[0] : undefined
+  return parseAdaptiveReply({ ...value, ...suggestDefaults, ...(shortReason ? {suggestionReason:shortReason} : {}), suggestedEmotionProfile: { schemaVersion: 'adaptive-1', strings } })
 }
 
 export async function requestQwen(
