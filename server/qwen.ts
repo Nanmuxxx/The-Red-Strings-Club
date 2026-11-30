@@ -138,11 +138,13 @@ function expandAdaptiveReply(value: unknown, withLayers: boolean, input: Bartend
       if (typeof evidence !== 'string' || evidence.length < 1 || evidence.length > 65 ||
           !input.turns.some(turn => turn.role === 'user' && turn.text.includes(evidence)))
         throw new TypeError('The string needs a clue from the guest.')
-      // The quotation is the actual reason shown on the string. A provider cannot
-      // embellish that quotation with imagined actions or an invented interior monologue.
-      if (!('rationale' in rest) || rest.rationale !== evidence)
+      const {rationale, reading, ...identity} = rest as Record<string, unknown>
+      if (Object.hasOwn(rest,'rationale') && rationale !== evidence)
         throw new TypeError('The rationale must be the supplied clue.')
-      fields = {...rest, rationale: input.language === 'en' ? '“' + evidence + '”' : '「' + evidence + '」'}
+      const quote = input.language === 'en' ? '“' + evidence + '”' : '「' + evidence + '」'
+      if (Object.hasOwn(rest,'reading') && (identity.stance !== 'possible' || typeof reading !== 'string' ||
+          !reading.trim() || reading.length > 64)) throw new TypeError('Invalid tentative reading.')
+      fields = {...identity, rationale:typeof reading === 'string' ? quote + ' ' + reading.trim() : quote}
     }
     return { ...fields, flavorIntent, id: 'note-' + (i + 1), source: 'AI', confirmedIntensity: null }
   })

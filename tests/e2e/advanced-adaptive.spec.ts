@@ -19,7 +19,7 @@ async function capture(page: Page, info: TestInfo, scene: string) {
 // Authored test data enters only via Playwright's isolated HTTP response.
 async function modelFixture(page: Page, sample = adaptiveStories[1], malformed = false) {
   let posts = 0
-  await page.route('**/api/bartender/status', route => route.fulfill({json:{available:true, provider:'qwen', adaptive:true}}))
+  await page.route('**/api/bartender/status', route => route.fulfill({headers:{'X-Bartender-Layers':'1'},json:{available:true, provider:'qwen', adaptive:true}}))
   await page.route('**/api/bartender', route => {
     posts++
     expect(route.request().postDataJSON()).toMatchObject({consent:true,schemaVersion:'2.0'})
@@ -304,19 +304,28 @@ test('a pantry with no usable ingredients still shows the expressed target', asy
   await expect(page.locator('#toMix')).toBeDisabled()
 })
 
-test('an invitation contributes only after the guest plays it', async ({page}, info) => {
+test('a retained invitation uses the suggested intensity immediately and can still be muted', async ({page}, info) => {
   const sample = structuredClone(adaptiveStories[2])
   const invitation = sample.reply.suggestedEmotionProfile!.strings[1]
   invitation.stance = 'possible'
   sample.reply.observedEmotions = ['不甘', '想重来']
   await modelFixture(page, sample)
-  await expect(page.locator('#previewStrings')).toContainText('待试拨')
+  const badge = page.locator('#previewStrings b').filter({hasText:'待试拨'})
+  await expect(badge).toBeVisible()
+  await expect(badge).toHaveCSS('font-family', /Fusion/)
+  const check = page.locator('#previewStrings').getByRole('checkbox',{name:/挫败/})
+  await check.uncheck()
+  await check.check()
+  await page.evaluate(()=>document.fonts.ready)
+  if (process.env.CAPTURE_RETAINED === '1') await page.locator('#suggestionPreview').screenshot({path:resolve('docs/polyphonic/preview',info.project.name+'-heard.png')})
   await page.locator('#acceptSuggestion').click()
   const meters = () => page.locator('#previewFlavor meter').evaluateAll(items => items.map(item => (item as HTMLMeterElement).value))
   const prior = await meters()
   await page.locator('.stringKey').nth(1).click()
-  await expect(page.locator('#expressionLevel')).toHaveText('0 / 10')
-  await expect(page.locator('#tryString')).toBeVisible()
+  await expect(page.locator('#expressionLevel')).toHaveText('7 / 10')
+  await expect(page.locator('.stringKey').nth(1)).toContainText('7/10')
+  await expect(page.locator('#tune')).not.toContainText('待试拨')
+  if (process.env.CAPTURE_RETAINED === '1') await page.locator('#stringKeys').screenshot({path:resolve('docs/polyphonic/preview',info.project.name+'-retained.png')})
   await page.locator('#stringDetails summary').click()
   await expect(page.locator('#letterReason')).toContainText(invitation.rationale)
   if (process.env.CAPTURE_LAYERS === '1') {
@@ -324,11 +333,9 @@ test('an invitation contributes only after the guest plays it', async ({page}, i
     await mkdir(dir, {recursive:true})
     await page.screenshot({path:resolve(dir, info.project.name + '-invitation.png'), fullPage:true})
   }
-  await page.locator('#tryString').click()
-  await expect(page.locator('#expressionLevel')).toHaveText('7 / 10')
-  expect(await meters()).not.toEqual(prior)
   await page.locator('#tuneRange').press('Home')
-  expect(await meters()).toEqual(prior)
+  await expect(page.locator('.stringKey').nth(1)).toContainText('0/10')
+  expect(await meters()).not.toEqual(prior)
   await page.locator('#sealStrings').click()
   await page.locator('#toMix').click()
   await page.locator('#standard').click()
@@ -407,6 +414,14 @@ test('a guest can add missing context explicitly and recover the first strings o
   await page.locator('#standard').click()
   await expect(page.locator('#chordReceipt')).toContainText('差一点的不甘')
   await expect(page.locator('#chordReceipt')).toContainText('舍不得放手')
+  const text = '“' + first.story + '\n\n' + detail + '”'
+  await expect(page.locator('#receiptStory')).toHaveJSProperty('textContent',text)
+  if (process.env.CAPTURE_RETAINED === '1') await page.locator('#receiptStory').screenshot({path:resolve('docs/polyphonic/preview',test.info().project.name+'-story.png')})
+  await page.locator('#keepStory').check()
+  await page.locator('#save').click()
+  await page.reload()
+  await page.locator('#savedNav').click()
+  await expect(page.locator('.archive-story p')).toHaveJSProperty('textContent',first.story + '\n\n' + detail)
 })
 
 test('two proactive questions keep the first story and both answers in the final reading', async ({page}) => {
@@ -439,6 +454,8 @@ test('two proactive questions keep the first story and both answers in the final
   }
   await expect(page.locator('#previewStrings')).toContainText('差一点的不甘')
   expect(calls).toBe(3)
+  await page.locator('#acceptSuggestion').click()
+  await expect(page.locator('#echoTune')).toHaveJSProperty('textContent','“'+[sample.story,...answers].join('\n\n')+'”')
 })
 
 test('skipping a question requests a final reading without another disclosure', async ({page}) => {
@@ -465,6 +482,8 @@ test('skipping a question requests a final reading without another disclosure', 
   await page.getByRole('button',{name:'先用已说的推荐情绪弦'}).click()
   await expect(page.locator('#previewStrings')).toContainText('挫败')
   expect(calls).toBe(2)
+  await page.locator('#acceptSuggestion').click()
+  await expect(page.locator('#echoTune')).toHaveJSProperty('textContent','“'+sample.story+'”')
 })
 
 test('overflow after adding a detail can be swapped into the six playable slots', async ({page},info) => {

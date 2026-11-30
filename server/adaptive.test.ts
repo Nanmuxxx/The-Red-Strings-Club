@@ -105,6 +105,13 @@ describe('adaptive conversation contract with authored upstream fixtures', () =>
     expect(reply.suggestedEmotionProfile.strings[0]).not.toHaveProperty('evidence')
     expect((await deliver({...candidate, suggestedEmotionProfile:[{...row,evidence:'不属于这段故事'}]})).status).toBe(502)
     expect((await deliver({...candidate, suggestedEmotionProfile:[{...row,rationale:'想象中的动作'}]})).status).toBe(502)
+    const {rationale: _old, ...clue} = row
+    const reading = '或许既为对方高兴，也在意自己的成绩。'
+    const withReading = {...candidate,suggestedEmotionProfile:[{...clue,reading}]}
+    const layers = parseAdaptiveReply(await (await deliver(withReading)).json()).suggestedEmotionProfile!
+    expect(layers.strings[0].rationale).toBe('「为她开心」 ' + reading)
+    expect((await deliver({...withReading,suggestedEmotionProfile:[{...clue,reading:'a'.repeat(65)}]})).status).toBe(502)
+    expect((await deliver({...withReading,suggestedEmotionProfile:[{...clue,evidence:'编造的动作',reading}]})).status).toBe(502)
     expect((await deliver(withoutActions,'application/json')).status).toBe(502)
     expect((await deliver({...candidate, optionalChoices:null})).status).toBe(502)
     const clarification = {...withoutActions,conversationState:'clarify', suggestedEmotionProfile:null,

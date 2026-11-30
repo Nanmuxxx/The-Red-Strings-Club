@@ -33,6 +33,12 @@ export function exportReceipt(current: Receipt, options = { includeStory: false,
     c.fillStyle = color
     let line = ''
     for (const ch of txt) {
+      if (ch === '\n') {
+        c.fillText(line, 52, y)
+        y += leading
+        line = ''
+        continue
+      }
       if (line && c.measureText(line + ch).width > 785) {
         c.fillText(line, 52, y)
         y += leading

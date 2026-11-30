@@ -11,7 +11,7 @@ export interface AdaptiveString {
   id: string
   labelZh: string
   labelEn: string
-  /** A tentative invitation is silent until the guest explicitly plays it. Session only. */
+  /** Marks a tentative suggestion at review. Never part of a sealed drink. */
   stance?: 'possible'
   suggestedIntensity: number | null
   /** In the sealed profile this is the guest’s expressive choice for this cup. */

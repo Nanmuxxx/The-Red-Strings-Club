@@ -72,6 +72,7 @@ export function createConversation(
   classicButton.onclick = () => chooseMode('classic')
   let consent = false
   let original = ''
+  let additions: {turn:number; text:string}[] = []
   let pendingText = ''
   let history: BartenderRequest['turns'] = []
   let reply: ConversationReply | null = null
@@ -181,8 +182,8 @@ export function createConversation(
     }
     const preview = byId('previewStrings')
     preview.replaceChildren()
-    const choosing = state === 'suggest' && !!palette?.combined
-    useLatest.hidden = !choosing
+    const choosing = state === 'suggest' && !!palette && (palette.combined || palette.rows.some(row => row.stance === 'possible'))
+    useLatest.hidden = !choosing || !palette?.combined
     useLatest.textContent = language === 'zh' ? '只选最后一轮的建议' : 'Select only the latest suggestions'
     byId('acceptSuggestion').disabled = choosing && !palette?.selected.size
     byId('previewReason').textContent = ''
@@ -191,8 +192,8 @@ export function createConversation(
         ? (palette?.rows ?? reply.suggestedEmotionProfile.strings).map(row => ({id:row.id, label: language === 'en' ? row.labelEn : row.labelZh, intensity: row.suggestedIntensity, possible: row.stance === 'possible', color: stringColor(row.labelZh)}))
         : reply.suggestedEmotionProfile.levels.map((intensity, i) => ({id:ordering[i], label: stringName(ordering[i], language), intensity, possible:false, color: voices[ordering[i]].color}))
       if (choosing && palette) byId('previewTitle').textContent = language === 'zh'
-        ? '整段对话听到的弦 · 已选 ' + palette.selected.size + '/6，可取消后换弦'
-        : 'Strings from across the conversation · ' + palette.selected.size + '/6 selected. Untick to swap.'
+        ? '带进琴板的弦 · 已选 ' + palette.selected.size + '/6，可取消后换弦'
+        : 'Strings to take to the board · ' + palette.selected.size + '/6 selected. Untick to swap.'
       rows.forEach(({id, label, intensity, possible, color}) => {
         const part = choosing ? node('label', label, 'previewString pickString') : node('span', label, 'previewString')
         if (choosing && palette) {
@@ -245,6 +246,7 @@ export function createConversation(
     finishNow = false
     sentMemory = undefined
     original = pendingText = ''
+    additions = []
     story.value = text
     byId('storyError').textContent = ''
     say(words().hello)
@@ -284,12 +286,13 @@ export function createConversation(
   }
   function tune(start: StartingPoint) {
     if (state === 'safety' || detectRisk(story.value) || detectRisk(pendingText)) return
-    const text = state === 'opening' ? story.value.trim() : original
+    const openingText = state === 'opening' ? story.value.trim() : original
+    const text = [openingText, ...additions.map(part => part.text)].join('\n\n')
     const summary = !sentMemory && consent && mode === 'online' && reply?.conversationState === 'suggest' ? reply.storySummary : ''
     const accepted = typeof start === 'object' && ('mode' in start ? !!start.profile : start.source === 'suggested')
     const naming = accepted && consent && mode === 'online' && reply?.conversationState === 'suggest'
       ? { dedication: sentMemory ? undefined : reply.cupDedication } : undefined
-    reset(text)
+    reset(openingText)
     startTuning(text, start, language, summary, naming)
     setArtPose('listening')
   }
@@ -392,7 +395,13 @@ export function createConversation(
     }
     if (detectRisk(input)) return
     pendingText = input
-    if (state === 'clarify') { void send(); return }
+    if (state === 'clarify') {
+      // Returning to the previous reading changes the strings, not what the guest said.
+      if (!additions.some(part => part.turn === history.length && part.text === input))
+        additions.push({turn:history.length, text:input})
+      void send()
+      return
+    }
     original = input
     const ticket = ++generation
     const status = await probe

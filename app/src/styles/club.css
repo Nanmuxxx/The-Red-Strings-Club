@@ -428,6 +428,7 @@ button::-moz-focus-inner {
   font: 16px var(--pixel);
 }
 .quote {
+  white-space: pre-line;
   margin: 4px 0 9px;
   color: #b9a5b4;
   font-size: 16px;
@@ -1386,7 +1387,7 @@ button::-moz-focus-inner {
   margin-block: 7px;
 }
 .previewString { border-bottom: 2px solid var(--string-color); padding-bottom: 1px; }
-.previewString b { margin-inline-start: 4px; font: 18px var(--number-face); }
+.previewString b { margin-inline-start: 4px; font: 18px var(--pixel); }
 #previewReason { color: #cfb9c7; }
 #story { scroll-margin-block: 12px; }
 @media (max-width: 700px) {

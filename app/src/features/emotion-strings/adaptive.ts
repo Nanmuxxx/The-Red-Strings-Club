@@ -35,7 +35,7 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
       const string = profile?.strings[index]
       return string ? structuredClone(string) : null
     })
-    expressionLevels = slots.map(row => row?.stance === 'possible' ? 0 : row?.suggestedIntensity ?? 0)
+    expressionLevels = slots.map(row => row?.suggestedIntensity ?? 0)
     confirmed = null
     paintedSlot = -1
   }
@@ -168,13 +168,7 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
       byId('stringDetails').open = false
       paintedSlot = index
     }
-    const possible = string?.stance === 'possible'
-    byId('letterByline').textContent = possible
-      ? (english ? 'Another way to read the story' : '另一种可能 · 试拨弦')
-      : '这杯酒的弦签'
-    const tryButton = byId('tryString')
-    tryButton.hidden = !possible || expressionLevels[index] > 0
-    tryButton.textContent = english ? 'Try this string in my glass' : '试着把这根弦留在杯里'
+    byId('letterByline').textContent = english ? 'String notes' : '这杯酒的弦签'
     byId('letterName').textContent = string ? label(string) : '这根弦还没有名字'
     byId('letterTranslation').textContent = string && string.labelZh !== string.labelEn
       ? (english ? string.labelZh : string.labelEn) : ''
@@ -186,9 +180,6 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
     byId('stringDetails').hidden = !string
     byId('emptyHint').textContent = string || (original && feedback.textContent) ? ''
       : original ? '留白的琴弦不会参与风味调配。' : '本地手动调弦。给一种感受起个名字，再挑它的味道。'
-    if (possible) byId('emptyHint').textContent = expressionLevels[index] > 0
-      ? (english ? 'You chose this note. Turn it down to zero to leave it out.' : '你已选用这根试拨弦。拨回零，这杯就放下它。')
-      : (english ? 'Does this fit? It stays silent until you choose it.' : '这一层也像你吗？你拨响之前，它在杯里没有分量。')
     byId('letterReason').textContent = suggested
       ? 'Isack 写下「' + label(suggested) + '」的缘由：' + suggested.rationale
       : string ? '你亲手写下了这根弦。' : ''
