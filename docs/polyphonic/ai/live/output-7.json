@@ -1,0 +1,18 @@
+{
+  "n": 7,
+  "tag": "pilot-refuse",
+  "status": 200,
+  "headerMs": 2728,
+  "elapsedMs": 2728,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 173,
+    "prompt_tokens": 1946,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2119
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"好，我等你来调。\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"你想从哪一段开始？\",\n  \"readyForTuning\": true,\n  \"optionalChoices\": [\n    \"从那句没说出口的话开始\",\n    \"从杯子底的影子开始\",\n    \"从刚才停顿的瞬间开始\"\n  ],\n  \"cupDedication\": {\n    \"name\": \"未言\",\n    \"inscription\": \"静默里有回声\",\n    \"dialogue\": \"这杯，留给你自己开口。\"\n  }\n}"
+}

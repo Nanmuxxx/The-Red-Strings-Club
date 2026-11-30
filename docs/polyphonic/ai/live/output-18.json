@@ -1,0 +1,18 @@
+{
+  "n": 18,
+  "tag": "final-exam-envy",
+  "status": 200,
+  "headerMs": 3627,
+  "elapsedMs": 3627,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 371,
+    "prompt_tokens": 1158,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1529
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你心里那点光，是为她亮的，也是为自己留的。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"考试落榜后，面对朋友录取信，既真心为她高兴又生出嫉妒，更因嫉妒而自责。\",\n  \"observedEmotions\": [\n    \"替人高兴\",\n    \"嫉妒\",\n    \"羞愧\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"为他人喜悦\",\n      \"labelEn\": \"Joy for others\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"看见朋友收到信时真心微笑，情绪自然流露。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"暗涌的羡慕\",\n      \"labelEn\": \"Faint envy\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"目光停在录取信上片刻，手指无意识摩挲着成绩单。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"对嫉妒的羞耻\",\n      \"labelEn\": \"Shame of envy\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"意识到嫉妒后，低头避开朋友视线，声音轻了半拍。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"spiced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"三味共存，皆有实感。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": []\n}"
+}

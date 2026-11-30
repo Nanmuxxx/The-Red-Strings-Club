@@ -1,0 +1,18 @@
+{
+  "n": 13,
+  "tag": "final-exam-comparison",
+  "status": 200,
+  "headerMs": 4061,
+  "elapsedMs": 4062,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 409,
+    "prompt_tokens": 1104,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1513
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"那酸，是甜味散了的余韵。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"为他人喜悦而动容，却在独处时尝到自我落差的微苦。\",\n  \"observedEmotions\": [\n    \"为他人高兴\",\n    \"自我失落\",\n    \"隐忍情绪\",\n    \"独自面对\",\n    \"未说出口的委屈\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"为她开心的暖意\",\n      \"labelEn\": \"Warmth of her joy\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"抱她时身体前倾，手心还留着温度。\",\n      \"flavorIntent\": [\"sweet\", \"round\"]\n    },\n    {\n      \"labelZh\": \"塞成绩单的闷痛\",\n      \"labelEn\": \"The ache of hiding\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"袖口摩擦皮肤，像藏起一块烫手的铁。\",\n      \"flavorIntent\": [\"bitter\", \"spiced\"]\n    },\n    {\n      \"labelZh\": \"错题本前的沉默\",\n      \"labelEn\": \"Silence before the page\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"笔尖悬停，纸面映出没说出口的光。\",\n      \"flavorIntent\": [\"fresh\", \"tart\"]\n    }\n  ],\n  \"suggestionReason\": \"这些滋味都真实地留在杯里。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"cupDedication\": {\n    \"name\": \"余温\",\n    \"inscription\": \"你为她亮过光。\",\n    \"dialogue\": \"这杯，敬你没说出口的光。\"\n  }\n}"
+}

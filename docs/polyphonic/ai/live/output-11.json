@@ -1,0 +1,18 @@
+{
+  "n": 11,
+  "tag": "final-exam",
+  "status": 200,
+  "headerMs": 5445,
+  "elapsedMs": 5445,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 379,
+    "prompt_tokens": 1077,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1456
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"那不甘心的滋味，还留着温度。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"为考试付出努力却未达预期，内心存有不甘与坚持。\",\n  \"observedEmotions\": [\n    \"不甘心\",\n    \"自我坚持\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"未竟的执念\",\n      \"labelEn\": \"Unfinished Resolve\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"反复回想准备过程，仍觉未尽全力\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"spiced\"\n      ]\n    },\n    {\n      \"labelZh\": \"暗自续力\",\n      \"labelEn\": \"Quiet Persistence\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"虽失望，仍想再试一次的微光\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"对结果的松动\",\n      \"labelEn\": \"Softening Toward Outcome\",\n      \"suggestedIntensity\": 4,\n      \"rationale\": \"开始允许自己接受不完美\",\n      \"flavorIntent\": [\n        \"balanced\"\n      ],\n      \"stance\": \"possible\"\n    }\n  ],\n  \"suggestionReason\": \"情绪在挣扎与延续间流动。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"cupDedication\": {\n    \"name\": \"余温\",\n    \"inscription\": \"未尽处，自有回响\",\n    \"dialogue\": \"这杯，敬你没放弃的自己。\"\n  }\n}"
+}

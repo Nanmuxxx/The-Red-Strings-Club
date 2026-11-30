@@ -1,0 +1,18 @@
+{
+  "n": 1,
+  "tag": "pilot-exam",
+  "status": 200,
+  "headerMs": 4434,
+  "elapsedMs": 4437,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 366,
+    "prompt_tokens": 1950,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2316
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"准备了很久，成绩却不如意。不甘心，但也不想放弃。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"为考试付出努力却未达预期，内心有不甘，也仍想坚持。\",\n  \"observedEmotions\": [\n    \"不甘心\",\n    \"坚持的意愿\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"不甘\",\n      \"labelEn\": \"Unyielding\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"提到‘明明准备了很久’，说明投入了时间与精力，结果落差带来真实的情绪波动。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"spiced\"\n      ]\n    },\n    {\n      \"labelZh\": \"未尽\",\n      \"labelEn\": \"Unfinished\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"‘又不想就这样放弃’表明仍在试图延续行动，保留一种未完成的状态。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"以‘不甘’和‘未尽’为核心，分别对应苦涩与回甘的层次，呼应努力与未果之间的张力，同时保留继续前行的余地。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"未竟\",\n    \"inscription\": \"光在未落之前，不问深浅。\",\n    \"dialogue\": \"这杯，留给还没走完的路。\"\n  }\n}"
+}

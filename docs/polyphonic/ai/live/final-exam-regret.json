@@ -1,0 +1,66 @@
+{
+  "case": "exam-regret",
+  "phase": "final",
+  "status": 200,
+  "source": "qwen",
+  "reply": {
+    "schemaVersion": "2.0",
+    "dialogue": "心口疼，是舍不得那道题。",
+    "conversationState": "suggest",
+    "storySummary": "因最后一刻改错答案而自责，仍想重做那题。",
+    "observedEmotions": [
+      "懊悔",
+      "执念",
+      "自我苛责"
+    ],
+    "suggestedEmotionProfile": {
+      "schemaVersion": "adaptive-1",
+      "strings": [
+        {
+          "id": "note-1",
+          "labelZh": "痛惜",
+          "labelEn": "Painful Regret",
+          "suggestedIntensity": 8,
+          "confirmedIntensity": null,
+          "rationale": "心口疼，是为错失的对的答案在疼。",
+          "flavorIntent": [
+            "bitter",
+            "round"
+          ],
+          "source": "AI"
+        },
+        {
+          "id": "note-2",
+          "labelZh": "未完成的执念",
+          "labelEn": "Unfinished Resolve",
+          "suggestedIntensity": 6,
+          "confirmedIntensity": null,
+          "rationale": "圈出题目，是还留着没放下的手。",
+          "flavorIntent": [
+            "tart",
+            "fresh"
+          ],
+          "source": "AI"
+        },
+        {
+          "stance": "possible",
+          "id": "note-3",
+          "labelZh": "想回头的冲动",
+          "labelEn": "Longing to Reverse",
+          "suggestedIntensity": 7,
+          "confirmedIntensity": null,
+          "rationale": "收卷时圈题，像在偷偷留条后路。",
+          "flavorIntent": [
+            "spiced",
+            "sweet"
+          ],
+          "source": "AI"
+        }
+      ]
+    },
+    "suggestionReason": "你还在等一个能重来的机会。",
+    "clarificationQuestion": null,
+    "readyForTuning": true,
+    "optionalChoices": []
+  }
+}

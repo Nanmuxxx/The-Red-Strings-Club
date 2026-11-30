@@ -1,0 +1,18 @@
+{
+  "n": 10,
+  "tag": "pilot-promotion",
+  "status": 200,
+  "headerMs": 4219,
+  "elapsedMs": 4220,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 449,
+    "prompt_tokens": 2027,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2476
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"You called your sister, then paused. The screen still showed the message.\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"A promotion was given to the speaker, who shared the joy with their sister but hesitated before sending it to a teammate who had mentored them.\",\n  \"observedEmotions\": [\n    \"excited\",\n    \"hesitant\",\n    \"loyal\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"喜悦\",\n      \"labelEn\": \"Joy\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"The act of calling the sister while grinning shows immediate personal excitement about the promotion.\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"犹豫\",\n      \"labelEn\": \"Hesitation\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"Deleting the announcement before the teammate sees it reflects internal conflict about sharing the moment.\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"忠诚\",\n      \"labelEn\": \"Loyalty\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"Acknowledging the teammate's role in training them shows deep respect and emotional investment in their relationship.\",\n      \"flavorIntent\": [\n        \"spiced\",\n        \"round\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"The promotion brings joy, but the hesitation to share it with the teammate reveals a quiet tension between personal achievement and loyalty. The loyalty is strong enough to shape how the joy is held—guarded, not broadcast.\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"未发之喜\",\n    \"inscription\": \"光在指尖停住，却未落下。\",\n    \"dialogue\": \"A glass that holds what you almost said.\"\n  }\n}"
+}

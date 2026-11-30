@@ -1,0 +1,18 @@
+{
+  "n": 16,
+  "tag": "final-exam-regret",
+  "status": 200,
+  "headerMs": 4314,
+  "elapsedMs": 4315,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 359,
+    "prompt_tokens": 1160,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1519
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"心口疼，是舍不得那道题。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"因最后一刻改错答案而自责，仍想重做那题。\",\n  \"observedEmotions\": [\n    \"懊悔\",\n    \"执念\",\n    \"自我苛责\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"痛惜\",\n      \"labelEn\": \"Painful Regret\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"心口疼，是为错失的对的答案在疼。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"未完成的执念\",\n      \"labelEn\": \"Unfinished Resolve\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"圈出题目，是还留着没放下的手。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"想回头的冲动\",\n      \"labelEn\": \"Longing to Reverse\",\n      \"suggestedIntensity\": 7,\n      \"stance\": \"possible\",\n      \"rationale\": \"收卷时圈题，像在偷偷留条后路。\",\n      \"flavorIntent\": [\n        \"spiced\",\n        \"sweet\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"你还在等一个能重来的机会。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": []\n}"
+}

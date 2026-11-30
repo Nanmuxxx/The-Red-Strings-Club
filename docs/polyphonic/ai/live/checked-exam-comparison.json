@@ -1,0 +1,71 @@
+{
+  "case": "exam-comparison",
+  "phase": "checked",
+  "status": 200,
+  "source": "qwen",
+  "reply": {
+    "schemaVersion": "2.0",
+    "dialogue": "这杯，给你。",
+    "conversationState": "suggest",
+    "storySummary": "考试失利后，为同桌的优秀感到真心喜悦，却在独处时流露出自我压抑的酸楚。",
+    "observedEmotions": [
+      "委屈",
+      "失落",
+      "自责"
+    ],
+    "suggestedEmotionProfile": {
+      "schemaVersion": "adaptive-1",
+      "strings": [
+        {
+          "id": "note-1",
+          "labelZh": "委屈",
+          "labelEn": "Wounded",
+          "suggestedIntensity": 7,
+          "confirmedIntensity": null,
+          "rationale": "「我把自己的成绩单塞进袖口，心里酸了一下。」",
+          "flavorIntent": [
+            "bitter",
+            "round"
+          ],
+          "source": "AI"
+        },
+        {
+          "id": "note-2",
+          "labelZh": "失落",
+          "labelEn": "Disappointed",
+          "suggestedIntensity": 6,
+          "confirmedIntensity": null,
+          "rationale": "「晚上又摊开了错题本。」",
+          "flavorIntent": [
+            "tart",
+            "spiced"
+          ],
+          "source": "AI"
+        },
+        {
+          "stance": "possible",
+          "id": "note-3",
+          "labelZh": "自责",
+          "labelEn": "Self-blame",
+          "suggestedIntensity": 5,
+          "confirmedIntensity": null,
+          "rationale": "「晚上又摊开了错题本。」",
+          "flavorIntent": [
+            "bitter",
+            "fresh"
+          ],
+          "source": "AI"
+        }
+      ]
+    },
+    "cupDedication": {
+      "name": "袖底微光",
+      "inscription": "你值得被看见，哪怕藏在角落。",
+      "dialogue": "这杯，给那个没说出口的自己。"
+    },
+    "suggestionReason": "情绪落差在动作中浮现。",
+    "clarificationQuestion": null,
+    "readyForTuning": true,
+    "optionalChoices": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "case": "refuse",
+  "phase": "final",
+  "status": 200,
+  "source": "qwen",
+  "reply": {
+    "schemaVersion": "2.0",
+    "dialogue": "好，我等你来拨。",
+    "conversationState": "clarify",
+    "storySummary": "",
+    "observedEmotions": [],
+    "suggestedEmotionProfile": null,
+    "suggestionReason": "",
+    "clarificationQuestion": "你想先从哪一段开始？",
+    "readyForTuning": false,
+    "optionalChoices": []
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "n": 23,
+  "tag": "final-refuse",
+  "status": 200,
+  "headerMs": 1308,
+  "elapsedMs": 1308,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 96,
+    "prompt_tokens": 1073,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1169
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"好，我等你来拨。\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"你想先从哪一段开始？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": []\n}"
+}

@@ -1,0 +1,18 @@
+{
+  "n": 3,
+  "tag": "pilot-exam-regret",
+  "status": 200,
+  "headerMs": 5310,
+  "elapsedMs": 5310,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 444,
+    "prompt_tokens": 1968,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2412
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"心口疼，是那道被改掉的题在响。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"考试失利后，因最后一刻修改正确答案而自责，仍坚持重做那道题。\",\n  \"observedEmotions\": [\n    \"自责\",\n    \"执念\",\n    \"隐痛\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"悔意\",\n      \"labelEn\": \"Regret\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"因改掉对的答案而反复回想，情绪集中在错误决定上。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"执念\",\n      \"labelEn\": \"Fixation\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"圈出题目并计划重做，显示未放弃的行动力。\",\n      \"flavorIntent\": [\n        \"spiced\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"隐痛\",\n      \"labelEn\": \"Quiet Pain\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"心口疼的生理感受与心理负担形成呼应。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"tart\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"三股情绪交织：悔恨于改错的瞬间，执念于重做的决心，以及身体反应的隐痛。以苦味开场，回甘中带微辛，余韵酸涩却有呼吸感。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"改弦\",\n    \"inscription\": \"错处未忘，仍可重来。\",\n    \"dialogue\": \"这杯不为补救，只为记得你曾认真过。\"\n  }\n}"
+}

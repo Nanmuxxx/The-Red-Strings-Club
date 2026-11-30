@@ -1,0 +1,55 @@
+{
+  "case": "exam",
+  "phase": "checked",
+  "status": 200,
+  "source": "qwen",
+  "reply": {
+    "schemaVersion": "2.0",
+    "dialogue": "准备了那么久，结果没到心里去，是吧？",
+    "conversationState": "suggest",
+    "storySummary": "为考试付出努力却未达预期，内心存有不甘但不愿放弃。",
+    "observedEmotions": [
+      "不甘心",
+      "坚持"
+    ],
+    "suggestedEmotionProfile": {
+      "schemaVersion": "adaptive-1",
+      "strings": [
+        {
+          "id": "note-1",
+          "labelZh": "不甘心",
+          "labelEn": "Disappointment",
+          "suggestedIntensity": 7,
+          "confirmedIntensity": null,
+          "rationale": "「明明为考试准备了很久，成绩却不理想，我有些不甘心」",
+          "flavorIntent": [
+            "bitter",
+            "round"
+          ],
+          "source": "AI"
+        },
+        {
+          "id": "note-2",
+          "labelZh": "坚持",
+          "labelEn": "Persistence",
+          "suggestedIntensity": 6,
+          "confirmedIntensity": null,
+          "rationale": "「又不想就这样放弃」",
+          "flavorIntent": [
+            "spiced"
+          ],
+          "source": "AI"
+        }
+      ]
+    },
+    "cupDedication": {
+      "name": "未尽之火",
+      "inscription": "光在烧，就不算熄。",
+      "dialogue": "这杯，敬不肯停下的你。"
+    },
+    "suggestionReason": "情绪落差与未熄的意志并存。",
+    "clarificationQuestion": null,
+    "readyForTuning": true,
+    "optionalChoices": []
+  }
+}

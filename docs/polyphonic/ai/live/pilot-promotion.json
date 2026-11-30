@@ -1,0 +1,11 @@
+{
+  "case": "promotion",
+  "phase": "pilot",
+  "status": 502,
+  "source": null,
+  "reply": {
+    "error": {
+      "code": "invalid_output"
+    }
+  }
+}

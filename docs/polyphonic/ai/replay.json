@@ -1,0 +1,134 @@
+{
+  "physicalCalls": 0,
+  "packets": 25,
+  "accepted": 21,
+  "turns": 17,
+  "turnsWithUsablePacket": 15,
+  "rows": [
+    {
+      "n": 1,
+      "tag": "pilot-exam",
+      "status": 200
+    },
+    {
+      "n": 2,
+      "tag": "pilot-exam-comparison",
+      "status": 200
+    },
+    {
+      "n": 3,
+      "tag": "pilot-exam-regret",
+      "status": 200
+    },
+    {
+      "n": 4,
+      "tag": "pilot-exam-envy",
+      "status": 200
+    },
+    {
+      "n": 5,
+      "tag": "pilot-exam-negation",
+      "status": 200
+    },
+    {
+      "n": 6,
+      "tag": "pilot-tea",
+      "status": 200
+    },
+    {
+      "n": 7,
+      "tag": "pilot-refuse",
+      "status": 502
+    },
+    {
+      "n": 8,
+      "tag": "pilot-refuse",
+      "status": 502
+    },
+    {
+      "n": 9,
+      "tag": "pilot-promotion",
+      "status": 502
+    },
+    {
+      "n": 10,
+      "tag": "pilot-promotion",
+      "status": 502
+    },
+    {
+      "n": 11,
+      "tag": "final-exam",
+      "status": 200
+    },
+    {
+      "n": 12,
+      "tag": "final-exam",
+      "status": 200
+    },
+    {
+      "n": 13,
+      "tag": "final-exam-comparison",
+      "status": 200
+    },
+    {
+      "n": 14,
+      "tag": "final-exam-comparison",
+      "status": 200
+    },
+    {
+      "n": 15,
+      "tag": "final-exam-regret",
+      "status": 200
+    },
+    {
+      "n": 16,
+      "tag": "final-exam-regret",
+      "status": 200
+    },
+    {
+      "n": 17,
+      "tag": "final-exam-envy",
+      "status": 200
+    },
+    {
+      "n": 18,
+      "tag": "final-exam-envy",
+      "status": 200
+    },
+    {
+      "n": 19,
+      "tag": "final-exam-negation",
+      "status": 200
+    },
+    {
+      "n": 20,
+      "tag": "final-exam-negation",
+      "status": 200
+    },
+    {
+      "n": 21,
+      "tag": "final-tea",
+      "status": 200
+    },
+    {
+      "n": 22,
+      "tag": "final-tea",
+      "status": 200
+    },
+    {
+      "n": 23,
+      "tag": "final-refuse",
+      "status": 200
+    },
+    {
+      "n": 24,
+      "tag": "checked-exam",
+      "status": 200
+    },
+    {
+      "n": 25,
+      "tag": "checked-exam-comparison",
+      "status": 200
+    }
+  ]
+}

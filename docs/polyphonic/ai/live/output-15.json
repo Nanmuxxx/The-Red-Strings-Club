@@ -1,0 +1,18 @@
+{
+  "n": 15,
+  "tag": "final-exam-regret",
+  "status": 200,
+  "headerMs": 5209,
+  "elapsedMs": 5209,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 577,
+    "prompt_tokens": 1095,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1672
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"心口那一下，是给自己的回音。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"因考试失误而自责，后悔最后一刻改错答案，但仍保留重做的决心。\",\n  \"observedEmotions\": [\n    \"懊悔\",\n    \"自我苛责\",\n    \"未放弃的坚持\",\n    \"对错误的钝痛感\",\n    \"微弱的希望\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"懊悔\",\n      \"labelEn\": \"Regret\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"改掉对的答案，心口发紧，是对自己行为的直接回响。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"tart\"\n      ]\n    },\n    {\n      \"labelZh\": \"自我苛责\",\n      \"labelEn\": \"Self-blame\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"反复回想改错的瞬间，像在心里重演一遍。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"spiced\"\n      ]\n    },\n    {\n      \"labelZh\": \"未放弃的坚持\",\n      \"labelEn\": \"Relentless Will\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"收卷时仍圈出要重做的题，动作里藏着不肯松手的光。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"sweet\"\n      ]\n    },\n    {\n      \"labelZh\": \"对错误的钝痛感\",\n      \"labelEn\": \"Dull Pain of Mistake\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"心口疼，不是尖锐的刺，而是沉甸甸的坠落感。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"bitter\"\n      ]\n    },\n    {\n      \"labelZh\": \"微弱的希望\",\n      \"labelEn\": \"Faint Hope\",\n      \"suggestedIntensity\": 4,\n      \"rationale\": \"圈出题目，是明天还愿意再试一次的证明。\",\n      \"flavorIntent\": [\n        \"fresh\",\n        \"sweet\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"你留下的，不只是遗憾。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"cupDedication\": {\n    \"name\": \"余烬杯\",\n    \"inscription\": \"改过，仍可重来。\",\n    \"dialogue\": \"这杯，敬你没丢的那点光。\"\n  }\n}"
+}

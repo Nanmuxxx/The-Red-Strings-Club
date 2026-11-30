@@ -1,0 +1,18 @@
+{
+  "n": 14,
+  "tag": "final-exam-comparison",
+  "status": 200,
+  "headerMs": 3710,
+  "elapsedMs": 3710,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 393,
+    "prompt_tokens": 1169,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1562
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"那酸味，是甜里藏的苦。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"为他人高兴却在暗处自伤，情绪在接纳与退缩间拉扯。\",\n  \"observedEmotions\": [\n    \"欣慰\",\n    \"失落\",\n    \"自我压抑\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"为她开心\",\n      \"labelEn\": \"Proud for her\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"她得第一时你主动拥抱，动作已说明心意。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"袖口藏成绩单\",\n      \"labelEn\": \"Hiding my score\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"塞进袖口的动作，是不愿被看见的瞬间。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"tart\"\n      ]\n    },\n    {\n      \"labelZh\": \"摊开错题本\",\n      \"labelEn\": \"Opening the wrong book\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"晚上重翻错题，是未放下的执念。\",\n      \"flavorIntent\": [\n        \"spiced\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"情绪有层次，可分杯品。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"cupDedication\": {\n    \"name\": \"酸甜记\",\n    \"inscription\": \"为她而笑，为自己而痛。\",\n    \"dialogue\": \"这杯，敬你的真心。\"\n  }\n}"
+}
