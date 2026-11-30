@@ -78,6 +78,18 @@ describe('Isack receipt naming contract', () => {
   })
 
   it.each([
+    ['empty message', () => Response.json({choices:[{finish_reason:'stop', message:{content:''}}]})],
+    ['malformed envelope', () => new Response('{')],
+  ] as const)('reports %s as invalid provider output and leaves the local name available', async (_reason, response) => {
+    const upstream = vi.fn<typeof fetch>(async () => response())
+    const api = createBartender({DASHSCOPE_API_KEY:'unit-test-only'}, {fetchUpstream:upstream})
+    const result = await api.handle(post(sample()))
+    expect(result.status).toBe(502)
+    expect(await result.json()).toEqual({error:{code:'invalid_output'}})
+    expect(upstream).toHaveBeenCalledTimes(1)
+  })
+
+  it.each([
     { ...prose, ingredients: [{ id:'gin',ml:50 }] },
     { ...prose, flavor:'加入五十毫升糖浆。' },
     { ...prose, inscription:'<script>unsafe markup</script>' },
