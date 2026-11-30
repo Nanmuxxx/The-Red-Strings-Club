@@ -1,9 +1,10 @@
 import type { Entry } from '../../domain/model'
-import { axes, type Candidate, type IngredientConstraints, type MixLine, type RecipeTemplate,
+import { axes, type Candidate, type FlavorVector, type IngredientConstraints, type MixLine, type RecipeTemplate,
   type SearchResult, type TastePreferences } from '../../domain/mixology/types'
 import { initialRecipeIds, recipes } from '../../domain/mixology/library'
 import { constraintIssue, ingredientById, ingredientIssue, slotOptions, toolsIssue } from './catalog'
 import { axisNames, flavorDistance, targetFlavor } from './flavor'
+import { contrastPenalty, flavorContrasts, type FlavorContrast } from './semantic-mapper'
 import { assess } from './validator'
 
 /** A work budget keeps the same inputs reproducible on a phone and on a desktop. */
@@ -66,7 +67,7 @@ function assignments(recipe: RecipeTemplate, limits: IngredientConstraints, reas
 
 type Target = NonNullable<ReturnType<typeof targetFlavor>>
 
-function bestForRecipe(recipe: RecipeTemplate, target: Target, options: MixLine[][], limits: IngredientConstraints, baseOnly: boolean, adaptiveCocktail: boolean) {
+function bestForRecipe(recipe: RecipeTemplate, target: Target, options: MixLine[][], limits: IngredientConstraints, baseOnly: boolean, adaptiveCocktail: boolean, contrasts: FlavorContrast[]) {
   let best: Candidate | undefined
   const nominal = recipe.slots.reduce((sum, slot) => sum + slot.ml, 0)
   for (const assignment of options) {
@@ -76,7 +77,8 @@ function bestForRecipe(recipe: RecipeTemplate, target: Target, options: MixLine[
       const distance = flavorDistance(target.target, result.estimated)
       const swaps = lines.filter(line => line.ingredientId !== line.slotId)
       const deviation = lines.reduce((sum, line, i) => sum + Math.abs(line.ml - recipe.slots[i].ml), 0)
-      const score = distance + swaps.length * 0.023 + deviation / nominal * 0.035 + recipe.tools.length * 0.001
+      const contrast = contrastPenalty(target.target, result.estimated, contrasts)
+      const score = distance + contrast + swaps.length * 0.023 + deviation / nominal * 0.035 + recipe.tools.length * 0.001
       if (best && best.score <= score) continue
       const directions = axes.filter(axis => result.estimated[axis] > 0).sort((a, b) => target.target[b] - target.target[a]).slice(0, 2)
       const notes = directions.map(axis => {
@@ -93,6 +95,7 @@ function bestForRecipe(recipe: RecipeTemplate, target: Target, options: MixLine[
         notes.join('，') + '。',
         `按你的六弦与口味，这杯的六维风味距离为 ${distance.toFixed(3)}（越小越接近）。`,
         `排序得分 ${score.toFixed(3)}，含替换 ${swaps.length} 处、相对原方改动 ${deviation} mL 及 ${recipe.tools.length} 件工具的折算；分数越低越靠前。`,
+        ...contrastNotes(contrasts, target.target, result.estimated, contrast),
         target.changes.length ? '口味修正（内部刻度）：' + target.changes.join('、') + '。' : '这杯沿用六弦原来的目标风味。',
         ...replacements,
         `整杯 ${nominal} mL，${deviation ? ('从一种原料移出 ' + deviation / 2 + ' mL，补给另一种。') : '沿用基础配方的量。'}各项用量与占比均在本方范围内。`,
@@ -101,6 +104,14 @@ function bestForRecipe(recipe: RecipeTemplate, target: Target, options: MixLine[
     }
   }
   return best
+}
+
+function contrastNotes(contrasts: FlavorContrast[], target: FlavorVector, estimated: FlavorVector, penalty: number) {
+  if (!contrasts.length) return []
+  const pair = contrasts.reduce((loudest, other) => other.weight > loudest.weight ? other : loudest)
+  const readings = [pair.first, pair.second].map(axis =>
+    `${axisNames[axis]}目标 ${Math.round(target[axis] * 100)}、杯中预计 ${Math.round(estimated[axis] * 100)}`)
+  return [`这组弦最想兼顾的两味是${readings.join('，')}。各组反差风味的不足给排序得分增加了 ${penalty.toFixed(3)}。`]
 }
 
 function search(entry: Entry, preferences: TastePreferences, limits: IngredientConstraints, baseOnly: boolean): SearchResult {
@@ -115,6 +126,7 @@ function search(entry: Entry, preferences: TastePreferences, limits: IngredientC
   const reasons = new Set<string>()
   const candidates: Candidate[] = []
   const adaptiveCocktail = category === 'cocktail' && !!entry.adaptive
+  const contrasts = entry.adaptive ? flavorContrasts(entry.adaptive, entry.alcohol) : []
   const library = recipes.filter(row => row.category === category && (adaptiveCocktail || initialRecipeIds.has(row.id)))
   for (const recipe of library.slice(0, searchLimits.templates)) {
     if (!recipe.slots.length || recipe.slots.length > searchLimits.slots) continue
@@ -125,7 +137,7 @@ function search(entry: Entry, preferences: TastePreferences, limits: IngredientC
     }
     const options = assignments(recipe, limits, reasons)
     const usable = baseOnly ? options.filter(lines => lines.every(line => line.ingredientId === line.slotId)) : options
-    const best = bestForRecipe(recipe, target, usable, limits, baseOnly, adaptiveCocktail)
+    const best = bestForRecipe(recipe, target, usable, limits, baseOnly, adaptiveCocktail, contrasts)
     if (best) candidates.push(best)
   }
   // A stable ASCII id tie-break makes selection independent of locale.
