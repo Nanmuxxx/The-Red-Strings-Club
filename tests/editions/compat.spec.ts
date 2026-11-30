@@ -3,10 +3,8 @@ import { serveAndCollect } from '../support/serve-drink'
 
 test('opening, input, tuning, measured serving, private collection and PNG', async ({page, context, hasTouch, browserName}, info) => {
   const errors: string[] = []
-  const audioRequests: string[] = []
   page.on('pageerror', error => errors.push(error.message))
   page.on('console', msg => { if (/violat.*content security policy/i.test(msg.text())) errors.push(msg.text()) })
-  page.on('request', req => { if (/\.m4a/.test(req.url())) audioRequests.push(req.url()) })
   await page.goto('/')
   await expect(page.locator('#adaptiveStringsMode')).toHaveAttribute('aria-pressed', 'true')
   await page.locator('#classicStringsMode').click()
@@ -14,9 +12,8 @@ test('opening, input, tuning, measured serving, private collection and PNG', asy
   await expect(page.locator('.roomBg')).toHaveJSProperty('naturalWidth',640)
   await page.evaluate(async () => { await document.fonts.ready })
   expect(await screenFits()).toBe(true)
-  expect(audioRequests).toEqual([])
-  expect(await page.locator('#audio').evaluate((a: HTMLAudioElement) => a.paused)).toBe(true)
-  await page.locator('#music').click()
+  // Choosing Classic is already a playback gesture on browsers that require one.
+  await expect(page.locator('#music')).toHaveAttribute('aria-pressed','true')
   await expect.poll(() => page.locator('#audio').evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0)
   await page.locator('#music').click()
   const story = '比赛散场，我把<em>虚构纸票</em>折好。'

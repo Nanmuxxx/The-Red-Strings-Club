@@ -97,7 +97,7 @@ test('offline story, six strings, measured pour, receipt and archive', async ({ 
   await page.locator('#closeCredits').click()
   await page.locator('#toMood').click()
   await expect(page.locator('#storyError')).toContainText('写')
-  await page.locator('#music').click()
+  if (!foundation) await page.locator('#music').click() // Frozen competition edition uses explicit playback.
   await expect(page.locator('#music')).toHaveAttribute('aria-pressed', 'true')
   await expect.poll(() => page.locator('#audio').evaluate((a: HTMLAudioElement) => a.currentTime)).toBeGreaterThan(0)
 

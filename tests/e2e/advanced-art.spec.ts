@@ -81,7 +81,7 @@ test('adjusting one pour and undoing it restores the exact cup in the paper rece
   await expect(page.locator('#ingredients b').first()).toHaveText(initial.split(' / ')[0]+' mL')
 })
 
-test('the turntable recalls independent mix levels and mute after reload without autoplay', async ({page}) => {
+test('the turntable recalls independent mix levels and mute after reload and resumes when unmuted', async ({page}) => {
   // Observe real Web Audio gain automation without recording a user's audio.
   await page.addInitScript(() => {
     const gains = new Map<AudioParam, number>()
@@ -116,7 +116,7 @@ test('the turntable recalls independent mix levels and mute after reload without
   await expect(page.locator('#audio')).toHaveJSProperty('paused',true)
   await page.getByLabel('全部静音').uncheck()
   await expect(music).toHaveValue('0')
-  await page.locator('#settingsMusic').click()
+  await expect(page.locator('#settingsMusic')).toHaveText('暂停《吧台余灯》')
   const gains = () => page.evaluate(() => Reflect.get(window,'barGains') as number[])
   await expect.poll(gains).toEqual([0, 0.005, 0.55, 1])
   await page.getByLabel('全部静音').check()

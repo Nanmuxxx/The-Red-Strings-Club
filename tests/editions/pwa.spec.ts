@@ -87,7 +87,8 @@ test('waits for every active tab, upgrades and only removes its own old shell', 
   } finally { await host.close() }
 })
 
-test('loads the full CJK font only for extended text and requests the score on playback', async ({ page }) => {
+test('loads the full CJK font for extended text and respects a paused score until enabled', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('red-strings-audio-v1', JSON.stringify({enabled:false})))
   const loaded: string[] = []
   page.on('request', req => loaded.push(new URL(req.url()).pathname))
   await page.goto('/')
@@ -133,4 +134,60 @@ test('installs, launches standalone, reloads offline and removes the app from an
     await profile.close()
     await host.close()
   }
+})
+
+test('default score follows browser autoplay permission and remembers a deliberate pause', async () => {
+  const { chromium } = await import('@playwright/test')
+  const { testHost } = await import('./test-host')
+  for (const policy of ['document-user-activation-required', 'no-user-gesture-required']) {
+    const browser = await chromium.launch({args:['--autoplay-policy=' + policy]})
+    try {
+      for (const edition of ['web', 'portable'] as const) {
+        const host = await testHost(edition)
+        const page = await browser.newPage()
+        try {
+          await page.goto(host.url)
+          await page.waitForLoadState('networkidle')
+          const button = page.locator('#music')
+          const score = page.locator('#audio')
+          if (policy === 'document-user-activation-required') {
+            await expect(score).toHaveJSProperty('paused',true)
+            await expect(button).toHaveAttribute('aria-pressed','false')
+            expect(host.take().filter(row => row.path.endsWith('.m4a'))).toEqual([])
+            await page.locator('#story').focus()
+            await page.keyboard.type('a')
+          }
+          await expect(button).toHaveAttribute('aria-pressed','true')
+          await expect.poll(() => score.evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0)
+          await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', {persisted:true})))
+          await expect(score).toHaveJSProperty('paused',true)
+          await page.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', {persisted:true})))
+          await expect(button).toHaveAttribute('aria-pressed','true')
+          await button.click()
+          await page.reload()
+          await page.locator('#story').click()
+          await expect(button).toHaveAttribute('aria-pressed','false')
+          await expect(score).toHaveJSProperty('paused',true)
+          await button.click()
+          await expect(button).toHaveAttribute('aria-pressed','true')
+        } finally {
+          await page.close()
+          await host.close()
+        }
+      }
+    } finally { await browser.close() }
+  }
+})
+
+test('a missing score keeps the control stopped and can be retried after recovery', async ({page}) => {
+  const missing = '**/*.m4a'
+  await page.route(missing, route => route.abort('failed'))
+  await page.goto('/')
+  await page.locator('#story').click()
+  await expect.poll(() => page.locator('#audio').evaluate((el: HTMLAudioElement) => el.error?.code)).toBeTruthy()
+  await expect(page.locator('#music')).toHaveAttribute('aria-pressed','false')
+  await page.unroute(missing)
+  await page.locator('#music').click()
+  await expect(page.locator('#music')).toHaveAttribute('aria-pressed','true')
+  await expect.poll(() => page.locator('#audio').evaluate((el: HTMLAudioElement) => el.currentTime)).toBeGreaterThan(0)
 })

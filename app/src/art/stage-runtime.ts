@@ -62,6 +62,7 @@ export async function initStage() {
   const muteLabel = node('label', '')
   const mute = node('input', '')
   mute.type = 'checkbox'
+  mute.id = 'soundMute'
   mute.checked = levels.muted
   mute.onchange = () => changeMix({ muted: mute.checked })
   muteLabel.append(mute, '全部静音')
