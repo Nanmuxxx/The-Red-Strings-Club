@@ -360,3 +360,44 @@ test('exploring an unspoken layer adds only the word the guest chooses', async (
   await expect(page.locator('#observedReading')).toBeHidden()
   expect(posts()).toBe(1)
 })
+
+test('a guest can add missing context explicitly and recover the first strings on failure', async ({page}) => {
+  const first = adaptiveStories[2]
+  const next = adaptiveStories[1]
+  const turns: {role:string; text:string}[][] = []
+  await page.route('**/api/bartender/status', route => route.fulfill({
+    headers:{'X-Bartender-Layers':'1'}, json:{available:true,provider:'qwen',adaptive:true},
+  }))
+  await page.route('**/api/bartender', route => {
+    turns.push(route.request().postDataJSON().turns)
+    if (turns.length === 2) return route.fulfill({status:503,json:{error:'provider'}})
+    return route.fulfill({headers:{'X-Bartender-Source':'qwen'}, json:turns.length === 1 ? first.reply : next.reply})
+  })
+  await page.goto('/')
+  await page.locator('#story').fill(first.story)
+  await page.locator('#toMood').click()
+  await page.locator('#consentSend').click()
+  const more = page.getByRole('button',{name:'还有一层，我想补一句'})
+  const earlier = page.getByRole('button',{name:'沿用刚才那组弦'})
+  await more.click()
+  await earlier.click()
+  await expect(page.locator('#previewStrings')).toContainText('差一点的不甘')
+  expect(turns).toHaveLength(1)
+  const detail = '我也真心替朋友高兴。'
+  await more.click()
+  await page.locator('#story').fill(detail)
+  await page.getByRole('button',{name:'把补充发给千问'}).click()
+  await earlier.click()
+  await expect(page.locator('#previewStrings')).toContainText('差一点的不甘')
+  await more.click()
+  await page.locator('#story').fill(detail)
+  await page.locator('#toMood').click()
+  await expect(page.locator('#previewStrings')).toContainText('舍不得放手')
+  expect(turns).toHaveLength(3)
+  expect(turns[1]).toEqual([
+    {role:'user',text:first.story}, {role:'isack',text:expect.stringContaining('漏听')}, {role:'user',text:detail},
+  ])
+  expect(turns[2]).toEqual(turns[1])
+  await page.locator('#acceptSuggestion').click()
+  await expect(page.locator('#letterName')).toContainText('舍不得放手')
+})

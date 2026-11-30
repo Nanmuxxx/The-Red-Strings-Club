@@ -54,6 +54,9 @@ export function createConversation(
   const observations = node('p', '', 'observedFeelings')
   observations.id = 'observedFeelings'
   byId('previewTitle').before(observations)
+  const addDetail = node('button', '', 'word')
+  const earlierStrings = node('button', '', 'word')
+  byId('acceptSuggestion').after(addDetail, earlierStrings)
   function chooseMode(value: 'adaptive' | 'classic') {
     if (state !== 'opening') return
     chosenMode = value
@@ -66,6 +69,10 @@ export function createConversation(
   let pendingText = ''
   let history: BartenderRequest['turns'] = []
   let reply: ConversationReply | null = null
+  let earlier: { reply: ConversationReply; text: string; turns: BartenderRequest['turns'] } | null = null
+  const detailQuestion = () => language === 'zh'
+    ? '刚才那组弦漏听了什么？可以说说当时的一个念头，或你没说出口的话。'
+    : 'What did those strings miss? You can share a thought from that moment, or something you left unsaid.'
   let sentMemory: string | undefined
   let active: AbortController | null = null
   let generation = 0
@@ -140,6 +147,13 @@ export function createConversation(
     byId('cancelTalk').hidden = state !== 'waiting'
     byId('retryTalk').hidden = byId('useLocal').hidden = state !== 'failed'
     byId('acceptSuggestion').hidden = byId('suggestionPreview').hidden = state !== 'suggest'
+    addDetail.textContent = language === 'zh' ? '还有一层，我想补一句' : 'There’s another side to this'
+    addDetail.hidden = !(state === 'suggest' && supportsLayers && reply?.schemaVersion === '2.0' && history.length < 6)
+    earlierStrings.textContent = language === 'zh' ? '沿用刚才那组弦' : 'Use the earlier strings'
+    earlierStrings.hidden = !earlier || (state !== 'clarify' && state !== 'failed')
+    if (state === 'clarify' && earlier) {
+      byId('toMood').textContent = language === 'zh' ? '把补充发给千问' : 'Send this detail to Qwen'
+    }
     byId('manualTune').hidden = state === 'safety'
     byId('savedNav').disabled = state === 'safety'
     byId('clearTalk').hidden = state === 'opening' && !story.value && !original
@@ -194,6 +208,7 @@ export function createConversation(
     stopped = false
     reply = null
     history = []
+    earlier = null
     sentMemory = undefined
     original = pendingText = ''
     story.value = text
@@ -204,6 +219,7 @@ export function createConversation(
   function receive(value: ConversationReply) {
     reply = value
     state = value.conversationState
+    if (state !== 'clarify') earlier = null
     // Historical samples sometimes include a question in dialogue as well as
     // in the dedicated field. Only ask while an answer can be entered.
     const observation = value.dialogue.match(/[^。！？.!?]+[。！？.!?]*|[。！？.!?]+/gu)
@@ -374,6 +390,27 @@ export function createConversation(
   }
   byId('toMood').onclick = () => void begin()
   byId('manualTune').onclick = () => tune(localStart(localAction()))
+  addDetail.onclick = () => {
+    if (state !== 'suggest' || addDetail.hidden || reply?.schemaVersion !== '2.0' || !reply.suggestedEmotionProfile) return
+    earlier = { reply, text: pendingText, turns: [...history] }
+    const names = reply.suggestedEmotionProfile.strings.map(row => language === 'zh' ? row.labelZh : row.labelEn)
+    const recap = names.join(language === 'zh' ? '、' : ', ')
+    history.push({role:'user', text:pendingText}, {role:'isack', text:recap + ' — ' + detailQuestion()})
+    state = 'clarify'
+    story.value = pendingText = ''
+    say(detailQuestion())
+    repaint()
+    story.focus()
+  }
+  earlierStrings.onclick = () => {
+    if (!earlier || earlierStrings.hidden) return
+    history = earlier.turns
+    pendingText = earlier.text
+    story.value = pendingText
+    byId('storyError').textContent = ''
+    mode = 'online'
+    receive(earlier.reply)
+  }
   byId('acceptSuggestion').onclick = () => {
     if (state !== 'suggest' || !reply?.suggestedEmotionProfile) return
     tune(reply.schemaVersion === '2.0' ? {mode: 'adaptive', profile: reply.suggestedEmotionProfile} : reply.suggestedEmotionProfile)
@@ -389,6 +426,7 @@ export function createConversation(
     repaint()
     if (state === 'opening') say(words().hello)
     else if (state === 'consent') say(words().consentLine)
+    else if (state === 'clarify' && earlier && !pendingText && reply?.conversationState === 'suggest') say(detailQuestion())
     else if (state === 'failed') say(stopped ? words().stopped : words().failure)
     else if (state === 'safety') say(safetyMessage(language).dialogue)
   }
