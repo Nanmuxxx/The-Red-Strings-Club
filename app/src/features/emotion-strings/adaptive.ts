@@ -16,6 +16,7 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
   let enabled = false
   let editing = 0
   let intents: FlavorDirection[] = []
+  let choseTaste = false
   const dialog = byId('stringEditor')
   const zh = byId('stringZh')
   const en = byId('stringEn')
@@ -50,6 +51,7 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
     button.value = value
     button.type = 'button'
     button.onclick = () => {
+      choseTaste = true
       if (value === 'balanced') intents = ['balanced']
       else if (intents.includes(value)) intents = intents.filter(item => item !== value)
       else intents = [...intents.filter(item => item !== 'balanced'), value]
@@ -61,6 +63,7 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
 
   function edit(index: number) {
     editing = index
+    choseTaste = false
     const string = slots[index]
     zh.value = string?.labelZh ?? ''
     en.value = string && string.labelEn !== string.labelZh ? string.labelEn : ''
@@ -75,11 +78,12 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
   // Reflect the new meaning immediately; the guest can replace either taste on the label.
   zh.oninput = () => {
     if (en.value === slots[editing]?.labelEn) en.value = ''
-    intents = suggestFlavorIntent(zh.value.trim() || en.value.trim())
+    if (!choseTaste) intents = suggestFlavorIntent(zh.value.trim() || en.value.trim())
     updateIntents()
   }
   en.oninput = () => {
-    intents = suggestFlavorIntent(en.value.trim() || zh.value.trim())
+    // An optional translation does not replace the guest's chosen flavor.
+    if (!choseTaste && !zh.value.trim()) intents = suggestFlavorIntent(en.value.trim())
     updateIntents()
   }
   byId('cancelString').onclick = () => dialog.close()
@@ -177,6 +181,7 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
   }
 
   return {
+    suggestionAt(index: number) { return original?.strings.find(row => row.id === slots[index]?.id)?.suggestedIntensity ?? null },
     get enabled() { return enabled },
     get confirmed() { return confirmed },
     get preview() { return confirmed ?? currentExpression() },

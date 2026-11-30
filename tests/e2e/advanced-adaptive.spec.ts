@@ -197,11 +197,14 @@ test('long bilingual names, six strings, keyboard and reduced-motion viewports',
     await page.locator('#stringEn').fill('Remembering the unread letter on the last train home ' + (i+1))
     await page.locator('#saveString').click()
   }
-  for (const width of [1440,1024,820,768,390,320]) {
+  for (const width of [1440,1024,820,768,430,390,320]) {
     await page.setViewportSize({width,height:844})
     await expect(page.locator('#letterName')).toContainText('Remembering')
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)
     expect(overflow, 'horizontal overflow at ' + width).toBe(false)
+    const sizes = await page.locator('#weaker, #stronger, .stringKey').evaluateAll(buttons =>
+      buttons.map(button => Math.min(button.getBoundingClientRect().width, button.getBoundingClientRect().height)))
+    expect(Math.min(...sizes), 'usable string and step controls at '+width).toBeGreaterThanOrEqual(44)
   }
   await page.locator('#nameString').click()
   await expect(page.locator('#stringZh')).toBeFocused()
@@ -255,4 +258,48 @@ test('a named cocktail previews before sealing and keeps the story the guest sav
   await expect(page.locator('.archive-story')).toContainText(source.story)
   await expect(page.locator('#list')).toContainText(cupDedication.name)
   expect(posts()).toBe(1)
+})
+
+
+test('opened tasting notes follow edits and preserve hand-picked tastes when adding a translation', async ({page}) => {
+  await modelFixture(page)
+  await page.locator('#acceptSuggestion').click()
+  const notes = page.locator('#formulaNotes')
+  await expect(notes).not.toHaveAttribute('open', '')
+  await notes.locator('summary').click()
+  await expect(notes).toContainText('「舍不得放手」占本次弦强的 43%')
+  const before = await page.locator('#previewFlavor meter').evaluateAll(els => els.map(el => (el as HTMLMeterElement).value))
+  await page.locator('#tuneRange').press('Home')
+  await expect(notes).toHaveAttribute('open', '')
+  await expect(notes).toContainText('「舍不得放手」已静音')
+  const after = await page.locator('#previewFlavor meter').evaluateAll(els => els.map(el => (el as HTMLMeterElement).value))
+  const labels = ['酸度','甜度','苦度','辛香','清爽度','醇厚度']
+  const axis = labels.map((_,i)=>i).sort((a,b)=>Math.abs(before[b]-after[b])-Math.abs(before[a]-after[a]))[0]
+  await expect(notes.locator('.tuningChange')).toContainText(labels[axis]+' '+before[axis]+'→'+after[axis])
+  await expect(page.locator('#previewFlavor label b')).toHaveText(after.map(String))
+  await page.locator('#nameString').click()
+  await page.locator('#intentKeys button[value="balanced"]').click()
+  await page.locator('#intentKeys button[value="spiced"]').click()
+  await page.locator('#stringEn').fill('Reluctance to let go')
+  await expect(page.locator('#intentKeys button[value="spiced"]')).toHaveAttribute('aria-pressed','true')
+  await page.locator('#saveString').click()
+  await page.locator('#stringDetails summary').click()
+  await expect(page.locator('#letterFlavor')).toContainText('温热辛香')
+})
+
+
+test('a pantry with no usable ingredients still shows the expressed target', async ({page}) => {
+  await modelFixture(page)
+  await page.locator('#acceptSuggestion').click()
+  const before = await page.locator('#previewFlavor label b').allTextContents()
+  await page.locator('#openPantry').click()
+  await page.locator('#limitPantry').check()
+  await page.locator('#applyPantry').click()
+  await expect(page.locator('#tuneRecipe')).toHaveText('这杯暂时调不成')
+  await expect(page.locator('#tuneParts')).toBeEmpty()
+  await expect(page.locator('#previewFlavor label b')).toHaveText(before)
+  await page.locator('#weaker').click()
+  await expect(page.locator('#previewFlavor label b')).not.toHaveText(before)
+  await page.locator('#sealStrings').click()
+  await expect(page.locator('#toMix')).toBeDisabled()
 })

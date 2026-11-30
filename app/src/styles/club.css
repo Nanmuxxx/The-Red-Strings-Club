@@ -1484,3 +1484,24 @@ button::-moz-focus-inner {
 .tuneSlip #tuneCupName { overflow-wrap: anywhere; color: #552d40; }
 .tuneSlip #tuneCupName:not([hidden]) + #tuneRecipe { font-size: 16px; color: #734a54; margin: 0 0 6px; }
 .tuneSlip #tuneCupName:not([hidden]) + #tuneRecipe:not(:empty)::before { content: '基础酒方 · '; }
+
+/* The names and pins stay aligned across the neck, including on a narrow phone. */
+.adaptiveTuning .instrument { align-self: start; }
+.adaptiveTuning .tuneControls button:not(.word) { min-width: 44px; min-height: 44px; }
+.adaptiveTuning .stringKey { align-content: start; grid-template-rows: 4px 2.4em auto; gap: 2px; }
+.adaptiveTuning .stringKey::before { align-self: center; }
+.adaptiveTuning .stringKey span { align-self: center; }
+.adaptiveTuning .stringKey.vacant:not([aria-pressed='true']) { color: #b49da9; }
+.adaptiveTuning .stringKey[aria-pressed='true'] { box-shadow: inset 0 -3px var(--peg-color); }
+#previewFlavor label { grid-template-columns: 1fr auto; align-items: baseline; }
+#previewFlavor label b { font: 16px/1 var(--number-face); color: #6b3446; }
+#previewFlavor meter { grid-column: 1 / -1; }
+.tuningChange { margin: 8px 0; padding-inline-start: 9px; border-inline-start: 2px solid #925468; }
+.tuningChange:empty { display: none; }
+@media (max-width: 740px) {
+  .adaptiveTuning .tuneControls { display: grid; grid-template-columns: 44px minmax(0,1fr) 44px; align-items: center; }
+  .adaptiveTuning .tuneControls label { grid-column: 1 / 3; grid-row: 1; }
+  .adaptiveTuning .tuneControls output { grid-column: 3; grid-row: 1; text-align: end; white-space: nowrap; }
+  .adaptiveTuning .tuneControls input { width: 100%; height: 44px; }
+  .adaptiveTuning .tuneControls button { min-height: 44px; }
+}

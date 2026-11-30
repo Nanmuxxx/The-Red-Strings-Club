@@ -18,7 +18,8 @@ import { createPrivateRoom } from '../private-pantry/room'
 import { createAdaptiveInstrument } from './adaptive'
 import { drawStrings } from './board'
 import { stringColor } from './color'
-import { axisNames, recommend, recommendBase } from '../../engines/advanced'
+import { pantryNotes, stringNotes, tuningChange } from './tasting-notes'
+import { axisNames, recommend, recommendBase, targetFlavor } from '../../engines/advanced'
 import { axes, type SearchResult } from '../../domain/mixology/types'
 import { createPantry } from '../mixology/pantry'
 import { freshPantry, ingredientName, hasSettings, type BenchPlan } from '../mixology/plan'
@@ -74,6 +75,7 @@ export function createTuner(
   byId('legacyMode').onclick = () => { mode = 'legacy'; render() }
   byId('advancedMode').onclick = () => { mode = 'advanced'; render() }
   byId('candidateChoice').onchange = () => {
+    change.textContent = ''
     selectedRecipe = byId('candidateChoice').selectedIndex
     render()
   }
@@ -86,18 +88,24 @@ export function createTuner(
     return { ...draft, key: chordInfo(draft)?.main ?? tuning.tie }
   }
 
+  const change = node('p', '', 'tuningChange')
+  byId('formulaReasons').before(change)
+  let relaxedDislikes = false
+
   const meters = Object.fromEntries(axes.map(axis => {
     const label = node('label', axisNames[axis])
+    const reading = node('b', '')
+    reading.setAttribute('aria-hidden', 'true')
     const meter = node('meter', '')
     meter.min = 0
     meter.max = 100
-    label.append(meter)
+    label.append(reading, meter)
     byId('previewFlavor').append(label)
-    return [axis, meter]
-  })) as Record<typeof axes[number], HTMLMeterElement>
+    return [axis, {meter, reading}]
+  })) as Record<typeof axes[number], {meter: HTMLMeterElement; reading: HTMLElement}>
 
   function draw() {
-    drawStrings(tuning, entry(), ringing, adaptive.enabled ? adaptive.slots : undefined)
+    drawStrings(tuning, entry(), ringing, adaptive.enabled ? adaptive.slots : undefined, adaptive.suggestionAt(ordering.indexOf(tuning.selected)))
   }
 
   function ring() {
@@ -122,7 +130,9 @@ export function createTuner(
     byId('makeLead').hidden = dynamic
     byId('legacyMode').parentElement!.hidden = dynamic
     byId('stringHelp').textContent = dynamic
-      ? '上下拨弦，酒方会随之变化。刻度代表你想在杯里留下的强弱。'
+      ? adaptive.suggestionAt(ordering.indexOf(tuning.selected)) !== null
+        ? '上下拨弦。短横标出 Isack 的建议，菱形是你想留在杯里的强度。'
+        : '上下拨弦，调整你想留在杯里的强度。点空弦可以系上新名字。'
       : '点弦选中，上下拖动改变强弱。最响的一根作主弦。'
     let profile
     try {
@@ -136,7 +146,9 @@ export function createTuner(
       byId('tuneRecipe').textContent = '酒柜安全条件无法读取'
       byId('tuneReason').textContent = '原始资料已保留。请先恢复本机酒柜。'
       byId('tuneParts').replaceChildren()
-      byId('formulaNotes').hidden = true
+      byId('formulaNotes').hidden = byId('previewFlavor').hidden = true
+      byId('stringDecisions').hidden = true
+      change.textContent = ''
       return
     }
     byId('toMix').hidden = dynamic && !adaptive.confirmed
@@ -193,6 +205,7 @@ export function createTuner(
     let name = '等待第一根弦'
     let reason = ''
     let parts: [string, number][] = []
+    if (!draft.adaptive) change.textContent = ''
     if ((chord || draft.adaptive) && advanced) {
       const constraints = { ...pantry.constraints, adultConfirmed: alcohol }
       const key = JSON.stringify([draft.adaptive, draft.chord, draft.key, alcohol, pantry, dislikes])
@@ -200,6 +213,7 @@ export function createTuner(
         const preferred = dislikes.length ? { ...constraints, excluded: [...new Set([...constraints.excluded, ...dislikes])] } : constraints
         results = recommend(draft, pantry.preferences, preferred)
         const relaxed = dislikes.length > 0 && !results.candidates.length
+        relaxedDislikes = relaxed
         if (relaxed) results = recommend(draft, pantry.preferences, constraints)
         const original = recommendBase(draft, pantry.preferences, relaxed ? constraints : preferred).candidates[0]
         originalIndex = -1
@@ -210,7 +224,7 @@ export function createTuner(
         }
         searchKey = key
         selectedRecipe = 0
-        byId('formulaNotes').open = false
+        change.textContent = ''
       }
       const candidate = results.candidates[selectedRecipe]
       if (candidate) {
@@ -219,7 +233,11 @@ export function createTuner(
         parts = candidate.lines.map(line => [ingredientName(line.ingredientId), line.ml])
         reason = candidate.explanation[0] ?? ''
         byId('formulaNotes').hidden = false
-        byId('formulaReasons').replaceChildren(...candidate.explanation.slice(1).map(text => node('li', text)))
+        const reasons = [
+          ...(draft.adaptive ? stringNotes(draft.adaptive, alcohol, language === 'en') : []),
+          ...pantryNotes(constraints, dislikes, relaxedDislikes), ...candidate.explanation.slice(1),
+        ]
+        byId('formulaReasons').replaceChildren(...reasons.map(text => node('li', text)))
         byId('candidateChoice').replaceChildren(...results.candidates.map((item, index) => {
           const label = index === originalIndex ? '原始基础比例 · ' + item.recipe.name : item.recipe.name
           const choice = node('option', label + ' · ' +
@@ -240,13 +258,16 @@ export function createTuner(
       reason = tunedExtras(draft, menu[draft.key]).how || menu[draft.key].reason
     }
     byId('toMix').disabled = !plan || (dynamic && !adaptive.confirmed)
-    const flavor = dynamic && plan?.mode === 'advanced' ? plan.candidate.target : null
+    const flavor = draft.adaptive && advanced
+      ? plan?.mode === 'advanced' ? plan.candidate.target : targetFlavor(draft, pantry.preferences)?.target
+      : null
     const palette = byId('previewFlavor')
     palette.hidden = !flavor
     if (flavor) {
       for (const axis of axes) {
-        const meter = meters[axis]
+        const {meter, reading} = meters[axis]
         const value = Math.round(flavor[axis] * 100)
+        reading.textContent = String(value)
         meter.value = value
         meter.textContent = String(value)
         meter.title = axisNames[axis] + ' ' + value + '/100'
@@ -264,21 +285,18 @@ export function createTuner(
       if (dynamic) {
         const string = adaptive.slots[i]
         const name = string ? (language === 'en' ? string.labelEn : string.labelZh) : '空弦'
-        const letters = Array.from(name)
-        const compact = byId('stringKeys').clientWidth < 470
-        const limit = language === 'en' ? (compact ? 12 : 24) : (compact ? 6 : 12)
-        button.firstElementChild!.textContent = letters.length > limit
-          ? letters.slice(0, limit - 4).join('') + '…' + letters.slice(-3).join('')
-          : name
+        button.firstElementChild!.textContent = name
         button.setAttribute('title', name)
         button.lastElementChild!.textContent = string ? tuning.levels[i] + '/10' : '＋'
         button.setAttribute('aria-pressed', String(key === selected))
         button.setAttribute('aria-label', string ? name + ' ' + tuning.levels[i] + '/10' : '为空弦 ' + (i + 1) + ' 命名')
         const peg = button as HTMLElement
+        peg.classList.toggle('vacant', !string)
         peg.style.setProperty('--peg-color', string ? stringColor(string.labelZh) : '#715464')
         button.classList.remove('leading')
         return
       }
+      button.classList.remove('vacant')
       button.removeAttribute('title')
       const name = stringName(key, language)
       button.firstElementChild!.textContent = language === 'en'
@@ -301,7 +319,15 @@ export function createTuner(
     const next = Math.max(0, Math.min(10, Math.round(value)))
     if (adaptive.enabled && !adaptive.slots[i]) return
     if (next !== tuning.levels[i]) ring()
-    if (adaptive.enabled) { adaptive.adjust(i, next); return }
+    if (adaptive.enabled) {
+      if (next === tuning.levels[i]) return
+      const before = plan?.mode === 'advanced' ? plan.candidate : null
+      adaptive.adjust(i, next)
+      if (before && plan?.mode === 'advanced') {
+        change.textContent = tuningChange(byId('tuneSelected').textContent ?? '', before, plan.candidate)
+      }
+      return
+    }
     tuning.levels[i] = next
     render()
   }
@@ -311,7 +337,7 @@ export function createTuner(
     button.append(node('span', voices[key].label), node('small', '0%'))
     button.onclick = () => {
       tuning.selected = key
-      ring()
+      if (!adaptive.enabled || adaptive.slots[ordering.indexOf(key)]) ring()
       render()
       const index = ordering.indexOf(key)
       if (adaptive.enabled && !adaptive.slots[index]) adaptive.edit(index)
@@ -321,7 +347,7 @@ export function createTuner(
   const canvas = byId('strings')
   let drag: { id: number; y: number } | null = null
   canvas.onpointerdown = (e) => {
-    if (e.button !== 0) return
+    if (e.button !== 0 || !e.isPrimary || drag) return
     const box = canvas.getBoundingClientRect()
     tuning.selected =
       ordering[
@@ -332,7 +358,7 @@ export function createTuner(
       ]
     drag = { id: e.pointerId, y: e.clientY }
     canvas.setPointerCapture(e.pointerId)
-    ring()
+    if (!adaptive.enabled || adaptive.slots[ordering.indexOf(tuning.selected)]) ring()
     render()
   }
   canvas.onpointermove = (e) => {
@@ -370,10 +396,7 @@ export function createTuner(
     if (plan && (adaptive.enabled ? adaptive.confirmed : chordInfo(entry()))) enterMix(entry(), plan)
   }
   window.addEventListener('resize', () => {
-    if (!byId('tune').hidden) {
-      if (adaptive.enabled) render()
-      else draw()
-    }
+    if (!byId('tune').hidden) draw()
   })
 
   function isPlanCurrent() {
@@ -387,6 +410,8 @@ export function createTuner(
     },
     get ready() { return !!tuning.levels.length },
     open(text: string, start: StartingPoint, locale: Language) {
+      change.textContent = ''
+      byId('formulaNotes').open = false
       language = locale
       byId('stringKeys').lang = locale
       if (typeof start === 'object' && 'mode' in start) {
