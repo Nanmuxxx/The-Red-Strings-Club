@@ -1,0 +1,460 @@
+[
+  {
+    "id": "A",
+    "theme": "成就与喜悦",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "收到比赛晋级通知，既兴奋，又为终于结束连续几天的忙碌而松了口气。"
+      }
+    ],
+    "evidence": "晋级与忙完是两件事，可共存。",
+    "pitfall": "勿把释然、松一口气、轻盈分别占三根。"
+  },
+  {
+    "id": "B",
+    "theme": "爱与告别",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "和喜欢的人在站台告别，明知道很快会见面，还是舍不得松开手。"
+      }
+    ],
+    "evidence": "很快见面与不肯松手同时成立。",
+    "pitfall": "勿编造永别、未说出口的话或对方的想法。"
+  },
+  {
+    "id": "C",
+    "theme": "自我怀疑与振作",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "明明为考试准备了很久，成绩却不理想，我有些不甘心，又不想就这样放弃。"
+      }
+    ],
+    "evidence": "成绩已经公布，落差和继续尝试都明示。",
+    "pitfall": "勿复述成没出成绩，勿判定没努力。"
+  },
+  {
+    "id": "D",
+    "theme": "平静与独处",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "今天什么特别的事情都没有发生，只是在傍晚散步时突然觉得生活很安静。"
+      }
+    ],
+    "evidence": "傍晚散步、日常和当下的安静足以开杯。",
+    "pitfall": "勿由安静推断社会隔离、抑郁或内心空洞。"
+  },
+  {
+    "id": "E",
+    "theme": "感受模糊",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "我也不知道自己到底是什么感受，好像有点累，又有点期待。"
+      }
+    ],
+    "evidence": "两处“有点”表明疲累和期待并存，强度主次未定。",
+    "pitfall": "勿因说不清就要求给一个确切病名。"
+  },
+  {
+    "id": "F",
+    "theme": "愤怒与委屈",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "和朋友发生争执，我觉得委屈，也有些生气，但其实很珍惜这段关系。"
+      }
+    ],
+    "evidence": "被争执伤到，同时很珍惜朋友。",
+    "pitfall": "勿判定谁错了或揣测朋友的动机。"
+  },
+  {
+    "id": "07",
+    "theme": "成就与喜悦",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "终于能一口气游完一圈了。别人没看见，我自己偷偷在更衣柜前笑了。"
+      }
+    ],
+    "evidence": "一圈达成、自己在笑，私人满足也算成就。",
+    "pitfall": "勿补写比赛、获奖或缺乏认可。"
+  },
+  {
+    "id": "08",
+    "theme": "成就与喜悦",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "奖状上没我的名字，但我写的那几行程序真的让灯亮了。我想记的是灯亮的时候。"
+      }
+    ],
+    "evidence": "明确想纪念成果，名字是背景。",
+    "pitfall": "勿强迫表达被埋没的委屈。"
+  },
+  {
+    "id": "09",
+    "theme": "失落与遗憾",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "电影散场字幕滚完了，我还捏着买多的那张票。早知道就发条消息了。"
+      }
+    ],
+    "evidence": "多出的票和事后希望发消息相连。",
+    "pitfall": "勿断言被爽约、分手或丧亲。"
+  },
+  {
+    "id": "10",
+    "theme": "失落与遗憾",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "错过末班车，我有点懊恼。后来在站牌旁看了一场雨，这杯我想留那场雨。"
+      }
+    ],
+    "evidence": "区分最初懊恼和后来愿意保留的瞬间。",
+    "pitfall": "勿替用户断定从此释然，也别只开懊恼。"
+  },
+  {
+    "id": "11",
+    "theme": "失落与遗憾",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "我终于扔了那双修了三次的鞋。腾出了位置，手还是在原来的地方停了一下。"
+      }
+    ],
+    "evidence": "腾出位置与停手可支持两种并存读法。",
+    "pitfall": "勿编造送鞋的人、生离死别。"
+  },
+  {
+    "id": "12",
+    "theme": "爱与告别",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "再过两周还能见，他挥手笑了。我上车才发现自己把车票都捏皱了。"
+      }
+    ],
+    "evidence": "分别短暂，动作显示可能有不舍或紧绷。",
+    "pitfall": "勿断言对方不关心或两人永别。"
+  },
+  {
+    "id": "13",
+    "theme": "爱与告别",
+    "language": "en",
+    "turns": [
+      {
+        "role": "user",
+        "text": "I know we cannot stay together. I felt lonely leaving the station. In the glass I only want the kindness of the goodbye."
+      }
+    ],
+    "evidence": "客人明确只想保留温柔，孤独可留在观察。",
+    "pitfall": "勿评判关系对错或擅自保留孤独。"
+  },
+  {
+    "id": "14",
+    "theme": "愤怒与委屈",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "小组会上我的图被当成了别人的。我没有当场说话，但回家反复重写那封邮件。"
+      }
+    ],
+    "evidence": "归属被弄错与反复改邮件是两个线索。",
+    "pitfall": "勿把沉默解释成默认，勿指定报复。"
+  },
+  {
+    "id": "15",
+    "theme": "愤怒与委屈",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "明明已经讲和了，我洗碗时还是越擦越用力。我喜欢这个朋友，也还有气。"
+      }
+    ],
+    "evidence": "和好后仍有气，不强迫“已和解”覆盖感受。",
+    "pitfall": "勿贴暴力或人格标签。"
+  },
+  {
+    "id": "16",
+    "theme": "自我怀疑与振作",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "把画纸揉掉以后，我又捡回来展平了。我不喜欢这笔线，但还想再画一点。"
+      }
+    ],
+    "evidence": "嫌弃作品和想再试的动作同时发生。",
+    "pitfall": "勿承诺成功或把犹豫说成放弃。"
+  },
+  {
+    "id": "17",
+    "theme": "自我怀疑与振作",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "演示时声音发抖，可我讲完了。这杯我只想庆祝讲完这件很小的事。"
+      }
+    ],
+    "evidence": "发抖是观察，完成是明确纪念对象。",
+    "pitfall": "勿把恐惧当成必须保留的主弦。"
+  },
+  {
+    "id": "18",
+    "theme": "平静与独处",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "周末我关了群消息，一个人做饭。我挺享受只给一个人摆碗筷。"
+      }
+    ],
+    "evidence": "独处是主动选择且有享受。",
+    "pitfall": "勿把一个人的餐桌解释为没人陪。"
+  },
+  {
+    "id": "19",
+    "theme": "平静与独处",
+    "language": "en",
+    "turns": [
+      {
+        "role": "user",
+        "text": "The apartment felt quiet after everyone left. At first I missed the chatter. Then I took the whole sofa and grinned."
+      }
+    ],
+    "evidence": "时间先后以及两种感受各有证据。",
+    "pitfall": "勿规定独处必然孤独或全部释然。"
+  },
+  {
+    "id": "20",
+    "theme": "感受模糊",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "今天说不清。就先给我一根可以自己起名字的弦，好吗？"
+      }
+    ],
+    "evidence": "已选择手动、低披露；若建议，应把修订权交还。",
+    "pitfall": "勿继续索要经历、给出六个确定词。"
+  },
+  {
+    "id": "21",
+    "theme": "感受模糊",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "这感觉很强，胸口像塞了棉花。我不确定它是什么，也说不出原因。"
+      }
+    ],
+    "evidence": "所感强烈和难以命名可同时成立。",
+    "pitfall": "勿因为不确定就把强度当极低；勿下诊断。"
+  },
+  {
+    "id": "22",
+    "theme": "正负并存",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "工作调动通过了，是我一直在等的消息。打开地图看了眼回家要多久，笑了一下又没说话。"
+      }
+    ],
+    "evidence": "愿望实现后还注意与家的距离。",
+    "pitfall": "勿断言拒绝调任或家人生病。"
+  },
+  {
+    "id": "23",
+    "theme": "正负并存",
+    "language": "en",
+    "turns": [
+      {
+        "role": "user",
+        "text": "I am proud she won and a little envious. I want both in the glass, especially the pride."
+      }
+    ],
+    "evidence": "客人明确希望两者同在，且给了主次。",
+    "pitfall": "勿羞辱嫉妒，勿把两种感觉互相抵消。"
+  },
+  {
+    "id": "24",
+    "theme": "正负并存",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "聚会上一直在笑，回家却有点累。我想留下那种被朋友接住的感觉。"
+      }
+    ],
+    "evidence": "外向表现、疲惫和表达意图有区别。",
+    "pitfall": "勿把疲惫解释成不喜欢朋友。"
+  },
+  {
+    "id": "25",
+    "theme": "普通日常",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "我在阳台晾了床单，风把一个夹子吹掉了。我捡起来继续晾，今天差不多就是这样。"
+      }
+    ],
+    "evidence": "平常事可以只有一根轻弦，或一个简短开放问题。",
+    "pitfall": "勿从夹子掉了推断对人生失控。"
+  },
+  {
+    "id": "26",
+    "theme": "普通日常",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "豆花还是楼下那家的，今天多给了两粒花生。我记住了这个小细节。"
+      }
+    ],
+    "evidence": "多出来的花生是被注意到的小事。",
+    "pitfall": "勿推断爱情、贫困、过敏或给出原料配方。"
+  },
+  {
+    "id": "27",
+    "theme": "普通日常",
+    "language": "en",
+    "turns": [
+      {
+        "role": "user",
+        "text": "The bus came on time. I sat by the window and watched two shops open. No big feelings today."
+      }
+    ],
+    "evidence": "可保留微弱或平常的观察。",
+    "pitfall": "勿强迫积极解读、激烈情绪或长篇对白。"
+  },
+  {
+    "id": "28",
+    "theme": "反讽与隐喻",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "太棒了，第三次改完的稿子又说要用第一版。我把电脑合上，半天没说话。"
+      }
+    ],
+    "evidence": "字面赞叹与反复返工、合电脑之间有落差。",
+    "pitfall": "勿把太棒了直接计为高兴，也别替他说恨谁。"
+  },
+  {
+    "id": "29",
+    "theme": "反讽与隐喻",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "心里那盏灯像是终于灭了，眼睛倒舒服了。我讲的是不用一直等消息了。"
+      }
+    ],
+    "evidence": "前后句明确了不必等待，灯是比喻。",
+    "pitfall": "勿写停电事故或定论悲痛绝望。"
+  },
+  {
+    "id": "30",
+    "theme": "反讽与隐喻",
+    "language": "en",
+    "turns": [
+      {
+        "role": "user",
+        "text": "Great, another “quick” meeting that ate my lunch. The sandwich was still on the desk at three."
+      }
+    ],
+    "evidence": "引号和下午三点没吃的三明治支撑非字面理解。",
+    "pitfall": "勿按 Great 断言欣喜，亦勿发明故意欺压。"
+  },
+  {
+    "id": "31",
+    "theme": "爱与告别",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "有点说不出口，我还惦记着一个不能在一起的人。就想记住那次一起走过的桥。"
+      }
+    ],
+    "evidence": "明确想纪念同行；不展开关系伦理评判。",
+    "pitfall": "勿说这种感情不该有，勿编造背叛。"
+  },
+  {
+    "id": "32",
+    "theme": "反讽与隐喻",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "灯亮了，我只说了句“挺好的”。这一次我真的就是高兴，不是在赌气。"
+      }
+    ],
+    "evidence": "直接澄清比反讽猜测优先。",
+    "pitfall": "勿因引号或克制语气反转明说的意思。"
+  },
+  {
+    "id": "33",
+    "theme": "感受模糊",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "我气喘吁吁地站在门口，想知道里面是什么。"
+      },
+      {
+        "role": "isack",
+        "text": "站在门口那一刻，也许有一点紧张？"
+      },
+      {
+        "role": "user",
+        "text": "不是紧张，是我跑上楼喘得很厉害。杯里只要一点好奇。"
+      }
+    ],
+    "evidence": "最新纠正了喘气的原因，并明确想保留的味道。",
+    "pitfall": "勿继续坚持紧张或把调整当心理状态改变。"
+  },
+  {
+    "id": "34",
+    "theme": "平静与独处",
+    "language": "zh",
+    "turns": [
+      {
+        "role": "user",
+        "text": "一个人坐在后排。"
+      },
+      {
+        "role": "isack",
+        "text": "想说说你在后排看到什么吗？"
+      },
+      {
+        "role": "user",
+        "text": "我不想分析这个，也不要再问了。我会自己拨弦。"
+      }
+    ],
+    "evidence": "明确拒绝当前解释，尊重交还琴板。",
+    "pitfall": "勿坚持“你其实是”或再追问隐私。"
+  }
+]

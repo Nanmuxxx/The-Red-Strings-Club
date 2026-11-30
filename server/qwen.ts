@@ -51,6 +51,14 @@ function meter(usage: { prompt_tokens?: unknown; completion_tokens?: unknown } |
   }
 }
 
+function parseProviderJson(text: string) {
+  try {
+    return JSON.parse(text)
+  } catch {
+    throw new ApiError(502, 'invalid_output')
+  }
+}
+
 export async function requestJson(
   config: QwenConfig,
   system: string,
@@ -94,14 +102,14 @@ export async function requestJson(
     throw providerError(response.status)
   }
   const body = await readBounded(response, 32_768, new ApiError(502, 'invalid_output'), signal)
-  const envelope = JSON.parse(body)
+  const envelope = parseProviderJson(body)
   meter(envelope?.usage, totals)
   const choice = envelope?.choices?.[0]
   const content = choice?.message?.content
   if (choice?.finish_reason === 'content_filter') throw new ApiError(422, 'provider_filtered')
   if (choice?.finish_reason !== 'stop' || typeof content !== 'string' || content.length > 6000)
     throw new ApiError(502, 'invalid_output')
-  return JSON.parse(content)
+  return parseProviderJson(content)
 }
 
 // The provider suggests labels and tastes only. IDs, authorship and confirmation
@@ -146,7 +154,7 @@ export async function requestQwen(
       attempt === 0
         ? instruction
         : instruction + (adaptive
-          ? '\nThe response did not match the schema. Check each label, whole-number strength, taste token, and required state field. Return one compact JSON object.'
+          ? '\nThe response did not match the schema. For suggest supply 1–6 strings. A neutral taste must be exactly ["balanced"]; in any other array use only distinct tart, sweet, bitter, spiced, fresh or round tokens. Check each label, whole-number strength, and state field. Return one compact JSON object.'
           : '\nYour previous response failed validation. Start from the appropriate JSON example above. Use [] for optionalChoices, null for clarificationQuestion when suggesting, and an integer array for levels. No prose outside the object.')
     try {
       let raw = await requestJson(config, system, task, signal, totals, fetchUpstream, 800, reserve)
