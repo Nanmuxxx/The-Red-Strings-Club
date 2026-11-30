@@ -1,0 +1,66 @@
+{
+  "browser": "156.0.8078.4",
+  "summary": [
+    {
+      "edition": "portable",
+      "width": 1440,
+      "mode": "cold",
+      "encodedBodyBytes": 1863704,
+      "firstActionMs": 124
+    },
+    {
+      "edition": "portable",
+      "width": 1440,
+      "mode": "warm",
+      "encodedBodyBytes": 0,
+      "firstActionMs": 88
+    },
+    {
+      "edition": "portable",
+      "width": 390,
+      "mode": "cold",
+      "encodedBodyBytes": 1863704,
+      "firstActionMs": 121
+    },
+    {
+      "edition": "portable",
+      "width": 390,
+      "mode": "warm",
+      "encodedBodyBytes": 0,
+      "firstActionMs": 89
+    },
+    {
+      "edition": "web",
+      "width": 1440,
+      "mode": "cold",
+      "encodedBodyBytes": 251487,
+      "firstActionMs": 43
+    },
+    {
+      "edition": "web",
+      "width": 1440,
+      "mode": "warm",
+      "encodedBodyBytes": 89,
+      "firstActionMs": 26
+    },
+    {
+      "edition": "web",
+      "width": 390,
+      "mode": "cold",
+      "encodedBodyBytes": 251487,
+      "firstActionMs": 42
+    },
+    {
+      "edition": "web",
+      "width": 390,
+      "mode": "warm",
+      "encodedBodyBytes": 89,
+      "firstActionMs": 39
+    }
+  ],
+  "webBytes": 2071003,
+  "portable": {
+    "bytes": 2828816,
+    "sha256": "8f2034c6ae34809792ed05023f7f6e1f913163246630c614567700c69c859b43"
+  }
+}

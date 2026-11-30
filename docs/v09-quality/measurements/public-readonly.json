@@ -1,0 +1,47 @@
+{
+  "utc": "2026-11-30T06:12:29.080979+00:00",
+  "host": "https://redstrings-bartender.isack-club-2b72d.workers.dev",
+  "freshConnections": true,
+  "samples": [
+    {
+      "path": "/",
+      "http": 200,
+      "firstByteMs": 1107,
+      "totalMs": 1107,
+      "bytes": 13126,
+      "exitCode": 0
+    },
+    {
+      "path": "/assets/index-Ccl478gc.js",
+      "http": 200,
+      "firstByteMs": 1202,
+      "totalMs": 1441,
+      "bytes": 79141,
+      "exitCode": 0
+    },
+    {
+      "path": "/assets/index-CEVM9F2y.css",
+      "http": 200,
+      "firstByteMs": 1095,
+      "totalMs": 1107,
+      "bytes": 18289,
+      "exitCode": 0
+    },
+    {
+      "path": "/api/bartender/status",
+      "http": 200,
+      "firstByteMs": 1833,
+      "totalMs": 1833,
+      "bytes": 36,
+      "exitCode": 0
+    },
+    {
+      "path": "/api/club/session?guest=1",
+      "http": 404,
+      "firstByteMs": 1063,
+      "totalMs": 1063,
+      "bytes": 30,
+      "exitCode": 0
+    }
+  ]
+}
