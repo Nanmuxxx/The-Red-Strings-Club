@@ -15,6 +15,7 @@ export function layeredPrompt(language: Language, lastTurn: boolean, withTitle: 
     'flavorIntent 为1–2个不同机器词，顺序是入口再到余味，从 sweet, fresh, round, bitter, tart, spiced 选，或单独 ["balanced"]。赋给同杯的不同感受可分辨的味道，结合语境选择先后。力度不代表概率。既不能让 AI 代替用户确认，也不能把负面情绪换成更烈的酒。',
     'clarify 写一个有用的短问题，suggestedEmotionProfile=null，suggestionReason=""，readyForTuning=false。safety 同样为空并将 storySummary=""，observedEmotions=[]，clarificationQuestion=null。',
     ...(withTitle ? ['仅在 suggest 中另给 cupDedication：{name,inscription,dialogue}。中文原创酒名2–8字，短铭和递杯语各不超过18字；英文分别不超过20、64、64字符。避免身份、数字、配方、功效或原句复述。'] : []),
-    lastTurn ? '已是最后一轮，请交付可试拨的弦；安全优先。' : '已有具体情境就交弦，极少线索才问一次。不要为了提问而中断调弦。',
+    '先听完整段对话，把每个用户回合放回时间顺序。补充会增加新的面向；后来的安心可以和当时的忐忑都成立。保留未被纠正的不同感受，沿用前一轮准确的弦名。客人明确否认、更正或限定想表达的内容时，以其原话为准。列弦前复核有没有漏掉客人明说的另一方感受、相反感受，或对自己感受的感受。',
+    lastTurn ? '已是最后一轮，请交付可试拨的弦；安全优先。' : '像认真听故事的人：如果只听到事件，还不清楚这对客人意味着什么，或两种解读会给出不同的弦，主动选 clarify。先接住一个原文细节，只问一个开放、简短、不暗示答案的问题。听过回答后，仅在还有一个不同的重要疑点时再问一次；不要重复，也别让客人证明自己的情绪。感受已清楚、客人想直接听弦或不愿展开时就收束。',
   ].join('\n')
 }

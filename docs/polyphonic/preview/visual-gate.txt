@@ -1,5 +1,5 @@
 gate: checking http://127.0.0.1:5376/ (gaming); this takes a few minutes on a CPU Chrome
-gate: rounds used up; 21 FAIL open
+gate: 21 FAIL open
   FAIL copy-headline    (the page)  [1440]
        the page has no visible h1
        fix: put the category noun in the h1 (and who it is for, or where), in 2 to 8 words
@@ -64,5 +64,5 @@ gate: rounds used up; 21 FAIL open
        no .wrap
        fix: put the content in one .wrap
   4 WARN (not blocking), first: heading-scale (the page); effect-kind canvas#setBack; skip-link a.skip "进入游戏"; share-meta head
-Stop fixing: put these open FAILs and the waivers in your report, then finish.
-GATE: OPEN 21 (rounds used up)
+A FAIL you judge false: add {"check": "<id>", "target": "<its where, enough to name that one finding>", "reason": "<why, 12+ characters>"} to .taste-skill/waivers.json (one finding each, 5 at most, never for kit-edited or checker-gaming); it goes in your report. Never edit the kit's files or hide the page from the checker.
+GATE: FAIL 21 (round 1 of 3)

@@ -9,6 +9,7 @@ import { stringColor } from '../emotion-strings/color'
 import { parseAdaptiveReply, parseReply, safetyMessage, safetyReply, type BartenderReply, type BartenderRequest, type ConversationReply } from '../../services/ai/protocol'
 import { copy, stringName, type Language } from './copy'
 import type { MemoryContext } from '../../services/ai/memory-context'
+import { extendPalette, selectedProfile, type ListeningPalette } from './listening-palette'
 import { createSpeech } from './speech'
 
 type State = 'opening' | 'consent' | 'waiting' | 'clarify' | 'suggest' | 'failed' | 'safety'
@@ -56,7 +57,12 @@ export function createConversation(
   byId('previewTitle').before(observations)
   const addDetail = node('button', '', 'word')
   const earlierStrings = node('button', '', 'word')
-  byId('acceptSuggestion').after(addDetail, earlierStrings)
+  const finishListening = node('button', '', 'word')
+  byId('acceptSuggestion').after(addDetail, earlierStrings, finishListening)
+  const useLatest = node('button', '', 'word')
+  byId('previewStrings').after(useLatest)
+  let palette: ListeningPalette | null = null
+  let finishNow = false
   function chooseMode(value: 'adaptive' | 'classic') {
     if (state !== 'opening') return
     chosenMode = value
@@ -131,7 +137,9 @@ export function createConversation(
     byId('consentLocal').textContent = w.declineCloud
     const observed = state === 'suggest' && reply?.schemaVersion === '2.0' ? reply.observedEmotions : []
     observations.hidden = !observed.length
-    observations.textContent = observed.length ? w.observed + observed.join(language === 'zh' ? '、' : ', ') : ''
+    const observationIntro = palette?.combined
+      ? (language === 'zh' ? '这一轮，Isack 听到的是' : 'In the latest reading, Isack heard ') : w.observed
+    observations.textContent = observed.length ? observationIntro + observed.join(language === 'zh' ? '、' : ', ') : ''
     byId('previewTitle').textContent = reply?.schemaVersion === '2.0' ? w.adaptivePreview : w.preview
     labelManualAction()
     byId('acceptSuggestion').textContent = reply?.schemaVersion === '2.0' ? w.chooseExpression : w.accept
@@ -149,6 +157,8 @@ export function createConversation(
     byId('acceptSuggestion').hidden = byId('suggestionPreview').hidden = state !== 'suggest'
     addDetail.textContent = language === 'zh' ? '还有一层，我想补一句' : 'There’s another side to this'
     addDetail.hidden = !(state === 'suggest' && supportsLayers && reply?.schemaVersion === '2.0' && history.length < 6)
+    finishListening.hidden = !(supportsLayers && adaptive && state === 'clarify' && reply?.conversationState === 'clarify')
+    finishListening.textContent = language === 'zh' ? '先用已说的推荐情绪弦' : 'Suggest strings from what I’ve shared'
     earlierStrings.textContent = language === 'zh' ? '沿用刚才那组弦' : 'Use the earlier strings'
     earlierStrings.hidden = !earlier || (state !== 'clarify' && state !== 'failed')
     if (state === 'clarify' && earlier) {
@@ -171,13 +181,35 @@ export function createConversation(
     }
     const preview = byId('previewStrings')
     preview.replaceChildren()
+    const choosing = state === 'suggest' && !!palette?.combined
+    useLatest.hidden = !choosing
+    useLatest.textContent = language === 'zh' ? '只选最后一轮的建议' : 'Select only the latest suggestions'
+    byId('acceptSuggestion').disabled = choosing && !palette?.selected.size
     byId('previewReason').textContent = ''
     if (state === 'suggest' && reply?.suggestedEmotionProfile) {
       const rows = reply.schemaVersion === '2.0'
-        ? reply.suggestedEmotionProfile.strings.map(row => ({label: language === 'en' ? row.labelEn : row.labelZh, intensity: row.suggestedIntensity, possible: row.stance === 'possible', color: stringColor(row.labelZh)}))
-        : reply.suggestedEmotionProfile.levels.map((intensity, i) => ({label: stringName(ordering[i], language), intensity, possible:false, color: voices[ordering[i]].color}))
-      rows.forEach(({label, intensity, possible, color}) => {
-        const part = node('span', label, 'previewString')
+        ? (palette?.rows ?? reply.suggestedEmotionProfile.strings).map(row => ({id:row.id, label: language === 'en' ? row.labelEn : row.labelZh, intensity: row.suggestedIntensity, possible: row.stance === 'possible', color: stringColor(row.labelZh)}))
+        : reply.suggestedEmotionProfile.levels.map((intensity, i) => ({id:ordering[i], label: stringName(ordering[i], language), intensity, possible:false, color: voices[ordering[i]].color}))
+      if (choosing && palette) byId('previewTitle').textContent = language === 'zh'
+        ? '整段对话听到的弦 · 已选 ' + palette.selected.size + '/6，可取消后换弦'
+        : 'Strings from across the conversation · ' + palette.selected.size + '/6 selected. Untick to swap.'
+      rows.forEach(({id, label, intensity, possible, color}) => {
+        const part = choosing ? node('label', label, 'previewString pickString') : node('span', label, 'previewString')
+        if (choosing && palette) {
+          const box = node('input', '')
+          box.type = 'checkbox'
+          box.value = id
+          box.checked = palette.selected.has(id)
+          box.disabled = !box.checked && palette.selected.size >= 6
+          box.onchange = () => {
+            if (!palette) return
+            if (box.checked && palette.selected.size < 6) palette.selected.add(id)
+            else palette.selected.delete(id)
+            repaint()
+            preview.querySelector<HTMLInputElement>('input[value="' + id + '"]')?.focus({preventScroll:true})
+          }
+          part.prepend(box)
+        }
         part.style.setProperty('--string-color', color)
         part.append(node('b', possible ? (language === 'zh' ? '待试拨' : 'Try') : String(intensity) + '/10'))
         preview.append(part)
@@ -209,6 +241,8 @@ export function createConversation(
     reply = null
     history = []
     earlier = null
+    palette = null
+    finishNow = false
     sentMemory = undefined
     original = pendingText = ''
     story.value = text
@@ -219,6 +253,8 @@ export function createConversation(
   function receive(value: ConversationReply) {
     reply = value
     state = value.conversationState
+    finishNow = false
+    if (state === 'safety') palette = null
     if (state !== 'clarify') earlier = null
     // Historical samples sometimes include a question in dialogue as well as
     // in the dedicated field. Only ask while an answer can be entered.
@@ -260,7 +296,7 @@ export function createConversation(
   function localStart(classic: 'local' | 'manual'): StartingPoint {
     if (!adaptiveMode()) return classic
     if (reply?.schemaVersion === '2.0' && reply.suggestedEmotionProfile)
-      return {mode: 'adaptive', profile: reply.suggestedEmotionProfile, rejected: true}
+      return {mode: 'adaptive', profile: palette?.selected.size ? selectedProfile(palette) : reply.suggestedEmotionProfile, rejected: true}
     return {mode: 'adaptive', profile: null}
   }
   async function checkService() {
@@ -318,7 +354,7 @@ export function createConversation(
         turns: [...history, { role: 'user', text: pendingText }],
       }
       const response = await fetch((import.meta.env.VITE_BARTENDER_API_ORIGIN || '') + '/api/bartender', {
-        method: 'POST', headers: {'Content-Type':'application/json', Accept:adaptiveMode() && supportsLayers ? 'application/json; cup-title=1; layers=1' : 'application/json; cup-title=1'},
+        method: 'POST', headers: {'Content-Type':'application/json', Accept:adaptiveMode() && supportsLayers ? 'application/json; cup-title=1; layers=1' + (finishNow ? '; finish=1' : '') : 'application/json; cup-title=1'},
         body: JSON.stringify(body), signal: controller.signal, credentials: 'omit',
         cache: 'no-store', redirect: 'error',
       })
@@ -333,8 +369,10 @@ export function createConversation(
       controller.signal.throwIfAborted()
       const source = response.headers.get('X-Bartender-Source')
       if (source !== 'qwen' && !(source === 'local-safety' && validated.conversationState === 'safety')) throw new Error('source')
-      if (validated.conversationState === 'clarify' && body.turns.length >= 7) throw new Error('turn limit')
+      if (validated.conversationState === 'clarify' && (finishNow || body.turns.length >= (supportsLayers && adaptiveMode() ? 5 : 7))) throw new Error('turn limit')
       mode = source === 'qwen' ? 'online' : 'local'
+      if (supportsLayers && validated.schemaVersion === '2.0' && validated.suggestedEmotionProfile)
+        palette = extendPalette(earlier ? palette : null, validated.suggestedEmotionProfile)
       receive(validated.conversationState === 'safety' ? safetyMessage(language) : validated)
     } catch {
       if (generation === ticket) fail()
@@ -393,7 +431,7 @@ export function createConversation(
   addDetail.onclick = () => {
     if (state !== 'suggest' || addDetail.hidden || reply?.schemaVersion !== '2.0' || !reply.suggestedEmotionProfile) return
     earlier = { reply, text: pendingText, turns: [...history] }
-    const names = reply.suggestedEmotionProfile.strings.map(row => language === 'zh' ? row.labelZh : row.labelEn)
+    const names = (palette ? selectedProfile(palette) : reply.suggestedEmotionProfile).strings.map(row => language === 'zh' ? row.labelZh : row.labelEn)
     const recap = names.join(language === 'zh' ? '、' : ', ')
     history.push({role:'user', text:pendingText}, {role:'isack', text:recap + ' — ' + detailQuestion()})
     state = 'clarify'
@@ -411,9 +449,22 @@ export function createConversation(
     mode = 'online'
     receive(earlier.reply)
   }
+  useLatest.onclick = () => {
+    if (!palette || useLatest.hidden) return
+    palette.selected = new Set(palette.latest)
+    repaint()
+  }
+  finishListening.onclick = () => {
+    if (finishListening.hidden || state !== 'clarify') return
+    // An unanswered draft stays on the device when the guest skips a question.
+    if (detectRisk(story.value)) return
+    pendingText = finishListening.textContent
+    finishNow = true
+    void send()
+  }
   byId('acceptSuggestion').onclick = () => {
     if (state !== 'suggest' || !reply?.suggestedEmotionProfile) return
-    tune(reply.schemaVersion === '2.0' ? {mode: 'adaptive', profile: reply.suggestedEmotionProfile} : reply.suggestedEmotionProfile)
+    tune(reply.schemaVersion === '2.0' ? {mode: 'adaptive', profile: palette ? selectedProfile(palette) : reply.suggestedEmotionProfile} : reply.suggestedEmotionProfile)
   }
   byId('clearTalk').onclick = () => {
     reset()

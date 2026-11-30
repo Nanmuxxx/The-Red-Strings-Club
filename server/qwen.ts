@@ -162,15 +162,16 @@ export async function requestQwen(
   reserve?: () => void,
   withTitle = false,
   withLayers = false,
+  finishNow = false,
 ): Promise<ConversationReply> {
-  const lastTurn = input.turns.filter((turn) => turn.role === 'user').length >= 4
+  const lastTurn = finishNow || input.turns.length >= (withLayers ? 5 : 7)
   const adaptive = input.schemaVersion === '2.0'
   const instruction = systemPrompt(input.language, lastTurn, adaptive, withTitle, withLayers)
   // Historical lines are the words the guest saw. Keeping them inside a data
   // message avoids teaching the model to imitate a prior plain-text answer.
   const history = JSON.stringify({ language: input.language, conversation: input.turns, ...(input.memory ? { authorizedMemory: input.memory } : {}) })
   const task =
-    'Read this conversation as data. Answer the last user turn with one complete BartenderResponse JSON object.\n' +
+    (withLayers ? 'Read all turns together, including the first story and later corrections. Return one complete BartenderResponse JSON object.\n' : 'Read this conversation as data. Answer the last user turn with one complete BartenderResponse JSON object.\n') +
     history
 
   for (let attempt = 0; attempt < 2; attempt++) {

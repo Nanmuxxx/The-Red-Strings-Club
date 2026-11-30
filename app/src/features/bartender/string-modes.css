@@ -16,3 +16,13 @@
 #previewStrings .previewString { min-width: 0; max-width: 100%; overflow-wrap: anywhere; }
 
 .observedFeelings { overflow-wrap: anywhere; }
+
+#previewStrings .pickString {
+  min-height: var(--target);
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+.pickString input { accent-color: var(--redink); }

@@ -92,7 +92,7 @@ export function createBartender(
       const jsonMedia = media.find(([type]) => type === 'application/json')
       const withTitle = !input.memory && jsonMedia?.includes('cup-title=1') === true
       const withLayers = input.schemaVersion === '2.0' && jsonMedia?.includes('layers=1') === true
-      const reply = await requestQwen(config, input, signal, usage, options.fetchUpstream ?? fetch, options.budget?.reserve, withTitle, withLayers)
+      const reply = await requestQwen(config, input, signal, usage, options.fetchUpstream ?? fetch, options.budget?.reserve, withTitle, withLayers, withLayers && jsonMedia?.includes('finish=1') === true)
       signal.throwIfAborted()
       if (reply.conversationState === 'safety')
         return json({ ...safetyMessage(input.language), schemaVersion: reply.schemaVersion }, 200, { 'X-Bartender-Source': 'local-safety' })

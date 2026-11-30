@@ -399,5 +399,114 @@ test('a guest can add missing context explicitly and recover the first strings o
   ])
   expect(turns[2]).toEqual(turns[1])
   await page.locator('#acceptSuggestion').click()
-  await expect(page.locator('#letterName')).toContainText('舍不得放手')
+  const board = page.locator('.stringKey')
+  for (const row of [...first.reply.suggestedEmotionProfile!.strings, ...next.reply.suggestedEmotionProfile!.strings])
+    await expect(board.filter({hasText:row.labelZh})).toHaveCount(1)
+  await page.locator('#sealStrings').click()
+  await page.locator('#toMix').click()
+  await page.locator('#standard').click()
+  await expect(page.locator('#chordReceipt')).toContainText('差一点的不甘')
+  await expect(page.locator('#chordReceipt')).toContainText('舍不得放手')
+})
+
+test('two proactive questions keep the first story and both answers in the final reading', async ({page}) => {
+  const sample = adaptiveStories[2]
+  const questions = ['分数出来时，你最先想到什么？','你给同桌鼓掌的那一刻呢？']
+  const answers = ['我担心对不起自己的努力。','我真的替她高兴，也有点羡慕。']
+  let calls = 0
+  await page.route('**/api/bartender/status', route => route.fulfill({
+    headers:{'X-Bartender-Layers':'1'}, json:{available:true,provider:'qwen',adaptive:true},
+  }))
+  await page.route('**/api/bartender', route => {
+    const turns = route.request().postDataJSON().turns as {role:string; text:string}[]
+    const index = calls++
+    expect(turns.filter(t=>t.role==='user').map(t=>t.text)).toEqual([sample.story,...answers.slice(0,index)])
+    return route.fulfill({headers:{'X-Bartender-Source':'qwen'},json:index===2 ? sample.reply : {
+      ...sample.reply,conversationState:'clarify',suggestedEmotionProfile:null,dialogue:'我在听。',
+      clarificationQuestion:questions[index],readyForTuning:false,suggestionReason:'',
+    }})
+  })
+  await page.goto('/')
+  await page.locator('#story').fill(sample.story)
+  await page.locator('#toMood').click()
+  await page.locator('#consentSend').click()
+  for (const [index,answer] of answers.entries()) {
+    await expect(page.locator('#talk')).toHaveAttribute('data-state','clarify')
+    await expect(page.getByRole('button',{name:'先用已说的推荐情绪弦'})).toBeVisible()
+    await expect(page.locator('#suggestionPreview')).toBeHidden()
+    await page.locator('#story').fill(answer)
+    await page.locator('#toMood').click()
+  }
+  await expect(page.locator('#previewStrings')).toContainText('差一点的不甘')
+  expect(calls).toBe(3)
+})
+
+test('skipping a question requests a final reading without another disclosure', async ({page}) => {
+  const sample = adaptiveStories[2]
+  let calls = 0
+  await page.route('**/api/bartender/status',route=>route.fulfill({
+    headers:{'X-Bartender-Layers':'1'},json:{available:true,provider:'qwen',adaptive:true},
+  }))
+  await page.route('**/api/bartender',route=>{
+    const finish = ++calls === 2
+    expect(route.request().headers().accept.includes('finish=1')).toBe(finish)
+    expect(route.request().postData()).not.toContain('这是我还没想好要说的话')
+    return route.fulfill({headers:{'X-Bartender-Source':'qwen'},json:finish ? sample.reply : {
+      ...sample.reply,conversationState:'clarify',clarificationQuestion:'那时你想起什么？',
+      suggestedEmotionProfile:null,readyForTuning:false,suggestionReason:'',
+    }})
+  })
+  await page.goto('/')
+  await page.locator('#story').fill(sample.story)
+  await page.locator('#toMood').click()
+  await page.locator('#consentSend').click()
+  await expect(page.locator('#talk')).toHaveAttribute('data-state','clarify')
+  await page.locator('#story').fill('这是我还没想好要说的话')
+  await page.getByRole('button',{name:'先用已说的推荐情绪弦'}).click()
+  await expect(page.locator('#previewStrings')).toContainText('挫败')
+  expect(calls).toBe(2)
+})
+
+test('overflow after adding a detail can be swapped into the six playable slots', async ({page},info) => {
+  const labels = ['忐忑','期待','好奇','羞涩','欣喜','安心','释然']
+  let calls = 0
+  const first = adaptiveStories[1].reply
+  await page.route('**/api/bartender/status',route=>route.fulfill({
+    headers:{'X-Bartender-Layers':'1'},json:{available:true,provider:'qwen',adaptive:true},
+  }))
+  await page.route('**/api/bartender',route=>{
+    const batch = ++calls===1 ? labels.slice(0,5) : labels.slice(5)
+    return route.fulfill({headers:{'X-Bartender-Source':'qwen'},json:{
+      ...first, dialogue:'我们把两个时刻都放在琴上。',observedEmotions:batch,
+      suggestionReason:'起初悬着的心，和说开后的心情，都可以留下。',
+      suggestedEmotionProfile:{schemaVersion:'adaptive-1',strings:batch.map((label,i)=>({
+        ...first.suggestedEmotionProfile!.strings[0],id:'note-'+(i+1),labelZh:label,labelEn:'Feeling '+labels.indexOf(label),
+      }))},
+    }})
+  })
+  await page.goto('/')
+  await page.locator('#story').fill('我很期待这段关系，也有些忐忑。')
+  await page.locator('#toMood').click()
+  await page.locator('#consentSend').click()
+  await page.getByRole('button',{name:'还有一层，我想补一句'}).click()
+  await page.locator('#story').fill('谈开以后，我也觉得安心、释然。')
+  await page.locator('#toMood').click()
+  const preview = page.locator('#suggestionPreview')
+  const box = (name:string) => preview.getByRole('checkbox',{name:new RegExp(name)})
+  await expect(preview.getByRole('checkbox',{checked:true})).toHaveCount(6)
+  await expect(box('释然')).toBeDisabled()
+  await box('好奇').uncheck()
+  await box('释然').check()
+  await expect(box('忐忑')).toBeChecked()
+  if(process.env.CAPTURE_LISTENING==='1') {
+    await page.evaluate(async()=>{await document.fonts.ready})
+    await preview.screenshot({path:resolve('docs/polyphonic/preview',info.project.name+'-listening.png')})
+  }
+  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth)).toBe(true)
+  await preview.getByRole('button',{name:'只选最后一轮的建议'}).click()
+  await expect(preview.getByRole('checkbox',{checked:true})).toHaveCount(2)
+  await box('忐忑').check()
+  await page.locator('#acceptSuggestion').click()
+  for(const name of ['安心','释然','忐忑']) await expect(page.locator('.stringKey').filter({hasText:name})).toHaveCount(1)
+  expect(calls).toBe(2)
 })

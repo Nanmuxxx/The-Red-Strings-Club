@@ -153,3 +153,24 @@ describe('adaptive conversation contract with authored upstream fixtures', () =>
     expect(upstream).not.toHaveBeenCalled()
   })
 })
+
+it('layered listening stops at two questions, or when the guest explicitly finishes early', async () => {
+  const clarify = {...compact(first.reply), conversationState:'clarify',clarificationQuestion:'哪个瞬间还留在心里？',
+    suggestedEmotionProfile:null,readyForTuning:false,suggestionReason:''}
+  for (const [answers, finish, mayAsk] of [[0,false,true],[1,false,true],[2,false,false],[1,true,false]] as const) {
+    const turns = [{role:'user',text:first.story}]
+    for(let i=0;i<answers;i++) turns.push({role:'isack',text:'哪个瞬间？'},{role:'user',text:'比分亮起的时候。'})
+    const request = post(first.story,{turns})
+    request.headers.set('Accept','application/json; layers=1'+(finish ? '; finish=1' : ''))
+    let attempts = 0
+    const adapter = createBartender(env,{fetchUpstream:async (_url,init) => {
+      const system = JSON.parse(String(init?.body)).messages[0].content as string
+      expect(system.includes('已是最后一轮')).toBe(!mayAsk)
+      return envelope(++attempts === 1 ? clarify : compact(first.reply))
+    }})
+    const response = await adapter.handle(request)
+    expect(response.status).toBe(200)
+    expect((await response.json()).conversationState).toBe(mayAsk ? 'clarify' : 'suggest')
+    expect(attempts).toBe(mayAsk ? 1 : 2)
+  }
+})
