@@ -70,10 +70,30 @@ describe('adaptive conversation contract with authored upstream fixtures', () =>
       }
     }
   })
+  it('negotiates exploratory rows independently of dedication, with ordinary rows still readable by old clients', async () => {
+    const ordinary = compact(first.reply)
+    const rows = ordinary.suggestedEmotionProfile
+    const offered = {...ordinary, suggestedEmotionProfile: [rows[0], {...rows[1], stance:'possible'}]}
+    async function deliver(accept: string, raw: unknown) {
+      const req = post(first.story)
+      req.headers.set('accept', accept)
+      return createBartender(env, {fetchUpstream: async () => envelope(raw)}).handle(req)
+    }
+    const layered = await deliver('application/json; layers=1; cup-title=1', offered)
+    expect(layered.status).toBe(200)
+    const profile = parseAdaptiveReply(await layered.json()).suggestedEmotionProfile
+    expect(profile?.strings[0]).not.toHaveProperty('stance')
+    expect(profile?.strings[1]).toMatchObject({stance:'possible', confirmedIntensity:null})
+    expect((await deliver('application/json; cup-title=1', offered)).status).toBe(502)
+    expect((await deliver('application/json; cup-title=1', ordinary)).status).toBe(200)
+    expect((await deliver('application/json; layers=1', {...ordinary, suggestedEmotionProfile:[{...rows[0],stance:'confirmed'}]})).status).toBe(502)
+  })
   it('advertises adaptive capability without a model call, and requires a valid consented story', async () => {
     const upstream = vi.fn()
     const server = createBartender(env, {fetchUpstream: upstream})
-    expect((await server.handle(new Request('http://localhost/api/bartender/status'))).headers.get('X-Bartender-Strings')).toBe('adaptive-1')
+    const status = await server.handle(new Request('http://localhost/api/bartender/status'))
+    expect(status.headers.get('X-Bartender-Strings')).toBe('adaptive-1')
+    expect(status.headers.get('X-Bartender-Layers')).toBe('1')
     for (const request of [post(''), post(first.story, {consent: false}), post(first.story, {memory: {story: 'x'.repeat(181)}})]) {
       expect((await server.handle(request)).status).toBe(400)
     }
