@@ -1,0 +1,18 @@
+{
+  "n": 20,
+  "tag": "final-exam-negation",
+  "status": 200,
+  "headerMs": 4037,
+  "elapsedMs": 4038,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 323,
+    "prompt_tokens": 1157,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1480
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你递出成绩单的那一下，手没抖。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"在成绩不如意的情况下，主动将成绩单交给母亲，展现了勇气与坦诚。\",\n  \"observedEmotions\": [\n    \"勇气\",\n    \"释然\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"递出时的轻颤\",\n      \"labelEn\": \"The tremble before the hand steadies\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"指尖微颤却仍递出，是克制后的坚定\",\n      \"flavorIntent\": [\n        \"fresh\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"她没说话的沉默\",\n      \"labelEn\": \"Her silence without words\",\n      \"suggestedIntensity\": 4,\n      \"rationale\": \"未回应却未回避，是未被定义的接纳\",\n      \"flavorIntent\": [\n        \"balanced\",\n        \"spiced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"只留那瞬间的勇气与真实\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"cupDedication\": {\n    \"name\": \"轻递\",\n    \"inscription\": \"手在抖，心没退\",\n    \"dialogue\": \"这一杯，敬你敢给的瞬间。\"\n  }\n}"
+}

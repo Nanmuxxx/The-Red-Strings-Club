@@ -1,0 +1,38 @@
+{
+  "case": "tea",
+  "phase": "final",
+  "status": 200,
+  "source": "qwen",
+  "reply": {
+    "schemaVersion": "2.0",
+    "dialogue": "雨声落进杯里，是种安静的甜。",
+    "conversationState": "suggest",
+    "storySummary": "雨中独坐，洗杯泡茶，心绪轻缓。",
+    "observedEmotions": [
+      "自在",
+      "平静"
+    ],
+    "suggestedEmotionProfile": {
+      "schemaVersion": "adaptive-1",
+      "strings": [
+        {
+          "id": "note-1",
+          "labelZh": "静谧的甜",
+          "labelEn": "Quiet Sweetness",
+          "suggestedIntensity": 6,
+          "confirmedIntensity": null,
+          "rationale": "雨声与茶香在杯中交融，身体放松如释重负。",
+          "flavorIntent": [
+            "sweet",
+            "fresh"
+          ],
+          "source": "AI"
+        }
+      ]
+    },
+    "suggestionReason": "情绪平稳，宜以清雅之味呼应心境。",
+    "clarificationQuestion": null,
+    "readyForTuning": true,
+    "optionalChoices": []
+  }
+}

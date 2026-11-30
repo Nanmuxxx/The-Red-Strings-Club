@@ -1,0 +1,18 @@
+{
+  "n": 19,
+  "tag": "final-exam-negation",
+  "status": 200,
+  "headerMs": 3277,
+  "elapsedMs": 3277,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 313,
+    "prompt_tokens": 1092,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 1405
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"把成绩单递出去的那一下，手是抖的，心却稳住了。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"在母亲面前展示成绩单，第一次用勇气代替逃避。\",\n  \"observedEmotions\": [\n    \"胆怯后的释然\",\n    \"自我接纳的轻盈\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"颤抖中的坚定\",\n      \"labelEn\": \"Trembling Resolve\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"手抖是紧张，但递出动作是主动选择。\",\n      \"flavorIntent\": [\"round\", \"bitter\"]\n    },\n    {\n      \"labelZh\": \"被自己看见的温柔\",\n      \"labelEn\": \"Gentleness in Self-Seeing\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"承认脆弱，反而更贴近真实的自己。\",\n      \"flavorIntent\": [\"sweet\", \"fresh\"]\n    }\n  ],\n  \"suggestionReason\": \"你留下的，是面对的瞬间。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"cupDedication\": {\n    \"name\": \"递光\",\n    \"inscription\": \"给那个没躲开的人\",\n    \"dialogue\": \"这杯，敬你敢亮出的底色。\"\n  }\n}"
+}

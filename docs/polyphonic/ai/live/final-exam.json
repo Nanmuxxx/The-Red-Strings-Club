@@ -1,0 +1,11 @@
+{
+  "case": "exam",
+  "phase": "final",
+  "status": 502,
+  "source": null,
+  "reply": {
+    "error": {
+      "code": "invalid_output"
+    }
+  }
+}

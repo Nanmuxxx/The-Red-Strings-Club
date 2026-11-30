@@ -1,0 +1,56 @@
+{
+  "case": "exam-negation",
+  "phase": "pilot",
+  "status": 200,
+  "source": "qwen",
+  "reply": {
+    "schemaVersion": "2.0",
+    "dialogue": "你把成绩单递出去的那一下，手没抖。",
+    "conversationState": "suggest",
+    "storySummary": "在成绩不理想时，主动将成绩单交给母亲，以勇气为唯一留存的情感。",
+    "observedEmotions": [
+      "平静",
+      "微弱的释然",
+      "自我肯定"
+    ],
+    "suggestedEmotionProfile": {
+      "schemaVersion": "adaptive-1",
+      "strings": [
+        {
+          "id": "note-1",
+          "labelZh": "勇气",
+          "labelEn": "Courage",
+          "suggestedIntensity": 7,
+          "confirmedIntensity": null,
+          "rationale": "主动递出成绩单的动作本身，是突破心理防线的表达。",
+          "flavorIntent": [
+            "spiced",
+            "round"
+          ],
+          "source": "AI"
+        },
+        {
+          "id": "note-2",
+          "labelZh": "克制",
+          "labelEn": "Restraint",
+          "suggestedIntensity": 4,
+          "confirmedIntensity": null,
+          "rationale": "明确拒绝嫉妒与自责，说明对情绪有清晰的边界感。",
+          "flavorIntent": [
+            "fresh"
+          ],
+          "source": "AI"
+        }
+      ]
+    },
+    "cupDedication": {
+      "name": "递光",
+      "inscription": "手稳，心未乱。",
+      "dialogue": "这一杯，只盛你递出的那一下。"
+    },
+    "suggestionReason": "你只愿留下递出成绩单那一刻的勇气，其他情绪皆被主动过滤。因此以‘勇气’为主调，用‘克制’作为底色，呼应你对情绪的掌控力。",
+    "clarificationQuestion": null,
+    "readyForTuning": true,
+    "optionalChoices": []
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "case": "exam-regret",
+  "phase": "pilot",
+  "status": 200,
+  "source": "qwen",
+  "reply": {
+    "schemaVersion": "2.0",
+    "dialogue": "心口疼，是那道被改掉的题在响。",
+    "conversationState": "suggest",
+    "storySummary": "考试失利后，因最后一刻修改正确答案而自责，仍坚持重做那道题。",
+    "observedEmotions": [
+      "自责",
+      "执念",
+      "隐痛"
+    ],
+    "suggestedEmotionProfile": {
+      "schemaVersion": "adaptive-1",
+      "strings": [
+        {
+          "id": "note-1",
+          "labelZh": "悔意",
+          "labelEn": "Regret",
+          "suggestedIntensity": 8,
+          "confirmedIntensity": null,
+          "rationale": "因改掉对的答案而反复回想，情绪集中在错误决定上。",
+          "flavorIntent": [
+            "bitter",
+            "round"
+          ],
+          "source": "AI"
+        },
+        {
+          "id": "note-2",
+          "labelZh": "执念",
+          "labelEn": "Fixation",
+          "suggestedIntensity": 6,
+          "confirmedIntensity": null,
+          "rationale": "圈出题目并计划重做，显示未放弃的行动力。",
+          "flavorIntent": [
+            "spiced",
+            "fresh"
+          ],
+          "source": "AI"
+        },
+        {
+          "id": "note-3",
+          "labelZh": "隐痛",
+          "labelEn": "Quiet Pain",
+          "suggestedIntensity": 5,
+          "confirmedIntensity": null,
+          "rationale": "心口疼的生理感受与心理负担形成呼应。",
+          "flavorIntent": [
+            "round",
+            "tart"
+          ],
+          "source": "AI"
+        }
+      ]
+    },
+    "cupDedication": {
+      "name": "改弦",
+      "inscription": "错处未忘，仍可重来。",
+      "dialogue": "这杯不为补救，只为记得你曾认真过。"
+    },
+    "suggestionReason": "三股情绪交织：悔恨于改错的瞬间，执念于重做的决心，以及身体反应的隐痛。以苦味开场，回甘中带微辛，余韵酸涩却有呼吸感。",
+    "clarificationQuestion": null,
+    "readyForTuning": true,
+    "optionalChoices": []
+  }
+}

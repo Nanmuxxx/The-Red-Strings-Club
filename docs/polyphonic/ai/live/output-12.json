@@ -1,0 +1,18 @@
+{
+  "n": 12,
+  "tag": "final-exam",
+  "status": 200,
+  "headerMs": 4977,
+  "elapsedMs": 4977,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 491,
+    "prompt_tokens": 1142,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1633
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"准备了那么久，结果没到心里去，是吧？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"努力后未达预期，内心有不甘但不愿放弃。\",\n  \"observedEmotions\": [\n    \"不甘心\",\n    \"失落\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"未竟的执念\",\n      \"labelEn\": \"Unfinished Resolve\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"反复练习却未见回报，身体仍紧绷着未松开。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"想再试一次的冲动\",\n      \"labelEn\": \"The Urge to Try Again\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"手指还停在书页上，像在等下一页的可能。\",\n      \"flavorIntent\": [\n        \"fresh\",\n        \"spiced\"\n      ]\n    },\n    {\n      \"labelZh\": \"对结果的钝痛\",\n      \"labelEn\": \"Dull Pain of Outcome\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"成绩单摊在桌上，像一块冷掉的余温。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"藏在不甘里的自责\",\n      \"labelEn\": \"Guilt Hidden in Disappointment\",\n      \"suggestedIntensity\": 4,\n      \"stance\": \"possible\",\n      \"rationale\": \"你问自己‘是不是还不够努力’，声音很轻。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"bitter\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"这些情绪都真实地留在杯里。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"cupDedication\": {\n    \"name\": \"未尽之光\",\n    \"inscription\": \"光在未落之前，已照过你走过的路。\",\n    \"dialogue\": \"这杯，敬不肯认输的你。\"\n  }\n}"
+}

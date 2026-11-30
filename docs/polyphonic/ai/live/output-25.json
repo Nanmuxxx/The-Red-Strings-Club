@@ -1,0 +1,18 @@
+{
+  "n": 25,
+  "tag": "checked-exam-comparison",
+  "status": 200,
+  "headerMs": 4715,
+  "elapsedMs": 4715,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 428,
+    "prompt_tokens": 1220,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1648
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"这杯，给你。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"考试失利后，为同桌的优秀感到真心喜悦，却在独处时流露出自我压抑的酸楚。\",\n  \"observedEmotions\": [\n    \"委屈\",\n    \"失落\",\n    \"自责\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"委屈\",\n      \"labelEn\": \"Wounded\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"我把自己的成绩单塞进袖口，心里酸了一下。\",\n      \"evidence\": \"我把自己的成绩单塞进袖口，心里酸了一下。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"失落\",\n      \"labelEn\": \"Disappointed\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"晚上又摊开了错题本。\",\n      \"evidence\": \"晚上又摊开了错题本。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"spiced\"\n      ]\n    },\n    {\n      \"labelZh\": \"自责\",\n      \"labelEn\": \"Self-blame\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"晚上又摊开了错题本。\",\n      \"evidence\": \"晚上又摊开了错题本。\",\n      \"stance\": \"possible\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"情绪落差在动作中浮现。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"cupDedication\": {\n    \"name\": \"袖底微光\",\n    \"inscription\": \"你值得被看见，哪怕藏在角落。\",\n    \"dialogue\": \"这杯，给那个没说出口的自己。\"\n  }\n}"
+}

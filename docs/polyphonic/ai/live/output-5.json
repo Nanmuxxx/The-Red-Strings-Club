@@ -1,0 +1,18 @@
+{
+  "n": 5,
+  "tag": "pilot-exam-negation",
+  "status": 200,
+  "headerMs": 6124,
+  "elapsedMs": 6124,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 361,
+    "prompt_tokens": 1965,
+    "prompt_tokens_details": {
+      "cached_tokens": 1920
+    },
+    "total_tokens": 2326
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你把成绩单递出去的那一下，手没抖。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"在成绩不理想时，主动将成绩单交给母亲，以勇气为唯一留存的情感。\",\n  \"observedEmotions\": [\n    \"平静\",\n    \"微弱的释然\",\n    \"自我肯定\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"勇气\",\n      \"labelEn\": \"Courage\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"主动递出成绩单的动作本身，是突破心理防线的表达。\",\n      \"flavorIntent\": [\n        \"spiced\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"克制\",\n      \"labelEn\": \"Restraint\",\n      \"suggestedIntensity\": 4,\n      \"rationale\": \"明确拒绝嫉妒与自责，说明对情绪有清晰的边界感。\",\n      \"flavorIntent\": [\n        \"fresh\",\n        \"balanced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"你只愿留下递出成绩单那一刻的勇气，其他情绪皆被主动过滤。因此以‘勇气’为主调，用‘克制’作为底色，呼应你对情绪的掌控力。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"递光\",\n    \"inscription\": \"手稳，心未乱。\",\n    \"dialogue\": \"这一杯，只盛你递出的那一下。\"\n  }\n}"
+}

@@ -1,0 +1,70 @@
+{
+  "case": "exam-comparison",
+  "phase": "pilot",
+  "status": 200,
+  "source": "qwen",
+  "reply": {
+    "schemaVersion": "2.0",
+    "dialogue": "你把成绩单塞进袖口时，那张纸的边角还留着体温。",
+    "conversationState": "suggest",
+    "storySummary": "为他人喜悦而动容，却在独处时与自己的失落对峙。",
+    "observedEmotions": [
+      "为他人开心",
+      "自我压抑",
+      "隐秘酸楚"
+    ],
+    "suggestedEmotionProfile": {
+      "schemaVersion": "adaptive-1",
+      "strings": [
+        {
+          "id": "note-1",
+          "labelZh": "为她欢喜",
+          "labelEn": "Joy for her",
+          "suggestedIntensity": 8,
+          "confirmedIntensity": null,
+          "rationale": "你主动拥抱同桌，是真诚的祝福。",
+          "flavorIntent": [
+            "sweet",
+            "fresh"
+          ],
+          "source": "AI"
+        },
+        {
+          "id": "note-2",
+          "labelZh": "藏起自己",
+          "labelEn": "Hiding oneself",
+          "suggestedIntensity": 6,
+          "confirmedIntensity": null,
+          "rationale": "将成绩单塞进袖口的动作，是无声的退场。",
+          "flavorIntent": [
+            "bitter",
+            "round"
+          ],
+          "source": "AI"
+        },
+        {
+          "id": "note-3",
+          "labelZh": "独自翻看",
+          "labelEn": "Looking alone",
+          "suggestedIntensity": 5,
+          "confirmedIntensity": null,
+          "rationale": "晚上摊开错题本，是未完成的对话。",
+          "flavorIntent": [
+            "spiced",
+            "round"
+          ],
+          "source": "AI"
+        }
+      ]
+    },
+    "cupDedication": {
+      "name": "袖底",
+      "inscription": "光落袖间，心事不言",
+      "dialogue": "这杯，只盛你没说出口的那句‘我也想好’。"
+    },
+    "suggestionReason": "三个情绪层叠：为他人真心高兴，藏起自己的失落，深夜仍与错误对视。甜与苦在同一个动作里生长。",
+    "clarificationQuestion": null,
+    "readyForTuning": true,
+    "optionalChoices": []
+  }
+}

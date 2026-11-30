@@ -1,0 +1,18 @@
+{
+  "n": 22,
+  "tag": "final-tea",
+  "status": 200,
+  "headerMs": 2108,
+  "elapsedMs": 2108,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 205,
+    "prompt_tokens": 1139,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1344
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"雨声落进杯里，是种安静的甜。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"雨中独坐，洗杯泡茶，心绪轻缓。\",\n  \"observedEmotions\": [\n    \"自在\",\n    \"平静\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"静谧的甜\",\n      \"labelEn\": \"Quiet Sweetness\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"雨声与茶香在杯中交融，身体放松如释重负。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"情绪平稳，宜以清雅之味呼应心境。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": []\n}"
+}

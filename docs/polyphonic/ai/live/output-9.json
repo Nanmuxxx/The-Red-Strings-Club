@@ -1,0 +1,18 @@
+{
+  "n": 9,
+  "tag": "pilot-promotion",
+  "status": 200,
+  "headerMs": 5475,
+  "elapsedMs": 5476,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 469,
+    "prompt_tokens": 1962,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2431
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"You called your sister, then paused. The grin stayed.\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"A promotion was offered, but the joy felt too loud to share with a teammate who helped earn it.\",\n  \"observedEmotions\": [\n    \"pride\",\n    \"hesitation\",\n    \"loyalty\",\n    \"quiet relief\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"骄傲\",\n      \"labelEn\": \"Pride\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"The act of calling the sister shows a moment of unguarded joy.\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"round\"\n      ],\n      \"stance\": \"possible\"\n    },\n    {\n      \"labelZh\": \"犹豫\",\n      \"labelEn\": \"Hesitation\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"Deleting the announcement before the teammate saw it suggests internal conflict about sharing success.\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"fresh\"\n      ],\n      \"stance\": \"possible\"\n    },\n    {\n      \"labelZh\": \"忠诚\",\n      \"labelEn\": \"Loyalty\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"The emphasis on the teammate’s role in the achievement points to deep respect and recognition.\",\n      \"flavorIntent\": [\n        \"spiced\",\n        \"round\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"The story holds pride in the win, hesitation over how to share it, and loyalty to the teammate who trained you. The tension between personal joy and shared credit forms the core. The suggested strings reflect that balance: sweetness for the joy, tartness for the pause, spice for the debt owed.\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"未言之喜\",\n    \"inscription\": \"A grin held back, not erased.\",\n    \"dialogue\": \"It’s okay to want to keep this one quiet.\"\n  }\n}"
+}

@@ -1,0 +1,18 @@
+{
+  "n": 24,
+  "tag": "checked-exam",
+  "status": 200,
+  "headerMs": 3991,
+  "elapsedMs": 3994,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 338,
+    "prompt_tokens": 1193,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1531
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"准备了那么久，结果没到心里去，是吧？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"为考试付出努力却未达预期，内心存有不甘但不愿放弃。\",\n  \"observedEmotions\": [\n    \"不甘心\",\n    \"坚持\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"不甘心\",\n      \"labelEn\": \"Disappointment\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"明明为考试准备了很久，成绩却不理想，我有些不甘心\",\n      \"evidence\": \"明明为考试准备了很久，成绩却不理想，我有些不甘心\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"坚持\",\n      \"labelEn\": \"Persistence\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"又不想就这样放弃\",\n      \"evidence\": \"又不想就这样放弃\",\n      \"flavorIntent\": [\n        \"spiced\",\n        \"balanced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"情绪落差与未熄的意志并存。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"cupDedication\": {\n    \"name\": \"未尽之火\",\n    \"inscription\": \"光在烧，就不算熄。\",\n    \"dialogue\": \"这杯，敬不肯停下的你。\"\n  }\n}"
+}

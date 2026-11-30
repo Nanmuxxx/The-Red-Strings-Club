@@ -1,0 +1,18 @@
+{
+  "n": 21,
+  "tag": "final-tea",
+  "status": 200,
+  "headerMs": 3117,
+  "elapsedMs": 3119,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 320,
+    "prompt_tokens": 1074,
+    "prompt_tokens_details": {
+      "cached_tokens": 1024
+    },
+    "total_tokens": 1394
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"雨声落进杯里，也落进心上。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"午后独坐听雨，洗杯泡茶，心境松弛。\",\n  \"observedEmotions\": [\n    \"自在\",\n    \"平静\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"轻盈的放松\",\n      \"labelEn\": \"Light Release\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"手触温杯，雨声入耳，身体自然松开。\",\n      \"flavorIntent\": [\n        \"fresh\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"被雨水浸透的安静\",\n      \"labelEn\": \"Rain-Drenched Stillness\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"雨滴敲窗，茶烟袅起，时间仿佛停驻。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"spiced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"有迹可循的宁静。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"cupDedication\": {\n    \"name\": \"雨歇\",\n    \"inscription\": \"杯底有水，心上无痕。\",\n    \"dialogue\": \"这杯，敬你没说出口的停顿。\"\n  }\n}"
+}

@@ -1,0 +1,18 @@
+{
+  "n": 8,
+  "tag": "pilot-refuse",
+  "status": 200,
+  "headerMs": 2094,
+  "elapsedMs": 2095,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 168,
+    "prompt_tokens": 2011,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2179
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"好，这杯由你来调。\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"你想从哪一句开始？\",\n  \"readyForTuning\": true,\n  \"optionalChoices\": [\n    \"从安静开始\",\n    \"从那句没说完的话\",\n    \"从手心的温度\"\n  ],\n  \"cupDedication\": {\n    \"name\": \"未名\",\n    \"inscription\": \"留白比言说更重\",\n    \"dialogue\": \"杯子空着，等你落笔。\"\n  }\n}"
+}

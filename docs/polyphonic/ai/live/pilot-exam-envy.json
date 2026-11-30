@@ -1,0 +1,70 @@
+{
+  "case": "exam-envy",
+  "phase": "pilot",
+  "status": 200,
+  "source": "qwen",
+  "reply": {
+    "schemaVersion": "2.0",
+    "dialogue": "替她高兴，又为嫉妒羞愧。这滋味，像一杯没喝完的茶。",
+    "conversationState": "suggest",
+    "storySummary": "考试落榜后，看见朋友录取，既真心祝福又感到嫉妒，因嫉妒而羞愧。",
+    "observedEmotions": [
+      "真心喜悦",
+      "隐秘嫉妒",
+      "自我责备"
+    ],
+    "suggestedEmotionProfile": {
+      "schemaVersion": "adaptive-1",
+      "strings": [
+        {
+          "id": "note-1",
+          "labelZh": "真心喜悦",
+          "labelEn": "Genuine Joy",
+          "suggestedIntensity": 8,
+          "confirmedIntensity": null,
+          "rationale": "明确表达‘真心替她高兴’，是直接的情感投入。",
+          "flavorIntent": [
+            "sweet",
+            "fresh"
+          ],
+          "source": "AI"
+        },
+        {
+          "id": "note-2",
+          "labelZh": "隐秘嫉妒",
+          "labelEn": "Hidden Envy",
+          "suggestedIntensity": 6,
+          "confirmedIntensity": null,
+          "rationale": "‘也承认自己嫉妒’表明情绪真实存在，但未公开。",
+          "flavorIntent": [
+            "bitter",
+            "round"
+          ],
+          "source": "AI"
+        },
+        {
+          "id": "note-3",
+          "labelZh": "自我责备",
+          "labelEn": "Self-Reproach",
+          "suggestedIntensity": 7,
+          "confirmedIntensity": null,
+          "rationale": "‘最难受的是我竟为这份嫉妒感到羞愧’显示对自身情绪的批判。",
+          "flavorIntent": [
+            "tart",
+            "spiced"
+          ],
+          "source": "AI"
+        }
+      ]
+    },
+    "cupDedication": {
+      "name": "茶未尽",
+      "inscription": "心事未言，茶已微凉。",
+      "dialogue": "这杯不喝，也留着。"
+    },
+    "suggestionReason": "三重情感交织：祝福他人时的真诚、暗自滋生的嫉妒、以及因嫉妒而生的羞耻。以甜与鲜开场，呼应喜悦；以苦与圆收尾，承载压抑；最后以酸与辛点出自我审视的锋芒。整体如一杯未饮尽的茶，余味在喉。",
+    "clarificationQuestion": null,
+    "readyForTuning": true,
+    "optionalChoices": []
+  }
+}

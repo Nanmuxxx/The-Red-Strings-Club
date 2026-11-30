@@ -1,0 +1,18 @@
+{
+  "n": 17,
+  "tag": "final-exam-envy",
+  "status": 200,
+  "headerMs": 3889,
+  "elapsedMs": 3889,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 464,
+    "prompt_tokens": 1093,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 1557
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"杯里留点酸，也留点甜。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"考试落榜后，为朋友高兴却自责于嫉妒，内心交织着欣慰与羞愧。\",\n  \"observedEmotions\": [\n    \"替人高兴的欣慰\",\n    \"因嫉妒而自责\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"为他人喜悦的释然\",\n      \"labelEn\": \"Relief in someone else's joy\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"看见录取信时嘴角上扬，心却一沉。\",\n      \"flavorIntent\": [\"sweet\", \"round\"]\n    },\n    {\n      \"labelZh\": \"被嫉妒灼烧的羞耻\",\n      \"labelEn\": \"Shame burned by envy\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"手心发烫，不敢直视对方眼睛。\",\n      \"flavorIntent\": [\"bitter\", \"tart\"]\n    },\n    {\n      \"labelZh\": \"对自己苛责的钝痛\",\n      \"labelEn\": \"Dull ache of self-reproach\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"反复问自己：为何不能纯粹地祝福？\",\n      \"flavorIntent\": [\"bitter\", \"spiced\"]\n    },\n    {\n      \"labelZh\": \"未被承认的委屈\",\n      \"labelEn\": \"Unacknowledged hurt\",\n      \"suggestedIntensity\": 4,\n      \"rationale\": \"明明努力了，却像被世界遗忘。\",\n      \"flavorIntent\": [\"tart\", \"fresh\"],\n      \"stance\": \"possible\"\n    }\n  ],\n  \"suggestionReason\": \"情绪有层次，不必全咽下。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"cupDedication\": {\n    \"name\": \"余光酿\",\n    \"inscription\": \"给那些不敢看光的人\",\n    \"dialogue\": \"你值得被看见。\"\n  }\n}"
+}

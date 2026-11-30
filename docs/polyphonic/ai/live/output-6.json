@@ -1,0 +1,18 @@
+{
+  "n": 6,
+  "tag": "pilot-tea",
+  "status": 200,
+  "headerMs": 4614,
+  "elapsedMs": 4615,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 383,
+    "prompt_tokens": 1947,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2330
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"雨声落进杯底，茶香浮在空气里。你坐得安稳，像没打算起身。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"午后洗杯泡茶，听雨声，感受自在。\",\n  \"observedEmotions\": [\n    \"平静\",\n    \"放松\",\n    \"轻微的满足\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"静水\",\n      \"labelEn\": \"Still Water\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"客人提到洗杯、泡茶、听雨，动作缓慢而专注，体现内在的安定。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ],\n      \"stance\": \"possible\"\n    },\n    {\n      \"labelZh\": \"未言之安\",\n      \"labelEn\": \"Unspoken Ease\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"客人描述的是日常片段，却透露出一种无需解释的自在感。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"round\"\n      ],\n      \"stance\": \"possible\"\n    }\n  ],\n  \"suggestionReason\": \"客人用‘很自在’收尾，动作与心境一致，建议以‘静水’和‘未言之安’为基调，保留雨声与茶香的余韵。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"雨盏\",\n    \"inscription\": \"不急，也不远。\",\n    \"dialogue\": \"这杯，留着雨声和茶烟。\"\n  }\n}"
+}

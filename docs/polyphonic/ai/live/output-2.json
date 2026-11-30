@@ -1,0 +1,18 @@
+{
+  "n": 2,
+  "tag": "pilot-exam-comparison",
+  "status": 200,
+  "headerMs": 4639,
+  "elapsedMs": 4640,
+  "model": "qwen-flash",
+  "usage": {
+    "completion_tokens": 435,
+    "prompt_tokens": 1977,
+    "prompt_tokens_details": {
+      "cached_tokens": 0
+    },
+    "total_tokens": 2412
+  },
+  "finish": "stop",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你把成绩单塞进袖口时，那张纸的边角还留着体温。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"为他人喜悦而动容，却在独处时与自己的失落对峙。\",\n  \"observedEmotions\": [\n    \"为他人开心\",\n    \"自我压抑\",\n    \"隐秘酸楚\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"为她欢喜\",\n      \"labelEn\": \"Joy for her\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"你主动拥抱同桌，是真诚的祝福。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"藏起自己\",\n      \"labelEn\": \"Hiding oneself\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"将成绩单塞进袖口的动作，是无声的退场。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"独自翻看\",\n      \"labelEn\": \"Looking alone\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"晚上摊开错题本，是未完成的对话。\",\n      \"flavorIntent\": [\n        \"spiced\",\n        \"round\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"三个情绪层叠：为他人真心高兴，藏起自己的失落，深夜仍与错误对视。甜与苦在同一个动作里生长。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"袖底\",\n    \"inscription\": \"光落袖间，心事不言\",\n    \"dialogue\": \"这杯，只盛你没说出口的那句‘我也想好’。\"\n  }\n}"
+}
