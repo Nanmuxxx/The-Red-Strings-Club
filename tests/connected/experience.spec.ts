@@ -397,3 +397,13 @@ test('adaptive snapshots round-trip through backup, two devices, open-label sear
     await writeFile(resolve(evidence,'adaptive-two-devices.json'), JSON.stringify(result,null,2)+'\n')
   } finally { await Promise.all([a.close(), b.close()]) }
 })
+
+test('the public guest card offers local backup and keeps privacy controls available', async ({page}) => {
+  await page.route('**/api/club/session?guest=1', route => route.fulfill({json:{guest:true,mode:'guest-only'}}))
+  await page.goto('/')
+  await card(page)
+  await expect(page.getByText(/换设备时可在「我的酒单」备份与导入/)).toBeVisible()
+  await expect(page.locator('#memberLogin')).toHaveCount(0)
+  await page.locator('#memberPrivacy').click()
+  await expect(page.locator('#memberClose')).toBeVisible()
+})

@@ -44,3 +44,16 @@ it('allows only the published game origin to use a separately hosted API',async(
   expect(res.headers.get('Access-Control-Expose-Headers')).toContain('X-Bartender-Strings')
   expect(await res.json()).toMatchObject({available:true})
 })
+
+it('advertises the guest-only archive without opening any member API', async () => {
+  const origin = 'https://bar.example'
+  const upstream = vi.fn()
+  const handle = productionBartender({APP_ORIGIN:origin}, upstream)
+  const get = (path:string) => handle(new Request(origin+path), 'guest')
+  const reply = await get('/api/club/session?guest=1')
+  expect(await reply.json()).toEqual({guest:true,mode:'guest-only'})
+  expect(reply.headers.get('Cache-Control')).toContain('no-store')
+  expect((await get('/api/club/session')).status).toBe(404)
+  expect((await get('/api/club/changes')).status).toBe(404)
+  expect(upstream).not.toHaveBeenCalled()
+})

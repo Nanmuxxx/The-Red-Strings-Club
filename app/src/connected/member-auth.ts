@@ -5,11 +5,11 @@ export interface MemberSession {
   mode: MemberMode
   expiresAt?: string
 }
-interface SessionReply { guest?: boolean; user?: MemberSession['user']; deviceId?: string; mode?: MemberMode; expiresAt?: string }
+interface SessionReply { guest?: boolean; user?: MemberSession['user']; deviceId?: string; mode?: MemberMode|'guest-only'; expiresAt?: string }
 
 export function createMemberAuth(portable: boolean, changed: (before: MemberSession|null, after: MemberSession|null) => void) {
   let session: MemberSession | null = null
-  let mode: MemberMode | null = null
+  let mode: MemberMode | 'guest-only' | null = null
   let sequence = 0
   let timer = 0
   const tabKey = 'rsc-private-tab-v1'
@@ -106,6 +106,13 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
     if (!response.ok && response.status !== 401) throw Error('会员服务暂不可用。')
     const reply: SessionReply = await response.json().catch(() => { throw Error('此地址尚未连接会员服务。') })
     if (ticket !== sequence) return
+    if (response.ok && reply.guest === true && reply.mode === 'guest-only') {
+      mode = 'guest-only'
+      clearSharedDevice()
+      remember(null)
+      assign(null)
+      return
+    }
     if (reply.mode === 'local-test' || reply.mode === 'access') mode = reply.mode
     // A fresh guest gets a read-only handshake. Older servers answer the same query with 401.
     const guest = reply.guest === true && (reply.mode === 'local-test' || reply.mode === 'access')

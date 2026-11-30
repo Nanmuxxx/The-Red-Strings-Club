@@ -29,6 +29,10 @@ export function productionBartender(env: Bindings, fetchUpstream: typeof fetch =
         (origin !== null && origin !== env.APP_ORIGIN) ||
         (request.method !== 'GET' && origin !== env.APP_ORIGIN))
       return fail(403,'origin_denied')
+    if (request.method === 'GET' && url.pathname === '/api/club/session' && url.searchParams.get('guest') === '1') {
+      // This deployment has no identity provider or member database.
+      return Response.json({guest:true, mode:'guest-only'}, {headers:{'Cache-Control':'private, no-store'}})
+    }
     if (!paths.has(url.pathname)) return fail(404,'not_found')
     const cors = {
       'Access-Control-Allow-Origin':env.APP_ORIGIN, 'Vary':'Origin',
