@@ -40,3 +40,10 @@ html[data-environment="classic"] .isackPortrait { display: none }
     to { background-position-x: -224px }
   }
 }
+
+.soundBalance { display:grid; flex:1 0 100%; grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr)); gap:0 20px }
+#artControls .soundBalance label { display:grid; grid-template-columns:6em minmax(0,1fr); font-size:16px }
+.soundBalance input { width:100%; min-width:0; min-height:44px; margin:0 }
+
+.pourAmountsCaption { margin:14px 0 4px }
+.pourExcess { display:inline-block; margin-inline-start:.5em; color:#e9ac91; font:inherit }

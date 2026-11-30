@@ -237,6 +237,7 @@ export function tumbler(
   r(l + 5, t + 5, 1, Math.round(h * 0.35), '#d4c6ca')
   ln(l + 7, t + 13, l + 12, t + 8, '#bcb4b8')
   r(l + w - 5, t + 10, 1, 9, '#918994')
+  return ly
 }
 export function artGlass(
   target: HTMLElement,

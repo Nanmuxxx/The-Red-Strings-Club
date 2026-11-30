@@ -37,8 +37,9 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
   let plan: BenchPlan = { mode: 'legacy' }
   let lines: MixLine[] = []
   let assessment: Assessment | null = null
+  let previousAmounts: number[] | null = null
   const drawMeter = createFlavorMeter()
-  const amountRows: { value: HTMLElement; drain: HTMLButtonElement; add: HTMLButtonElement }[] = []
+  const amountRows: { value: HTMLElement; excess: HTMLElement; drain: HTMLButtonElement; add: HTMLButtonElement }[] = []
   const swapFields: HTMLSelectElement[] = []
 
   function updateAssessment() {
@@ -80,12 +81,18 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
       const [name, suggested] = items[i]
       const amount = amounts[i]
       const step = drainStep(i)
+      const extra = amount - suggested
+      const feedback = extra > 0 ? '多出 ' + extra + ' mL' : ''
+      if (row.excess.textContent !== feedback) row.excess.textContent = feedback
+      row.excess.hidden = !feedback
       row.value.textContent = amount + ' / ' + suggested + ' mL'
       row.drain.textContent = '倒出 ' + step + ' mL'
       row.drain.setAttribute('aria-label', '倒出' + name + ' ' + step + ' 毫升')
       row.drain.disabled = amount === 0 || !!gesture || !!tap
       row.add.disabled = amount >= limit(i) || !!gesture || !!tap
     }
+    byId('undoPour').hidden = !previousAmounts
+    byId('undoPour').disabled = !!tap || !!gesture
     const ready = plan.mode === 'advanced' ? assessment?.valid : amounts.length > 0 && amounts.every(ml => ml >= 1)
     byId('take').disabled = !!tap || !!gesture || !ready
   }
@@ -126,6 +133,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
       flash(from >= limit(index) ? '这瓶已到本杯上限。' : '已达到建议量。想多加一点，可以补 1 mL。')
       return
     }
+    previousAmounts = [...amounts]
     tap = { index, target }
     setArtPose('listening')
     foley('pour')
@@ -161,6 +169,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
         const suggested = items[index][1]
         const ceiling = original < suggested ? suggested : limit(index)
         if (original >= ceiling) return
+        previousAmounts = [...amounts]
         const rate = original < suggested ? Math.min(36, Math.max(8, suggested / 3)) : 8
         setArtPose('listening')
         foley('pour')
@@ -194,6 +203,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
     setArtPose('polishing')
     plan = nextPlan
     if (next !== signature) {
+      previousAmounts = null
       signature = next
       lines = plan.mode === 'advanced'
         ? plan.candidate.lines.map(line => ({ ...line, ml: 0 })) : []
@@ -257,6 +267,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
         }
         select.onchange = () => {
           if (session.amounts[index] || gesture || tap) return
+          previousAmounts = null
           line.ingredientId = select.value
           session.items[index][0] = ingredientName(select.value)
           renderBottles()
@@ -279,20 +290,23 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
       const row = node('div', '', 'pourRow')
       const label = node('span', name + ' ')
       const value = node('em', '')
-      label.append(value)
+      const excess = node('small', '', 'pourExcess')
+      label.append(value, excess)
       const drain = node('button', '')
       const add = node('button', '补 1 mL')
       add.setAttribute('aria-label', '补入' + name + ' 1 毫升')
       drain.onclick = () => {
+        previousAmounts = [...session.amounts]
         session.amounts[i] = Math.max(0, session.amounts[i] - drainStep(i))
         render()
       }
       add.onclick = () => {
+        previousAmounts = [...session.amounts]
         session.amounts[i] = Math.min(limit(i), session.amounts[i] + 1)
         render()
       }
       row.append(label, drain, add)
-      amountRows.push({ value, drain, add })
+      amountRows.push({ value, excess, drain, add })
       return row
     }))
     const layout = mixLayout(items.length)
@@ -324,9 +338,17 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
     )
   }
 
+  byId('undoPour').onclick = () => {
+    if (!previousAmounts || tap || gesture) return
+    session.amounts = previousAmounts
+    previousAmounts = null
+    render()
+    flash('已恢复上一步的杯中用量。')
+  }
   byId('resetMix').onclick = () => {
     stop()
     foley('ice')
+    if (session.amounts.some(ml => ml > 0)) previousAmounts = [...session.amounts]
     session.amounts.fill(0)
     render()
     flash('换了一杯新冰。')
@@ -360,6 +382,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
   byId('closePractice').onclick = () => byId('practiceSlip').close()
   function measureRecommendation() {
     stop()
+    previousAmounts = null
     if (plan.mode === 'advanced') {
       lines = plan.candidate.lines.map(line => ({ ...line }))
       session.items = lines.map(line => [ingredientName(line.ingredientId), line.ml])
@@ -371,6 +394,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
   }
   byId('adjustMix').onclick = () => {
     stop()
+    previousAmounts = [...session.amounts]
     session.amounts = session.items.map(item => item[1])
     render()
   }
@@ -391,6 +415,7 @@ export function createBench(finish: (spec: AnyDrinkSpec, story: string) => void,
     resume: () => open(session.entry, plan),
     reset: () => {
       stop()
+      previousAmounts = null
       signature = ''
       plan = { mode: 'legacy' }
       lines = []

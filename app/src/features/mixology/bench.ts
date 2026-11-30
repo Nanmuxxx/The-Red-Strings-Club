@@ -133,7 +133,7 @@ export function drawBench(
   cv.dataset.totalMl = String(vol)
   cv.dataset.liquid = mixColor
   cv.dataset.pouring = String(active >= 0)
-  tumbler(
+  const surfaceY = tumbler(
     c,
     glassX,
     glassBase,
@@ -149,7 +149,8 @@ export function drawBench(
     // Horizontal bottle lifted from the rack, neck pointing down toward the glass.
     c.save()
     c.translate(tipX, tipY)
-    c.rotate(2.15)
+    const portion = qty[active] / Math.max(1, items[active][1])
+    c.rotate(still ? 2.15 : 2.03 + 0.17 * Math.min(1, portion))
     const HH = [74, 67, 84][active % 3]
     const sprite = sprites[active]
     if (sprite) c.drawImage(sprite, 0, 6, 44, sprite.height - 6, -22, 0, 44, sprite.height - 6)
@@ -159,7 +160,7 @@ export function drawBench(
       tipX - 1,
       tipY + 2,
       glassX - 7,
-      Math.max(glassBase - 56, glassBase - 7 - ratio * 54),
+      surfaceY,
       tintFor(names[active], ingredientIds?.[active]),
       2,
     )
