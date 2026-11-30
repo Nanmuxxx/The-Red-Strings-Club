@@ -1,0 +1,15 @@
+{
+  "number": 20,
+  "case": "18",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 5076,
+  "elapsedMs": 5076,
+  "input": 1614,
+  "output": 363,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "ad0753c08f6167c514cd6561511e31f4c4a797021d6c562bbab3ffc206e6a6e0",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你关了群消息，只给一个人摆碗筷。想留下的，是这安静的独处吗？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"周末关闭群消息，独自做饭，享受为一人摆放碗筷的宁静时刻。\",\n  \"observedEmotions\": [\n    \"平静\",\n    \"满足\",\n    \"疏离\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"独处\",\n      \"labelEn\": \"Solitude\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"主动关闭群消息，选择独自做饭，体现对独处的珍视。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"满足\",\n      \"labelEn\": \"Contentment\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"‘挺享受’明确表达了当下的愉悦感。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"round\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"你提到关掉群消息、只为一人摆碗筷，说明你正在主动构建一种安静而自足的日常。这份满足感来自对自我节奏的掌控，而非孤独本身。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"一人食\",\n    \"inscription\": \"灯未亮，碗已满。\",\n    \"dialogue\": \"这一杯，敬你静下来的饭桌。\"\n  }\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "number": 21,
+  "case": "19",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 5280,
+  "elapsedMs": 5281,
+  "input": 1614,
+  "output": 357,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "590f98e93207f2a105e93fcabe7847a482386f03871b93f0aa67ab3cf7836673",
+  "responseSha256": "9c28660fcb90e1a9e4d731096e507ddeb5973c0ff7fec07acd372ace58692616",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"The sofa was still warm. You were still smiling. Which bit stays?\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"After the noise faded, a quiet moment of personal space became a small victory.\",\n  \"observedEmotions\": [\n    \"quiet relief\",\n    \"fleeting joy\",\n    \"tender solitude\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"独处\",\n      \"labelEn\": \"Solitude\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"The apartment felt quiet after everyone left — a shift from missing chatter to claiming space.\",\n      \"flavorIntent\": [\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"自得\",\n      \"labelEn\": \"Contentment\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"Taking the whole sofa and grinning suggests a private, unapologetic moment of ownership.\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"The shift from absence to presence — from missing noise to claiming the sofa — holds both quiet relief and a subtle, self-directed joy. The grin is not for anyone else.\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"空座\",\n    \"inscription\": \"一人，一隅，一瞬的完整。\",\n    \"dialogue\": \"One seat. One corner. One moment made whole.\"\n  }\n}"
+}

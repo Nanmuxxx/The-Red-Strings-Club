@@ -1,0 +1,15 @@
+{
+  "number": 43,
+  "case": "13",
+  "trial": "repeat",
+  "status": 200,
+  "headerMs": 4056,
+  "elapsedMs": 4056,
+  "input": 1616,
+  "output": 283,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "590f98e93207f2a105e93fcabe7847a482386f03871b93f0aa67ab3cf7836673",
+  "responseSha256": "484ccd97f73ad3123a3127d546057f4c927891571a52253a0c443061d69384d8",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"The train doors closed. You stood still. Which kindness stays?\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"A farewell at a station, where the only wish is for the kindness in parting to remain.\",\n  \"observedEmotions\": [\n    \"lonely\",\n    \"quietly sad\",\n    \"willing to let go\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"告别之暖\",\n      \"labelEn\": \"Goodbye Warmth\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"The guest explicitly asked for the kindness of goodbye to remain.\",\n      \"flavorIntent\": [\n        \"round\",\n        \"sweet\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"The guest named their core wish: preserving the kindness in the goodbye, not the loneliness or the end. The warmth of parting is chosen over sorrow.\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"余温\",\n    \"inscription\": \"离别时的暖，不散\",\n    \"dialogue\": \"Keep the warmth that stayed after the door closed.\"\n  }\n}"
+}

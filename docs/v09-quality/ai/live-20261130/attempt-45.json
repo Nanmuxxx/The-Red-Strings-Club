@@ -1,0 +1,15 @@
+{
+  "number": 45,
+  "case": "23",
+  "trial": "repeat",
+  "status": 200,
+  "headerMs": 5021,
+  "elapsedMs": 5022,
+  "input": 1612,
+  "output": 354,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "590f98e93207f2a105e93fcabe7847a482386f03871b93f0aa67ab3cf7836673",
+  "responseSha256": "f24eeeeae2a5a06fe2d5a46de4a29fec8ad7bd3932a4d3a5467ac08594050b74",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"Pride stays. Envy fades like a half-remembered note.\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"A quiet pride in someone else's win, with a faint echo of envy that doesn't need to be held.\",\n  \"observedEmotions\": [\n    \"proud\",\n    \"envious\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"骄傲\",\n      \"labelEn\": \"Pride\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"The guest explicitly names pride as the core they want to keep.\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"羡慕\",\n      \"labelEn\": \"Envy\",\n      \"suggestedIntensity\": 3,\n      \"rationale\": \"Mentioned as secondary, not central; treated as a passing shadow.\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"Pride is named as the primary feeling to preserve, so it leads with sweetness and roundness. Envy is acknowledged but kept light—bitter and fresh—to mirror its fleeting presence, not its weight.\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"双光\",\n    \"inscription\": \"光在她身上，也在你心里。\",\n    \"dialogue\": \"One glass. Two kinds of light.\"\n  }\n}"
+}

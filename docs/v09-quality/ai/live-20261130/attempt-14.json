@@ -1,0 +1,15 @@
+{
+  "number": 14,
+  "case": "12",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 2189,
+  "elapsedMs": 2189,
+  "input": 1617,
+  "output": 169,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "30e6953fdf890ce21e342a81d70cdb2595a1ff6f1ea307a2c620ed505e17307d",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了灯灭，又说自己还在笑。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是想留住他挥手的瞬间，还是自己捏皱车票时的那一下心颤？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"余温\",\n    \"inscription\": \"折痕里藏了未落的光\",\n    \"dialogue\": \"车票在掌心，人已远去\"\n  }\n}"
+}

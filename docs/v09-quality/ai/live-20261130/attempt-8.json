@@ -1,0 +1,15 @@
+{
+  "number": 8,
+  "case": "F",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 1518,
+  "elapsedMs": 1518,
+  "input": 1614,
+  "output": 123,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "9768537217c69fa5659d2785e0c2562cb9f41eb247b8bb9e7b86903c81853064",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了委屈，又提了珍惜。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [\n    \"委屈\",\n    \"生气\",\n    \"珍惜\"\n  ],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是哪个瞬间让你觉得特别委屈，又舍不得放手？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": []\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "number": 28,
+  "case": "25",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4136,
+  "elapsedMs": 4137,
+  "input": 1619,
+  "output": 358,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "2d36e35af868c46818da224aa51d2731d981f9ea0dffad2231db53d8b507fe76",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"夹子掉了一次，你又捡起来。晾完的布还留着风的痕迹。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"在阳台晾床单时，一个夹子被风吹落，主人捡起后继续完成晾晒。\",\n  \"observedEmotions\": [\n    \"平静\",\n    \"轻微的疏离感\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"静\",\n      \"labelEn\": \"Stillness\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"动作重复而无声，风与夹子的意外未被强调，只陈述了继续。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"淡\",\n      \"labelEn\": \"Faint\",\n      \"suggestedIntensity\": 4,\n      \"rationale\": \"事件微小，未被情绪放大，但细节仍被记得。\",\n      \"flavorIntent\": [\n        \"balanced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"夹子掉落是偶然，但你没有停顿，继续晾晒——这动作本身比结果更重。风留下痕迹，却没带走什么。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"风痕\",\n    \"inscription\": \"一夹即归，风过无痕\",\n    \"dialogue\": \"风走了，布还在晾着。\"\n  }\n}"
+}

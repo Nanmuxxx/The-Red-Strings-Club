@@ -1,0 +1,15 @@
+{
+  "number": 16,
+  "case": "14",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 5680,
+  "elapsedMs": 5680,
+  "input": 1616,
+  "output": 360,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "2b12e3a9645e028365a82b47342572e36e8ec9b09d635c1cce29383091dee7b8",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你反复重写那封邮件，像是在补上没说出口的话。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"在小组会上，自己的图被误认为是别人的，未当场回应，回家后反复修改邮件。\",\n  \"observedEmotions\": [\n    \"委屈\",\n    \"不甘\",\n    \"自我怀疑\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"委屈\",\n      \"labelEn\": \"Hurt\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"未被承认的付出，沉默中累积的失落感。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"不甘\",\n      \"labelEn\": \"Unyielding\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"反复修改邮件，是想让声音被听见。\",\n      \"flavorIntent\": [\n        \"spiced\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"你没有当场说话，但用重写邮件的动作补上了未完成的表达。这杯酒想留住那种‘我还在’的坚持，和‘不是这样’的微弱抗议。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"未署名\",\n    \"inscription\": \"光不照到的地方，也记得自己亮过。\",\n    \"dialogue\": \"给你这杯，未署名。\"\n  }\n}"
+}

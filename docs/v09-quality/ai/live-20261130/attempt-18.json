@@ -1,0 +1,15 @@
+{
+  "number": 18,
+  "case": "16",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4433,
+  "elapsedMs": 4434,
+  "input": 1619,
+  "output": 402,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "516b9236e84c410fbf21d2831397aeab987d09bd3c4420b8e4ff3c122971afc0",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你把纸揉了又展开，线不喜欢，还想再画。想留哪一笔的痕迹？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"揉皱后展平的画纸，拒绝某一笔却仍想继续添画。\",\n  \"observedEmotions\": [\n    \"犹豫\",\n    \"执着\",\n    \"轻微懊恼\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"未完成\",\n      \"labelEn\": \"Unfinished\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"反复揉纸又展平，说明对结果不满但不愿放弃。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"微滞\",\n      \"labelEn\": \"Slight Hesitation\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"明确说‘不喜欢这笔线’，但仍在继续动作。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"bitter\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"纸被揉过又展平，是拒绝与坚持并存的痕迹；不满意的笔触和继续作画的意愿形成张力，建议以‘未完成’为基调，用‘圆润’承载延续感，‘清冽’呼应修正的意图；‘微滞’则保留那句‘不喜欢’的余味。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"折痕\",\n    \"inscription\": \"皱过，也展平了。\",\n    \"dialogue\": \"这一杯，给没写完的那笔。\"\n  }\n}"
+}

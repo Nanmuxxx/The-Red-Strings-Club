@@ -1,0 +1,15 @@
+{
+  "number": 40,
+  "case": "34",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 3441,
+  "elapsedMs": 3441,
+  "input": 1636,
+  "output": 291,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "27d022871e4f92ea887fb2ee405bf27d542c0de8e89a786cf51144137520dd61",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"后排的灯灭了，你也没再问。想自己拨弦，就留着这静吧。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"一个人坐在后排，拒绝分析，选择独自拨弦。\",\n  \"observedEmotions\": [\n    \"沉默\",\n    \"疏离\",\n    \"自我保留\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"静默\",\n      \"labelEn\": \"Stillness\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"客人明确拒绝分析和追问，选择独自拨弦，表明对内在空间的守护。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"客人说‘我不想分析’，又说‘我会自己拨弦’，说明他要的是不被打扰的独处，而非解读。静默是此刻最真实的姿态。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"后座之静\",\n    \"inscription\": \"灯熄时，弦未动。\",\n    \"dialogue\": \"灯熄时，弦未动。\"\n  }\n}"
+}

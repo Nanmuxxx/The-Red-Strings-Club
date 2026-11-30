@@ -1,0 +1,15 @@
+{
+  "number": 22,
+  "case": "20",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 1775,
+  "elapsedMs": 1776,
+  "input": 1611,
+  "output": 140,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "d451eef697a7a88ec29282e4fccc0963389ff799d8ae1ea09ef945968d47c0ae",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"说不清，就留个名字给它。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"未名\",\n    \"inscription\": \"静默里，有光在等你命名。\",\n    \"dialogue\": \"这根弦，由你起名。\"\n  }\n}"
+}

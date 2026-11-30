@@ -1,0 +1,15 @@
+{
+  "number": 27,
+  "case": "24",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4199,
+  "elapsedMs": 4200,
+  "input": 1613,
+  "output": 378,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "57627bb7ce0a5a59444d21df663f72db145769a923627b5b75d706be5cca558c",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了灯灭，又说自己还在笑。想留下哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"聚会中持续的笑声背后是回家后的疲惫，但更想留住的是被朋友接住的瞬间。\",\n  \"observedEmotions\": [\n    \"疲惫\",\n    \"被接住的安心\",\n    \"隐忍的笑意\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"安心\",\n      \"labelEn\": \"Relief\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"客人明确提到‘被朋友接住的感觉’，这是核心情感锚点。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"sweet\"\n      ]\n    },\n    {\n      \"labelZh\": \"疲惫\",\n      \"labelEn\": \"Exhaustion\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"‘回家却有点累’是具体的身体反馈，不否定也不放大。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"安心感来自被接住的瞬间，以甜润的圆融为基调；疲惫作为真实余韵，用微酸清新的收尾呼应，不掩盖也不美化。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"接住\",\n    \"inscription\": \"光熄时，有人在等你落定。\",\n    \"dialogue\": \"这杯，留着那句没说出口的‘我还在’。\"\n  }\n}"
+}

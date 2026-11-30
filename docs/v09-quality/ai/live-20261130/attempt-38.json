@@ -1,0 +1,15 @@
+{
+  "number": 38,
+  "case": "32",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 5030,
+  "elapsedMs": 5030,
+  "input": 1616,
+  "output": 388,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "4ce568bfb6be8d7ec129b5feb3ac1e1eb3a931afde2029435fe9c15623a891a1",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"灯亮了，你只说了句‘挺好的’。这一次真的在笑，不是赌气。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"灯亮了，一句‘挺好的’里藏着终于不必逞强的轻松。\",\n  \"observedEmotions\": [\n    \"释然\",\n    \"微喜\",\n    \"克制\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"释然\",\n      \"labelEn\": \"Relief\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"你说‘这一次我真的就是高兴’，不再用否定来保护自己。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"微喜\",\n      \"labelEn\": \"Quiet Joy\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"‘挺好的’是轻声的确认，像光落在旧桌面上。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"balanced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"你主动说出‘真的就是高兴’，说明此刻的情绪已脱离对抗状态。那句‘挺好的’不带锋利，是松开手后的自然回响。以‘释然’为底，‘微喜’为浮光，让甜与圆润托住这难得的平静。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"灯语\",\n    \"inscription\": \"光落时，心也轻轻落地。\",\n    \"dialogue\": \"这一杯，叫灯语。\"\n  }\n}"
+}

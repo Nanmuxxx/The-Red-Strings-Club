@@ -1,0 +1,15 @@
+{
+  "number": 5,
+  "case": "D",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4031,
+  "elapsedMs": 4032,
+  "input": 1612,
+  "output": 355,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "fa1f5cf631ebfbb009f7108185446b12cc2b21604fc01f6473456113b1ebdc3b",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"傍晚的路，连影子都慢了。想留下哪一段安静？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"傍晚散步时感受到生活突然的安静，一种平凡却深刻的宁静。\",\n  \"observedEmotions\": [\n    \"平静\",\n    \"疏离\",\n    \"细微的觉察\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"静\",\n      \"labelEn\": \"Stillness\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"客人主动描述‘生活很安静’，强调一种非事件性的平和感。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"未言\",\n      \"labelEn\": \"Unspoken\",\n      \"suggestedIntensity\": 5,\n      \"rationale\": \"提及散步时的突然感受，暗示内在状态与外部环境的微妙错位。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"balanced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"安静是主动感知到的，不是缺失。保留‘未言’以容纳那句没说出口的‘我忽然觉得……’。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"暮隙\",\n    \"inscription\": \"影子慢了，心才听见自己。\",\n    \"dialogue\": \"这杯，给傍晚的空隙。\"\n  }\n}"
+}

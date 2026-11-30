@@ -1,0 +1,15 @@
+{
+  "number": 37,
+  "case": "31",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 1650,
+  "elapsedMs": 1650,
+  "input": 1615,
+  "output": 112,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "23465619a686f368e72a86a596e41ab64ac2166ab4ebe8119c5b4c06df1b2fea",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了灯灭，又说自己还在笑。想留下哪一刻？\",\n  \"conversationState\": \"clarify\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": \"是桥上的光，还是脚步的节奏，让你最舍不得？\",\n  \"readyForTuning\": false,\n  \"optionalChoices\": []\n}"
+}

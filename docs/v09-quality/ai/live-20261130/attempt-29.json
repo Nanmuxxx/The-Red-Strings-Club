@@ -1,0 +1,15 @@
+{
+  "number": 29,
+  "case": "26",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 5109,
+  "elapsedMs": 5110,
+  "input": 1616,
+  "output": 379,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "ec3ba56371efe25a2e3dcd7712c5a2c3916e393695a56a43c74c0deb54f64758",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你记住了两粒花生。想留下这个轻巧的暖意？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"客人注意到豆花摊多给的两粒花生，记住了这个微小却温暖的细节。\",\n  \"observedEmotions\": [\n    \"细微的满足\",\n    \"淡淡的怀念\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"温存\",\n      \"labelEn\": \"Gentle warmth\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"客人特意提及多出的两粒花生，说明对这份不经意的善意有感知。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"静默\",\n      \"labelEn\": \"Quiet stillness\",\n      \"suggestedIntensity\": 4,\n      \"rationale\": \"未言明的留恋，藏在对一个动作的重复记忆里。\",\n      \"flavorIntent\": [\n        \"fresh\",\n        \"balanced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"两粒花生是具体而微的善意，既非刻意也非寻常，恰如一杯不喧哗的余味。以甜为始，以圆润收尾，中间留一缕清气，让记忆不沉也不浮。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"花生记\",\n    \"inscription\": \"两粒，不言之暖\",\n    \"dialogue\": \"给你那两粒花生的余温。\"\n  }\n}"
+}

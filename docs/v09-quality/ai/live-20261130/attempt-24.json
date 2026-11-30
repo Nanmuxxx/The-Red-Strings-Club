@@ -1,0 +1,15 @@
+{
+  "number": 24,
+  "case": "21",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4783,
+  "elapsedMs": 4784,
+  "input": 1613,
+  "output": 361,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "8026742edae99753edde57509b3a509c5f27381f3d6bb6ec0e4aa24f8d3e5517",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"胸口像塞了棉花。说不出原因，也说不清这感觉要留哪一部分。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"一种无法言说的沉重感在胸口蔓延，像是被什么堵住，又不确定它从何而来。\",\n  \"observedEmotions\": [\n    \"压抑\",\n    \"茫然\",\n    \"滞重\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"滞重\",\n      \"labelEn\": \"Heaviness\",\n      \"suggestedIntensity\": 8,\n      \"rationale\": \"胸口像塞了棉花，是身体对情绪的直接反馈。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"bitter\"\n      ]\n    },\n    {\n      \"labelZh\": \"茫然\",\n      \"labelEn\": \"Lost\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"无法说出原因，说明感受尚未被命名或理解。\",\n      \"flavorIntent\": [\n        \"tart\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"滞重来自身体的压迫感，是此刻最明显的体验；茫然则来自无法命名的情绪，构成微妙的张力。两者并置，让未完成的感受得以保留。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"棉心\",\n    \"inscription\": \"未名之重，仍可呼吸\",\n    \"dialogue\": \"这一杯，留给那说不出口的沉。\"\n  }\n}"
+}

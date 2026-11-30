@@ -1,0 +1,15 @@
+{
+  "number": 48,
+  "case": "33",
+  "trial": "repeat",
+  "status": 200,
+  "headerMs": 3605,
+  "elapsedMs": 3605,
+  "input": 1647,
+  "output": 287,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "f6b2124d3da97f5659271298735102976ee754ee17f6cd088fb71eaf1ef64bd3",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"你先说了气喘，又说自己只是好奇。想留下哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"有人跑上楼后站在门口，呼吸急促，但只愿保留好奇的瞬间。\",\n  \"observedEmotions\": [\n    \"喘不过气\",\n    \"好奇\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"好奇\",\n      \"labelEn\": \"Curiosity\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"客人明确表示‘杯里只要一点好奇’，是核心意图。\",\n      \"flavorIntent\": [\n        \"fresh\",\n        \"balanced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"客人强调只愿保留‘好奇’这一感受，虽有喘息的生理状态，但主动排除了紧张或疲惫的表达，说明此刻更在意的是未被惊扰的好奇心。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"门隙\",\n    \"inscription\": \"风在耳边停了一瞬\",\n    \"dialogue\": \"一缕风，停在门缝里。\"\n  }\n}"
+}

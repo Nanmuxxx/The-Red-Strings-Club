@@ -1,0 +1,15 @@
+{
+  "number": 23,
+  "case": "20",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 1867,
+  "elapsedMs": 1867,
+  "input": 1641,
+  "output": 144,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "38b878e9e5cc53d565f51dfa0611af9943b06dc17b99a8f9032dbe93b2b7bfd2",
+  "responseSha256": "fca13a3b048d0c1523ba1e124a1f6a1d74e3ed84449067712358607932b01c84",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"今天说不清。那就让这根弦自己说话。\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"\",\n  \"observedEmotions\": [],\n  \"suggestedEmotionProfile\": null,\n  \"suggestionReason\": \"\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"未名\",\n    \"inscription\": \"静默里，有光在等名字。\",\n    \"dialogue\": \"你给它起个名，它就活了。\"\n  }\n}"
+}

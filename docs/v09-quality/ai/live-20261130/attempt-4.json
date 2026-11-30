@@ -1,0 +1,15 @@
+{
+  "number": 4,
+  "case": "C",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 5839,
+  "elapsedMs": 5840,
+  "input": 1614,
+  "output": 356,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "f28d4c6dcea0189bfaa283c1bef5ddbc13687af78b7e49de08da60e2fc01d672",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"准备了很久，成绩却不如意。不甘心，又不想放弃。想留下哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"为考试付出努力后遭遇不理想结果，内心存有不甘与坚持。\",\n  \"observedEmotions\": [\n    \"不甘心\",\n    \"坚持\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"不甘\",\n      \"labelEn\": \"Resentment\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"提到‘不甘心’，明确表达了对结果的不满情绪。\",\n      \"flavorIntent\": [\n        \"bitter\",\n        \"spiced\"\n      ]\n    },\n    {\n      \"labelZh\": \"坚持\",\n      \"labelEn\": \"Persistence\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"说出‘不想就这样放弃’，体现未中断的决心。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"fresh\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"‘不甘心’是当前情绪核心，对应苦味与辛香；‘不想放弃’则指向持续的韧性，以圆润与清新收尾，形成张力。两者并置，保留挣扎中的清醒。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"未竟\",\n    \"inscription\": \"光在未落处\",\n    \"dialogue\": \"这杯，留着没说完的话。\"\n  }\n}"
+}

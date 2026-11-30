@@ -1,0 +1,15 @@
+{
+  "number": 1,
+  "case": "A",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4022,
+  "elapsedMs": 4022,
+  "input": 1615,
+  "output": 343,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "036d19da30e6ac524802433e0d0d09deeca808a1e79504f967809fcc7ba6d439",
+  "responseSha256": "08d4bff0ad602e717f46cb4fbce8ec1a7e1d60d3de9c0b39877aa825b684e43d",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"比赛晋级，又松了口气。想留下哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"收到比赛晋级通知，既兴奋又为结束连续忙碌而松了口气。\",\n  \"observedEmotions\": [\n    \"兴奋\",\n    \"放松\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"兴奋\",\n      \"labelEn\": \"Excitement\",\n      \"suggestedIntensity\": 7,\n      \"rationale\": \"提到晋级时的直接反应，情绪明显上扬。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"fresh\"\n      ]\n    },\n    {\n      \"labelZh\": \"放松\",\n      \"labelEn\": \"Relief\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"强调连续忙碌后的终于结束，是身体与精神的卸力。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"balanced\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"兴奋来自晋级的成就，放松源于长期压力的释放。两者并存，以甜与鲜为初感，以圆润平衡收尾，形成情绪的自然流动。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"松弦\",\n    \"inscription\": \"忙尽处，心始轻。\",\n    \"dialogue\": \"这杯，给终于停下的那一下呼吸。\"\n  }\n}"
+}

@@ -1,0 +1,15 @@
+{
+  "number": 30,
+  "case": "26",
+  "trial": "first",
+  "status": 200,
+  "headerMs": 4498,
+  "elapsedMs": 4498,
+  "input": 1646,
+  "output": 387,
+  "model": "qwen-flash",
+  "finish": "stop",
+  "systemSha256": "38b878e9e5cc53d565f51dfa0611af9943b06dc17b99a8f9032dbe93b2b7bfd2",
+  "responseSha256": "3ba746bdadde400f74ebf56d0b64084ecb3d92bbe735c24095937f26c2e71772",
+  "modelContent": "{\n  \"schemaVersion\": \"2.0\",\n  \"dialogue\": \"豆花配花生，多一粒也记得。想留哪一刻？\",\n  \"conversationState\": \"suggest\",\n  \"storySummary\": \"客人记住了楼下豆花多给的两粒花生，一个微小却被留意的细节。\",\n  \"observedEmotions\": [\n    \"细微的满足\",\n    \"淡淡的怀念\"\n  ],\n  \"suggestedEmotionProfile\": [\n    {\n      \"labelZh\": \"温柔\",\n      \"labelEn\": \"Gentle\",\n      \"suggestedIntensity\": 6,\n      \"rationale\": \"客人特意记下多出的两粒花生，说明在意这份不经意的善意。\",\n      \"flavorIntent\": [\n        \"sweet\",\n        \"round\"\n      ]\n    },\n    {\n      \"labelZh\": \"静默的牵挂\",\n      \"labelEn\": \"Quiet Longing\",\n      \"suggestedIntensity\": 4,\n      \"rationale\": \"对旧地小物的留意，暗示一种不言而喻的依恋。\",\n      \"flavorIntent\": [\n        \"round\",\n        \"tart\"\n      ]\n    }\n  ],\n  \"suggestionReason\": \"两粒花生是具体可感的微小变化，客人主动记住，说明在意这份轻盈的延续。以甜与圆润为基底，略带一丝未言明的酸意，呼应记忆里那点说不清的牵连。\",\n  \"clarificationQuestion\": null,\n  \"readyForTuning\": true,\n  \"optionalChoices\": [],\n  \"cupDedication\": {\n    \"name\": \"花生记\",\n    \"inscription\": \"多一粒，便多一分心照不宣\",\n    \"dialogue\": \"这杯，留给多出来的那两粒。\"\n  }\n}"
+}
