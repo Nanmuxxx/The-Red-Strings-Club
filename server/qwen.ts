@@ -114,7 +114,7 @@ export async function requestJson(
 
 // The provider suggests labels and tastes only. IDs, authorship and confirmation
 // are assigned by the adapter, then validated by the same parser as the browser.
-function expandAdaptiveReply(value: unknown, withLayers: boolean) {
+function expandAdaptiveReply(value: unknown, withLayers: boolean, input: BartenderRequest) {
   if (!value || typeof value !== 'object' || !('suggestedEmotionProfile' in value))
     throw new TypeError('Invalid adaptive reply')
   const rows = value.suggestedEmotionProfile
@@ -132,9 +132,25 @@ function expandAdaptiveReply(value: unknown, withLayers: boolean) {
     const flavorIntent = Array.isArray(taste) && taste.length === 2 && taste.includes('balanced') && taste[0] !== taste[1]
       ? taste.filter(value => value !== 'balanced')
       : taste
-    return { ...row, flavorIntent, id: 'note-' + (i + 1), source: 'AI', confirmedIntensity: null }
+    let fields = row
+    if (withLayers && 'evidence' in row) {
+      const {evidence, ...rest} = row
+      if (typeof evidence !== 'string' || evidence.length < 1 || evidence.length > 65 ||
+          !input.turns.some(turn => turn.role === 'user' && turn.text.includes(evidence)))
+        throw new TypeError('The string needs a clue from the guest.')
+      // The quotation is the actual reason shown on the string. A provider cannot
+      // embellish that quotation with imagined actions or an invented interior monologue.
+      if (!('rationale' in rest) || rest.rationale !== evidence)
+        throw new TypeError('The rationale must be the supplied clue.')
+      fields = {...rest, rationale: input.language === 'en' ? '“' + evidence + '”' : '「' + evidence + '」'}
+    }
+    return { ...fields, flavorIntent, id: 'note-' + (i + 1), source: 'AI', confirmedIntensity: null }
   })
-  return parseAdaptiveReply({ ...value, suggestedEmotionProfile: { schemaVersion: 'adaptive-1', strings } })
+  // The layered UI supplies its own accept/edit actions in the suggest state.
+  // Older wire contracts and real follow-up choices remain strictly validated.
+  const suggestDefaults = withLayers && 'conversationState' in value && value.conversationState === 'suggest' &&
+    !Object.hasOwn(value, 'optionalChoices') ? {optionalChoices: []} : {}
+  return parseAdaptiveReply({ ...value, ...suggestDefaults, suggestedEmotionProfile: { schemaVersion: 'adaptive-1', strings } })
 }
 
 export async function requestQwen(
@@ -179,7 +195,7 @@ export async function requestQwen(
       }
       let reply: ConversationReply
       try {
-        reply = adaptive ? expandAdaptiveReply(raw, withLayers) : parseReply(raw)
+        reply = adaptive ? expandAdaptiveReply(raw, withLayers, input) : parseReply(raw)
       } catch {
         throw new ApiError(502, 'invalid_output')
       }
