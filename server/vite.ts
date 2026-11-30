@@ -20,7 +20,7 @@ function inputStream(req: IncomingMessage) {
 }
 
 export function bartenderPlugin(env: Record<string, string | undefined>, webPreview = false): Plugin {
-  const budget = sessionBudget(env.BARTENDER_V08_SESSION_ATTEMPTS)
+  const budget = sessionBudget(env.BARTENDER_V08_SESSION_ATTEMPTS, env.BARTENDER_LOCAL_GRANT_DIR)
   const service = createBartender(env, { budget })
   const middleware: Connect.NextHandleFunction = async (req, res, next) => {
     const path = req.url?.split('?')[0]
@@ -41,7 +41,7 @@ export function bartenderPlugin(env: Record<string, string | undefined>, webPrev
     res.once('close', close)
     try {
       const headers = new Headers()
-      for (const key of ['content-type', 'content-length', 'origin', 'sec-fetch-site']) {
+      for (const key of ['accept', 'content-type', 'content-length', 'origin', 'sec-fetch-site']) {
         const value = req.headers[key]
         if (typeof value === 'string') headers.set(key, value)
       }
@@ -56,7 +56,11 @@ export function bartenderPlugin(env: Record<string, string | undefined>, webPrev
       const reply = await service.handle(request, req.socket.remoteAddress)
       if (!res.destroyed) {
         res.writeHead(reply.status, Object.fromEntries(reply.headers))
-        res.end(await reply.text())
+        if (env.BARTENDER_LOCAL_GRANT_DIR && path === '/api/bartender/status' && reply.ok) {
+          res.end(JSON.stringify({...await reply.json(), remainingUpstreamRequests:budget.remaining}))
+        } else {
+          res.end(await reply.text())
+        }
       }
       if (env.BARTENDER_USAGE_LOG === '1' && req.method === 'POST') {
         console.info('[bartender usage]', JSON.stringify(service.usage()))

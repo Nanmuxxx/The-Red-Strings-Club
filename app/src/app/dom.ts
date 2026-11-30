@@ -53,6 +53,7 @@ const tags = {
   suggestedLevel: 'dd',
   expressionLevel: 'dd',
   emptyHint: 'p',
+  tryString: 'button',
   stringDetails: 'details',
   stringFeedback: 'p',
   intentPreview: 'p',

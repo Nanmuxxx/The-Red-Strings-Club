@@ -287,9 +287,11 @@ export function createTuner(
         const name = string ? (language === 'en' ? string.labelEn : string.labelZh) : '空弦'
         button.firstElementChild!.textContent = name
         button.setAttribute('title', name)
-        button.lastElementChild!.textContent = string ? tuning.levels[i] + '/10' : '＋'
+        const unplayed = string?.stance === 'possible' && tuning.levels[i] === 0
+        const reading = unplayed ? (language === 'en' ? 'Try' : '待试拨') : tuning.levels[i] + '/10'
+        button.lastElementChild!.textContent = string ? reading : '＋'
         button.setAttribute('aria-pressed', String(key === selected))
-        button.setAttribute('aria-label', string ? name + ' ' + tuning.levels[i] + '/10' : '为空弦 ' + (i + 1) + ' 命名')
+        button.setAttribute('aria-label', string ? name + ' ' + reading : '为空弦 ' + (i + 1) + ' 命名')
         const peg = button as HTMLElement
         peg.classList.toggle('vacant', !string)
         peg.style.setProperty('--peg-color', string ? stringColor(string.labelZh) : '#715464')
@@ -375,6 +377,12 @@ export function createTuner(
         drag = null
       }
   byId('tuneRange').oninput = () => adjust(byId('tuneRange').valueAsNumber)
+  byId('tryString').onclick = () => {
+    const string = adaptive.slots[ordering.indexOf(tuning.selected)]
+    if (string?.stance !== 'possible') return
+    adjust(Math.max(1, string.suggestedIntensity ?? 1))
+    byId('tuneRange').focus({preventScroll:true})
+  }
   byId('weaker').onclick = () => adjust(byId('tuneRange').valueAsNumber - 1)
   byId('stronger').onclick = () => adjust(byId('tuneRange').valueAsNumber + 1)
   byId('makeLead').onclick = () => {

@@ -36,7 +36,7 @@ export function productionBartender(env: Bindings, fetchUpstream: typeof fetch =
     if (!paths.has(url.pathname)) return fail(404,'not_found')
     const cors = {
       'Access-Control-Allow-Origin':env.APP_ORIGIN, 'Vary':'Origin',
-      'Access-Control-Expose-Headers':'X-Bartender-Source, X-Bartender-Strings',
+      'Access-Control-Expose-Headers':'X-Bartender-Source, X-Bartender-Strings, X-Bartender-Layers',
     }
     if (request.method === 'OPTIONS') return new Response(null,{status:204,headers:{
       ...cors, 'Access-Control-Allow-Methods':'GET, POST', 'Access-Control-Allow-Headers':'Content-Type',

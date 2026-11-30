@@ -37,6 +37,7 @@ export function createConversation(
   let language: Language = 'zh'
   let available = false
   let adaptiveService = false
+  let supportsLayers = false
   const requestedMode = new URLSearchParams(location.search).get('strings')
   // Connection capability selects a provider, never the kind of instrument a guest opens.
   let chosenMode: 'adaptive' | 'classic' = requestedMode === 'classic' || requestedMode === 'adaptive'
@@ -159,12 +160,12 @@ export function createConversation(
     byId('previewReason').textContent = ''
     if (state === 'suggest' && reply?.suggestedEmotionProfile) {
       const rows = reply.schemaVersion === '2.0'
-        ? reply.suggestedEmotionProfile.strings.map(row => ({label: language === 'en' ? row.labelEn : row.labelZh, intensity: row.suggestedIntensity, color: stringColor(row.labelZh)}))
-        : reply.suggestedEmotionProfile.levels.map((intensity, i) => ({label: stringName(ordering[i], language), intensity, color: voices[ordering[i]].color}))
-      rows.forEach(({label, intensity, color}) => {
+        ? reply.suggestedEmotionProfile.strings.map(row => ({label: language === 'en' ? row.labelEn : row.labelZh, intensity: row.suggestedIntensity, possible: row.stance === 'possible', color: stringColor(row.labelZh)}))
+        : reply.suggestedEmotionProfile.levels.map((intensity, i) => ({label: stringName(ordering[i], language), intensity, possible:false, color: voices[ordering[i]].color}))
+      rows.forEach(({label, intensity, possible, color}) => {
         const part = node('span', label, 'previewString')
         part.style.setProperty('--string-color', color)
-        part.append(node('b', String(intensity) + '/10'))
+        part.append(node('b', possible ? (language === 'zh' ? '待试拨' : 'Try') : String(intensity) + '/10'))
         preview.append(part)
       })
       byId('previewReason').textContent = reply.suggestionReason
@@ -257,6 +258,7 @@ export function createConversation(
     }
     if (!response.headers.get('Content-Type')?.includes('application/json')) return false
     const status = await response.json()
+    supportsLayers = response.headers.get('X-Bartender-Layers') === '1'
     adaptiveService = response.headers.get('X-Bartender-Strings') === 'adaptive-1' || status?.adaptive === true
     return status?.available === true && status?.provider === 'qwen'
   }
@@ -300,7 +302,7 @@ export function createConversation(
         turns: [...history, { role: 'user', text: pendingText }],
       }
       const response = await fetch((import.meta.env.VITE_BARTENDER_API_ORIGIN || '') + '/api/bartender', {
-        method: 'POST', headers: {'Content-Type':'application/json', Accept:'application/json; cup-title=1'},
+        method: 'POST', headers: {'Content-Type':'application/json', Accept:adaptiveMode() && supportsLayers ? 'application/json; cup-title=1; layers=1' : 'application/json; cup-title=1'},
         body: JSON.stringify(body), signal: controller.signal, credentials: 'omit',
         cache: 'no-store', redirect: 'error',
       })

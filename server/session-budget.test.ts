@@ -1,3 +1,6 @@
+import { mkdtempSync, rmSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { expect, it, vi } from 'vitest'
 import { recipes } from '../app/src/domain/mixology/library'
 import { createBartender } from './bartender'
@@ -42,4 +45,18 @@ it('blocks a repair and subsequent narrative before counting or sending them, an
   expect(await narrative.json()).toMatchObject({ error: { code: 'budget_unavailable' } })
   expect(upstream).toHaveBeenCalledTimes(1)
   expect(server.usage()).toEqual({ attempts: 1, unmeteredAttempts: 0, promptTokens: 10, completionTokens: 1 })
+})
+
+it('keeps five owner attempts across previews and restarts, including repairs', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'club-owner-grant-'))
+  try {
+    const first = sessionBudget('5', dir)
+    const second = sessionBudget('5', dir)
+    expect(first.remaining).toBe(5)
+    for (const client of [first, second, second, first, second]) client.reserve()
+    expect(sessionBudget('5', dir).remaining).toBe(0)
+    expect(() => first.reserve()).toThrow('budget_unavailable')
+  } finally {
+    rmSync(dir, {recursive:true, force:true})
+  }
 })
