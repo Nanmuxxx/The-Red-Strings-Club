@@ -10,38 +10,50 @@ export function foley(cue: Exclude<Cue, 'string'>) { sound?.cue(cue) }
 export function pluck(key: EmotionString) { sound?.cue('string', ordering.indexOf(key)) }
 export function currentMix() { return { ...preferences } }
 export function changeMix(update: Partial<SoundPreferences>) {
+  const previousMute = preferences.muted
   Object.assign(preferences, update)
   saveSoundPreferences(preferences)
   sound?.setMix(preferences)
+  if (preferences.muted !== previousMute) {
+    void sound?.setEnabled(preferences.enabled && !preferences.muted, true)
+  }
 }
 
 export function endPourSound() { sound?.endPour() }
 
 export function initAudio() {
-  const score = byId('audio')
   const button = byId('music')
-  sound = createSound(score)
-  sound.setMix(preferences)
-  let wantsSound = false
-  let sequence = 0
+  const settings = document.querySelector<HTMLButtonElement>('#settingsMusic')!
+  const title = '《' + artSettings.scoreTitle + '》'
   function musicUI() {
-    const on = !score.paused
-    button.setAttribute('aria-pressed', String(on))
-    button.setAttribute('aria-label', (on ? '暂停' : '播放') + '原创配乐《' + artSettings.scoreTitle + '》')
-    byId('playGlyph').textContent = on ? 'Ⅱ' : '▷'
+    const playing = sound?.isPlaying() ?? false
+    const action = preferences.muted ? '取消静音并播放' : playing ? '暂停' : '播放'
+    button.setAttribute('aria-pressed', String(playing))
+    button.setAttribute('aria-label', action + '原创配乐' + title)
+    byId('playGlyph').textContent = playing ? 'Ⅱ' : '▷'
+    settings.textContent = action + title
   }
-  button.onclick = async () => {
+
+  sound = createSound(byId('audio'), musicUI)
+  sound.setMix(preferences)
+  let starting = false
+  let sequence = 0
+  button.onclick = settings.onclick = async () => {
     const ticket = ++sequence
-    wantsSound = !wantsSound
-    const started = await sound!.setEnabled(wantsSound)
+    const enable = preferences.muted || !(starting || sound!.isPlaying())
+    preferences.enabled = enable
+    preferences.muted = false
+    const mute = document.querySelector<HTMLInputElement>('#soundMute')
+    if (mute) mute.checked = false
+    saveSoundPreferences(preferences)
+    sound!.setMix(preferences)
+    starting = enable
+    const started = await sound!.setEnabled(enable, true)
     if (ticket !== sequence) return
-    if (wantsSound) {
-      wantsSound = started
-      flash(started ? '留声机 · ' + artSettings.scoreTitle + ' / Counterlight' : '点一下留声机，再试一次。')
-      if (started) foley('rain')
-    }
-    musicUI()
+    starting = false
+    if (enable) flash(started ? '留声机 · ' + artSettings.scoreTitle + ' / Counterlight' : '点一下留声机，再试一次。')
   }
-  score.onplay = score.onpause = musicUI
+  musicUI()
+  void sound.setEnabled(preferences.enabled && !preferences.muted)
   if (import.meta.hot) import.meta.hot.dispose(() => sound?.destroy())
 }

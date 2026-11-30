@@ -5,11 +5,6 @@ type Routes = Record<'club'|'strings'|'mix'|'archive'|'pantry', () => void> & { 
 export function initHouse(routes: Routes) {
   const map = document.querySelector<HTMLDialogElement>('#houseMap')!
   const settings = document.querySelector<HTMLDialogElement>('#houseSettings')!
-  const music = document.querySelector<HTMLButtonElement>('#settingsMusic')!
-  function paintMusic() { music.textContent = (byId('audio').paused ? '播放' : '暂停') + '《吧台余灯》' }
-  music.onclick = () => byId('music').click()
-  byId('audio').addEventListener('play',paintMusic)
-  byId('audio').addEventListener('pause',paintMusic)
   document.querySelector<HTMLButtonElement>('#houseNav')!.onclick = () => {
     const safety = byId('talk').dataset.state === 'safety'
     for (const button of map.querySelectorAll<HTMLButtonElement>('button[data-room]')) {
@@ -29,7 +24,7 @@ export function initHouse(routes: Routes) {
     button.onclick = () => {
       map.close()
       const room = button.dataset.room as Exclude<keyof Routes,'canMix'>|'settings'
-      if (room === 'settings') { paintMusic(); settings.showModal() }
+      if (room === 'settings') settings.showModal()
       else routes[room]()
     }
   }

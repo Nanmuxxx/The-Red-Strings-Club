@@ -3,7 +3,8 @@ import { mkdir, writeFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 import { testHost } from '../tests/editions/test-host.ts'
 
-const browser = await chromium.launch()
+// Measure a first visit with no prior playback permission or trusted input.
+const browser = await chromium.launch({args:['--autoplay-policy=document-user-activation-required']})
 const samples = []
 try {
   for (const width of [1440, 390]) for (const edition of ['portable','web']) {
@@ -34,7 +35,7 @@ try {
           await page.waitForLoadState('networkidle')
           const firstActionMs = await page.evaluate(() => performance.getEntriesByName('first-confirmed-action')[0].startTime)
           const requests = host.take()
-          assert(!requests.some(r => r.path.endsWith('.m4a')), 'music must be deferred')
+          assert(!requests.some(r => r.path.endsWith('.m4a')), 'a blocked first visit must defer the score')
           const encodedBodyBytes = requests.reduce((n,r)=>n+r.bytes,0)
           if (edition === 'web') {
             assert(!requests.some(r => r.path.includes('/fusion-zh-hans-')), 'extended font must be deferred')

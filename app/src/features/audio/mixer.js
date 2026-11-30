@@ -2,12 +2,14 @@ import { makeTextures } from './textures.js'
 import { playCue } from './foley.js'
 
 
-/** Create one mixer per Art Lab. Call setEnabled(true) directly from a user gesture. */
-export function createSound(score) {
+/** One audio graph for the score, room ambience and player cues. */
+export function createSound(score, paint) {
   let context, master, rain, noise, scoreLevel, rainLevel, effectsLevel
   let mix = { master: 0.55, music: 1, rain: 1, effects: 1, muted: false }
   let enabled = false
   let authorized = false
+  let retryOnGesture = true
+  let startingFromGesture = false
   let pageAway = false
   let destroyed = false
   let revision = 0
@@ -17,8 +19,11 @@ export function createSound(score) {
   const lastCue = new Map()
   const audible = () => enabled && !destroyed && !pageAway && !document.hidden
 
+  const isPlaying = () => audible() && authorized && !score.paused && !score.error && context?.state === 'running'
+
   function prepare() {
     context = new AudioContext({ latencyHint: 'interactive' })
+    context.onstatechange = paint
     master = context.createGain()
     master.gain.value = 0
     // Glass, ice and plucked strings can briefly coincide at the bar.
@@ -33,7 +38,9 @@ export function createSound(score) {
     scoreLevel = context.createGain()
     scoreLevel.gain.value = 0.38
     context.createMediaElementSource(score).connect(scoreLevel).connect(master)
+  }
 
+  function prepareAmbience() {
     const textures = makeTextures(context)
     noise = textures.noise
     rain = context.createBufferSource()
@@ -63,7 +70,7 @@ export function createSound(score) {
 
   function setMix(value) {
     mix = { ...value }
-    if (!audible() || context?.state !== 'running') return
+    if (!rain || !audible() || context?.state !== 'running') return
     const now = context.currentTime
     scoreLevel.gain.setTargetAtTime(0.38 * mix.music, now, 0.016)
     rainLevel.gain.setTargetAtTime(0.50 * mix.rain, now, 0.016)
@@ -71,43 +78,50 @@ export function createSound(score) {
     master.gain.setTargetAtTime(mix.muted ? 0 : mix.master, now, 0.016)
   }
 
-  async function apply() {
+  async function apply(fromGesture = false) {
     cancelStart?.()
     cancelStart = undefined
+    startingFromGesture = fromGesture
+    authorized = false
     const token = ++revision
     if (!audible()) {
       silence()
+      paint()
       return false
     }
     try {
       if (!context) prepare()
+      if (fromGesture && score.error) score.load()
       // Both privileged calls occur before the first await on the initial click.
       // Some engines leave resume() pending when a later mute wins the race.
       const interrupted = new Promise(resolve => { cancelStart = resolve })
       const started = Promise.all([context.resume(), score.play()])
       await Promise.race([started, interrupted])
       if (token !== revision || !audible()) return false
+      if (!rain) prepareAmbience()
       authorized = true
       setMix(mix)
       return true
-    } catch {
+    } catch (error) {
       if (token === revision) {
-        enabled = false
+        retryOnGesture = error?.name === 'NotAllowedError'
         silence()
       }
       return false
     } finally {
-      if (token === revision) cancelStart = undefined
+      if (token === revision) {
+        cancelStart = undefined
+        startingFromGesture = false
+        paint()
+      }
     }
   }
 
-  function setEnabled(value) {
+  function setEnabled(value, fromGesture = false) {
     if (destroyed) return Promise.resolve(false)
-    if (value && !authorized && navigator.userActivation?.isActive === false) {
-      return Promise.resolve(false)
-    }
-    enabled = Boolean(value)
-    return apply()
+    enabled = value
+    retryOnGesture = true
+    return apply(fromGesture)
   }
 
   function cue(name, index = 0) {
@@ -124,9 +138,27 @@ export function createSound(score) {
     return played
   }
 
-  function visibility() { void apply() }
+  function unlock(event) {
+    if (!event.isTrusted || !audible() || isPlaying() || !retryOnGesture || startingFromGesture) return
+    if (event.target instanceof Element && event.target.closest('#music, #settingsMusic, #soundMute')) return
+    if (event.type === 'keydown' && (event.repeat || event.ctrlKey || event.metaKey || event.altKey)) return
+    void apply(true)
+  }
+  const gestures = ['pointerup', 'keydown', 'click']
+  for (const name of gestures) document.addEventListener(name, unlock, true)
+  score.addEventListener('playing', paint)
+  score.addEventListener('pause', paint)
+  score.addEventListener('error', paint)
+
+  function visibility() {
+    if (document.hidden || !isPlaying()) void apply()
+  }
   function pageHide() { pageAway = true; void apply() }
-  function pageShow() { pageAway = false; void apply() }
+  function pageShow() {
+    if (!pageAway) return
+    pageAway = false
+    void apply()
+  }
   document.addEventListener('visibilitychange', visibility)
   window.addEventListener('pagehide', pageHide)
   window.addEventListener('pageshow', pageShow)
@@ -138,6 +170,11 @@ export function createSound(score) {
     cancelStart?.()
     cancelStart = undefined
     silence()
+    for (const name of gestures) document.removeEventListener(name, unlock, true)
+    score.removeEventListener('playing', paint)
+    score.removeEventListener('pause', paint)
+    score.removeEventListener('error', paint)
+    if (context) context.onstatechange = null
     document.removeEventListener('visibilitychange', visibility)
     window.removeEventListener('pagehide', pageHide)
     window.removeEventListener('pageshow', pageShow)
@@ -149,5 +186,5 @@ export function createSound(score) {
     for (const voice of pouring) voice.stop()
     pouring.clear()
   }
-  return { setEnabled, setMix, cue, endPour, destroy }
+  return { setEnabled, isPlaying, setMix, cue, endPour, destroy }
 }
