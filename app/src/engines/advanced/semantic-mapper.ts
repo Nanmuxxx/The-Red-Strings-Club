@@ -1,5 +1,5 @@
 import { leadAdaptiveString, parseAdaptiveProfile, type AdaptiveEmotionProfile, type FlavorDirection } from '../../domain/adaptive'
-import { axes, type FlavorVector } from '../../domain/mixology/types'
+import { axes, type Axis, type FlavorVector } from '../../domain/mixology/types'
 
 /** House flavor palettes, in the stable axis order. A label itself never indexes this table. */
 const palettes: Record<FlavorDirection, readonly [number, number, number, number, number, number]> = {
@@ -12,6 +12,14 @@ const palettes: Record<FlavorDirection, readonly [number, number, number, number
   round:    [0.12, 0.46, 0.22, 0.09, 0.16, 0.89],
 }
 
+function tasteAt(intent: FlavorDirection[], axisIndex: number, cocktail: boolean) {
+  const [first, finish] = intent
+  const start = palettes[first][axisIndex]
+  if (!finish) return start
+  const end = palettes[finish][axisIndex]
+  return cocktail ? 0.65 * start + 0.35 * end : (start + end) / 2
+}
+
 /** Only a validated confirmation reaches recipe search. Suggestion strength has no weight here. */
 export function mapAdaptive(profile: AdaptiveEmotionProfile, cocktail = false) {
   let confirmed: AdaptiveEmotionProfile
@@ -20,12 +28,8 @@ export function mapAdaptive(profile: AdaptiveEmotionProfile, cocktail = false) {
   const contributions = confirmed.strings.map(row => {
     const weight = row.confirmedIntensity! / total
     const direction = axes.map((_, i) => {
-      const [first, finish] = row.flavorIntent
-      const primary = palettes[first][i]
-      if (!cocktail) return finish ? (primary + palettes[finish][i]) / 2 : primary
-      // The initial taste carries more weight than the finish. Quiet strings
-      // approach a balanced highball even if only one emotion is expressed.
-      const taste = finish ? 0.65 * primary + 0.35 * palettes[finish][i] : primary
+      const taste = tasteAt(row.flavorIntent, i, cocktail)
+      if (!cocktail) return taste
       return palettes.balanced[i] + (taste - palettes.balanced[i]) * row.confirmedIntensity! / 10
     })
     return { id: row.id, weight, direction: Object.fromEntries(axes.map((axis, i) => [axis, direction[i]])) as FlavorVector }
@@ -38,4 +42,48 @@ export function mapAdaptive(profile: AdaptiveEmotionProfile, cocktail = false) {
     return 0.8 * mean + 0.2 * Math.sqrt(squared)
   })
   return { vector, lead: leadAdaptiveString(confirmed)!.id, contributions }
+}
+
+// Each pair names the two taste axes on which the confirmed voices differ most.
+// All strings contribute to the target, including a trace. A pair is given
+// extra weight in selection as both notes rise above a tenth of the chord.
+export interface FlavorContrast {
+  first: Axis
+  second: Axis
+  weight: number
+}
+
+export function flavorContrasts(profile: AdaptiveEmotionProfile, cocktail: boolean): FlavorContrast[] {
+  // Called after targetFlavor has validated this confirmed profile.
+  const total = profile.strings.reduce((sum, row) => sum + row.confirmedIntensity!, 0)
+  if (!total) return []
+  const voices = profile.strings.filter(row => row.confirmedIntensity! / total > 0.1).map(row => ({
+    strength: row.confirmedIntensity!,
+    taste: axes.map((_, i) => tasteAt(row.flavorIntent, i, cocktail)),
+  }))
+  const pairs: FlavorContrast[] = []
+  for (const [i, left] of voices.entries()) {
+    for (const right of voices.slice(i + 1)) {
+      const delta = left.taste.map((taste, axis) => taste - right.taste[axis])
+      const high = Math.max(...delta), low = Math.min(...delta)
+      const separation = Math.min(high, -low)
+      if (separation <= 0) continue
+      const weaker = Math.min(left.strength, right.strength)
+      const balance = 2 * (weaker / total - 0.1)
+      const intensity = cocktail ? weaker / 10 : 1
+      pairs.push({first: axes[delta.indexOf(high)], second: axes[delta.indexOf(low)], weight: balance * intensity * separation})
+    }
+  }
+  // Six contrasting voices still share one glass. The auxiliary penalty is bounded.
+  const scale = Math.max(1, pairs.reduce((sum, pair) => sum + pair.weight, 0))
+  return pairs.map(pair => ({...pair, weight: pair.weight / scale}))
+}
+
+export function contrastPenalty(target: FlavorVector, estimated: FlavorVector, pairs: FlavorContrast[]) {
+  let penalty = 0
+  for (const {first, second, weight} of pairs) {
+    const missing = Math.max(0, target[first] - estimated[first], target[second] - estimated[second])
+    penalty += weight * missing
+  }
+  return 0.65 * penalty
 }
