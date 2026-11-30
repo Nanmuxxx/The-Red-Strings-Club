@@ -148,6 +148,12 @@ describe('adaptive conversation contract with authored upstream fixtures', () =>
     const reading = '或许既为对方高兴，也在意自己的成绩。'
     const withReading = {...candidate,suggestedEmotionProfile:[{...clue,reading}]}
     const layers = parseAdaptiveReply(await (await deliver(withReading)).json()).suggestedEmotionProfile!
+    const {stance:_tentative, ...ordinaryClue} = clue
+    const direct = await deliver({...candidate,suggestedEmotionProfile:[{...ordinaryClue,reading}]})
+    expect(direct.status).toBe(200)
+    const directRow = parseAdaptiveReply(await direct.json()).suggestedEmotionProfile!.strings[0]
+    expect(directRow.rationale).toBe('「为她开心」')
+    expect(directRow).not.toHaveProperty('stance')
     expect(layers.strings[0].rationale).toBe('「为她开心」 ' + reading)
     expect((await deliver({...withReading,suggestedEmotionProfile:[{...clue,reading:'a'.repeat(65)}]})).status).toBe(502)
     expect((await deliver({...withReading,suggestedEmotionProfile:[{...clue,evidence:'编造的动作',reading}]})).status).toBe(502)

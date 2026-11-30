@@ -148,9 +148,12 @@ function expandAdaptiveReply(value: unknown, withLayers: boolean, input: Bartend
       if (Object.hasOwn(rest,'rationale') && rationale !== evidence)
         throw new TypeError('The rationale must be the supplied clue.')
       const quote = input.language === 'en' ? '“' + evidence + '”' : '「' + evidence + '」'
-      if (Object.hasOwn(rest,'reading') && (identity.stance !== 'possible' || typeof reading !== 'string' ||
+      if (Object.hasOwn(rest,'reading') && (typeof reading !== 'string' ||
           !reading.trim() || reading.length > 64)) throw new TypeError('Invalid tentative reading.')
-      fields = {...identity, rationale:typeof reading === 'string' ? quote + ' ' + reading.trim() : quote}
+      // For a direct observation, show only the verified quote, even if the
+      // model supplied an extra interpretation without marking it tentative.
+      fields = {...identity, rationale:identity.stance === 'possible' && typeof reading === 'string'
+        ? quote + ' ' + reading.trim() : quote}
     }
     return { ...fields, flavorIntent, id: 'note-' + (i + 1), source: 'AI', confirmedIntensity: null }
   })
