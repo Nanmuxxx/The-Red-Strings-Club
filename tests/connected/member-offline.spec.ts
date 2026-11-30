@@ -94,3 +94,14 @@ test('reconnecting an offline logout never revokes a replacement cookie for the 
   const {devices} = await listing.json()
   expect(devices.map((item:{id:string})=>item.id)).not.toContain(previous.deviceId)
 })
+
+test('a gateway denial immediately returns a previously signed-in tab to its guest archive', async ({page}) => {
+  await signInAndInstall(page)
+  await expect(page.locator('#memberOpenSync')).toBeVisible()
+  await page.route('**/api/club/session?guest=1', route =>
+    route.fulfill({status:403,contentType:'text/plain',body:'Session expired'}))
+  await page.evaluate(() => window.dispatchEvent(new Event('online')))
+  await expect(page.locator('#memberGuest')).toBeVisible()
+  await expect(page.locator('#memberOpenSync')).toHaveCount(0)
+  expect(await page.evaluate(() => sessionStorage.getItem('rsc-private-tab-v1'))).toBeNull()
+})

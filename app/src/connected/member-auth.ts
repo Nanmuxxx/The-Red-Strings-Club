@@ -103,7 +103,17 @@ export function createMemberAuth(portable: boolean, changed: (before: MemberSess
     catch (error) { if (ticket === sequence) restoreOffline(); throw error }
     if (ticket !== sequence) return
     if (response.status >= 500) restoreOffline()
-    if (!response.ok && response.status !== 401) throw Error('会员服务暂不可用。')
+    // A gateway may deny an expired session with HTML or an empty body.
+    // Mask member data immediately, even when the optional login-mode hint is unreadable.
+    if (response.status === 401 || response.status === 403) {
+      clearSharedDevice()
+      remember(null)
+      assign(null)
+      const hint: SessionReply | null = await response.json().catch(() => null)
+      if (ticket === sequence && (hint?.mode === 'local-test' || hint?.mode === 'access')) mode = hint.mode
+      return
+    }
+    if (!response.ok) throw Error('会员服务暂不可用。')
     const reply: SessionReply = await response.json().catch(() => { throw Error('此地址尚未连接会员服务。') })
     if (ticket !== sequence) return
     if (response.ok && reply.guest === true && reply.mode === 'guest-only') {
