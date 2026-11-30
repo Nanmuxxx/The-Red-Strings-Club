@@ -377,6 +377,13 @@ export function createTuner(
         drag = null
       }
   byId('tuneRange').oninput = () => adjust(byId('tuneRange').valueAsNumber)
+  byId('exploreString').onclick = () => {
+    const empty = adaptive.slots.indexOf(null)
+    if (empty < 0) return
+    tuning.selected = ordering[empty]
+    render()
+    adaptive.edit(empty, true)
+  }
   byId('tryString').onclick = () => {
     const string = adaptive.slots[ordering.indexOf(tuning.selected)]
     if (string?.stance !== 'possible') return

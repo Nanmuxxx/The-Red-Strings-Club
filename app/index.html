@@ -216,6 +216,7 @@
               <p id="stringFeedback" role="status" aria-live="polite"></p>
               <div id="stringDecisions" hidden>
                 <button id="sealStrings" class="solid">确认情绪，生成酒方</button>
+                <button type="button" class="word" id="exploreString">再听一层</button>
                 <button id="rejectStrings" class="word">全部卸弦</button>
                 <button id="restoreStrings" class="word">恢复 Isack 的建议</button>
               </div>
@@ -243,6 +244,13 @@
           <form id="stringForm">
             <div class="who">六弦共鸣琴 · 弦签</div>
             <h2 id="editorTitle">为这根弦命名</h2>
+            <details id="explorePrompts">
+              <summary>换个角度找弦名</summary>
+              <p>从你想聊的一面找词，也可以写自己的。</p>
+              <div id="exploreAngles" aria-label="选一个角度" role="group"></div>
+              <p id="exploreQuestion" aria-live="polite"></p>
+              <div id="exploreWords" role="group" aria-label="可改写的弦名"></div>
+            </details>
             <label>弦名<input id="stringZh" maxlength="32" required></label>
             <label>英文弦名（选填）<input id="stringEn" maxlength="64"></label>
             <fieldset><legend>希望在杯里留下什么风味？</legend>

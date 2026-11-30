@@ -90,10 +90,10 @@ export function leadAdaptiveString(profile: AdaptiveEmotionProfile): AdaptiveStr
 /** Starting palettes for hand-named strings. Match whole labels: 摇摆不定 and 坚定
  * must never share an intent just because their last character is the same. */
 const housePalettes: ReadonlyArray<[string, FlavorDirection[]]> = [
-  ['欢乐 喜悦 高兴 开心 欢喜 幸福 雀跃 joy happy happiness delight', ['sweet', 'fresh']],
-  ['兴奋 振奋 惊喜 兴致勃勃 excitement thrilled surprise', ['fresh', 'tart']],
+  ['欢乐 喜悦 高兴 开心 欢喜 幸福 雀跃 替人高兴 joy happy happiness delight', ['sweet', 'fresh']],
+  ['兴奋 振奋 惊喜 意外之喜 兴致勃勃 excitement thrilled surprise', ['fresh', 'tart']],
   ['成就感 骄傲 自豪 满足 满足感 pride accomplishment satisfaction', ['round', 'sweet']],
-  ['感激 感谢 感恩 感动 温柔 温暖 亲近 珍惜 tenderness warmth gratitude', ['sweet', 'round']],
+  ['感激 感谢 感恩 感动 温柔 温暖 亲近 珍惜 心疼自己 tenderness warmth gratitude', ['sweet', 'round']],
   ['眷恋 怀念 思念 不舍 留恋 惆怅 longing nostalgia wistful', ['round', 'bitter']],
   ['平静 安心 安宁 安定 放松 释然 宁静 peace calm relief', ['fresh', 'round']],
   ['好奇 期待 盼望 憧憬 好奇心 curiosity anticipation hope', ['fresh', 'spiced']],
@@ -106,7 +106,7 @@ const housePalettes: ReadonlyArray<[string, FlavorDirection[]]> = [
   ['羡慕 艳羡 欣羡 envy envious', ['tart', 'sweet']],
   ['自责 自咎 愧疚 内疚 guilt remorse self-blame', ['bitter', 'round']],
   ['遗憾 懊悔 后悔 regret', ['round', 'tart']],
-  ['痛苦 煎熬 心痛 刺痛 anguish heartache pain', ['bitter', 'tart']],
+  ['痛苦 痛惜 煎熬 心痛 刺痛 anguish heartache pain', ['bitter', 'tart']],
   ['羞耻 羞愧 难为情 shame', ['spiced', 'tart']],
   ['无力 无力感 无助 沮丧 helplessness powerlessness', ['bitter']],
   ['欣慰 宽慰 如释重负 relieved', ['round', 'fresh']],

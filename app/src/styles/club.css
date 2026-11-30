@@ -1505,3 +1505,11 @@ button::-moz-focus-inner {
   .adaptiveTuning .tuneControls input { width: 100%; height: 44px; }
   .adaptiveTuning .tuneControls button { min-height: 44px; }
 }
+
+#explorePrompts { margin: 8px 0 12px; border-bottom: 1px dotted #936f73; }
+#explorePrompts summary { cursor: pointer; padding: 10px 0; color: #773649; }
+#explorePrompts p { margin: 4px 0; }
+#exploreAngles, #exploreWords { display: flex; flex-wrap: wrap; gap: 0 12px; }
+#exploreAngles button, #exploreWords button { min-height: 44px; }
+#exploreAngles [aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px; }
+#exploreQuestion:empty { display: none; }

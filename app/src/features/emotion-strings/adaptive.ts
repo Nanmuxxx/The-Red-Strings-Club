@@ -1,3 +1,4 @@
+import { createStringExploration } from './explore'
 import { byId, node } from '../../app/dom'
 import {
   flavorDirections, flavorDirectionNames, parseAdaptiveProfile, suggestFlavorIntent,
@@ -61,7 +62,15 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
     byId('intentKeys').append(button)
   }
 
-  function edit(index: number) {
+  const showExploration = createStringExploration(word => {
+    choseTaste = false
+    zh.value = word
+    en.value = ''
+    zh.dispatchEvent(new Event('input'))
+    zh.focus()
+  })
+
+  function edit(index: number, exploring = false) {
     editing = index
     choseTaste = false
     const string = slots[index]
@@ -72,7 +81,8 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
     byId('stringError').textContent = ''
     updateIntents()
     dialog.showModal()
-    zh.focus()
+    showExploration(exploring)
+    if (!exploring) zh.focus()
   }
 
   // Reflect the new meaning immediately; the guest can replace either taste on the label.
@@ -187,6 +197,7 @@ export function createAdaptiveInstrument(changed: () => void, selectedSlot: () =
     byId('removeString').hidden = !string
     byId('sealStrings').disabled = !!confirmed || !expressionLevels.some(value => value > 0)
     byId('sealStrings').textContent = confirmed ? '已确认这杯的表达' : '用这组弦开酒方'
+    byId('exploreString').hidden = slots.every(Boolean)
     byId('rejectStrings').disabled = !slots.some(Boolean)
     byId('restoreStrings').hidden = !original
     byId('tuneSelected').textContent = string ? (language === 'en' ? string.labelEn : string.labelZh) : '空弦'
